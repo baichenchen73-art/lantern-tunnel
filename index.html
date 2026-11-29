@@ -845,11 +845,28 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-11-29.0';
+const GAME_VERSION='2026-11-29.1';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-11-29.1','第九章打磨期第 3 次：Boss 倒下重來一律從頭打、滿血（待辦 T1）；拿掉第八章通往第九章的門上看不見的站立點（待辦 T2）；夥伴小燈精調弱（待辦 T3）；雪怪改成任何時候打到都會扣血（待辦 Q2 第二批）；師父台詞依 啊一 的選擇修改',[
+    '修正（待辦 T1，啊一 回報「第八章 Boss 在玩家死亡後重新挑戰時血量沒有回覆」）：以前書靈劍仙前半打完後倒下，再回書庫天井會直接從第三階段、只剩 30 血開始；現在倒下後重新挑戰，劍仙一律滿血（68）、從第一階段重打',
+    '修正（待辦 T1，固定規則：所有 Boss 倒下重來＝從頭打、滿血）：第七章祭鼓以前地上的前半打完後倒下，再走進鼓樓頂會直接被捲上天空打後半；現在也從地上的第一段重打（祭鼓 64 血）',
+    '修正（待辦 T1）：第九章雪怪以前第二階段打完後倒下，再上山頂會直接從第三階段開始；現在從第一階段、滿血重打',
+    '修正（待辦 T1）：存檔離開遊戲再讀檔回來時也一樣——走進鼓樓頂、書庫天井、山頂，Boss 都從頭開始',
+    '確認（待辦 T1）：第一～六章的 Boss（熄燈者、映照者、提燈的倒影、掘燈者、冰湖下的怪物、停擺的大鐘）倒下重來時本來就會回滿血、從頭開始，這次逐隻測過都正常',
+    '修正（待辦 T2，啊一 回報「第八章前往第九章的傳送門上有隱形的站立點」）：書庫天井右邊、打 Boss 時用來跳的石台，剛好在通往「暴風雪的山路」那扇結霜的門裡面，門畫在它上面所以看不見、卻踩得到；現在打倒劍仙後這個石台會拿掉，可以直接走進門（打 Boss 時石台照舊）',
+    '確認（待辦 T2）：全遊戲每一扇門都檢查過門框範圍裡有沒有實心地形；只有書庫天井這一扇有問題，其他（例如燈之廳、鐘樓頂、鐘樓入口）門上方或旁邊的平台都看得到',
+    '調整（待辦 T3，啊一 回報「夥伴太強」）：小燈精自動射的小狐火從每 1.15 秒一顆改成每 3 秒一顆，射程從約 6.5 格縮短到約 4.4 格',
+    '調整（待辦 T3）：小燈精的自動技能「三連狐火」從每 8 秒改成每 18 秒',
+    '調整（待辦 T3）：聯合技能「狐燈齊放」冷卻從 14 秒改成 25 秒；身邊那一圈燈火從 2 傷害改成 1 傷害；往前放的大狐火從 5 顆改成 3 顆；發動時的無敵時間從 0.7 秒縮短成 0.4 秒',
+    '調整（待辦 T3）：測試結果——打書靈劍仙，不帶夥伴約 92～101 秒，帶夥伴從約 43 秒變成約 68～70 秒（以前快了一半，現在約快 3 成，而且機器人每次喘氣都剛好放合擊，一般玩家會再慢一點）；打雪怪帶不帶夥伴都約 53 秒',
+    '調整（待辦 Q2 第二批，固定規則：Boss 任何時候打到都要扣血）：第九章雪怪身上有冰殼時也打得到——冰殼會擋掉一半（技能一樣），把牠引進點亮的搜救燈光裡、冰殼融了時傷害加倍；小燈精的狐火也隨時打得到雪怪',
+    '調整（待辦 Q2）：雪怪血量 54 → 72（第二階段從 56、第三階段從 32 開始）；提示、任務欄的打法說明一起改成「隨時打得到，冰殼融了傷害加倍」',
+    '劇情（啊一 選擇）：第一章「師父的倒影」改成「這兩道光，是很久以前兩個人留在這裡的。你想帶走哪一道？」——衝刺和二段跳不再說成是師父自己沒說出口的話',
+    '劇情（啊一 選擇）：選衝刺後師父的倒影說「留下這道光的人，總想再快一步。去吧，走得再遠，燈也會替你照路。」；選二段跳後說「放下了，身體就會變輕。留下這道光的人，一直想跳得更高、看得更遠。」',
+    '劇情（啊一 選擇）：第七章「師父本人」的台詞改成「兩盞燈都是我做的。我這一盞，是第三盞。」；「我是跟著你的燈下來的」照舊保留（師父刻意沒說實話，最後一章才會知道）']],
   ['2026-11-29.0','第九章打磨期第 2 次：電腦版滑鼠也能放技能、合擊（待辦 Q3）；祭鼓、書靈劍仙改成任何時候打到都會扣血（待辦 Q2 第一批）；第四章幽靈不再趁擺盪時撲過來（待辦 R2）',[
     '新增（待辦 Q3，啊一 要求）：電腦版不用鍵盤也能放技能——按滑鼠中鍵（滾輪按下去）或滑鼠的「前側鍵」施放目前裝備的技能',
     '新增（待辦 Q3）：有小燈精同行時，按滑鼠的「後側鍵」，或是滑鼠左右鍵一起按，就會放聯合技能「合擊」',
@@ -1609,7 +1626,7 @@ const K11_MASTER=[
   {c:'talk',who:'realmaster',t:'找到你了。'},
   {c:'talk',who:'me',t:'你是地上的師父？真的師父？可是，你怎麼會在這種地方？'},
   {c:'talk',who:'realmaster',t:'祭典的晚上，湖邊的燈全都往天上飄。我提著燈追過來，回過神，就站在這片屋頂上了。'},
-  {c:'talk',who:'realmaster',t:'你手上那盞燈，是我做的。我這一盞，是照著它又做了一次。'},
+  {c:'talk',who:'realmaster',t:'兩盞燈都是我做的。我這一盞，是第三盞。'},
   {c:'talk',who:'realmaster',t:'飄得最遠的那一盞，是你的燈。我是跟著你的燈下來的。'},
   {c:'talk',who:'me',t:'師父，那個一直走在我前面、提著燈的人⋯⋯你知道他是誰嗎？'},
   {c:'cap',t:'師父看著你的燈，很久都沒有說話。'},
@@ -2255,7 +2272,7 @@ const ROOMS={
     events:[{id:'l13in',enter:true,steps:[{c:'shake',a:2,d:.6},{c:'cap',t:'天井的上方，傳來很慢、很慢的翻書聲。一頁、一頁。'},{c:'cam',x:18.5*TILE,d:.8},{c:'cap',t:'書架之間，一個戴著皮圍裙的裝訂師正拿著紅色的封條，把一本又一本的書封起來。'},{c:'cam',x:null,d:.6}]}],
     exits:[{s:'L',a:9,b:11,to:'L12',c:58,g:12,f:-1}]},
   LB:{mpos:[2970,-89],name:'書庫天井',W:36,H:18,
-    build(r,W,H){r(0,0,W,1);r(0,0,1,H);r(W-1,0,1,H);r(0,16,W,2);r(5,14,2,1);r(29,14,2,1);},
+    build(r,W,H){r(0,0,W,1);r(0,0,1,H);r(W-1,0,1,H);r(0,16,W,2);r(5,14,2,1);if(!F.inkDone)r(29,14,2,1);},// 待辦 T2（2026-11-29.1）：打倒劍仙後拿掉右邊的石台——通往第九章的門畫在它上面，看起來像隱形的站立點
     spawns:[],lant:[{c:18,g:16,needFlag:'inkDone'}],props:[{t:'floatbook',c:18,g:10},{t:'bookshelf',c:3,g:16,h:8},{t:'bookshelf',c:32,g:16,h:8},{t:'candle',c:12,g:16},{t:'candle',c:24,g:16},{t:'inkstone',c:26,g:16,w:2}],
     portals:[{c:2.4,g:16,to:'L13',pc:23,pg:12,name:'封印書齋'},{c:30,g:16,to:'W1',pc:3.6,pg:12,name:'暴風雪的山路',needFlag:'inkDone',frost:true}],
     events:[],
@@ -2469,10 +2486,10 @@ function talkSteps(id){
       {c:'talk',who:'me',t:'師父？！你怎麼也在這裡⋯⋯可是，你的樣子好溫柔。'},
       {c:'talk',who:'master',t:'地上的我，從來不誇你，對吧。'},
       {c:'talk',who:'master',t:'其實他每天都偷偷看你點燈。只是怕一誇你，你就會走遠。'},
-      {c:'talk',who:'master',t:'這兩道光，是他沒說出口的兩句話。你想聽哪一句？'},
+      {c:'talk',who:'master',t:'這兩道光，是很久以前兩個人留在這裡的。你想帶走哪一道？'},
       {c:'choice',key:'master',opts:[
-        {v:'dash',t:'「往前走吧，別回頭。」',d:'青光：獲得衝刺，瞬間向前衝，能撞碎晶石',then:[{c:'talk',who:'master',t:'去吧。走得再遠，燈也會替你照路。'}]},
-        {v:'djump',t:'「累了，就把擔子放下。」',d:'紫光：獲得二段跳，在空中能再跳一次',then:[{c:'talk',who:'master',t:'放下了，身體就會變輕。你會跳得比誰都高。'}]}]},
+        {v:'dash',t:'「往前走吧，別回頭。」',d:'青光：獲得衝刺，瞬間向前衝，能撞碎晶石',then:[{c:'talk',who:'master',t:'留下這道光的人，總想再快一步。去吧，走得再遠，燈也會替你照路。'}]},
+        {v:'djump',t:'「累了，就把擔子放下。」',d:'紫光：獲得二段跳，在空中能再跳一次',then:[{c:'talk',who:'master',t:'放下了，身體就會變輕。留下這道光的人，一直想跳得更高、看得更遠。'}]}]},
       {c:'fn',fn:()=>{grant(chosen);return null;}},
       {c:'cap',t:'一道光鑽進身體，另一道光靜靜熄滅了。'},
       {c:'cap',t:'你提著的燈閃了一下，好像想起了什麼。'},
@@ -3214,7 +3231,9 @@ function startSample(){
   checkpoint={room:'R3',...pos};hp=maxHp;updateHP();csFade=0;csFadeT=0;
   setMode('play');pendingName=null;onEnterRoom();
 }
-function respawn(){shieldT=0;cold=0;coldHurtT=0;quietInv=0;loadRoom(checkpoint.room);pendingName=null;placePlayer(checkpoint);hp=maxHp;updateHP();fadeIn=.6;invuln=1.5;fallT=.5;fallLock=true;if(lostMsg>0){toast(`倒下時失去了 ${lostMsg} 光屑`);lostMsg=0;}}
+function respawn(){bossRetryReset();shieldT=0;cold=0;coldHurtT=0;quietInv=0;loadRoom(checkpoint.room);pendingName=null;placePlayer(checkpoint);hp=maxHp;updateHP();fadeIn=.6;invuln=1.5;fallT=.5;fallLock=true;if(lostMsg>0){toast(`倒下時失去了 ${lostMsg} 光屑`);lostMsg=0;}}
+// 待辦 T1（2026-11-29.1）：玩家倒下後重新挑戰 Boss 一律從頭打、滿血——取消祭鼓、書靈劍仙、雪怪「打過一半就從後半開始」的階段存檔
+function bossRetryReset(){if(!F.festDone)F.festHalf=false;if(!F.inkDone)trig.sbHalf=false;if(!F.snowDone)trig.ybHalf=false;}
 function die(){hp=0;updateHP();dying=1.2;coins=[];sfx('die');lostMsg=Math.floor(wallet/2);wallet-=lostMsg;updateCoin();burst(p.x+p.w/2,p.y+p.h/2,24,'#e9e3f6');}
 function grant(ab){
   ability=ab;updateAbilityUI();
@@ -3805,12 +3824,12 @@ function onEnterRoom(){
   snapBoats();
   if(pendingName){toast(pendingName);pendingName=null;}
   saveGame();
+  if(level.id==='KB'||level.id==='LB'||level.id==='WB')bossRetryReset();// 待辦 T1：進 Boss 房（含讀檔回來）都從第一階段開始
   if(level.id==='KB2'&&!F.festDone){
     const intro=!trig.kb2Intro;trig.kb2Intro=true;
     playCS(intro?KB2_INTRO:KB2_AGAIN,()=>{startKB2();},()=>{if(!kb)spawnKB2();},false);return;
   }
   if(level.id==='WB'&&!F.snowDone){// 第九章 Boss「雪怪」（部分⑥⑦⑧）
-    if(trig.ybHalf){playCS(YB_P3AGAIN,()=>{calmT=.8;ybPhase3();},null,false);return;}// 部分⑧：第二階段打過了 → 直接從第三階段重打
     const intro=!trig.ybIntro;trig.ybIntro=true;
     playCS(intro?YB_INTRO:YB_AGAIN,()=>{startYB();},()=>{if(!yb)spawnYB();yb.appear=1;},false);return;
   }
@@ -3819,7 +3838,6 @@ function onEnterRoom(){
     playCS(intro?SB_INTRO:SB_AGAIN,()=>{startSB();},()=>{if(!sb)spawnSB();if(sb)sb.appear=1;},false);return;
   }
   if(level.id==='KB'&&F.festDone&&!trig.kbLand){trig.kbLand=true;playCS(KB_LAND,()=>{calmT=.6;});return;}
-  if(level.id==='KB'&&!F.festDone&&F.festHalf){playCS(KB_UP,()=>{goSky();},null,false);return;}
   if(level.id==='KB'&&!F.festDone){
     const intro=!trig.kbIntro;trig.kbIntro=true;
     playCS(intro?KB_INTRO:KB_AGAIN,()=>{startKB();},()=>{if(!kb)spawnKB();},false);return;
@@ -8736,8 +8754,7 @@ const SB_FL=16*TILE,SB_HIGH=9.8*TILE,SB_LOW=16*TILE-62;
 const SB_CYCLE={1:['fly','talis','seal'],2:['array','fly','seal','talis','array','seal'],3:['sweep','fly','seal','array','sweep','talis','seal']};
 function spawnSB(){sb={hp:68,max:68,half:30,phase:1,x:18*TILE+16,y:SB_HIGH,tx:18*TILE+16,ty:SB_HIGH,active:false,dead:false,halfDone:false,st:'idle',t:0,ci:0,
   swords:[],talis:[],seals:[],arrs:[],sweeps:[],flash:0,low:0,appear:0,face:-1,cast:0,rests:0};
-  // 部分⑩（2026-11-23.0）：前半已經打完（trig.sbHalf）的話，倒下後重來直接從第三階段開始（和祭鼓的後半一樣）
-  if(trig.sbHalf){sb.hp=sb.half;sb.phase=3;sb.halfDone=true;}}
+}
 function sbBox(){return {x:sb.x-20,y:sb.y-40,w:40,h:78};}
 function startSB(){if(!sb)spawnSB();const g=sb;g.active=true;g.appear=1;g.st='idle';g.t=-.4;bossSealed=true;
   $('bossName').textContent='書靈劍仙';document.body.classList.add('boss');updateBossBar();setMusic('swordboss');calmT=.8;
@@ -8869,7 +8886,7 @@ const SB_HALF=[
 function sbDefeat(){if(F.inkDone&&!sb)return;const x=sb?sb.x:18*TILE+16,y=sb?sb.y:12*TILE;F.inkDone=true;trig.sbHalf=true;sb=null;bossSealed=false;document.body.classList.remove('boss');setMusic('ch8');
   for(let k=0;k<26;k++)parts.push({x:x+(Math.random()-.5)*70,y:y+(Math.random()-.5)*80,vx:(Math.random()-.5)*90,vy:-30-Math.random()*70,life:2.4,t:0,c:Math.random()<.5?'#efe6d2':'#f0d27a'});
   rings.push({x,y,t:0,c:'255,214,140'});sfx('lantern');saveGame();}
-function sbLantern(){if(level.id!=='LB')return;refreshPortals();if(lanterns.some(l=>l.c===18))return;
+function sbLantern(){if(level.id!=='LB')return;if(grid[14][29]||grid[14][30]){grid[14][29]=grid[14][30]=0;buildTerrain();}refreshPortals();if(lanterns.some(l=>l.c===18))return;
   lanterns=level.lant.filter(l=>(!l.needBoss||F.bossDone)&&(!l.needFlag||F[l.needFlag])).map(l=>({...l,lit:lit.has('LB:'+l.c),x:l.c*TILE+6,y:l.g*TILE-56,w:20,h:56}));refreshMini();}
 const SB_END=[
   {c:'fn',fn:()=>{sbDefeat();return null;}},
@@ -8979,27 +8996,30 @@ const YB_FL=14*TILE;
 const YB_CYCLE={1:['walk','slam','walk','roar','walk','slam','walk'],2:['throw','walk','slam','vanish','walk','roar','throw','vanish','walk','slam'],
   3:['crack','walk','avalanche','walk','slam','throw','crack','vanish','walk','avalanche','roar','walk']};
 const YB_ECHO=['喂——','⋯⋯在哪裡——','聽得見嗎——','——回答我！','⋯⋯燈不要熄——'];
-function spawnYB(){yb={hp:54,max:54,half:24,phase:1,x:29*TILE,y:YB_FL,face:-1,active:false,dead:false,halfDone:false,st:'idle',t:0,ci:0,cast:0,
+function spawnYB(){yb={hp:72,max:72,half:32,phase:1,x:29*TILE,y:YB_FL,face:-1,active:false,dead:false,halfDone:false,st:'idle',t:0,ci:0,cast:0,
   melt:0,flash:0,guard:0,appear:1,white:0,waves:[],balls:[],chips:[],echoes:[],leap:null,roarHit:false,walkT:0,halfT:0,gone:0,
   cracks:[],avs:[],ices:[],avDir:1,hard:false,endT:0};}
 function ybBox(){const g=yb,c=g.st==='stuck'?8:g.st==='stagger'?14:0;return {x:g.x-40,y:g.y-106+c,w:80,h:102-c};}
 function startYB(){if(!yb)spawnYB();const g=yb;g.active=true;g.appear=1;g.st='idle';g.t=-.5;bossSealed=true;
   $('bossName').textContent='雪怪';document.body.classList.add('boss');updateBossBar();setMusic('snowboss');calmT=.8;
-  if(!trig.ybHint){trig.ybHint=true;flashHint('雪怪身上有冰殼：敲亮搜救燈，等牠走進燈光裡、冰殼融了再打！',['bA'],7);}}
+  if(!trig.ybHint){trig.ybHint=true;flashHint('雪怪身上有冰殼：隨時打得到，但冰殼會擋掉一半。敲亮搜救燈、把牠引進燈光裡，冰殼融了傷害加倍！',['bA'],7);}}
 function ybClear(){if(!yb)return;yb.waves=[];yb.balls=[];yb.chips=[];yb.leap=null;yb.cracks=[];yb.avs=[];yb.ices=[];}
 function hitYB(box,n,melee){
   const g=yb;if(!g||!g.active||g.dead||g.appear<.5)return false;
   if(!hit(box,ybBox()))return false;
   if(melee){if(hitSet.has(g))return false;hitSet.add(g);}
-  if(g.melt<=0){// 冰殼：不在燈光裡打不動，會被彈開
+  // 待辦 Q2-②（2026-11-29.1）：冰殼只擋掉一半，任何時候打到都會扣血；冰殼融了（在燈光裡）傷害加倍
+  let dm;
+  if(g.melt<=0){dm=Math.max(1,Math.floor(n/2));
     g.guard=.3;sfx('crystal');for(let k=0;k<6;k++)parts.push({x:g.x+(Math.random()-.5)*50,y:g.y-60+(Math.random()-.5)*50,vx:(Math.random()-.5)*180,vy:-60-Math.random()*120,life:.35,t:0,c:'#dff4ff'});
-    if(!trig.ybArmor){trig.ybArmor=true;toast('冰殼打不動！把雪怪引進點亮的搜救燈光圈裡');}return true;}
-  for(let k=0;k<n;k++){g.hp--;if((!g.halfDone&&g.hp<=g.half)||g.hp<=0)break;}
+    if(!trig.ybArmor){trig.ybArmor=true;toast('冰殼擋掉了一些！把雪怪引進點亮的燈光裡，冰殼融了傷害加倍');}}
+  else dm=n*2;
+  for(let k=0;k<dm;k++){g.hp--;if((!g.halfDone&&g.hp<=g.half)||g.hp<=0)break;}
   g.flash=.12;freeze=.05;shake=Math.max(shake,3);sfx('bosshit');burst(g.x,g.y-60,8,'#eef6ff');for(let m=0;m<4;m++)spawnFly(g.x,g.y-60,110);updateBossBar();
-  if(!trig.ybMeltHit){trig.ybMeltHit=true;toast('冰殼融了，打得到！牠走出燈光又會凍回去');}
-  if(g.phase===1&&g.hp<=42){g.phase=2;g.ci=0;g.st='roar';g.t=0;g.cast=0;g.roarHit=false;shake=Math.max(shake,6);
+  if(g.melt>0&&!trig.ybMeltHit){trig.ybMeltHit=true;toast('冰殼融了，傷害加倍！牠走出燈光又會凍回去');}
+  if(g.phase===1&&g.hp<=56){g.phase=2;g.ci=0;g.st='roar';g.t=0;g.cast=0;g.roarHit=false;shake=Math.max(shake,6);
     toast('雪怪發狂了！牠會丟雪球，也會躲進暴風雪裡——看地上的影子');}
-  if(g.phase===3&&g.hp<=6&&!g.hard){g.hard=true;toast('雪怪快撐不住了——招式變快了！');}
+  if(g.phase===3&&g.hp<=8&&!g.hard){g.hard=true;toast('雪怪快撐不住了——招式變快了！');}
   if(g.hp<=0&&g.halfDone){g.hp=0;g.dead=true;g.active=false;ybClear();g.st='stagger';g.t=0;g.white=0;g.appear=1;slowT=.7;sfx('bossdie');shake=10;rings.push({x:g.x,y:g.y-60,t:0,c:'255,226,160'});g.endT=1.8;updateBossBar();return true;}
   if(g.hp<=g.half&&!g.halfDone){g.halfDone=true;g.active=false;ybClear();g.st='stagger';g.t=0;slowT=.5;sfx('bossdie');shake=8;rings.push({x:g.x,y:g.y-60,t:0,c:'220,238,255'});g.halfT=1;g.white=0;}
   return true;
@@ -9573,23 +9593,23 @@ function updateSkills(dt){
 // ---------- 夥伴系統（第八章部分⑦，2026-11-21.0）----------
 // 共用系統：COMPANIONS 定義每一位夥伴；F.companion 記住目前跟著你的夥伴（存檔會一起存）。之後的章節可以再加新的夥伴。
 // 夥伴會飄在你身後，自動朝附近的敵人放出小狐火（打到 Boss 也有效）。夥伴的自動技能與「聯合技能」已在部分⑧（2026-11-22.0）加入，見下方。
-const COMPANIONS={fox:{name:'狐狸面具小燈精',cd:1.15,range:210,spd:330,skName:'三連狐火',skCd:8,skRange:260,jointName:'狐燈齊放'}};
-let comp=null,jointCd=0,jointFx=null,hasCompOn=null;const JOINT_CD=14;
+const COMPANIONS={fox:{name:'狐狸面具小燈精',cd:3,range:140,spd:330,skName:'三連狐火',skCd:18,skRange:220,jointName:'狐燈齊放'}};// 待辦 T3（2026-11-29.1）：夥伴太強 → 小狐火 1.15→3 秒、射程 210→140；三連狐火 8→18 秒
+let comp=null,jointCd=0,jointFx=null,hasCompOn=null;const JOINT_CD=25;// 待辦 T3：聯合技能冷卻 14→25 秒
 // ---------- 第八章部分⑧（2026-11-22.0）：夥伴自動技能＋聯合技能 ----------
-// 自動技能「三連狐火」：每 8 秒，附近有敵人時小燈精一次放出三顆扇形狐火。
-// 聯合技能「狐燈齊放」：玩家按鍵（電腦預設 R，可在按鍵設定改；手機右下「合擊」鈕）發動，冷卻 14 秒：
-//   身邊爆出一圈燈火（2 傷害、把敵人推開）＋小燈精往前方放出五顆會穿透的大狐火（各 1 傷害）；發動時短暫無敵。
+// 自動技能「三連狐火」：每 18 秒（2026-11-29.1 起；原本 8 秒），附近有敵人時小燈精一次放出三顆扇形狐火。
+// 聯合技能「狐燈齊放」：玩家按鍵（電腦預設 R，可在按鍵設定改；手機右下「合擊」鈕）發動，冷卻 25 秒（2026-11-29.1 起；原本 14 秒）：
+//   身邊爆出一圈燈火（1 傷害、把敵人推開）＋小燈精往前方放出三顆會穿透的大狐火（各 1 傷害）；發動時短暫無敵 0.4 秒。
 function castJoint(){const d=compDef();if(!d)return;if(!comp)placeComp();
   if(jointCd>0){toast(`聯合技能還要 ${Math.ceil(jointCd)} 秒`);return;}
   const f=p.face||1,cx=p.x+p.w/2,cy=p.y+p.h/2;jointCd=JOINT_CD;
   comp.x=cx+f*20;comp.y=cy-16;comp.face=f;comp.atkT=.6;jointFx={t:0,life:.8,x:cx,y:cy,f};
-  invuln=Math.max(invuln,.7);shake=Math.max(shake,5);slowT=Math.max(slowT,.15);sfx('treasure');sfx('boom');
+  invuln=Math.max(invuln,.4);shake=Math.max(shake,5);slowT=Math.max(slowT,.15);sfx('treasure');sfx('boom');
   rings.push({x:cx,y:cy,t:0,c:'255,190,110'});rings.push({x:comp.x,y:comp.y,t:0,c:'255,226,160'});
-  skHitArea({x:cx-72,y:cy-62,w:144,h:112},2,true);
-  for(let k=-2;k<=2;k++){const a=k*.17;pshots.push({k:'fire',fox:true,x:comp.x,y:comp.y,vx:Math.cos(a)*f*430,vy:Math.sin(a)*430,r:8,t:0,life:.85,dmg:1,hit:new Set()});}
+  skHitArea({x:cx-72,y:cy-62,w:144,h:112},1,true);
+  for(let k=-1;k<=1;k++){const a=k*.17;pshots.push({k:'fire',fox:true,x:comp.x,y:comp.y,vx:Math.cos(a)*f*430,vy:Math.sin(a)*430,r:8,t:0,life:.85,dmg:1,hit:new Set()});}
   for(let k=0;k<26;k++)spawnFly(cx+(Math.random()-.5)*60,cy+(Math.random()-.5)*50,160);
   if(!trig.jointUsed){trig.jointUsed=true;hint=null;showTut();toast(`聯合技能「${d.jointName}」！冷卻 ${JOINT_CD} 秒`);}}
-function compFoes(){const L=enemies.filter(e=>!(e.dead||e.ghost||e.frozen||e.t==='dummy'));if(sb&&sb.active&&!sb.dead){const b=sbBox();L.push({x:b.x,y:b.y,w:b.w,h:b.h});}if(yb&&yb.active&&!yb.dead&&yb.melt>0&&yb.appear>.5){const b=ybBox();L.push({x:b.x,y:b.y,w:b.w,h:b.h});}return L;}
+function compFoes(){const L=enemies.filter(e=>!(e.dead||e.ghost||e.frozen||e.t==='dummy'));if(sb&&sb.active&&!sb.dead){const b=sbBox();L.push({x:b.x,y:b.y,w:b.w,h:b.h});}if(yb&&yb.active&&!yb.dead&&yb.appear>.5){const b=ybBox();L.push({x:b.x,y:b.y,w:b.w,h:b.h});}return L;}
 function compDef(){return F&&F.companion?COMPANIONS[F.companion]:null;}
 function placeComp(){if(!compDef()){comp=null;return;}comp={x:p.x+p.w/2-(p.face||1)*30,y:p.y-22,cd:.8,face:p.face||1,bob:Math.random()*6,atkT:0};}
 function updateComp(dt){const d=compDef();if(jointCd>0)jointCd=Math.max(0,jointCd-dt);if(jointFx){jointFx.t+=dt;if(jointFx.t>jointFx.life)jointFx=null;}if(!d){comp=null;return;}if(!comp)placeComp();
@@ -9833,7 +9853,7 @@ function mainQuest(){
   // 第九章（2026-11-28.0 部分⑨ 起接上正式流程）
   if(ch===9){const sn=silSeen(),sq=sn?`（找回那天的搜救 ${sn}/${SIL_TOTAL}）`:'';
     if(F.snowDone)return Q('第九章・風雪停了','碰一下雪怪倒下的地方亮起的燈。從山頂看得見結冰的湖心⋯⋯'+(PUBLIC_SITE?'（最終章即將推出）':'（最終章製作中）'));
-    if(v('WB'))return Q('第九章・山頂的雪怪',trig.ybHalf?'第三階段：地上的冰會裂開（看裂痕預告）、山上會滑下雪崩——跳過去，或站進點亮的燈光裡，雪崩到燈光就會融掉。':'雪怪全身裹著冰殼：敲亮搜救燈，把牠引進燈光裡，冰殼融了才打得動。燈光也能取暖。');
+    if(v('WB'))return Q('第九章・山頂的雪怪',trig.ybHalf?'第三階段：地上的冰會裂開（看裂痕預告）、山上會滑下雪崩——跳過去，或站進點亮的燈光裡，雪崩到燈光就會融掉。':'隨時打得到雪怪；敲亮搜救燈、把牠引進燈光裡，冰殼融了傷害加倍。燈光也能取暖。');
     if(v('W17'))return Q('第九章・暴風雪的山路','山頂就在避風岩的右邊。先在炭火旁暖一暖、回滿生命，再往右走上山頂。'+sq);
     if(v('W13'))return Q('第九章・暴風雪的山路','左上的「寒冷」滿了會凍傷：趕在凍僵前，走到下一盞燈或炭火旁取暖，繼續往山頂走。'+sq);
     if(v('W7'))return Q('第九章・暴風雪的山路','雪怪平常凍成冰雕、打不動：敲亮旁邊的搜救燈，趁牠在燈光裡解凍時打倒牠。'+sq);
