@@ -623,7 +623,7 @@ body:not(.pc) #restartBtn{display:none}
             <b>電腦版</b><span>鍵盤＋滑鼠</span>
           </button>
         </div>
-        <p class="platKeys" id="platKeys">電腦版操作：A / D 移動・空白鍵 跳躍・滑鼠左鍵 攻擊・右鍵 衝刺<br>E 對話／進入・F 點燈・Q 燈油・Shift 燈鏈・S 破冰・M 地圖・Esc 設定</p>
+        <p class="platKeys" id="platKeys">電腦版操作：A / D 移動・空白鍵 跳躍・滑鼠左鍵 攻擊・右鍵 衝刺・中鍵 技能・側鍵 合擊／技能・左右鍵一起按 合擊<br>E 對話／進入・F 點燈・Q 燈油・Shift 燈鏈・S 破冰・M 地圖・Esc 設定</p>
         <button class="platBack serif" id="platBack"><svg class="lnIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.4C15 11.6 10 12 5 12"/><path d="M9.6 7.2 4.6 12l5 4.9"/></svg>回到封面</button>
       </div>
     </div>
@@ -845,11 +845,27 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-11-28.1';
+const GAME_VERSION='2026-11-29.0';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-11-29.0','第九章打磨期第 2 次：電腦版滑鼠也能放技能、合擊（待辦 Q3）；祭鼓、書靈劍仙改成任何時候打到都會扣血（待辦 Q2 第一批）；第四章幽靈不再趁擺盪時撲過來（待辦 R2）',[
+    '新增（待辦 Q3，啊一 要求）：電腦版不用鍵盤也能放技能——按滑鼠中鍵（滾輪按下去）或滑鼠的「前側鍵」施放目前裝備的技能',
+    '新增（待辦 Q3）：有小燈精同行時，按滑鼠的「後側鍵」，或是滑鼠左右鍵一起按，就會放聯合技能「合擊」',
+    '新增（待辦 Q3）：設定 →「按鍵設定」可以把動作綁到滑鼠：點一下要改的動作，再按滑鼠中鍵、右鍵或側鍵就綁上去（左鍵保留給點選畫面；和其他動作重複時會自動交換）；按鍵名稱會顯示「滑鼠中鍵」「滑鼠前側鍵」等',
+    '修正（待辦 Q3）：在遊戲裡按滑鼠中鍵不會再跳出瀏覽器的自動捲動圖示；按滑鼠側鍵不會讓瀏覽器跳回上一頁／下一頁',
+    '待辦 Q3：選擇遊玩方式頁面的電腦版操作說明、按鍵設定裡「技能」「聯合技能」的說明、第一次學會技能的教學提示，都加上滑鼠的按法',
+    '調整（待辦 Q2，啊一 要求「Boss 不能只在某段時間才打得動」）：第七章 Boss「停不下來的祭鼓」——以前只有在鼓面亮起來的那一拍攻擊才有用，沒對上拍子會「亂了」不扣血；現在任何時候打到大鼓都會扣血，對上拍子的那一下傷害加倍（畫面會跳出「咚！×2」），屋頂上和飛上天之後都一樣，技能也照這個規則',
+    '待辦 Q2：祭鼓的血量配合重新調整（32 → 64，飛上天的後半從 32 開始），變快的時間點也跟著調整；自動測試：只打拍子約 33 秒、隨時亂打約 29 秒、有小燈精約 30 秒，受傷 2～4 次',
+    '調整（待辦 Q2）：第八章 Boss「書靈劍仙」——以前只有他施完法印落下來喘氣時才打得動，其他時候會被劍氣彈開；現在任何時候打到他都會扣血（劍氣護體只會擋掉一半），落下來喘氣時打傷害加倍',
+    '待辦 Q2：書靈劍仙的血量配合重新調整（44 → 68，第二階段從 50、第三階段從 30 開始），兩排劍陣、招式變急的時間點也跟著調整；自動測試三個階段打完：沒有夥伴約 100 秒、有小燈精約 42 秒，受傷 3～7 次',
+    '祭鼓、書靈劍仙的開場提示、第一次打中的提示、劍仙喘氣時的提示（「現在打他傷害加倍」）、任務欄的打法說明都改成新的說法（「⋯⋯時候打，傷害加倍」）；其他章的 Boss（大鐘、冰湖下的怪物、掘燈者、熄燈者、映照者、提燈的倒影、雪怪）會在之後幾次更新照同樣的規則改',
+    '修正（待辦 R2，啊一 回報）：第四章燈芯礦坑——吊在燈鏈上擺盪、或剛放開燈鏈在空中飛的時候，幽靈會一直追過來撞人，沒辦法閃。現在主角吊在燈鏈上、以及放開後還沒落地的這段時間，幽靈會往後退開、身體變淡，碰到也不會受傷；落地之後幽靈才會重新追過來',
+    '待辦 R2：幽靈第一次發現主角時，會先在原地抖動、頭上冒出紅色的「！」約 0.7 秒才飛過來（從燈鏈上落地後也會再預告一次），追人的速度也稍微放慢（72 → 62）',
+    '待辦 R2：「礦車軌道」「發光礦脈」兩個房間裡的幽靈，原本就飄在兩個燈鏈之間的擺盪路線上，現在移到落腳的平台上方，等主角落地後在地面上對付',
+    '待辦 R2：吊在燈鏈上也可以攻擊（原本就可以，這次確認過）；自動測試：機器人用燈鏈一路盪過「礦車軌道」（連勾 6 次）被幽靈打到 0 次；「礦坑入口」「發光礦脈」被打到的 1 次都是自己撞上地上的燭芯怪（看得到、可以先打倒或跳過）'
+  ]],
   ['2026-11-28.1','第九章打磨期第 1 次（星期六晚上輕量版）：修正技能不用打 Boss 就能進化（待辦 R1）、光屑離太遠不會飛過來（待辦 Q1）',[
     '修正（待辦 R1，啊一 回報）：第三章找師父學會燈火技藝時，原本把「之前已經打倒的熄燈者、映照者」也算成燈火機會，所以一學會技能就能直接進化。現在燈火機會只算學會燈火技藝之後實際打倒的 Boss（第一個是第三章的「提燈的倒影」）',
     '待辦 R1：轉職（換派系）之後，燈火機會的計算照樣正確，不會因為轉職又多出機會',
@@ -1838,7 +1854,7 @@ const ROOMS={
     exits:[{s:'R',a:9,b:11,to:'M2',c:1.2,g:12,f:1}]},
   M2:{mpos:[758,20],name:'礦車軌道',W:46,H:14,
     build(r,W,H){r(0,0,W,2);r(0,0,1,9);r(W-1,0,1,9);r(0,12,8,2);r(16,12,6,2);r(30,12,4,2);r(41,12,5,2);},
-    spawns:[{t:'wick',c:19,r:12},{t:'wick',c:43,r:12},{t:'flyer',c:30,r:6}],
+    spawns:[{t:'wick',c:19,r:12},{t:'wick',c:43,r:12},{t:'flyer',c:31.5,r:9}],
     lant:[],props:[{t:'hook',c:10.5,g:7},{t:'hook',c:13.5,g:7},{t:'hook',c:24,g:7},{t:'hook',c:27.5,g:7},{t:'hook',c:36,g:7},{t:'hook',c:39,g:7},{t:'rail',c:0,g:4}],
     events:[{id:'m2in',enter:true,steps:[{c:'wait',d:.3},{c:'say',t:'軌道斷成好幾截⋯⋯只能一路盪過去了。'}]}],
     exits:[{s:'L',a:9,b:11,to:'M1',c:32,g:12,f:-1},{s:'R',a:9,b:11,to:'M3',c:1.2,g:12,f:1}]},
@@ -1860,7 +1876,7 @@ const ROOMS={
     exits:[{s:'L',a:9,b:11,to:'M3',c:34,g:12,f:-1},{s:'R',a:9,b:11,to:'M5',c:1.2,g:12,f:1}]},
   M5:{mpos:[880,20],name:'發光礦脈',W:40,H:14,
     build(r,W,H){r(0,0,W,2);r(0,0,1,9);r(W-1,0,1,9);r(0,12,12,2);r(20,12,20,2);r(32,8,4,1);},
-    spawns:[{t:'wick',c:25,r:12},{t:'wick',c:37,r:12},{t:'flyer',c:22,r:6}],
+    spawns:[{t:'wick',c:25,r:12},{t:'wick',c:37,r:12},{t:'flyer',c:27,r:9}],
     lant:[],props:[{t:'hook',c:14,g:7},{t:'hook',c:17.5,g:7},{t:'hook',c:30,g:4},{t:'namedwick',c:27,g:12},{t:'hammer',c:33.5,g:8},{t:'vein',c:5,g:5},{t:'vein',c:23,g:4},{t:'vein',c:36,g:6}],
     events:[{id:'m5wick',x:24.5*TILE,steps:[
       {c:'face',f:1},
@@ -2917,7 +2933,7 @@ let hp=maxHp,invuln=0,stunP=0,atkT=0,atkCd=0,slashT=0,hitSet=new Set(),freeze=0,
 let dashT=0,dashCd=0,airDash=true,airJump=true,ghosts=[],ghostT=0;
 let checkpoint={room:'R1',x:0,y:0},finished=false,enemies=[],lanterns=[],props=[],parts=[],tut=99,tutT=0,snapCam=true,hint=null;
 let springT=0,mirror=null,hist=[],oxy=25,oxyMax=25,drownT=0,swimCd=0,bubbles=[],lastOxyF=-1,waters=[],safeLight=false,regenT=0,kindleT=0,kindleTarget=null,nearSconceOn=false;
-let ib=null,tb=null,kb=null,hsT=0,springQ=null,flingT=0,hookGr=0,hook=null,hookTh=0,hookW=0,hookL=0,hookLT=0,nearHookQ=null,forgeT=0,dr=null,onHeal=null,lightStolen=0,SH=[],worldFlipT=0,grav=1,runeCd=0,gb=null,platform=null,rotShown=false;
+let hookAir=0,ib=null,tb=null,kb=null,hsT=0,springQ=null,flingT=0,hookGr=0,hook=null,hookTh=0,hookW=0,hookL=0,hookLT=0,nearHookQ=null,forgeT=0,dr=null,onHeal=null,lightStolen=0,SH=[],worldFlipT=0,grav=1,runeCd=0,gb=null,platform=null,rotShown=false;
 let portals=[],nearPortal=null,bossSealed=false,boss=null,shots=[],sconces=[],chapterDone=false,startArmed=false;
 const SCONCES=[{x:2.6*TILE,gy:16},{x:31.4*TILE,gy:16},{x:8*TILE,gy:12},{x:26*TILE,gy:12}];
 let mode='cover',paused=false,trans=null,transFade=0,pendingName=null;
@@ -3507,16 +3523,19 @@ document.addEventListener('visibilitychange',()=>{if(AC){if(document.hidden)AC.s
 const input={L:false,R:false,J:false,jp:false,ap:false,dp:false,op:false,fp:false,ip:false,cp:false,sp:false,kp:false,xp:false};
 const keys=new Set();
 // 按鍵設定（電腦版）：每個動作一個可自訂的主按鍵；方向鍵、滑鼠左右鍵、Esc 固定保留
-const KEY_ACTS=[['left','向左'],['right','向右'],['jump','跳躍'],['attack','攻擊（另有滑鼠左鍵）'],['dash','衝刺（另有滑鼠右鍵）'],['talk','對話／進入'],['fire','點燈'],['oil','燈油'],['chain','燈鏈'],['slam','破冰'],['skill','技能'],['joint','聯合技能（有夥伴時）'],['skillmenu','技能頁面'],['map','地圖'],['quest','收合／展開任務欄']];
+const KEY_ACTS=[['left','向左'],['right','向右'],['jump','跳躍'],['attack','攻擊（另有滑鼠左鍵）'],['dash','衝刺（另有滑鼠右鍵）'],['talk','對話／進入'],['fire','點燈'],['oil','燈油'],['chain','燈鏈'],['slam','破冰'],['skill','技能（另有滑鼠中鍵、前側鍵）'],['joint','聯合技能（有夥伴時；另有滑鼠後側鍵、左右鍵一起按）'],['skillmenu','技能頁面'],['map','地圖'],['quest','收合／展開任務欄']];
 const KEY_DEF={left:'a',right:'d',jump:' ',attack:'j',dash:'k',talk:'e',fire:'f',oil:'q',chain:'shift',slam:'s',skill:'l',joint:'r',skillmenu:'n',map:'m',quest:'t'};
 const KEY_EXTRA={arrowleft:'left',arrowright:'right',arrowup:'jump',arrowdown:'slam'};
+// 待辦 Q3（2026-11-29.0）：電腦版滑鼠也能放技能、合擊。按鍵設定可以把動作綁到滑鼠中鍵、側鍵（mouse1／mouse3／mouse4）
+const MOUSE_NAME={mouse0:'滑鼠左鍵',mouse1:'滑鼠中鍵',mouse2:'滑鼠右鍵',mouse3:'滑鼠後側鍵',mouse4:'滑鼠前側鍵'};
+const MOUSE_DEF={mouse0:'attack',mouse2:'dash',mouse1:'skill',mouse3:'joint',mouse4:'skill'};
 let KB={...KEY_DEF};try{const r=JSON.parse(localStorage.getItem('tunnel.keys')||'null');if(r)for(const a in KEY_DEF)if(typeof r[a]==='string'&&r[a])KB[a]=r[a];}catch(e){}
 // 舊存的按鍵設定沒有「聯合技能」：如果 R 已經被別的動作用掉，就換一個沒人用的鍵
 // 舊存的按鍵設定沒有「任務欄」（2026-11-23.0）：T 被用掉就換一個沒人用的鍵
 if(Object.keys(KB).some(a=>a!=='quest'&&KB[a]===KB.quest)){const used=new Set(Object.keys(KB).filter(a=>a!=='quest').map(a=>KB[a]));KB.quest=['t','y','u','h','g','b','x','c','z','o','p'].find(k=>!used.has(k))||'';}
 if(Object.keys(KB).some(a=>a!=='joint'&&KB[a]===KB.joint)){const used=new Set(Object.values(KB));KB.joint=['r','u','h','g','y','x','c','z','t','b'].find(k=>!used.has(k))||'';}
 const saveKB=()=>{try{localStorage.setItem('tunnel.keys',JSON.stringify(KB));}catch(e){}};
-function keyName(k){return k===' '?'空白鍵':k==='shift'?'Shift':k==='control'?'Ctrl':k==='alt'?'Alt':k==='tab'?'Tab':k==='enter'?'Enter':k==='backspace'?'Backspace':k.length===1?k.toUpperCase():k.charAt(0).toUpperCase()+k.slice(1);}
+function keyName(k){if(MOUSE_NAME[k])return MOUSE_NAME[k];return k===' '?'空白鍵':k==='shift'?'Shift':k==='control'?'Ctrl':k==='alt'?'Alt':k==='tab'?'Tab':k==='enter'?'Enter':k==='backspace'?'Backspace':k.length===1?k.toUpperCase():k.charAt(0).toUpperCase()+k.slice(1);}
 const kl=a=>{const n=keyName(KB[a]);return /鍵$/.test(n)?n:n+' 鍵';};
 const actOf=k=>{for(const a in KB)if(KB[a]===k)return a;return KEY_EXTRA[k]||null;};
 let keyCap=null;
@@ -3603,11 +3622,38 @@ function joyDraw(){const el=$('joyRing');if(!el)return;const s0=$('stage').getBo
   else{el.classList.remove('drag');const h=joyHome();el.style.left=h.x+'px';el.style.top=h.y+'px';$('joyKnob').style.transform='';}
   for(const [k,on] of [['l',joyL],['r',joyR],['d',joyD],['u',joyU]]){const a=el.querySelector('.ar.'+k);if(a)a.classList.toggle('on',on);}}
 addEventListener('resize',()=>setTimeout(joyDraw,60));
+function mouseKeyFor(act){if(/^mouse/.test(KB[act]||''))return keyName(KB[act]);for(const n of ['mouse1','mouse4','mouse3'])if(mouseAct(+n.slice(5))===act)return keyName(n);return '滑鼠';}
+function mouseAct(b){const n='mouse'+b;for(const a in KB)if(KB[a]===n)return a;return MOUSE_DEF[n]||null;}
+function fireAct(act){if(act==='jump')input.jp=true;else if(act==='attack')input.ap=true;else if(act==='dash')input.dp=true;else if(act==='chain')input.cp=true;else if(act==='oil')input.op=true;
+  else if(act==='fire')input.fp=true;else if(act==='talk')input.ip=true;else if(act==='slam')input.sp=true;else if(act==='skill')input.kp=true;else if(act==='joint')input.xp=true;
+  else if(act==='skillmenu'){if($('skillOv').classList.contains('show'))closeSkillOv();else if(document.body.classList.contains('skillOn'))openSkill();}
+  else if(act==='map')openMap();else if(act==='quest')toggleQFold();}
+// 按鍵設定等待新按鍵時，按滑鼠中鍵／右鍵／側鍵就綁到滑鼠（左鍵保留給點選畫面）
+// 用 pointer 事件處理：第一顆按下是 pointerdown；按著一顆再按另一顆（左右一起按）只會送 pointermove（e.button 是新按的那顆）
+const MBIT=[1,4,2,8,16];
+function mouseBtnDown(e){const b=e.button;
+  if(b===1||b===3||b===4)e.preventDefault();
+  if(keyCap&&b>=1&&b<=4){e.preventDefault();e.stopPropagation();const k='mouse'+b,a=keyCap,old=KB[a],other=Object.keys(KB).find(x=>x!==a&&KB[x]===k);
+    KB[a]=k;if(other){KB[other]=old;toast(`「${keyName(k)}」原本是「${KEY_ACTS.find(x=>x[0]===other)[1]}」，已經交換`);}
+    keyCap=null;saveKB();renderKeys();updateKeyText();keys.clear();return true;}
+  if(platform!=='pc'||mode!=='play'||paused||isUI(e))return false;
+  if(cs){cs.tap=true;return true;}
+  lastTouch=performance.now();
+  // 左右鍵一起按＝合擊（有夥伴時）
+  if((e.buttons&3)===3&&(b===0||b===2)){input.xp=true;keys.add('mouse'+b);return true;}
+  const act=mouseAct(b);if(!act)return false;keys.add('mouse'+b);fireAct(act);return true;}
+function mouseBtnUp(e){keys.delete('mouse'+e.button);if(e.button===3||e.button===4)e.preventDefault();}
+addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;if(keyCap||platform==='pc')mouseBtnDown(e);},true);
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.button<0||e.button>4)return;if(e.buttons&MBIT[e.button])mouseBtnDown(e);else mouseBtnUp(e);},true);
+addEventListener('pointerup',e=>{if(e.pointerType==='mouse'){if(e.button>=0&&e.button<=4)mouseBtnUp(e);keys.forEach(k=>{if(/^mouse/.test(k)&&!(e.buttons&MBIT[+k.slice(5)]))keys.delete(k);});}},true);
+addEventListener('mouseup',e=>{if(e.button===3||e.button===4)e.preventDefault();},true);
+addEventListener('mousedown',e=>{if(e.button===1||e.button===3||e.button===4)e.preventDefault();},true);
+addEventListener('auxclick',e=>{if(e.button>=1)e.preventDefault();});
 addEventListener('pointerdown',e=>{
   lastTouch=performance.now();
   if(isUI(e))return;e.preventDefault();
   if(cs&&!paused){cs.tap=true;return;}
-  if(platform==='pc'&&e.pointerType==='mouse'){if(mode==='play'&&!paused){if(e.button===0)input.ap=true;else if(e.button===2)input.dp=true;}return;}
+  if(platform==='pc'&&e.pointerType==='mouse')return;// 電腦版滑鼠按鍵在上面的 mousedown 處理（支援中鍵、側鍵、左右一起按）
   if(!joy&&platform!=='pc'&&mode==='play'&&joyZone(e.clientX,e.clientY)&&!joyHitsOtherBtn(e.clientX,e.clientY)){joy={id:e.pointerId,ox:e.clientX,oy:e.clientY,x:e.clientX,y:e.clientY};joyEval();return;}
   ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});evalBtns();
 },{passive:false});
@@ -3868,6 +3914,7 @@ function update(dt){
     if(hook)releaseHook(false);
     else if(nearHookQ&&ctrl){hook=nearHookQ;const ax=hook.c*TILE+16,ay=hook.g*TILE+12,dx=(p.x+p.w/2)-ax,dy=(p.y+p.h/2)-ay;
       hookL=clamp(Math.hypot(dx,dy),60,260);hookLT=clamp(hookL,60,135);hookGr=0;if(p.grounded){hookLT=Math.min(hookLT,Math.max(60,dy-22));hookGr=.45;}hookTh=Math.atan2(dx,dy);hookW=(p.vx*Math.cos(hookTh)-p.vy*Math.sin(hookTh))/hookL;dashT=0;p.grounded=false;sfx('chain');}}
+  if(hook)hookAir=1.8;else if(hookAir>0){hookAir-=dt;if(p.grounded)hookAir=0;}
   if(hook&&input.jp){input.jp=false;releaseHook(true);}
   if(hook){
     const ax=hook.c*TILE+16,ay=hook.g*TILE+12;
@@ -4144,18 +4191,24 @@ function update(dt){
       moveX(e,e.vx*dt);e.grounded=false;moveY(e,e.vy*dt);
       if(e.y>WORLD_H+50)e.dead=true;
     }else{
+      // 幽靈（flyer）。待辦 R2（2026-11-29.0）：第一次發現主角時先「預告」0.7 秒（抖動、眼睛變紅、頭上「！」）才飛過來；
+      // 主角吊在燈鏈上或剛放開燈鏈在空中飛（hookAir）時，幽靈不會撲過來，會往後退開，碰到也不會受傷
       const dx=(p.x+p.w/2)-(e.x+e.w/2),dy=(p.y+p.h/2)-(e.y+e.h/2),d=Math.hypot(dx,dy)||1;
-      if(d<230)e.aggro=true;
-      e.bob+=dt;
+      if(d<230&&!e.aggro){e.aggro=true;e.warnT=.7;}
+      e.bob+=dt;e.shy=hookAir>0;
+      if(e.wasShy&&!e.shy&&e.aggro)e.warnT=Math.max(e.warnT||0,.5);e.wasShy=e.shy;
+      if(e.warnT>0&&!e.shy)e.warnT-=dt;
       if(e.stun>0){e.vx*=Math.pow(.05,dt);e.vy*=Math.pow(.05,dt);}
-      else if(e.aggro){const s=72,k=Math.min(1,dt*2.5);e.vx+=(dx/d*s-e.vx)*k;e.vy+=(dy/d*s+Math.sin(e.bob*4)*30-e.vy)*k;}
+      else if(e.shy){const s=d<150?70:0,k=Math.min(1,dt*3);e.vx+=(-dx/d*s-e.vx)*k;e.vy+=(-dy/d*s*.6+Math.sin(e.bob*2)*20-e.vy)*k;}
+      else if(e.aggro&&e.warnT>0){e.vx*=Math.pow(.02,dt);e.vy=Math.sin(e.bob*2)*10;}
+      else if(e.aggro){const s=62,k=Math.min(1,dt*2.5);e.vx+=(dx/d*s-e.vx)*k;e.vy+=(dy/d*s+Math.sin(e.bob*4)*30-e.vy)*k;}
       else{e.vx-=e.vx*Math.min(1,dt*2);e.vy=Math.sin(e.bob*2)*20;}
       if(e.vx)e.dir=Math.sign(e.vx);
       moveX(e,e.vx*dt);moveY(e,e.vy*dt);
     }
     if(e.t==='thief'){if(!e.carry&&e.st==='chase'&&hit({x:p.x+2,y:p.y+2,w:p.w-4,h:p.h-4},e)){e.carry=true;e.st='flee';lightStolen=1;sfx('poof');
       for(let k=0;k<12;k++)spawnFly(p.x+p.w/2,p.y+p.h/2,120);if(!trig.thiefHint){trig.thiefHint=true;toast('偷光蟲把燈光偷走了！打倒牠就能拿回來');}}}
-    else if(!e.ghost&&!e.harmless&&invuln<=0&&calmT<=0&&hit({x:p.x+2,y:p.y+2,w:p.w-4,h:p.h-4},e)){hurt(e.x+e.w/2);if(dying>0)return;}
+    else if(!e.ghost&&!e.harmless&&!(e.t==='flyer'&&e.shy)&&invuln<=0&&calmT<=0&&hit({x:p.x+2,y:p.y+2,w:p.w-4,h:p.h-4},e)){hurt(e.x+e.w/2);if(dying>0)return;}
   }
   safeLight=level.id==='B1'&&!!boss&&boss.active&&!boss.dead&&inLight(p.x+p.w/2,p.y+p.h/2);
   if(safeLight){
@@ -5031,9 +5084,11 @@ function drawEnemy(e){
     if(e.st==='daze'){ctx.fillStyle='#ffe3ad';for(let k=0;k<3;k++){const a=clock*5+k*2.1;ctx.beginPath();ctx.arc(cx+Math.cos(a)*10,by-28+Math.sin(a)*3,1.6,0,6.283);ctx.fill();}}
     ctx.restore();
   }else{
-    const cx=e.x+e.w/2,cy=e.y+e.h/2,d=e.dir||1,t=clock*6+e.bob;
+    const sh=e.warnT>0?Math.sin(clock*60)*1.6:0,cx=e.x+e.w/2+sh,cy=e.y+e.h/2,d=e.dir||1,t=clock*6+e.bob;
     lights.push({x:cx,y:cy,r:48,s:.6,c:'207,198,230',g:.12});
-    ctx.globalAlpha=.92;
+    // 待辦 R2：撲過來之前的預告（頭上手寫的「！」）；吊在燈鏈上時，幽靈縮起來變淡（不會撞人）
+    if(e.warnT>0){ctx.save();ctx.font='bold 16px "Noto Serif TC",serif';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#1a1420';ctx.strokeText('！',cx,cy-20);ctx.fillStyle='#ff9d8a';ctx.fillText('！',cx,cy-20);ctx.restore();}
+    ctx.globalAlpha=e.shy?.5:.92;
     ctx.beginPath();ctx.moveTo(cx-8,cy+1);
     ctx.bezierCurveTo(cx-9,cy+9,cx-d*7,cy+12+Math.sin(t)*2,cx-d*13+Math.sin(t)*3,cy+17);
     ctx.lineTo(cx-d*6,cy+12);ctx.lineTo(cx-d*5+Math.sin(t+1)*2,cy+18);ctx.lineTo(cx,cy+11);ctx.lineTo(cx+d*3+Math.sin(t+2)*2,cy+15);
@@ -5043,7 +5098,7 @@ function drawEnemy(e){
     hatch([[cx-9,cy-4,2,-3],[cx-9,cy,3,-3],[cx-6,cy+8,2,-2]],'#a79fbd',.7);
     ctx.globalAlpha=1;
     ctx.beginPath();ctx.ellipse(cx+d*2,cy-3,6,5,0,0,6.283);ctx.fillStyle='#0d0a14';ctx.fill();
-    ctx.fillStyle=e.aggro?'#ff7a8a':'#cfc6e6';
+    ctx.fillStyle=e.shy?'#cfc6e6':e.aggro?'#ff7a8a':'#cfc6e6';
     ctx.beginPath();ctx.arc(cx+d*2-2.4,cy-3,1.3,0,6.283);ctx.fill();ctx.beginPath();ctx.arc(cx+d*2+2.4,cy-3,1.3,0,6.283);ctx.fill();
   }
   ctx.restore();
@@ -6329,7 +6384,7 @@ function shadowBox(s){
   if(s.kind==='bird'){const y=s.y0+Math.sin(clock*3+s.ph)*26;return {x:s.x-12,y:y-8,w:24,h:16};}
   return {x:TILE,y:9*TILE,w:WORLD_W-2*TILE,h:3*TILE};
 }
-function releaseHook(boost){
+function releaseHook(boost){hookAir=boost?1.8:.9;
   if(!hook)return;hook=null;
   const sp=Math.hypot(p.vx,p.vy);if(sp>700){p.vx*=700/sp;p.vy*=700/sp;}
   if(boost)p.vy=Math.min(p.vy,0)-310;
@@ -8338,7 +8393,7 @@ function drawRealMaster(cx,by,face,world){
 // ---------- Boss：停不下來的祭鼓（第七章，節奏型）----------
 // 部分⑧a（2026-11-18.0）＝前半：鼓樓頂的地面戰。大鼓先「唱」一小節（4 拍）給你聽，下一小節照著唱過的節奏攻擊：
 // 咚（紅）＝鼓邊推出震波（跳起來）；喀（藍）＝紙燈籠從頭上掉下來，剛好落在拍子上（走開）；空拍＝什麼都不做。
-// 只有「對上拍子」的攻擊才打得動它（離最近的鼓點 0.17 秒內）；技能也一樣。血量剩一半時，前半結束（後半的空戰在部分⑧b）。
+// （待辦 Q2 起：任何時候打到都扣血，對上拍子傷害加倍）原本：只有「對上拍子」的攻擊才打得動它（離最近的鼓點 0.17 秒內）；技能也一樣。血量剩一半時，前半結束（後半的空戰在部分⑧b）。
 const KB_BPM=[0,100,112,104,114];
 const KB_PAT=[null,
   [['D','-','K','-'],['D','-','D','-'],['K','-','D','-'],['-','D','-','K']],
@@ -8358,7 +8413,7 @@ const KB_INTRO=[
   {c:'cap',t:'鼓面上畫著的那盞燈籠，像眼睛一樣睜開了。兩根鼓棒自己浮了起來。'},
   {c:'say',t:'這就是⋯⋯師父說的那面鼓？'},
   {c:'cap',t:'大鼓會先「唱」一小節給你聽，下一小節就照著唱過的節奏攻擊：紅色的「咚」會從鼓邊推出震波，跳起來躲；藍色的「喀」會讓紙燈籠從頭上掉下來，走開。'},
-  {c:'cap',t:'只有跟著鼓點、在鼓面亮起來的那一下打它才有用（技能也一樣）。右邊的暖燈攤可以回血。'},
+  {c:'cap',t:'任何時候打到它都會扣血；跟著鼓點、在鼓面亮起來的那一下打，傷害加倍（技能也一樣）。右邊的暖燈攤可以回血。'},
   {c:'cam',x:null,d:.5}
 ];
 const KB_AGAIN=[
@@ -8388,7 +8443,7 @@ const KB2_INTRO=[
   {c:'cap',t:'大鼓就浮在前面，被風托著，還在一下一下地敲。更上面，師父那盞燈靜靜地停著。'},
   {c:'say',t:'在風裡也要跟著拍子⋯⋯好！'},
   {c:'cap',t:'紅色的「咚」會推出一整排音波牆，從牆中間的空隙飛過去；藍色的「喀」會讓紙燈籠沿著虛線橫著飛過來，換個高度躲開；金色的「鈴」會颳起一陣逆風，把你往後推。'},
-  {c:'cap',t:'按住 ▶ 靠近大鼓，在鼓面亮起來的那一拍攻擊（技能也可以）。'}
+  {c:'cap',t:'按住 ▶ 靠近大鼓攻擊；鼓面亮起來的那一拍打，傷害加倍（技能也可以）。'}
 ];
 const KB2_AGAIN=[
   {c:'fn',fn:()=>{spawnKB2();return null;}},
@@ -8431,18 +8486,18 @@ const KB_LAND=[
   {c:'talk',who:'realmaster',t:'那點燈光，就是往那裡去的。'},
   {c:'cam',x:null,d:.6}
 ];
-function spawnKB2(){kb={hp:16,max:32,half:0,phase:3,sky:true,x:WORLD_W-2.4*TILE,y:100,active:false,dead:false,deathT:0,halfDone:false,bt:0,beat:-1,pat:KB_PAT[3][0],lit:-1,pulse:0,waves:[],drops:[],lns:[],pops:[],flash:0,stick:[0,0],combo:0,wake:1,gone:0,gust:0};}
+function spawnKB2(){kb={hp:32,max:64,half:0,phase:3,sky:true,x:WORLD_W-2.4*TILE,y:100,active:false,dead:false,deathT:0,halfDone:false,bt:0,beat:-1,pat:KB_PAT[3][0],lit:-1,pulse:0,waves:[],drops:[],lns:[],pops:[],flash:0,stick:[0,0],combo:0,wake:1,gone:0,gust:0};}
 function startKB2(){
   if(!kb)spawnKB2();kb.active=true;kb.bt=0;kb.beat=-1;bossSealed=true;
   $('bossName').textContent='停不下來的祭鼓';document.body.classList.add('boss');updateBossBar();setMusic('festboss');calmT=.8;
-  if(!trig.kb2Hint){trig.kb2Hint=true;flashHint('按住 ▶ 靠近大鼓，鼓面亮起來的那一拍攻擊！',['bR','bA'],6);}
+  if(!trig.kb2Hint){trig.kb2Hint=true;flashHint('按住 ▶ 靠近大鼓攻擊，鼓面亮起來的那一拍傷害加倍！',['bR','bA'],6);}
 }
-function spawnKB(){kb={hp:32,max:32,half:16,phase:1,active:false,dead:false,halfDone:false,bt:0,beat:-1,pat:KB_PAT[1][0],lit:-1,pulse:0,waves:[],drops:[],pops:[],flash:0,stick:[0,0],combo:0,wake:0,gone:0};}
+function spawnKB(){kb={hp:64,max:64,half:32,phase:1,active:false,dead:false,halfDone:false,bt:0,beat:-1,pat:KB_PAT[1][0],lit:-1,pulse:0,waves:[],drops:[],pops:[],flash:0,stick:[0,0],combo:0,wake:0,gone:0};}
 function kbLen(){return 60/KB_BPM[kb.phase];}
 function startKB(){
   if(!kb)spawnKB();kb.active=true;kb.wake=1;kb.bt=0;kb.beat=-1;bossSealed=true;
   $('bossName').textContent='停不下來的祭鼓';document.body.classList.add('boss');updateBossBar();setMusic('festboss');calmT=.8;
-  if(!trig.kbHint){trig.kbHint=true;flashHint('跟著鼓點：鼓面亮起來的那一拍攻擊才打得動！',['bA'],6);}
+  if(!trig.kbHint){trig.kbHint=true;flashHint('跟著鼓點：鼓面亮起來的那一拍攻擊，傷害加倍！',['bA'],6);}
 }
 function kbNear(){const L=kbLen();return Math.min(kb.bt,L-kb.bt);}
 function kbOnBeat(){return kbNear()<.17;}
@@ -8451,12 +8506,18 @@ function hitKB(box,n,melee){
   const g=kb;if(!g||!g.active||g.dead||g.halfDone)return false;
   if(!hit(box,kbFace()))return false;
   if(melee&&hitSet.has(g))return true;if(melee)hitSet.add(g);
-  if(!kbOnBeat()){const fc=kbFace();g.pops.push({x:fc.x+fc.w/2+(Math.random()-.5)*30,y:fc.y-14,t:0,txt:'亂了',ok:false});sfx('chainOff');g.combo=0;
-    if(!trig.kbOff){trig.kbOff=true;toast('沒對上拍子⋯⋯等鼓面亮起來的那一下再打');}return true;}
-  const dmg=Math.max(1,n||1);
-  for(let k=0;k<dmg;k++){g.hp--;if(g.hp<=g.half)break;}
+  // 待辦 Q2（2026-11-29.0）：沒對上拍子也打得動（扣 1），對上拍子傷害加倍
+  const onB=kbOnBeat();
+  if(!onB){const fc=kbFace();g.pops.push({x:fc.x+fc.w/2+(Math.random()-.5)*30,y:fc.y-14,t:0,txt:'咚',ok:false});g.combo=0;
+    for(let k=0;k<Math.max(1,Math.floor((n||1)/2));k++){g.hp--;if(g.hp<=g.half&&!g.sky)break;}g.flash=.08;sfx('bosshit');updateBossBar();
+    if(!trig.kbOff){trig.kbOff=true;toast('打中了！等鼓面亮起來的那一拍再打，傷害會加倍');}
+    if(g.sky&&g.hp<=0){g.hp=0;g.dead=true;g.active=false;g.deathT=0;g.waves=[];g.lns=[];slowT=.6;sfx('bossdie');sfx('taiko');shake=10;rings.push({x:g.x,y:g.y,t:0,c:'255,190,120'});updateBossBar();return true;}
+    if(!g.sky&&g.hp<=g.half&&!g.halfDone){g.halfDone=true;g.active=false;g.waves=[];g.drops=[];slowT=.5;sfx('bossdie');shake=8;rings.push({x:KB_CX,y:kbFloor()-60,t:0,c:'255,190,120'});g.halfT=.8;}
+    return true;}
+  const dmg=Math.max(1,n||1)*2;
+  for(let k=0;k<dmg;k++){g.hp--;if(g.hp<=(g.sky?0:g.half))break;}
   g.flash=.12;g.combo++;freeze=.05;shake=Math.max(shake,3);sfx('bosshit');sfx('taiko');
-  {const fc=kbFace();g.pops.push({x:fc.x+fc.w/2+(Math.random()-.5)*30,y:fc.y-14,t:0,txt:g.combo>=3?'咚咚！':'咚！',ok:true});
+  {const fc=kbFace();g.pops.push({x:fc.x+fc.w/2+(Math.random()-.5)*30,y:fc.y-14,t:0,txt:g.combo>=3?'咚咚！×2':'咚！×2',ok:true});
   burst(fc.x+fc.w/2,fc.y+fc.h*.4,8,'#ffd88c');for(let m=0;m<6;m++)spawnFly(fc.x+fc.w/2,fc.y+fc.h*.4,120);}updateBossBar();
   if(!trig.kbOn){trig.kbOn=true;toast('對上拍子了！就是這樣，跟著鼓點打');}
   if(g.sky&&g.hp<=0){g.hp=0;g.dead=true;g.active=false;g.deathT=0;g.waves=[];g.lns=[];slowT=.6;sfx('bossdie');sfx('taiko');shake=10;rings.push({x:g.x,y:g.y,t:0,c:'255,190,120'});updateBossBar();return true;}
@@ -8467,7 +8528,7 @@ function hitKB(box,n,melee){
 function kbDrop(x){const g=kb,L=kbLen();g.drops.push({x:clamp(x,2*TILE,WORLD_W-2*TILE),t:0,land:L,done:false});}
 function kbBeat(){
   const g=kb,b=g.beat%8,i=b%4;
-  if(b===0){const np=g.sky?(g.hp<=8?4:3):(g.hp<=24?2:1);if(np!==g.phase){g.phase=np;toast(g.sky?'祭鼓在風裡敲得更急了！':'祭鼓越敲越快了！');}
+  if(b===0){const np=g.sky?(g.hp<=16?4:3):(g.hp<=48?2:1);if(np!==g.phase){g.phase=np;toast(g.sky?'祭鼓在風裡敲得更急了！':'祭鼓越敲越快了！');}
     const list=KB_PAT[g.phase];let pt=list[Math.floor(Math.random()*list.length)];if(pt===g.pat)pt=list[(list.indexOf(pt)+1)%list.length];g.pat=pt;}
   const note=g.pat[i];g.lit=i;g.pulse=1;
   if(g.sky){kbBeatSky(note,b);return;}
@@ -8669,34 +8730,37 @@ const SKILL_EVO={
 // 打倒的 Boss 旗標（每個給 1 次燈火機會）。towerDone＝第六章 Boss「停擺的大鐘」（這個進化系統取代原本「進階節點 3 選 1」的計畫）。
 // ---------- 第八章 Boss「書靈劍仙」（部分⑨，2026-11-22.1：前半＝第一、二階段；後半在部分⑩）----------
 // 浮在天井半空，用書籤削成的細劍施法：飛劍（鎖定紅線後射出）、符咒（慢慢追人的黃紙，可以砍掉）、法印（地上的印記，亮完會衝起光柱）、劍陣（第二階段：一整排劍落下，只有發光的空隙是安全的）。
-// 每次施完法印，劍仙會落到地面附近「喘一口氣」，這時候才打得到（技能、小燈精的狐火、聯合技能隨時都打得到）。
+// 每次施完法印，劍仙會落到地面附近「喘一口氣」，這時候打傷害加倍（待辦 Q2 起：其他時候打到也會扣血，只是被劍氣擋掉一半）（技能、小燈精的狐火、聯合技能隨時都打得到）。
 let sb=null;
 const SB_FL=16*TILE,SB_HIGH=9.8*TILE,SB_LOW=16*TILE-62;
 const SB_CYCLE={1:['fly','talis','seal'],2:['array','fly','seal','talis','array','seal'],3:['sweep','fly','seal','array','sweep','talis','seal']};
-function spawnSB(){sb={hp:44,max:44,half:20,phase:1,x:18*TILE+16,y:SB_HIGH,tx:18*TILE+16,ty:SB_HIGH,active:false,dead:false,halfDone:false,st:'idle',t:0,ci:0,
+function spawnSB(){sb={hp:68,max:68,half:30,phase:1,x:18*TILE+16,y:SB_HIGH,tx:18*TILE+16,ty:SB_HIGH,active:false,dead:false,halfDone:false,st:'idle',t:0,ci:0,
   swords:[],talis:[],seals:[],arrs:[],sweeps:[],flash:0,low:0,appear:0,face:-1,cast:0,rests:0};
   // 部分⑩（2026-11-23.0）：前半已經打完（trig.sbHalf）的話，倒下後重來直接從第三階段開始（和祭鼓的後半一樣）
   if(trig.sbHalf){sb.hp=sb.half;sb.phase=3;sb.halfDone=true;}}
 function sbBox(){return {x:sb.x-20,y:sb.y-40,w:40,h:78};}
 function startSB(){if(!sb)spawnSB();const g=sb;g.active=true;g.appear=1;g.st='idle';g.t=-.4;bossSealed=true;
   $('bossName').textContent='書靈劍仙';document.body.classList.add('boss');updateBossBar();setMusic('swordboss');calmT=.8;
-  if(!trig.sbHint){trig.sbHint=true;flashHint('劍仙施完「法印」會落下來喘一口氣——趁那時候打他！',['bA'],6);}}
+  if(!trig.sbHint){trig.sbHint=true;flashHint('劍仙施完「法印」會落下來喘一口氣——那時候打他，傷害加倍！',['bA'],6);}}
 function sbClear(){if(!sb)return;sb.swords=[];sb.talis=[];sb.seals=[];sb.arrs=[];sb.sweeps=[];}
 function hitSB(box,n,melee){
   const g=sb;if(!g||!g.active||g.dead)return false;
   if(!hit(box,sbBox()))return false;
   if(melee){if(hitSet.has(g))return false;hitSet.add(g);}
-  if(g.st!=='rest'){// 劍氣護體：沒在喘氣的時候打不動，會被彈開
+  // 待辦 Q2（2026-11-29.0）：劍氣護體只擋掉一半，任何時候打到都會扣血；落下來喘氣（rest）時傷害加倍
+  let dm;
+  if(g.st!=='rest'){dm=Math.max(1,Math.floor(n/2));
     g.guard=.3;sfx('crystal');for(let k=0;k<5;k++)parts.push({x:g.x+(Math.random()-.5)*30,y:g.y+(Math.random()-.5)*40,vx:(Math.random()-.5)*160,vy:(Math.random()-.5)*160,life:.3,t:0,c:'#dfe8ff'});
-    if(!trig.sbGuard){trig.sbGuard=true;toast('劍氣護體，打不動！等他施完法印落下來喘氣再打');}return true;}
-  for(let k=0;k<n;k++){g.hp--;if((!g.halfDone&&g.hp<=g.half)||g.hp<=0)break;}
+    if(!trig.sbGuard){trig.sbGuard=true;toast('劍氣護體擋掉了一些！等他施完法印落下來喘氣時打，傷害加倍');}}
+  else dm=n*2;
+  for(let k=0;k<dm;k++){g.hp--;if((!g.halfDone&&g.hp<=g.half)||g.hp<=0)break;}
   g.flash=.12;freeze=.05;shake=Math.max(shake,3);sfx('bosshit');burst(g.x,g.y-6,8,'#ffe3ad');for(let m=0;m<4;m++)spawnFly(g.x,g.y,110);updateBossBar();
-  if(g.phase===1&&g.hp<=32){g.phase=2;g.ci=0;shake=Math.max(shake,6);sfx('rin');rings.push({x:g.x,y:g.y,t:0,c:'200,220,255'});
+  if(g.phase===1&&g.hp<=50){g.phase=2;g.ci=0;shake=Math.max(shake,6);sfx('rin');rings.push({x:g.x,y:g.y,t:0,c:'200,220,255'});
     toast('劍仙抽出了更多書籤劍！「劍陣」落下時，站進發光的空隙');}
   if(g.hp<=g.half&&!g.halfDone){g.halfDone=true;g.active=false;sbClear();g.st='stagger';g.t=0;slowT=.5;sfx('bossdie');shake=8;rings.push({x:g.x,y:g.y,t:0,c:'255,214,140'});g.halfT=.9;}
   else if(g.hp<=0){g.hp=0;g.dead=true;g.active=false;sbClear();g.st='stagger';g.t=0;slowT=.7;sfx('bossdie');shake=10;rings.push({x:g.x,y:g.y,t:0,c:'255,214,140'});rings.push({x:g.x,y:g.y-20,t:0,c:'220,230,255'});
     for(let k=0;k<30;k++)spawnFly(g.x,g.y,170);g.endT=1.3;}
-  else if(g.phase===3&&g.hp<=8&&!g.hard){g.hard=true;shake=Math.max(shake,5);sfx('rin');toast('劍仙的書頁快散了——招式變得更急！');}
+  else if(g.phase===3&&g.hp<=12&&!g.hard){g.hard=true;shake=Math.max(shake,5);sfx('rin');toast('劍仙的書頁快散了——招式變得更急！');}
   return true;
 }
 function sbHitTalis(box){if(!sb)return;for(const q of sb.talis){if(q.dead)continue;if(hit(box,{x:q.x-9,y:q.y-13,w:18,h:26})){q.dead=true;q.cut=0;sfx('hit');burst(q.x,q.y,8,'#f0d27a');for(let k=0;k<3;k++)spawnFly(q.x,q.y,90);}}}
@@ -8711,7 +8775,7 @@ function sbNext(){const g=sb,cyc=SB_CYCLE[g.phase]||SB_CYCLE[2],a=cyc[g.ci%cyc.l
     sfx('rin');}
   else if(a==='array'){g.tx=18*TILE+16;g.ty=SB_HIGH-6;const mk=(off,delay)=>{const xs=[],c0=clamp(pcx,4*TILE+28,WORLD_W-4*TILE-28)+off;for(let i=0;i<9;i++)xs.push(c0+(i-4)*50);
       const gap=1+Math.floor(Math.random()*7);g.arrs.push({xs,gap,t:-delay,warn:1.05,y:8.5*TILE,fall:[],done:false});};
-    mk(0,0);if(g.hp<=26&&g.phase<3||g.hard)mk(25,1.0);}
+    mk(0,0);if(g.hp<=40&&g.phase<3||g.hard)mk(25,1.0);}
   // 第三階段（部分⑩）「萬劍歸宗」：劍仙飛到天井上方，巨大的書籤劍從同一側貼著地面（要跳過）、齊頭高（不要跳）輪流橫掃過整個天井
   else if(a==='sweep'){g.tx=18*TILE+16;g.ty=SB_HIGH-8;const dir=(g.sweepN=(g.sweepN||0)+1)%2?(pcx>WORLD_W/2?1:-1):(pcx>WORLD_W/2?-1:1),n=g.hard?3:2;
     for(let i=0;i<n;i++)g.sweeps.push({dir,low:i%2===0,t:-i*.95,warn:.9,x:dir>0?-70:WORLD_W+70,trail:[]});sfx('rin');
@@ -8738,7 +8802,7 @@ function updateSB(dt){
       for(let i=0;i<n;i++){const a=-Math.PI/2+(i-(n-1)/2)*.7;g.talis.push({x:g.x+Math.cos(a)*30,y:g.y+Math.sin(a)*30,vx:Math.cos(a)*90,vy:Math.sin(a)*90,t:0,life:4.6,dead:false,rot:0});}}
     if(g.t>1.4){g.st='idle';g.t=0;}}
   else if(g.st==='seal'){if(g.seals.length===0&&g.t>1){g.st='rest';g.t=0;g.rests++;sfx('land');for(let k=0;k<10;k++)spawnFly(g.x,g.y+30,80);
-      if(!trig.sbRest){trig.sbRest=true;toast('劍仙在喘氣！現在打得到他');}}}
+      if(!trig.sbRest){trig.sbRest=true;toast('劍仙在喘氣！現在打他傷害加倍');}}}
   else if(g.st==='rest'){g.ty=SB_LOW;if(g.t>(g.phase===1?2.6:g.phase===3?(g.hard?1.7:1.9):2.1)){g.st='idle';g.t=0;}}
   else if(g.st==='array'){if(g.arrs.length===0&&g.t>.6){g.st='idle';g.t=0;}}
   else if(g.st==='sweep'){if(g.sweeps.length===0&&g.t>.5){g.st='idle';g.t=0;}}
@@ -9392,7 +9456,7 @@ function showSkUnlock(kind,id,auto){
   else if(kind==='fac')how='接下來在技能樹點<b>大圓圈</b>學會這一派的招式';
   else if(!t.ready)how='這一招的效果還在製作中，之後的版本就能裝備使用';
   else if(skill.eq!==id)how='到技能樹按「裝備」換上這一招，就能施放';
-  else if(platform==='pc')how=`<kbd>${esc(keyName(KB.skill))}</kbd><span>${auto?'已自動裝備。':''}按 <b>${esc(kl('skill'))}</b> 施放「${esc(t.name)}」</span>`;
+  else if(platform==='pc')how=`<kbd>${esc(keyName(KB.skill))}</kbd><span>${auto?'已自動裝備。':''}按 <b>${esc(kl('skill'))}</b>（或${esc(mouseKeyFor('skill'))}）施放「${esc(t.name)}」</span>`;
   else how=`<span class="mbtn">${skSvg(id,26)}</span><span>${auto?'已自動裝備。':''}按畫面右下的<b>「技能」按鈕</b>施放</span>`;
   o.querySelector('.skuHow').innerHTML=how;
   skuNext=(kind==='skill'&&t&&t.ready&&skill.eq===id&&!trig['skTut_'+id])?id:null;
@@ -9406,7 +9470,7 @@ function placeSkCoach(){
   const c=$('skCoach');if(!skTut){c.classList.remove('show');return;}
   const t=skillType(skTut.id),tip=c.querySelector('.ckTip'),ring=c.querySelector('.ckRing');
   c.classList.toggle('pc',platform==='pc');c.classList.toggle('mob',platform!=='pc');
-  if(platform==='pc'){tip.innerHTML=`按 <kbd>${keyName(KB.skill)}</kbd> 施放「${t.name}」試試看`;}
+  if(platform==='pc'){tip.innerHTML=`按 <kbd>${keyName(KB.skill)}</kbd>（或${mouseKeyFor('skill')}）施放「${t.name}」試試看`;}
   else{const b=$('bK'),st=$('stage').getBoundingClientRect(),r=b.getBoundingClientRect();
     if(!r.width){c.classList.remove('show');return;}
     const cx=r.left-st.left+r.width/2,cy=r.top-st.top+r.height/2,R=r.width*.75;
@@ -9755,12 +9819,12 @@ function mainQuest(){
     return Q('第五章・往停擺的鐘樓','冰湖盡頭的冰壁裂開了，穿過門前往停擺的鐘樓。');}
   if(ch===6){if(!F.towerDone)return Q('第六章・停擺的大鐘',v('G9')?'從「鐘頂前廳」進入大鐘機關室：打亮所有燈籠開關，鐘心打開時打那盞燈。':'打亮燈籠開關啟動機關，沿著平台一路往上爬。');
     return Q('第六章・往祭典的夜空','大鐘旁的牆板打開了，穿過小門前往紙燈籠祭典的夜空。');}
-  if(ch===7){if(!F.festHalf)return Q('第七章・停不下來的祭鼓',v('K11')?'從「鼓樓前庭」進入鼓樓頂：跟著鼓點，在鼓面亮起來的那一拍攻擊。':'乘著風之路一路往前飛（上下閃過屋簷和紙鳶怪），到「鼓樓前庭」。');
+  if(ch===7){if(!F.festHalf)return Q('第七章・停不下來的祭鼓',v('K11')?'從「鼓樓前庭」進入鼓樓頂：跟著鼓點攻擊，鼓面亮起來的那一拍傷害加倍。':'乘著風之路一路往前飛（上下閃過屋簷和紙鳶怪），到「鼓樓前庭」。');
     if(!F.festDone)return Q('第七章・夜空裡的祭鼓','大鼓被風捲上天了：走進鼓樓頂，在夜空中跟著拍子把它打倒。');
     return Q('第七章・燈亮著的地方','夜空盡頭的那一點燈光往書庫去了：走進鼓樓頂右邊新出現的門。');}
   // 待辦 F 第 2 部分（2026-11-23.0）：第八章主線的「下一步」依房間細分，用詞照劇本
   if(ch===8){if(F.inkDone);
-    else if(v('L13')||v('LB'))return Q('第八章・書靈劍仙',v('LB')?'劍仙施完「法印」落下來喘氣時才打得到。第三階段橫掃的劍：貼地的跳過，齊頭高的別跳。':'從「封印書齋」的門進入書庫天井，面對那本「不外借」的古書。');
+    else if(v('L13')||v('LB'))return Q('第八章・書靈劍仙',v('LB')?'隨時打得到劍仙；他施完「法印」落下來喘氣時打，傷害加倍。第三階段橫掃的劍：貼地的跳過，齊頭高的別跳。':'從「封印書齋」的門進入書庫天井，面對那本「不外借」的古書。');
     else if(F.companion)return Q('第八章・燈亮著，等你回來','和小燈精一起往深處走：穿過卷軸閣、書海浮島，到「封印書齋」。');
     else if(v('L9'))return Q('第八章・戴狐狸面具的小燈精','在「目錄迴廊」找到那盞戴著狐狸面具的小燈精，和它說說話。');
     else if(v('L2'))return Q('第八章・被墨水淹沒的書庫','划著墨水船（跳躍＝讓船跳起來）、爬上書架，往書庫深處的「目錄迴廊」前進。');
@@ -10062,7 +10126,7 @@ function renderKeys(){const L=$('keyList');L.innerHTML='';
     row.innerHTML=`<div><b>${label}</b><p>${KB[a]!==KEY_DEF[a]?'預設：'+keyName(KEY_DEF[a]):'預設按鍵'}</p></div>`;
     const b=document.createElement('button');b.textContent=keyCap===a?'請按新按鍵⋯':keyName(KB[a]);b.dataset.act=a;
     b.onclick=()=>{keyCap=keyCap===a?null:a;renderKeys();};row.appendChild(b);L.appendChild(row);}}
-function updateKeyText(){hasCompOn=null;const el=$('platKeys');if(el)el.innerHTML=`電腦版操作：${keyName(KB.left)} / ${keyName(KB.right)} 移動・${keyName(KB.jump)} 跳躍・滑鼠左鍵 攻擊・右鍵 衝刺<br>${keyName(KB.talk)} 對話／進入・${keyName(KB.fire)} 點燈・${keyName(KB.oil)} 燈油・${keyName(KB.chain)} 燈鏈・${keyName(KB.slam)} 破冰・${keyName(KB.skill)} 技能・${KB.joint?keyName(KB.joint)+' 聯合技能・':''}${keyName(KB.skillmenu)} 技能頁面・${keyName(KB.map)} 地圖・${KB.quest?keyName(KB.quest)+' 任務欄・':''}Esc 設定`;showTut();updateSkillUI();}
+function updateKeyText(){hasCompOn=null;const el=$('platKeys');if(el)el.innerHTML=`電腦版操作：${keyName(KB.left)} / ${keyName(KB.right)} 移動・${keyName(KB.jump)} 跳躍・滑鼠左鍵 攻擊・右鍵 衝刺・中鍵 技能・側鍵 合擊／技能・左右鍵一起按 合擊<br>${keyName(KB.talk)} 對話／進入・${keyName(KB.fire)} 點燈・${keyName(KB.oil)} 燈油・${keyName(KB.chain)} 燈鏈・${keyName(KB.slam)} 破冰・${keyName(KB.skill)} 技能・${KB.joint?keyName(KB.joint)+' 聯合技能・':''}${keyName(KB.skillmenu)} 技能頁面・${keyName(KB.map)} 地圖・${KB.quest?keyName(KB.quest)+' 任務欄・':''}Esc 設定`;showTut();updateSkillUI();}
 updateKeyText();
 $('openKeys').onclick=()=>{$('settings').classList.remove('show');keyCap=null;renderKeys();$('keysOv').classList.add('show');checkRotate();};
 $('keysClose').onclick=()=>{keyCap=null;$('keysOv').classList.remove('show');checkRotate();};
