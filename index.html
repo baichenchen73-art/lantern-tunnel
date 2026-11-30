@@ -852,11 +852,21 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-11-30.0';
+const GAME_VERSION='2026-11-30.1';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-11-30.1','待辦製作期第 2 次：第一～三章的 Boss 照「任何時候打到都扣血」的規則調整（待辦 Q2 第三批：熄燈者、映照者、提燈的倒影）',[
+    '確認（待辦 Q2）：第一章「熄燈者」本來就是任何時候打到都扣血（沒點燈台也打得動，每下 1 點；點亮兩座以上燈台時每下 2 點），這次用只會追著打、完全不點燈台的測試機器人實際打完兩個形態都打得倒；碎影形態打到假的影子沒有傷害、真的那一個隨時打得到，照規則保留',
+    '調整（待辦 Q2）：熄燈者的提示改成新的說法——開場提示「熄燈者隨時打得到；點亮兩座以上燈台，傷害加倍」、點亮第二座燈台時「燈台亮了兩座，打熄燈者傷害加倍！」、任務欄打法說明也一起改（以前寫「點亮燈台讓熄燈者變弱」，容易以為不點燈就打不動）',
+    '新增（待辦 Q2）：第二章「映照者」撲向你、撲空後退回原位的那一小段時間（大約 1 秒），身上會亮起金色的光，這時候打牠傷害加倍（每下 2 點）；平常打照樣扣 1 點；第一次打出加倍時會出現提示',
+    '調整（待辦 Q2）：映照者血量 20 → 24（多了加倍的破綻，血量稍微加多，整場時間差不多）；開場提示改成「牠會慢半拍模仿你；撲空退回時打，傷害加倍」，任務欄打法說明一起改',
+    '新增（待辦 Q2）：第三章「提燈的倒影」施法（前半場叫出影子手、影子鳥、影子湖水時）和每次出招後收招的那一小段時間（大約 0.8～0.9 秒），身上會亮起金色的光，這時候打他傷害加倍（每下 2 點）；平常打照樣扣 1 點；第一次打出加倍時會出現提示',
+    '調整（待辦 Q2）：提燈的倒影血量 18 → 22，一樣是血量剩一半時天地開始翻轉；任務欄打法說明改成「隨時打得到，他施法、收招時傷害加倍」',
+    '說明：衝刺撞擊、二段跳震波、技能打這兩隻 Boss 也照同樣的規則（破綻時加倍）；剩下的掘燈者、冰湖下的怪物、停擺的大鐘會在下一次更新照同樣的規則改',
+    '自動測試確認：映照者（約 49 秒）、提燈的倒影（約 30 秒，含天地翻轉的後半場）、熄燈者（不點燈台約 84 秒）都用測試機器人實際打完全部階段，打倒後的劇情、傳送門、燈籠都正常，彈幕沒有座標錯誤；加倍只在發光的那段時間才會發生（逐下檢查：平常 1、發光 2、衝刺撞擊同規則、火球 3）',
+  ]],
   ['2026-11-30.0','待辦製作期第 1 次：衝刺強化（待辦 R3）——衝刺中不會受傷、撞到敵人和 Boss 會造成傷害、加上冷卻顯示；二段跳也一起強化',[
     '新增（待辦 R3）：衝刺的時候不會被敵人、Boss 的攻擊和彈幕打到（大約 0.22 秒，和衝刺一樣長）；掉進坑裡、湖裡、墨水河照樣會受傷',
     '新增（待辦 R3）：衝刺撞到敵人會造成 1 傷害，每一次衝刺每隻敵人最多被撞 1 次；撞到時會有青色的衝擊圈和碎光特效，畫面輕輕一震',
@@ -1589,7 +1599,7 @@ const TUNE_DEF=[
   ['priceMul','商店價格倍率',1,.1,3,.1],
   ['boss1Hp','熄燈者血量',24,4,99,1],
   ['boss2Hp','熄燈者・碎影血量',12,2,99,1],
-  ['mirrorHp','映照者血量',20,4,99,1],
+  ['mirrorHp','映照者血量',24,4,99,1],
   ['oxy','水下空氣秒數',25,5,180,5],
   ['oxyAmulet','有護符時的空氣秒數',40,5,240,5],
   ['regen','燈台／泉水回血間隔（秒）',2.5,.5,10,.5],
@@ -4074,7 +4084,7 @@ function update(dt){
     if(Math.random()<dt*40&&kindleTarget)spawnFly(p.x+p.w/2+p.face*10,p.y,60);
     if(kindleT<=0&&kindleTarget&&!kindleTarget.lit){const sc=kindleTarget;sc.lit=true;sfx('sconce');
       for(let k=0;k<18;k++)spawnFly(sc.x,sc.gy*TILE-34,120);rings.push({x:sc.x,y:sc.gy*TILE-34,t:0,c:'255,214,140'});shake=Math.max(shake,2);
-      if(litCount()===2)toast('燈台亮了兩座，熄燈者變弱了！');}
+      if(litCount()===2)toast('燈台亮了兩座，打熄燈者傷害加倍！');}
   }
   if(input.op){input.op=false;if(ctrl)useOil();}
   if(input.kp){input.kp=false;if(ctrl&&!slam&&dashT<=0&&kindleT<=0)castSkill();}
@@ -6324,7 +6334,7 @@ function startBoss(){
   if(!boss)spawnBoss();boss.alpha=1;boss.active=true;boss.st='float';boss.t=0;sfx('roar');setMusic(boss.form===2?'boss2':'boss');
   bossSealed=true;$('bossName').textContent=boss.form===2?'熄燈者・碎影':'熄燈者';
   document.body.classList.add('boss');updateBossBar();calmT=.8;
-  if(!trig.bossHint){trig.bossHint=true;flashHint('靠近燈台會出現「點燈」鍵，點亮兩座以上，熄燈者就會變弱',[],7);}
+  if(!trig.bossHint){trig.bossHint=true;flashHint('熄燈者隨時打得到；點亮兩座以上燈台，傷害加倍',[],7);}
 }
 function updateBossBar(){const b=boss||mirror||gb||dr||ib||tb||kb||sb||yb;if(b)$('bossFill').style.width=Math.max(0,b.hp/b.max*100)+'%';}
 const portalShown=q=>(!q.needBoss||F.bossDone)&&(!q.needTrig||trig[q.needTrig])&&(!q.needFlag||F[q.needFlag]);
@@ -6399,14 +6409,15 @@ const GUIDE_END=[
   {c:'cam',x:null,d:.7}
 ];
 function gbY(side){return side>0?12*TILE-26:2*TILE;}
-function spawnGB(){gb={x:22*TILE,side:1,y:gbY(1),hp:18,max:18,st:'stand',t:0,face:-1,flash:0,active:false,dead:false,deathT:0,alpha:0,cool:1.4,hits:0,phase:1,swT:0};}
+function spawnGB(){gb={x:22*TILE,side:1,y:gbY(1),hp:22,max:22,weakT:0,st:'stand',t:0,face:-1,flash:0,active:false,dead:false,deathT:0,alpha:0,cool:1.4,hits:0,phase:1,swT:0};}
 function startGB(){
   if(!gb)spawnGB();gb.active=true;gb.alpha=1;bossSealed=true;
   $('bossName').textContent='提燈的倒影';document.body.classList.add('boss');updateBossBar();setMusic('boss');calmT=.8;
   if(!trig.gbHint){trig.gbHint=true;flashHint('他的光會沿著地面或天花板推過來：翻轉重力或跳起來閃開',[],7);}
 }
 function hitGB(){
-  const g=gb;hitSet.add(g);g.hp--;g.flash=.12;freeze=.05;shake=Math.max(shake,3);sfx('hit');
+  const g=gb,weak=(g.weakT||0)>0;hitSet.add(g);g.hp-=weak?2:1;
+  if(weak){burst(g.x+10,g.y+13,8,'#ffd88c');if(!trig.gbWeakHint){trig.gbWeakHint=true;toast('趁提燈的倒影施法、收招的時候打，傷害加倍！');}}g.flash=.12;freeze=.05;shake=Math.max(shake,3);sfx('hit');
   for(let k=0;k<6;k++)spawnFly(g.x+10,g.y+13,120);updateBossBar();
   g.st='stagger';g.t=0;g.hits++;
   if(g.hp<=0){g.dead=true;g.active=false;g.deathT=0;slowT=.5;shots=[];rings.push({x:g.x+10,y:g.y+13,t:0,c:'255,214,140'});sfx('lantern');}
@@ -6426,7 +6437,7 @@ function updateShadowPlay(dt){
     if(r<.45){const low=grav>0;SH.push({kind:'hand',low,x:sx,vx:dir*340,w:150,t:0,warn:1});}
     else if(r<.8){for(let k=0;k<3;k++)SH.push({kind:'bird',x:sx-dir*k*70,y0:(4.5+k*2)*TILE,vx:dir*200,t:-k*.15,ph:k*2,warn:.6});}
     else{SH.push({kind:'flood',t:0,warn:3,dur:2.2});if(!trig.floodHint){trig.floodHint=true;flashHint('影子湖水要漲上來了！趁閃爍時躲到天花板上',[],3);}}
-    g.cast=SH.some(x=>x.kind==='flood'&&x.t<x.warn+x.dur)?5.4:(g.phase===1?2.6:2.1);g.st='cast';g.t=0;sfx('orb');
+    g.cast=SH.some(x=>x.kind==='flood'&&x.t<x.warn+x.dur)?5.4:(g.phase===1?2.6:2.1);g.st='cast';g.t=0;g.weakT=.9;sfx('orb');
   }
   if(g.st==='cast'&&g.t>.8){g.st='stand';g.t=0;}
 }
@@ -6578,7 +6589,7 @@ function drawDrill(dt){
   ctx.restore();
 }
 function updateGB(dt){
-  const g=gb;if(g.flash>0)g.flash-=dt;
+  const g=gb;if(g.flash>0)g.flash-=dt;if(g.weakT>0)g.weakT-=dt;
   if(g.dead){SH=[];g.deathT+=dt;if(g.deathT>1.2&&!trig.gbEnd){trig.gbEnd=true;if(g.side<0){g.side=1;g.y=gbY(1);}playCS(GUIDE_END,()=>{calmT=.6;},null,true);}return;}
   if(!g.active)return;
   g.phase=g.hp>g.max*.5?1:g.hp>g.max*.25?2:3;
@@ -6603,17 +6614,17 @@ function updateGB(dt){
       if(g.t>.6){
         const mk=side=>shots.push({kind:'lwave',x:g.x+10+g.face*16,y:side>0?12*TILE:2*TILE+24,vx:g.face*(g.phase>=2?260:220),w:14,h:24,t:0,life:5,side});
         mk(g.side);if(g.phase>=2)mk(-g.side);sfx('orb');
-        g.st='rec';g.t=0;}
+        g.st='rec';g.t=0;g.weakT=.8;}
       break;
     case 'blink':
       if(g.t>.35&&!g.blinked){g.blinked=true;const ps=grav>0?1:-1;g.side=ps;g.y=gbY(ps);
         g.x=clamp(pcx+(Math.random()<.5?-70:50),TILE*2,WORLD_W-TILE*3);rings.push({x:g.x+10,y:g.y+13,t:0,c:'255,214,140'});sfx('portal');}
-      if(g.t>.75){g.swT=.16;sfx('swing');g.st='rec';g.t=0;g.blinked=false;}
+      if(g.t>.75){g.swT=.16;sfx('swing');g.st='rec';g.t=0;g.blinked=false;g.weakT=.8;}
       break;
     case 'orbs':
       if(g.t>.5){const base=Math.atan2((p.y+p.h/2)-(g.y+13),pcx-(g.x+10));
         for(let k=0;k<3;k++){const a=base+(k-1)*.3;shots.push({kind:'lorb',x:g.x+10,y:g.y+8,vx:Math.cos(a)*110,vy:Math.sin(a)*110,r:6,t:0,life:5});}
-        sfx('orb');g.st='rec';g.t=0;}
+        sfx('orb');g.st='rec';g.t=0;g.weakT=.8;}
       break;
     case 'stagger':
       if(g.t>.35){if(g.hits>=3){g.hits=0;g.st='blinkAway';g.t=0;}else{g.st='stand';g.t=0;}}
@@ -6634,6 +6645,7 @@ function drawGB(dt){
   if(g.side<0){ctx.translate(0,2*(g.y+13));ctx.scale(1,-1);}
   const wind=(g.st==='wave'||g.st==='orbs')&&g.t<.6;
   if(wind)glowAt(cx,g.y+4,40,.6);
+  if(g.weakT>0&&!g.dead)glowAt(cx,g.y+13,26,.3+.25*Math.sin(clock*14),'255,214,140');
   drawTraveler({x:cx,y:g.y+26,face:g.face,k:.3,col:COL_GUIDE,eyes:g.st==='stagger'?'hurt':'open',seed:7,lamp:true,lampAng:wind?-1.2:Math.sin(clock*1.6)*.1,atk:g.swT>0?g.swT/.16:0,alpha:g.flash>0?.6:1});
   glowAtWorldPending.length=0;
   ctx.restore();
@@ -6683,16 +6695,17 @@ function spawnMirror(){mirror={hp:TUNE.mirrorHp,max:TUNE.mirrorHp,x:WORLD_W-(p.x
 function startMirror(){
   if(!mirror)spawnMirror();mirror.active=true;mirror.alpha=1;bossSealed=true;
   $('bossName').textContent='映照者';document.body.classList.add('boss');updateBossBar();setMusic('boss');calmT=.8;
-  if(!trig.mirrorHint){trig.mirrorHint=true;flashHint('牠會慢半拍模仿你：打完就退開，別被牠的回擊打中',[],7);}
+  if(!trig.mirrorHint){trig.mirrorHint=true;flashHint('牠會慢半拍模仿你；撲空退回時打，傷害加倍',[],7);}
 }
 function hitMirror(){
-  const m=mirror;hitSet.add(m);m.hp--;m.flash=.12;freeze=.05;shake=Math.max(shake,3);sfx('crystal');
+  const m=mirror,weak=(m.weakT||0)>0;hitSet.add(m);m.hp-=weak?2:1;
+  if(weak){burst(m.x+p.w/2,m.y+p.h/2,8,'#ffd88c');if(!trig.mirrorWeakHint){trig.mirrorWeakHint=true;toast('趁映照者撲空、退回去的時候打，傷害加倍！');}}m.flash=.12;freeze=.05;shake=Math.max(shake,3);sfx('crystal');
   burst(m.x+p.w/2,m.y+p.h/2,10,'#e8f4fa');for(let k=0;k<5;k++)spawnFly(m.x+p.w/2,m.y+p.h/2,120);updateBossBar();
   if(m.hp<=0){m.dead=true;m.active=false;m.deathT=0;slowT=.6;sfx('shatter');rings.push({x:m.x+p.w/2,y:m.y+p.h/2,t:0,c:'220,240,255'});shake=8;}
 }
 function updateMirror(dt){
   const m=mirror;
-  if(m.flash>0)m.flash-=dt;
+  if(m.flash>0)m.flash-=dt;if(m.weakT>0)m.weakT-=dt;
   if(m.dead){m.deathT+=dt;if(Math.random()<dt*40)burst(m.x+p.w/2,m.y+p.h/2,2,'#e8f4fa');
     if(m.deathT>1.4&&!trig.mirrorEnd){trig.mirrorEnd=true;playCS(MIRROR_END,()=>{calmT=.6;},null,true);}return;}
   if(!m.active)return;
@@ -6707,7 +6720,7 @@ function updateMirror(dt){
   }else if(m.st==='wind'){m.t+=dt;m.vx=0;m.face=Math.sign(p.x-m.x)||1;if(m.t>.5){m.st='lunge';m.t=0;m.vx=m.face*340;sfx('dash');}}
   else if(m.st==='lunge'){m.t+=dt;m.x+=m.vx*dt;
     if(m.t>.1&&!m.lungeSwing){m.lungeSwing=true;m.swT=.16;sfx('swing');}
-    if(m.t>.45||m.x<TILE||m.x>WORLD_W-TILE-p.w){m.st='return';m.t=0;m.lungeSwing=false;m.vx=0;}}
+    if(m.t>.45||m.x<TILE||m.x>WORLD_W-TILE-p.w){m.st='return';m.t=0;m.lungeSwing=false;m.vx=0;m.weakT=1;}}
   else if(m.st==='return'){m.t+=dt;const tx=WORLD_W-(p.x+p.w);m.x+=(tx-m.x)*Math.min(1,dt*4);m.y+=(p.y-m.y)*Math.min(1,dt*4);
     if(m.t>.6){m.st='mimic';m.cool=m.phase===3?2.6:4.2;}}
   if(m.swT>0){m.swT-=dt;
@@ -6720,6 +6733,7 @@ function drawMirror(dt){
   const a=m.dead?Math.max(0,1-m.deathT/1.2):m.alpha*.92;if(a<=0)return;
   const cx=m.x+p.w/2,gy=m.y+p.h;
   if(m.st==='wind')glowAt(cx,gy-14,32,.55,'255,120,140');
+  if(m.weakT>0&&!m.dead)glowAt(cx,gy-14,30,.35+.25*Math.sin(clock*14),'255,214,140');
   drawTraveler({x:cx,y:gy,face:m.face,k:.3,col:MIRROR_COL,wind:clamp(Math.abs(m.vx)/300,0,1),air:m.g?0:clamp(m.vy/500,-1,1),walk:m.walk,
     moving:m.g&&Math.abs(m.vx)>20,lean:m.st==='lunge'?.2:0,atk:m.swT>0?m.swT/.16:0,eyes:'open',lamp:true,lampAng:0,alpha:a,seed:9});
   glowAtWorldPending.length=0;
@@ -9859,12 +9873,12 @@ function mainQuest(){
   const Q=(title,step)=>{const n=title.split('・')[0],chap=n+' '+CH_NAME[ch],sub0=title.slice(n.length+1);return {id:'main',title,step,chap,sub:sub0===CH_NAME[ch]?'':sub0};};
   if(ch===1){if(!F.dummy)return Q('第一章・跟著光往下走','打碎「落點」擋住去路的石殼，往右前進。');
     if(!ability)return Q('第一章・跟著光往下走','到「雙光之間」和溫柔的師父說話，選一道光。');
-    if(!F.bossDone)return Q('第一章・熄燈者',v('R6')?'在「燈之廳」右邊的門進入「熄燈之間」：點亮燈台讓熄燈者變弱，再打倒它。':'一路往深處走，找到「燈之廳」。前面的晶石可以用衝刺撞開，或從洞口往下跳。');
+    if(!F.bossDone)return Q('第一章・熄燈者',v('R6')?'在「燈之廳」右邊的門進入「熄燈之間」：熄燈者隨時打得到，點亮兩座以上燈台時傷害加倍。':'一路往深處走，找到「燈之廳」。前面的晶石可以用衝刺撞開，或從洞口往下跳。');
     return Q('第一章・往倒映湖','穿過「熄燈之間」右邊的金色傳送門，前往倒映湖。');}
   if(ch===2){if(!trig.c5end)return Q('第二章・倒映湖','沿著湖往右走，踩著浮橋、爬上沉鐘塔，到「湖心」去。');
-    if(!F.mirrorDone)return Q('第二章・湖底的鏡廳',v('D3')?'在「沉船走廊」盡頭進入「鏡廳」，打倒映照者。記得沿途補充空氣。':'跳進湖心邊緣的漩渦，潛到湖底，一路往右游。');
+    if(!F.mirrorDone)return Q('第二章・湖底的鏡廳',v('D3')?'在「沉船走廊」盡頭進入「鏡廳」，打倒映照者：隨時打得到，牠撲空退回去時傷害加倍。記得沿途補充空氣。':'跳進湖心邊緣的漩渦，潛到湖底，一路往右游。');
     return Q('第二章・往倒過來的小鎮','穿過鏡廳裡浮現的門，前往倒過來的小鎮。');}
-  if(ch===3){if(!F.guideDone)return Q('第三章・提燈的倒影',v('T4')?'從「師父的工坊」右邊的門進入「燈火長廊」，面對提燈的倒影。':'踩地上的符文翻轉天地，一路往右，找到「師父的工坊」。');
+  if(ch===3){if(!F.guideDone)return Q('第三章・提燈的倒影',v('T4')?'從「師父的工坊」右邊的門進入「燈火長廊」，面對提燈的倒影：隨時打得到，他施法、收招時傷害加倍。':'踩地上的符文翻轉天地，一路往右，找到「師父的工坊」。');
     return Q('第三章・往燈芯礦坑','燈火長廊盡頭的地板裂開了，穿過門往下前往燈芯礦坑。');}
   if(ch===4){if(!F.drillDone)return Q('第四章・掘燈者',v('M6')?'在「崩塌前哨」進入崩落礦道：回頭打壞掘燈者的三個散熱孔，再打它的燈芯核心。':'靠近發光的燈座用燈鏈盪過裂谷，往礦坑深處前進。');
     return Q('第四章・往結冰的湖面','穿過崩落礦道盡頭結霜的門，前往結冰的湖面。');}
