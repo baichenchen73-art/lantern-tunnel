@@ -557,6 +557,12 @@ body.flying #joyRing .ar.u{opacity:1!important}
 body.hasComp #bX{display:flex}
 #bX .ring{stroke:#ffb35a}
 #bX.ready .ring{stroke:#ffd88c;stroke-width:3.4}
+/* 待辦 R3（2026-11-30.0）：電腦版衝刺冷卻條（手機版看衝刺鍵外圈） */
+#dsHud{display:none;align-items:center;gap:6px;font-size:12px;color:#c9f5ec;text-shadow:0 1px 3px #000}
+body.pc.hasDash #dsHud{display:flex}
+#dsHud .bar{width:46px;height:5px;border:1px solid rgba(159,240,226,.6);border-radius:3px 5px 3px 5px;overflow:hidden;background:rgba(16,13,24,.6)}
+#dsHud .bar i{display:block;height:100%;width:100%;background:#9ff0e2}
+#dsHud.ready .bar{box-shadow:0 0 5px rgba(159,240,226,.6)}
 #jtHud{display:none;align-items:center;gap:6px;font-size:12px;color:#ffd8a8;text-shadow:0 1px 3px #000}
 body.hasComp #jtHud{display:flex}
 #jtHud .bar{width:46px;height:5px;border:1px solid rgba(255,190,120,.6);border-radius:3px;overflow:hidden;background:rgba(16,13,24,.6)}
@@ -673,6 +679,7 @@ body:not(.pc) #restartBtn{display:none}
         <div id="coin">✦ 0</div>
         <div id="items" aria-label="道具"></div>
         <div id="skHud"><span id="skHudName">技能</span><span class="bar"><i id="skHudBar"></i></span></div>
+        <div id="dsHud"><span id="dsHudName">衝刺</span><span class="bar"><i id="dsHudBar"></i></span></div>
         <div id="jtHud"><span id="jtHudName">合擊</span><span class="bar"><i id="jtHudBar"></i></span></div>
         <div id="oxy"></div>
       </div>
@@ -845,11 +852,21 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-11-29.1';
+const GAME_VERSION='2026-11-30.0';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-11-30.0','待辦製作期第 1 次：衝刺強化（待辦 R3）——衝刺中不會受傷、撞到敵人和 Boss 會造成傷害、加上冷卻顯示；二段跳也一起強化',[
+    '新增（待辦 R3）：衝刺的時候不會被敵人、Boss 的攻擊和彈幕打到（大約 0.22 秒，和衝刺一樣長）；掉進坑裡、湖裡、墨水河照樣會受傷',
+    '新增（待辦 R3）：衝刺撞到敵人會造成 1 傷害，每一次衝刺每隻敵人最多被撞 1 次；撞到時會有青色的衝擊圈和碎光特效，畫面輕輕一震',
+    '新增（待辦 R3，照固定規則「Boss 任何時候打到都扣血」）：衝刺撞到 Boss 也會扣血（每次衝刺 1 次）；祭鼓、書靈劍仙、雪怪照原本的規則：沒對拍／沒喘氣／冰殼時一樣扣血，露出破綻時加倍',
+    '調整（待辦 R3）：衝刺冷卻從 0.45 秒改成 0.55 秒，避免連按衝刺一直保持無敵',
+    '新增（待辦 R3）：電腦版左上（技能條旁邊）多了一條青色的「衝刺」冷卻條，顯示目前設定的按鍵（預設 K・衝刺），冷卻好時會微微發光；手機版照舊看衝刺鍵外面的那一圈',
+    '新增（待辦 R3，二段跳對等強化）：在空中按第二次跳的瞬間，腳下會震出一圈紫光，打到腳下附近的敵人或 Boss 造成 1 傷害，並且大約 0.25 秒不會受傷（第三章倒過來走時，紫光往頭頂方向震）',
+    '新增（待辦 R3）：第一次用衝刺撞到敵人、第一次用二段跳震到敵人時，會出現一行提示說明新效果',
+    '調整（待辦 R3）：第一章師父讓你選光的時候，兩個選項的說明加上新效果（衝刺「衝刺中不會受傷、撞到敵人會造成傷害」；二段跳「起跳時震開腳下的敵人、短暫不受傷」）',
+  ]],
   ['2026-11-29.1','第九章打磨期第 3 次：Boss 倒下重來一律從頭打、滿血（待辦 T1）；拿掉第八章通往第九章的門上看不見的站立點（待辦 T2）；夥伴小燈精調弱（待辦 T3）；雪怪改成任何時候打到都會扣血（待辦 Q2 第二批）；師父台詞依 啊一 的選擇修改',[
     '修正（待辦 T1，啊一 回報「第八章 Boss 在玩家死亡後重新挑戰時血量沒有回覆」）：以前書靈劍仙前半打完後倒下，再回書庫天井會直接從第三階段、只剩 30 血開始；現在倒下後重新挑戰，劍仙一律滿血（68）、從第一階段重打',
     '修正（待辦 T1，固定規則：所有 Boss 倒下重來＝從頭打、滿血）：第七章祭鼓以前地上的前半打完後倒下，再走進鼓樓頂會直接被捲上天空打後半；現在也從地上的第一段重打（祭鼓 64 血）',
@@ -2488,8 +2505,8 @@ function talkSteps(id){
       {c:'talk',who:'master',t:'其實他每天都偷偷看你點燈。只是怕一誇你，你就會走遠。'},
       {c:'talk',who:'master',t:'這兩道光，是很久以前兩個人留在這裡的。你想帶走哪一道？'},
       {c:'choice',key:'master',opts:[
-        {v:'dash',t:'「往前走吧，別回頭。」',d:'青光：獲得衝刺，瞬間向前衝，能撞碎晶石',then:[{c:'talk',who:'master',t:'留下這道光的人，總想再快一步。去吧，走得再遠，燈也會替你照路。'}]},
-        {v:'djump',t:'「累了，就把擔子放下。」',d:'紫光：獲得二段跳，在空中能再跳一次',then:[{c:'talk',who:'master',t:'放下了，身體就會變輕。留下這道光的人，一直想跳得更高、看得更遠。'}]}]},
+        {v:'dash',t:'「往前走吧，別回頭。」',d:'青光：獲得衝刺，瞬間向前衝，衝刺中不會受傷、撞到敵人會造成傷害，能撞碎晶石',then:[{c:'talk',who:'master',t:'留下這道光的人，總想再快一步。去吧，走得再遠，燈也會替你照路。'}]},
+        {v:'djump',t:'「累了，就把擔子放下。」',d:'紫光：獲得二段跳，在空中能再跳一次，起跳時震開腳下的敵人、短暫不受傷',then:[{c:'talk',who:'master',t:'放下了，身體就會變輕。留下這道光的人，一直想跳得更高、看得更遠。'}]}]},
       {c:'fn',fn:()=>{grant(chosen);return null;}},
       {c:'cap',t:'一道光鑽進身體，另一道光靜靜熄滅了。'},
       {c:'cap',t:'你提著的燈閃了一下，好像想起了什麼。'},
@@ -2948,6 +2965,8 @@ const p={x:0,y:0,w:20,h:26,vx:0,vy:0,grounded:false,coyote:0,buffer:0,cut:false,
 let quietInv=0;// 待辦 M2（2026-11-22.1）：上下船的短暫保護，不閃爍、不算受傷
 let hp=maxHp,invuln=0,stunP=0,atkT=0,atkCd=0,slashT=0,hitSet=new Set(),freeze=0,shake=0,dying=0,fadeIn=0,calmT=0;
 let dashT=0,dashCd=0,airDash=true,airJump=true,ghosts=[],ghostT=0;
+// 待辦 R3（2026-11-30.0）：衝刺強化——衝刺中無敵、撞到敵人／Boss 造成 1 傷害；二段跳起跳時震開腳下的敵人、短暫無敵
+const DASH_CD=.55,DASH_INV=.22,DJUMP_INV=.25;let dashHits=new Set();
 let checkpoint={room:'R1',x:0,y:0},finished=false,enemies=[],lanterns=[],props=[],parts=[],tut=99,tutT=0,snapCam=true,hint=null;
 let springT=0,mirror=null,hist=[],oxy=25,oxyMax=25,drownT=0,swimCd=0,bubbles=[],lastOxyF=-1,waters=[],safeLight=false,regenT=0,kindleT=0,kindleTarget=null,nearSconceOn=false;
 let hookAir=0,ib=null,tb=null,kb=null,hsT=0,springQ=null,flingT=0,hookGr=0,hook=null,hookTh=0,hookW=0,hookL=0,hookLT=0,nearHookQ=null,forgeT=0,dr=null,onHeal=null,lightStolen=0,SH=[],worldFlipT=0,grav=1,runeCd=0,gb=null,platform=null,rotShown=false;
@@ -3235,6 +3254,16 @@ function respawn(){bossRetryReset();shieldT=0;cold=0;coldHurtT=0;quietInv=0;load
 // 待辦 T1（2026-11-29.1）：玩家倒下後重新挑戰 Boss 一律從頭打、滿血——取消祭鼓、書靈劍仙、雪怪「打過一半就從後半開始」的階段存檔
 function bossRetryReset(){if(!F.festDone)F.festHalf=false;if(!F.inkDone)trig.sbHalf=false;if(!F.snowDone)trig.ybHalf=false;}
 function die(){hp=0;updateHP();dying=1.2;coins=[];sfx('die');lostMsg=Math.floor(wallet/2);wallet-=lostMsg;updateCoin();burst(p.x+p.w/2,p.y+p.h/2,24,'#e9e3f6');}
+function dashFx(x,y){burst(x,y,12,'#9ff0e2');rings.push({x,y,t:0,c:'159,240,226'});shake=Math.max(shake,3);
+  for(let k=0;k<6;k++)parts.push({x,y:y+(Math.random()-.5)*20,vx:p.face*(160+Math.random()*160),vy:(Math.random()-.5)*60,life:.25,t:0,c:'#e8fffa'});
+  if(!trig.dashHitHint){trig.dashHitHint=true;toast('衝刺中不會受傷，撞到敵人也會造成傷害！');}}
+function djumpBurst(){
+  if(invuln<=0)quietInv=DJUMP_INV;invuln=Math.max(invuln,DJUMP_INV);
+  const cx=p.x+p.w/2,fy=grav>0?p.y+p.h:p.y,bx={x:cx-38,y:grav>0?fy-8:fy-30,w:76,h:38};let any=false;
+  for(const e of enemies)if(!e.dead&&!e.ghost&&e.t!=='dummy'&&hit(bx,e)){hitEnemy(e);any=true;}
+  if(skillHitBoss(bx,1))any=true;
+  rings.push({x:cx,y:fy,t:0,c:'214,196,255'});
+  if(any){shake=Math.max(shake,3);burst(cx,fy+grav*10,14,'#d6c4ff');if(!trig.djHitHint){trig.djHitHint=true;toast('二段跳起跳時會震開腳下的敵人，也會短暫不受傷！');}}}
 function grant(ab){
   ability=ab;updateAbilityUI();
   burst(p.x+p.w/2,p.y+p.h/2,30,ab==='dash'?'#9ff0e2':'#d6c4ff');shake=4;
@@ -3958,7 +3987,7 @@ function update(dt){
     p.vy=-jv*grav;p.buffer=0;p.coyote=0;p.grounded=false;p.cut=false;p.sq=-0.22;dashT=0;sfx('jump');
     dust(p.x+p.w/2,p.y+p.h,6);
   }else if(ctrl&&p.buffer>0&&ability==='djump'&&airJump&&!p.grounded&&p.coyote<=0){
-    p.vy=-jv*.95*grav;p.buffer=0;airJump=false;p.cut=false;p.sq=-.2;sfx('djump');
+    p.vy=-jv*.95*grav;p.buffer=0;airJump=false;p.cut=false;p.sq=-.2;sfx('djump');djumpBurst();
     for(let i=0;i<12;i++){const a=i/12*6.283;parts.push({x:p.x+p.w/2,y:p.y+p.h,vx:Math.cos(a)*90,vy:Math.sin(a)*30,life:.35,t:0,c:'#d6c4ff'});}
   }
   if(!input.J&&p.vy*grav<0&&!p.cut&&ctrl){p.vy*=0.45;p.cut=true;}
@@ -3975,7 +4004,8 @@ function update(dt){
     input.dp=false;
     if(ability==='dash'&&ctrl&&!p.fly&&!p.boat&&dashCd<=0&&dashT<=0&&(p.grounded||airDash)){
       if(!p.grounded)airDash=false;
-      dashT=.2;dashCd=.45;p.vy=0;p.sq=.12;ghostT=0;sfx('dash');
+      dashT=.2;dashCd=DASH_CD;p.vy=0;p.sq=.12;ghostT=0;sfx('dash');dashHits=new Set();
+      if(invuln<=0)quietInv=DASH_INV;invuln=Math.max(invuln,DASH_INV);
       burst(p.x+p.w/2,p.y+p.h/2,6,'#9ff0e2');
     }
   }
@@ -3984,6 +4014,9 @@ function update(dt){
     ghostT-=dt;if(ghostT<=0){ghosts.push({x:p.x,y:p.y,face:p.face,t:.22});ghostT=.03;}
     const fi=Math.floor((p.face>0?p.x+p.w+3:p.x-3)/TILE);
     for(let j=Math.floor(p.y/TILE);j<=Math.floor((p.y+p.h-1)/TILE);j++)if(j>=0&&j<H&&fi>=0&&fi<W&&grid[j][fi]===3){breakCrystal();break;}
+    {const db={x:p.x-3,y:p.y+2,w:p.w+6,h:p.h-4};
+      for(const e of enemies)if(!e.dead&&!e.ghost&&e.t!=='dummy'&&!dashHits.has(e)&&hit(db,e)){dashHits.add(e);hitEnemy(e);dashFx(e.x+e.w/2,e.y+e.h/2);}
+      if(!dashHits.has('boss')&&skillHitBoss(db,1)){dashHits.add('boss');dashFx(p.x+p.w/2+p.face*16,p.y+p.h/2);}}
     if(dashT<=0)p.vx=p.face*S.speed;
   }
   // 角色對話
@@ -10084,7 +10117,8 @@ function frame(t){
   if(skill.eq){const v=(skCd>0?skCd/skCdMax:0),ce=$('skillCd');if(ce&&ce._v!==v){ce._v=v;ce.style.strokeDashoffset=295.3-v*295.3;const hb=$('skHudBar');if(hb)hb.style.width=((1-v)*100)+'%';}}
   {const hc=mode==='play'&&!!compDef();if(hc!==hasCompOn){hasCompOn=hc;document.body.classList.toggle('hasComp',hc);if(hc)$('jtHudName').textContent=(platform==='pc'&&KB.joint?keyName(KB.joint)+'・':'')+'合擊';}
     if(hc){const v=jointCd>0?jointCd/JOINT_CD:0,je=$('jointCd');if(je&&je._v!==v){je._v=v;je.style.strokeDashoffset=295.3-v*295.3;$('jtHudBar').style.width=((1-v)*100)+'%';$('bX').classList.toggle('ready',v<=0);}}}
-  if(ability==='dash'){const cdEl=$('dashCd'),v=(dashCd>0?dashCd/.45:0)*295.3;if(cdEl&&cdEl._v!==v){cdEl._v=v;cdEl.style.strokeDashoffset=295.3-v;}}
+  if(ability==='dash'){const cdEl=$('dashCd'),v=(dashCd>0?dashCd/DASH_CD:0)*295.3;if(cdEl&&cdEl._v!==v){cdEl._v=v;cdEl.style.strokeDashoffset=295.3-v;const db=$('dsHudBar');if(db)db.style.width=((1-v/295.3)*100)+'%';$('dsHud').classList.toggle('ready',v<=0);}
+    const nm=(platform==='pc'?keyName(KB.dash)+'・':'')+'衝刺';if($('dsHudName')._t!==nm){$('dsHudName')._t=nm;$('dsHudName').textContent=nm;}}
   if(mode==='play'&&!paused){ftAcc+=d;ftN++;ftT+=d;if(ftT>4){const avg=ftAcc/ftN;ftAcc=ftN=ftT=0;
     if(S.perf===0&&!autoLow&&avg>1/38){autoLow=true;toast('畫面有點卡，已自動切換成「流暢」模式（可在設定調整）');}}}
   const nl=S.perf===2||(S.perf===0&&autoLow);if(nl!==LOW){LOW=nl;resize();}
