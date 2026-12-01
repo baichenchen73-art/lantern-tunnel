@@ -592,6 +592,16 @@ body.nearAct #pad #bO{display:none!important}
 body:not(.pc) #restartBtn{display:none}
 #mapItems{display:none;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:0 0 4px;font-size:13px;color:#3b2f2a;font-variant-numeric:tabular-nums}
 #mapItems.has{display:flex}
+/* 待辦 R4 部分①（2026-12-01.1）：身法熟練度（技能頁、地圖頁） */
+.skprof{display:flex;align-items:flex-start;gap:8px;margin:0 0 8px;padding:6px 8px;border:1.5px dashed #8a7260;border-radius:6px 12px 6px 12px;background:rgba(255,251,238,.55)}
+.skprof .skribbon{flex:none;background:#8fb8b0}.skprof.djump .skribbon{background:#b7a6dc}
+.skpb{display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px;font-size:13px;color:#3b2f2a;min-width:0}
+.skpb b{font-size:15px}.skpb small{font-size:12px;color:#8a7260}.skpb p{flex:0 0 100%;margin:0!important;font-size:12.5px!important;color:#5a4636!important}
+.skst{display:inline-flex;gap:3px}.skst i{width:10px;height:10px;transform:rotate(45deg);border:1.5px solid #6a5a4a;background:#e6dcc6}
+.skst i.on{background:#c9a24a;border-color:#9a4a2e}.skst i.lock{opacity:.35;border-style:dashed}
+.skpbar{display:inline-block;width:70px;height:7px;border:1.3px solid #6a5a4a;border-radius:3px 6px 3px 6px;background:rgba(255,251,238,.7);overflow:hidden;vertical-align:middle}
+.skpbar i{display:block;height:100%;background:#c9a24a}
+#mapItems .it.prof small{font-size:11px;color:#8a7260}
 #mapItems .it{display:flex;align-items:center;gap:4px}
 #mapItems .it svg{width:16px;height:16px;fill:none;stroke:#3b2f2a;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 #mapItems .it b{color:#9a4a2e;font-weight:600}
@@ -852,11 +862,19 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-01.0';
+const GAME_VERSION='2026-12-01.1';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-01.1','待辦製作期第 4 次：開始做「技能密境」（待辦 R4，第 1 部分／共 4 部分）——身法熟練度、技能頁與地圖頁的顯示、密境入口的刻紋',[
+    '新增（待辦 R4 部分①）：「身法熟練度」——第一章選的衝刺或二段跳，平常多用就會累積熟練度（每衝刺／二段跳一次 +1，衝刺撞到敵人再 +2，二段跳震到敵人共 +3），分成 Lv.1～Lv.5，升級時會跳出「衝刺熟練度提升到 Lv.2！」並亮一圈光',
+    '新增（待辦 R4 部分①）：熟練度越高，能力越強——衝刺：冷卻每級少 0.03 秒（0.55 → 最低 0.43）、衝刺中不受傷的時間每級多 0.02 秒（0.22 → 0.30）、撞擊範圍變大；二段跳：起跳不受傷的時間每級多 0.02 秒（0.25 → 0.33）、腳下震波每級寬一點（Lv.5 約 1.4 倍）',
+    '新增（待辦 R4 部分①）：熟練度平常最高只能練到 Lv.2，之後要在「技能密境」過關「突破」才能往上（每突破一次上限 +1，最高 Lv.5）；練到上限時會提示「熟練度到了目前的極限⋯⋯好像還差一點什麼」。密境還在製作中（第 2、3 部分），這一版還不能突破',
+    '新增（待辦 R4 部分①）：技能頁最上面多了一格手繪的「身法」：顯示衝刺／二段跳的熟練度等級（五顆菱形，鎖住的是還沒突破的等級）、進度條、目前的效果數值；地圖頁「身上的道具」那一行也會顯示熟練度和進度條（手機、電腦都看得到，第一章就看得到）',
+    '新增（待辦 R4 部分①）：第一章「雙光之間」雜貨店老闆和燈籠之間的牆上，多了一道燈匠刻的拱門刻紋——選了光之後，刻紋會亮起和你的能力一樣顏色的光（衝刺是青綠色的箭頭、二段跳是紫色的兩道往上的記號），走近時更亮，並提示「牆上燈匠的刻紋，和你的光一樣⋯⋯現在還推不開」。這是之後進入技能密境的入口，密境做好才會打開；不影響正式流程',
+    '存檔：熟練度存在存檔裡（每個能力各自記錄，之後「再下地道」學另一個能力時也能各自累積）；舊存檔讀進來從 Lv.1 開始',
+  ]],
   ['2026-12-01.0','待辦製作期第 3 次：第四～六章的 Boss 也改成「任何時候打到都扣血」（待辦 Q2 最後一批：掘燈者、冰湖下的怪物、停擺的大鐘）——十隻 Boss 全部照新規則完成',[
     '修正（待辦 Q2）：第四章「掘燈者」以前只有三個散熱孔和最後的燈芯核心打得到，打車身完全沒傷害；現在車身正面任何時候打到都扣 1 點，發燙的散熱孔、打開後的燈芯核心是弱點，每下扣 2 點（傷害加倍）；散熱孔打壞一樣會讓它過熱停機、三個都壞了一樣會打開外殼；第一次打到車身時會出現提示',
     '調整（待辦 Q2）：掘燈者血量 15 → 28（散熱孔、核心改成加倍，照原本打法大約一樣 14 下左右；只打車身要 28 下）',
@@ -1698,7 +1716,7 @@ const ROOMS={
     build(r,W,H){r(0,0,W,1);r(0,0,1,10);r(0,13,1,2);r(W-1,0,1,15);r(0,18,26,2);r(33,18,11,2);r(1,13,7,1);r(36,15,3,1);},
     spawns:[{t:'flyer',c:39,r:10}],
     lant:[{c:10,g:18}],
-    props:[{t:'altar',c:15,g:18,ab:'dash'},{t:'altar',c:21,g:18,ab:'djump'}],npcs:[{id:'master',c:18,g:18},{id:'grocer',c:4,g:18}],
+    props:[{t:'rmark',c:7,g:18},{t:'altar',c:15,g:18,ab:'dash'},{t:'altar',c:21,g:18,ab:'djump'}],npcs:[{id:'master',c:18,g:18},{id:'grocer',c:4,g:18}],
     events:[{id:'r3in',enter:true,steps:[
       {c:'cam',x:18*TILE,d:1.3},{c:'cap',t:'兩道光之間，站著一個熟悉的身影。'},
       {c:'cam',x:30*TILE,d:1.1},{c:'cap',t:'前方的裂谷太寬，普通的跳躍過不去。'},{c:'cam',x:null,d:.7}]}],
@@ -2987,7 +3005,26 @@ let quietInv=0;// 待辦 M2（2026-11-22.1）：上下船的短暫保護，不�
 let hp=maxHp,invuln=0,stunP=0,atkT=0,atkCd=0,slashT=0,hitSet=new Set(),freeze=0,shake=0,dying=0,fadeIn=0,calmT=0;
 let dashT=0,dashCd=0,airDash=true,airJump=true,ghosts=[],ghostT=0;
 // 待辦 R3（2026-11-30.0）：衝刺強化——衝刺中無敵、撞到敵人／Boss 造成 1 傷害；二段跳起跳時震開腳下的敵人、短暫無敵
-const DASH_CD=.55,DASH_INV=.22,DJUMP_INV=.25;let dashHits=new Set();
+let DASH_CD=.55,DASH_INV=.22,DJUMP_INV=.25,DJ_W=76,DJ_H=38,DASH_W=6;let dashHits=new Set();
+// 待辦 R4 部分①（2026-12-01.1）：身法熟練度——平常用衝刺／二段跳就會累積；等級越高冷卻越短、無敵越久、範圍越大
+// 沒有「突破」時最高 Lv.2；之後在技能密境過關「突破」一次，上限 +1（最高 Lv.5）。存在 F.prof[能力]，之後「再下地道」學另一個能力也能各自累積
+const PROF_XP=[0,30,90,200,380],PROF_CAP0=2,PROF_MAX=5;
+function profOf(ab){ab=ab||ability;if(!F||!ab)return {xp:0,brk:0};if(!F.prof)F.prof={};if(!F.prof[ab])F.prof[ab]={xp:0,brk:0};return F.prof[ab];}
+function profCap(ab){return Math.min(PROF_MAX,PROF_CAP0+(profOf(ab).brk||0));}
+function profRaw(ab){const x=profOf(ab).xp;let l=1;for(let i=1;i<PROF_XP.length;i++)if(x>=PROF_XP[i])l=i+1;return l;}
+function profLv(ab){return Math.min(profRaw(ab),profCap(ab));}
+function profApply(){const l=ability?profLv()-1:0;DASH_CD=+(.55-.03*l).toFixed(2);DASH_INV=+(.22+.02*l).toFixed(2);DJUMP_INV=+(.25+.02*l).toFixed(2);DJ_W=76+8*l;DJ_H=38+4*l;DASH_W=6+4*l;}
+const abName=ab=>ab==='dash'?'衝刺':ab==='djump'?'二段跳':'';
+function profGain(n){if(!ability||!F||mode!=='play')return;const P=profOf(),b=profLv();P.xp+=n;const a=profLv();
+  if(a>b){profApply();toast(`${abName(ability)}熟練度提升到 Lv.${a}！`);rings.push({x:p.x+p.w/2,y:p.y+p.h/2,t:0,c:ability==='dash'?'159,240,226':'214,196,255'});sfx('ui');}
+  else if(profRaw()>profCap()&&!P.capMsg){P.capMsg=1;toast('熟練度到了目前的極限⋯⋯好像還差一點什麼');}}
+// 熟練度的顯示文字（技能頁、地圖頁共用）
+function profInfo(){if(!ability)return null;const P=profOf(),lv=profLv(),cap=profCap(),raw=profRaw();
+  const lo=PROF_XP[lv-1],hi=lv<PROF_MAX?PROF_XP[lv]:null,capped=lv<PROF_MAX&&raw>cap;
+  const pct=(hi==null||capped)?1:Math.max(0,Math.min(1,(P.xp-lo)/(hi-lo)));
+  return {ab:ability,name:abName(ability),lv,cap,xp:P.xp,hi,pct,capped,brk:P.brk||0};}
+function profEffect(){return ability==='dash'?`冷卻 ${DASH_CD} 秒・衝刺中不受傷 ${DASH_INV} 秒${DASH_W>6?'・撞擊範圍變大':''}`:`起跳不受傷 ${DJUMP_INV} 秒・震波寬 ${Math.round(DJ_W/76*100)}%`;}
+function profNote(pi){return pi.lv>=PROF_MAX?'已經練到最高級':pi.capped?'到了目前的極限——還差一次「突破」':pi.lv>=pi.cap?`${pi.xp}/${pi.hi}・練滿後要「突破」才能再升級`:`${pi.xp}/${pi.hi}・平常多用就會累積`;}
 let checkpoint={room:'R1',x:0,y:0},finished=false,enemies=[],lanterns=[],props=[],parts=[],tut=99,tutT=0,snapCam=true,hint=null;
 let springT=0,mirror=null,hist=[],oxy=25,oxyMax=25,drownT=0,swimCd=0,bubbles=[],lastOxyF=-1,waters=[],safeLight=false,regenT=0,kindleT=0,kindleTarget=null,nearSconceOn=false;
 let hookAir=0,ib=null,tb=null,kb=null,hsT=0,springQ=null,flingT=0,hookGr=0,hook=null,hookTh=0,hookW=0,hookL=0,hookLT=0,nearHookQ=null,forgeT=0,dr=null,onHeal=null,lightStolen=0,SH=[],worldFlipT=0,grav=1,runeCd=0,gb=null,platform=null,rotShown=false;
@@ -3026,7 +3063,7 @@ function flashHint(text,btn,sec){hint={text,btn,t:sec};showTut();}
 let toastTimer=0;
 function toast(t){const el=$('toast');el.textContent=pcText(t);el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),1900);}
 function updateHP(){let h='';for(let i=0;i<maxHp;i++)h+=`<i class="${i<hp?'':'empty'}"></i>`;$('hp').innerHTML=h;}
-function updateAbilityUI(){document.body.classList.toggle('hasDash',ability==='dash');}
+function updateAbilityUI(){document.body.classList.toggle('hasDash',ability==='dash');profApply();}
 
 function loadRoom(id){
   level={id,...ROOMS[id]};W=level.W;H=level.H;WORLD_W=W*TILE;WORLD_H=H*TILE;
@@ -3280,11 +3317,33 @@ function dashFx(x,y){burst(x,y,12,'#9ff0e2');rings.push({x,y,t:0,c:'159,240,226'
   if(!trig.dashHitHint){trig.dashHitHint=true;toast('衝刺中不會受傷，撞到敵人也會造成傷害！');}}
 function djumpBurst(){
   if(invuln<=0)quietInv=DJUMP_INV;invuln=Math.max(invuln,DJUMP_INV);
-  const cx=p.x+p.w/2,fy=grav>0?p.y+p.h:p.y,bx={x:cx-38,y:grav>0?fy-8:fy-30,w:76,h:38};let any=false;
+  const cx=p.x+p.w/2,fy=grav>0?p.y+p.h:p.y,bx={x:cx-DJ_W/2,y:grav>0?fy-8:fy-(DJ_H-8),w:DJ_W,h:DJ_H};let any=false;
   for(const e of enemies)if(!e.dead&&!e.ghost&&e.t!=='dummy'&&hit(bx,e)){hitEnemy(e);any=true;}
   if(skillHitBoss(bx,1))any=true;
   rings.push({x:cx,y:fy,t:0,c:'214,196,255'});
+  profGain(any?3:1);
   if(any){shake=Math.max(shake,3);burst(cx,fy+grav*10,14,'#d6c4ff');if(!trig.djHitHint){trig.djHitHint=true;toast('二段跳起跳時會震開腳下的敵人，也會短暫不受傷！');}}}
+// 待辦 R4 部分①：技能密境的入口——第一章「雙光之間」牆上的燈匠刻紋（只亮你選的那個能力；密境還在製作，現在推不開）
+function drawRealmMark(q,x,gy){const cx=x+16,top=gy-80,on=!!ability,rgb=ability==='dash'?'140,235,220':ability==='djump'?'200,170,255':'150,140,170';
+  const pul=.5+.5*Math.sin(clock*2.2),a=on?(q.near?.95:.45+.3*pul):.3;
+  ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
+  if(on){glowAt(cx,gy-40,q.near?64:46,q.near?.32:.16,rgb);lights.push({x:cx,y:gy-40,r:q.near?120:80,c:rgb,g:.18});}
+  ctx.fillStyle='rgba(18,14,28,.5)';ctx.strokeStyle='rgba(26,20,36,.95)';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(cx-23,gy);ctx.lineTo(cx-23,top+24);ctx.quadraticCurveTo(cx,top-6,cx+23,top+24);ctx.lineTo(cx+23,gy);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.strokeStyle=`rgba(${rgb},${a})`;ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(cx-17,gy-2);ctx.lineTo(cx-17,top+25);ctx.quadraticCurveTo(cx,top+3,cx+17,top+25);ctx.lineTo(cx+17,gy-2);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(cx,top+14);ctx.lineTo(cx,top+19);ctx.moveTo(cx-6,top+19);ctx.lineTo(cx+6,top+19);ctx.rect(cx-5,top+19,10,12);ctx.moveTo(cx-6,top+31);ctx.lineTo(cx+6,top+31);ctx.stroke();
+  ctx.fillStyle=`rgba(${rgb},${a})`;ctx.beginPath();ctx.arc(cx,top+25,2.3,0,6.283);ctx.fill();
+  ctx.beginPath();
+  if(ability==='dash'){for(let k=0;k<3;k++){const yy=gy-36+k*8;ctx.moveTo(cx-12+k*3,yy);ctx.lineTo(cx+5,yy);}ctx.moveTo(cx+4,gy-43);ctx.lineTo(cx+12,gy-28);ctx.lineTo(cx+4,gy-13);}
+  else if(ability==='djump'){for(let k=0;k<2;k++){const yy=gy-18-k*13;ctx.moveTo(cx-11,yy+6);ctx.lineTo(cx,yy-3);ctx.lineTo(cx+11,yy+6);}}
+  else{ctx.moveTo(cx-8,gy-28);ctx.lineTo(cx+8,gy-28);}
+  ctx.stroke();
+  ctx.strokeStyle='rgba(26,20,36,.6)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx-14,gy-6);ctx.lineTo(cx-8,gy-6);ctx.moveTo(cx+8,gy-6);ctx.lineTo(cx+14,gy-6);ctx.stroke();
+  ctx.restore();}
+function realmMarkUpdate(){for(const q of props){if(q.t!=='rmark')continue;
+  const near=!!ability&&Math.abs(q.c*TILE+16-(p.x+p.w/2))<44&&Math.abs(q.g*TILE-(p.y+p.h))<12;q.near=near;
+  if(near&&!q.told){q.told=true;toast(trig.rmarkSeen?'燈匠的刻紋還推不開。':'牆上燈匠的刻紋，和你的光一樣⋯⋯現在還推不開');trig.rmarkSeen=true;}}}
 function grant(ab){
   ability=ab;updateAbilityUI();
   burst(p.x+p.w/2,p.y+p.h/2,30,ab==='dash'?'#9ff0e2':'#d6c4ff');shake=4;
@@ -4025,7 +4084,7 @@ function update(dt){
     input.dp=false;
     if(ability==='dash'&&ctrl&&!p.fly&&!p.boat&&dashCd<=0&&dashT<=0&&(p.grounded||airDash)){
       if(!p.grounded)airDash=false;
-      dashT=.2;dashCd=DASH_CD;p.vy=0;p.sq=.12;ghostT=0;sfx('dash');dashHits=new Set();
+      dashT=.2;dashCd=DASH_CD;p.vy=0;p.sq=.12;ghostT=0;sfx('dash');dashHits=new Set();profGain(1);
       if(invuln<=0)quietInv=DASH_INV;invuln=Math.max(invuln,DASH_INV);
       burst(p.x+p.w/2,p.y+p.h/2,6,'#9ff0e2');
     }
@@ -4035,11 +4094,12 @@ function update(dt){
     ghostT-=dt;if(ghostT<=0){ghosts.push({x:p.x,y:p.y,face:p.face,t:.22});ghostT=.03;}
     const fi=Math.floor((p.face>0?p.x+p.w+3:p.x-3)/TILE);
     for(let j=Math.floor(p.y/TILE);j<=Math.floor((p.y+p.h-1)/TILE);j++)if(j>=0&&j<H&&fi>=0&&fi<W&&grid[j][fi]===3){breakCrystal();break;}
-    {const db={x:p.x-3,y:p.y+2,w:p.w+6,h:p.h-4};
-      for(const e of enemies)if(!e.dead&&!e.ghost&&e.t!=='dummy'&&!dashHits.has(e)&&hit(db,e)){dashHits.add(e);hitEnemy(e);dashFx(e.x+e.w/2,e.y+e.h/2);}
+    {const db={x:p.x-DASH_W/2,y:p.y+2-(DASH_W-6)/2,w:p.w+DASH_W,h:p.h-4+(DASH_W-6)};
+      for(const e of enemies)if(!e.dead&&!e.ghost&&e.t!=='dummy'&&!dashHits.has(e)&&hit(db,e)){dashHits.add(e);hitEnemy(e);dashFx(e.x+e.w/2,e.y+e.h/2);profGain(2);}
       if(!dashHits.has('boss')&&skillHitBoss(db,1)){dashHits.add('boss');dashFx(p.x+p.w/2+p.face*16,p.y+p.h/2);}}
     if(dashT<=0)p.vx=p.face*S.speed;
   }
+  realmMarkUpdate();
   // 角色對話
   nearNpc=null;
   for(const n of npcs){if(!n.fade&&Math.abs((n.x+n.w/2)-(p.x+p.w/2))<44&&Math.abs((n.y+n.h)-(p.y+p.h))<36){nearNpc=n;break;}}
@@ -4701,6 +4761,7 @@ function drawProp(q){
   if((q.t==='bookshelf'||q.t==='candle'||q.t==='desk'||q.t==='scroll'||q.t==='inkfall'||q.t==='inkstone'||q.t==='inkchar'||q.t==='bookmark'||q.t==='floatbook')&&drawLibProp(q,x,gy))return;
   if((q.t==='skylamp'||q.t==='bunting'||q.t==='drum'||q.t==='warmstall'||q.t==='wishlamp'||q.t==='mask')&&drawFestProp(q,x,gy))return;
   if(q.t==='embers'){drawEmbers(q,x,gy);return;}
+  if(q.t==='rmark'){drawRealmMark(q,x,gy);return;}
   if(q.t==='sil'){drawSil(q,x,gy);return;}
   if(q.t==='stele'){ctx.save();ctx.strokeStyle=OUT;ctx.lineWidth=1.3;ctx.lineJoin='round';const cx=x+16;
     rr(cx-22,gy-6,44,6,2);fs('#5a6070');ctx.beginPath();ctx.moveTo(cx-17,gy-6);ctx.lineTo(cx-17,gy-66);ctx.quadraticCurveTo(cx,gy-78,cx+17,gy-66);ctx.lineTo(cx+17,gy-6);ctx.closePath();fs('#7a8292');
@@ -9462,6 +9523,8 @@ function renderSkills(){
     +`<button data-act="reset" ${fac&&spent&&canSwap?'':'disabled'}><i>↺</i>重置天賦</button><button data-act="job" ${fac&&ch>0?'':'disabled'}><i>⇄</i>轉職</button><button data-act="guide"><i>☆</i>流派推薦</button></div></div>`;
   if(!canFac||(fac&&!canSwap))h+=`<div class="sknote">${fac?'強化（光屑）、進化與轉職（燈火機會：每打倒一個 Boss 得到 1 次）、學會新招式，隨時都能在這裡做；<b>更換裝備的招式、重置強化</b>要到第三章「師父的工坊」找師父。':'燈火的派系要到第三章「師父的工坊」找師父選擇。'}</div>`;
   const introH=trig.skIntro?'':`<div class="skintro"><b>技能怎麼用？</b><ol><li${fac?' class="done"':''}>到第三章「師父的工坊」找師父，選一個燈火的<b>派系</b>。${fac?'（已完成）':''}</li><li>點<b>大圓圈</b>學會招式，再按「裝備」。</li><li>${platform==='pc'?`在遊戲裡按 <b>${esc(kl('skill'))}</b> 施放`:'遊戲畫面右下會出現<b>「技能」按鈕</b>，按下去施放'}；用完要等冷卻圓環轉完。</li><li><b>六角形</b>是強化：花光屑提升威力和範圍（每招最多 5 級）。</li><li>最下面是<b>進化</b>：每打倒一個 Boss 得到 1 次燈火機會，可以讓招式進化（例：火球 → 三連火球 → 火砲），或轉職換派系。</li></ol><button data-intro="1">知道了</button></div>`;
+  {const pi=profInfo();if(pi){let st='';for(let k=1;k<=PROF_MAX;k++)st+=`<i class="${k<=pi.lv?'on':k>pi.cap?'lock':''}"></i>`;
+    h+=`<div class="skprof ${pi.ab}"><div class="skribbon">身法</div><div class="skpb"><b>${pi.name}</b><span class="skst">${st}</span><span>熟練度 Lv.${pi.lv}</span><span class="skpbar"><i style="width:${Math.round(pi.pct*100)}%"></i></span><small>${profNote(pi)}</small><p>${profEffect()}</p></div></div>`;}}
   if(skGuide)h+='<div class="skguide">'+SKILL_FACTIONS.map(f=>`<b>${esc(f.name)}派</b>：${esc(f.tip)}`).join('<br>')+'</div>';
   h+='<div class="skwrap"><div class="sktree">';
   if(!fac){
@@ -9817,8 +9880,9 @@ function itemRows(){const rows=[];
   return rows;}
 // 待辦 P2 後半：手機版不佔畫面，道具數量放在地圖頁（電腦版也一起顯示，多一個光屑）
 function renderMapItems(){const el=$('mapItems');if(!el)return;const rows=itemRows();
-  el.innerHTML=rows.length?'<span>身上的道具：</span>'+rows.map(([k,n,v,z])=>`<span class="it${z?' zero':''}">${ITEM_ICO[k]}${n}<b>${k==='oil'?'×'+v:v}</b></span>`).join('')+`<span class="it">光屑<b>✦ ${wallet}</b></span>`:'';
-  el.classList.toggle('has',rows.length>0);}
+  const pi=profInfo(),pr=pi?`<span class="it prof">${pi.name}熟練度<b>Lv.${pi.lv}</b><span class="skpbar"><i style="width:${Math.round(pi.pct*100)}%"></i></span>${pi.capped?'<small>已到目前極限</small>':''}</span>`:'';
+  el.innerHTML=(rows.length?'<span>身上的道具：</span>'+rows.map(([k,n,v,z])=>`<span class="it${z?' zero':''}">${ITEM_ICO[k]}${n}<b>${k==='oil'?'×'+v:v}</b></span>`).join('')+`<span class="it">光屑<b>✦ ${wallet}</b></span>`:'')+pr;
+  el.classList.toggle('has',rows.length>0||!!pi);}
 function updateItemsUI(){const el=$('items');if(!el)return;
   if(oil>0&&trig&&!trig.hadOil)trig.hadOil=true;
   const rows=itemRows();
