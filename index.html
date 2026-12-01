@@ -852,11 +852,22 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-11-30.1';
+const GAME_VERSION='2026-12-01.0';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-01.0','待辦製作期第 3 次：第四～六章的 Boss 也改成「任何時候打到都扣血」（待辦 Q2 最後一批：掘燈者、冰湖下的怪物、停擺的大鐘）——十隻 Boss 全部照新規則完成',[
+    '修正（待辦 Q2）：第四章「掘燈者」以前只有三個散熱孔和最後的燈芯核心打得到，打車身完全沒傷害；現在車身正面任何時候打到都扣 1 點，發燙的散熱孔、打開後的燈芯核心是弱點，每下扣 2 點（傷害加倍）；散熱孔打壞一樣會讓它過熱停機、三個都壞了一樣會打開外殼；第一次打到車身時會出現提示',
+    '調整（待辦 Q2）：掘燈者血量 15 → 28（散熱孔、核心改成加倍，照原本打法大約一樣 14 下左右；只打車身要 28 下）',
+    '修正（待辦 Q2）：第五章「冰湖下的怪物」以前只有用「破冰」把牠震出冰面後才打得到；現在隔著冰打牠的影子（站在影子上面攻擊）也會扣 1 點，牠衝出冰面撞人時打到頭也扣 1 點；用「破冰」震出冰面時打額頭上那盞燈是弱點，每下扣 2 點（傷害加倍）；第一次隔著冰打到時會出現提示',
+    '新增（待辦 Q2）：冰湖下的怪物隔著冰被連續打 3 下，會往遠處游開一下再回來，不會一直待在你腳下給你打',
+    '調整（待辦 Q2）：冰湖下的怪物血量 18 → 26，階段改成照血量比例換（剩三分之二、三分之一時）',
+    '修正（待辦 Q2）：第六章「停擺的大鐘」以前直接打大鐘打不動，一定要先打亮全部開關；現在跳起來打大鐘的鐘身下半（指針下面那一圈）任何時候都扣 1 點，打到時鐘面會閃一下；打亮全部開關、鐘心打開時打那盞燈是弱點，每下扣 2 點（傷害加倍）；第一次打到鐘身時會出現提示',
+    '調整（待辦 Q2）：停擺的大鐘血量 12 → 24；機關室轉動（換下一組開關）以前只在鐘心關上時發生，現在平常打鐘身打到門檻（剩三分之二、三分之一）也會轉動',
+    '調整：三隻 Boss 的開場說明、開場提示、任務欄打法說明都改成新的說法（例如「跳起來打鐘身也有效；打亮全部開關，打鐘心傷害加倍」）；衝刺撞擊、二段跳震波、技能、夥伴的狐火也照同樣的規則（弱點時加倍）',
+    '自動測試確認：三隻 Boss 都用測試機器人實際打完全部階段——只打車身／影子／鐘身、完全不用特色機制也打得倒（掘燈者約 34 秒、冰湖下的怪物約 39 秒、停擺的大鐘約 34 秒，含開場劇情），大鐘也照原本「打亮開關 → 打鐘心」的打法打完一次（約 31 秒）；打倒後的劇情、傳送門、燈籠都正常，彈幕沒有座標錯誤；逐下檢查：車身 1、散熱孔 2、核心 2、影子 1、額頭的燈 2、鐘身 1、鐘心 2、同一刀不會重複扣',
+  ]],
   ['2026-11-30.1','待辦製作期第 2 次：第一～三章的 Boss 照「任何時候打到都扣血」的規則調整（待辦 Q2 第三批：熄燈者、映照者、提燈的倒影）',[
     '確認（待辦 Q2）：第一章「熄燈者」本來就是任何時候打到都扣血（沒點燈台也打得動，每下 1 點；點亮兩座以上燈台時每下 2 點），這次用只會追著打、完全不點燈台的測試機器人實際打完兩個形態都打得倒；碎影形態打到假的影子沒有傷害、真的那一個隨時打得到，照規則保留',
     '調整（待辦 Q2）：熄燈者的提示改成新的說法——開場提示「熄燈者隨時打得到；點亮兩座以上燈台，傷害加倍」、點亮第二座燈台時「燈台亮了兩座，打熄燈者傷害加倍！」、任務欄打法說明也一起改（以前寫「點亮燈台讓熄燈者變弱」，容易以為不點燈就打不動）',
@@ -6497,7 +6508,7 @@ const DRILL_INTRO=[
   {c:'wait',d:1.2},
   {c:'cap',t:'岩壁被撞開了！一台巨大的鑽燈機器，頂著一盞巨燈衝了出來。'},
   {c:'say',t:'快跑！'},
-  {c:'cap',t:'它停不下來。回頭打它正面發燙的散熱孔（高的要跳起來打），讓它過熱停機。鑽頭變紅時會貼著地面往前刺，記得跳起來躲；途中的熔爐可以烤火回血。'},
+  {c:'cap',t:'它停不下來。回頭打它的車身就會受傷；正面發燙的散熱孔是弱點，傷害加倍，打壞了還會讓它過熱停機（高的要跳起來打）。鑽頭變紅時會貼著地面往前刺，記得跳起來躲；途中的熔爐可以烤火回血。'},
   {c:'cam',x:null,d:.5}
 ];
 const DRILL_AGAIN=[{c:'fn',fn:()=>{spawnDrill();return null;}},{c:'shake',a:5,d:.8},{c:'say',t:'又來了⋯⋯！'}];
@@ -6519,17 +6530,21 @@ const DRILL_END=[
   {c:'say',t:'倒映湖⋯⋯結冰了？他又先走一步了。'},
   {c:'cam',x:null,d:.8}
 ];
-function spawnDrill(){dr={x:-60,w:220,hp:15,max:15,vents:[{oy:150,hp:3},{oy:205,hp:3},{oy:262,hp:3}],crushT:0,st:'chase',stallT:0,thrT:3,thrW:0,thrX:0,rockT:2.5,coreHp:6,flash:0,active:false,dead:false,deathT:0,tread:0};}
+function spawnDrill(){dr={x:-60,w:220,hp:28,max:28,vents:[{oy:150,hp:3},{oy:205,hp:3},{oy:262,hp:3}],crushT:0,st:'chase',stallT:0,thrT:3,thrW:0,thrX:0,rockT:2.5,coreHp:6,flash:0,active:false,dead:false,deathT:0,tread:0};}
 function startDrill(){if(!dr)spawnDrill();dr.active=true;bossSealed=true;$('bossName').textContent='掘燈者';document.body.classList.add('boss');updateBossBar();setMusic('boss');calmT=.8;}
 function drillFront(){return dr.x+dr.w;}
 function hitDrill(hb){
+  // 待辦 Q2（2026-12-01.0）：車身正面隨時打得到（扣 1）；發燙的散熱孔、打開後的燈芯核心是弱點（扣 2）
   const d=dr,fx=drillFront(),y0=2*TILE+8;
-  if(d.st==='core'){if(hit(hb,{x:fx-34,y:y0+214,w:50,h:96})){hitSet.add(d);d.coreHp--;d.hp--;d.flash=.12;freeze=.06;shake=4;sfx('bosshit');for(let k=0;k<8;k++)spawnFly(fx-12,y0+178,140);updateBossBar();
-    if(d.coreHp<=0){d.dead=true;d.active=false;d.deathT=0;slowT=.6;shots=[];sfx('bossdie');shake=10;rings.push({x:fx-12,y:y0+178,t:0,c:'255,170,90'});}}return;}
-  for(const v of d.vents){if(v.hp<=0)continue;if(hit(hb,{x:fx-14,y:y0+v.oy,w:34,h:36})){hitSet.add(d);v.hp--;d.hp--;d.flash=.1;freeze=.05;shake=3;sfx('bosshit');burst(fx,y0+v.oy+18,8,'#ffb35a');updateBossBar();
+  const dmg=(n,x,y,c)=>{hitSet.add(d);d.hp-=n;d.flash=.1;freeze=.05;shake=Math.max(shake,n>1?4:2);sfx('bosshit');burst(x,y,n>1?10:5,c);updateBossBar();
+    if(d.hp<=0){d.hp=0;d.dead=true;d.active=false;d.deathT=0;slowT=.6;shots=[];sfx('bossdie');shake=10;rings.push({x:fx-12,y:y0+178,t:0,c:'255,170,90'});return true;}return false;};
+  if(d.st==='core'&&hit(hb,{x:fx-34,y:y0+214,w:50,h:96})){d.coreHp--;for(let k=0;k<8;k++)spawnFly(fx-12,y0+178,140);dmg(2,fx-12,y0+252,'#ffcf7a');return;}
+  if(d.st!=='core')for(const v of d.vents){if(v.hp<=0)continue;if(hit(hb,{x:fx-14,y:y0+v.oy,w:34,h:36})){v.hp--;if(dmg(2,fx,y0+v.oy+18,'#ffb35a'))return;
     if(v.hp<=0){d.st='stall';d.stallT=3.6;sfx('boom');shake=7;burst(fx,y0+v.oy+18,24,'#cccccc');if(!trig.ventHint){trig.ventHint=true;toast('散熱孔壞了！掘燈者過熱停下來了');}
-      if(d.vents.every(z=>z.hp<=0)){d.st='core';toast('外殼打開了！打它的燈芯核心');}}
-    break;}}
+      if(d.vents.every(z=>z.hp<=0)){d.st='core';toast('外殼打開了！打它的燈芯核心（傷害加倍）');}}
+    return;}}
+  if(hit(hb,{x:fx-24,y:y0,w:28,h:12*TILE-y0})){dmg(1,fx-4,clamp(hb.y+hb.h/2,y0+10,12*TILE-10),'#c8b8a8');
+    if(!d.dead&&!trig.drBodyHint){trig.drBodyHint=true;toast('車身也打得到！打發燙的散熱孔傷害加倍');}}
 }
 function updateDrill(dt){
   const d=dr;if(d.flash>0)d.flash-=dt;
@@ -7036,7 +7051,7 @@ const IB_INTRO=[
   {c:'cap',t:'冰層底下，一個巨大的影子慢慢游過。冰面跟著牠的呼吸，一下一下地發出悶響。'},
   {c:'cap',t:'牠的額頭上，凍著一盞燈。燈裡沒有火，卻還隱隱發著光。'},
   {c:'say',t:'那盞燈⋯⋯是冰裡那盞一直往下沉的燈？'},
-  {c:'cap',t:'牠會在冰下追著你的腳步，冰面裂開時就要閃開。等牠的影子游到有裂紋的薄冰底下，用「破冰」往下砸，就能把牠震出冰面，打牠額頭上的燈。'},
+  {c:'cap',t:'牠會在冰下追著你的腳步，冰面裂開時就要閃開。隔著冰打牠的影子也會受傷；等影子游到有裂紋的薄冰底下，用「破冰」往下砸把牠震出冰面，打額頭上的燈傷害加倍。'},
   {c:'cap',t:'砸在薄冰上的聲音也會把牠引過來。中間的暖泉可以回血。'},
   {c:'cam',x:null,d:.5}
 ];
@@ -7067,12 +7082,12 @@ const IB_END=[
 function ibFloor(){return 14*TILE;}
 function spawnIB(){
   const pt=[];let a=-1;for(let i=0;i<=W;i++){const v=i<W&&grid[14]&&grid[14][i]===5;if(v&&a<0)a=i;if(!v&&a>=0){pt.push({x0:a*TILE,x1:i*TILE,cx:(a+i)/2*TILE,crack:0});a=-1;}}
-  ib={x:WORLD_W/2,tx:WORLD_W/2,hp:18,max:18,st:'prowl',t:0,atkT:2.4,face:-1,flash:0,active:false,dead:false,deathT:0,phase:1,hits:0,rise:0,wary:0,patches:pt,spikes:[],falls:[],hitDone:false,surfP:null,lockX:0,said2:false,said3:false};
+  ib={x:WORLD_W/2,tx:WORLD_W/2,hp:26,max:26,st:'prowl',t:0,atkT:2.4,face:-1,flash:0,active:false,dead:false,deathT:0,phase:1,hits:0,rise:0,wary:0,patches:pt,spikes:[],falls:[],hitDone:false,surfP:null,lockX:0,said2:false,said3:false};
 }
 function startIB(){
   if(!ib)spawnIB();ib.active=true;ib.st='prowl';ib.t=0;ib.atkT=2.4;bossSealed=true;
   $('bossName').textContent='冰湖下的怪物';document.body.classList.add('boss');updateBossBar();setMusic('boss2');calmT=.8;
-  if(!trig.ibHint){trig.ibHint=true;flashHint('等冰下的影子游到薄冰底下，再用「破冰」往下砸',['bI'],7);}
+  if(!trig.ibHint){trig.ibHint=true;flashHint('隔著冰打影子也有效；用「破冰」震出來打燈，傷害加倍',['bI'],7);}
 }
 function ibSurface(pt){
   const g=ib;g.st='surface';g.t=0;g.x=pt.cx;g.surfP=pt;g.hits=0;g.rise=0;pt.crack=1;
@@ -7090,11 +7105,19 @@ function ibSlam(col){
 }
 function ibHead(){const g=ib,k=g.rise;return {x:g.x-34,y:ibFloor()-92*k,w:68,h:92*k};}
 function hitIB(hb){
-  const g=ib;if(g.st!=='surface'||g.rise<.5)return;
-  const h=ibHead();if(!hit(hb,h))return;
-  hitSet.add(g);g.hp--;g.hits++;g.flash=.12;freeze=.05;shake=Math.max(shake,3);sfx('bosshit');burst(g.x,ibFloor()-80*g.rise,8,'#eaf6ff');for(let k=0;k<6;k++)spawnFly(g.x,ibFloor()-80*g.rise,120);updateBossBar();
-  if(g.hp<=0){g.dead=true;g.active=false;g.deathT=0;slowT=.6;g.spikes=[];g.falls=[];sfx('bossdie');shake=10;rings.push({x:g.x,y:ibFloor()-70,t:0,c:'200,235,255'});return;}
-  if(g.hits>=4&&g.t<(g.phase===3?2.2:2.8)-.5)g.t=(g.phase===3?2.2:2.8)-.5;
+  // 待辦 Q2（2026-12-01.0）：隨時打得到——冰下的影子（隔著冰打，扣 1）、衝出冰面時的頭（扣 1）；用「破冰」震出冰面時打額頭的燈＝弱點（扣 2）
+  const g=ib,fl=ibFloor();let n=0,hx=g.x,hy=fl-6;
+  if(g.st==='surface'&&g.rise>=.5&&hit(hb,ibHead())){n=2;hy=fl-80*g.rise;}
+  else if(g.rise>.3&&hit(hb,ibHead())){n=1;hy=fl-60*g.rise;}
+  else if(g.st!=='surface'&&hit(hb,{x:g.x-40,y:fl-34,w:80,h:40})){n=1;}
+  if(!n)return;
+  hitSet.add(g);g.hp-=n;if(n>1)g.hits++;g.flash=.12;freeze=.05;shake=Math.max(shake,n>1?3:2);sfx(n>1?'bosshit':'crystal');burst(hx,hy,n>1?8:5,'#eaf6ff');for(let k=0;k<(n>1?6:3);k++)spawnFly(hx,hy,120);updateBossBar();
+  if(n===1&&!trig.ibShadowHint){trig.ibShadowHint=true;toast('隔著冰也打得到牠！用「破冰」把牠震出來，打額頭的燈傷害加倍');}
+  if(g.hp<=0){g.hp=0;g.dead=true;g.active=false;g.deathT=0;slowT=.6;g.spikes=[];g.falls=[];sfx('bossdie');shake=10;rings.push({x:g.x,y:ibFloor()-70,t:0,c:'200,235,255'});return;}
+  if(g.st==='surface'&&g.hits>=4&&g.t<(g.phase===3?2.2:2.8)-.5)g.t=(g.phase===3?2.2:2.8)-.5;
+  // 隔著冰連續被打 3 下，牠會往遠處游開一下（不會一直待在腳下給你打）
+  if(n===1&&g.st!=='surface'&&g.st!=='breach'&&(g.shN=(g.shN||0)+1)>=3){g.shN=0;const pcx=p.x+p.w/2,mn=2.5*TILE,mx=WORLD_W-2.5*TILE;
+    g.st='lured';g.t=0;g.tx=clamp(pcx+(pcx<WORLD_W/2?1:-1)*(7+Math.random()*3)*TILE,mn,mx);sfx('splash');}
 }
 function ibSpikes(){
   const g=ib,pcx=p.x+p.w/2,dir=pcx>g.x?1:-1;let x=clamp(g.x,2*TILE,WORLD_W-2*TILE);
@@ -7111,7 +7134,7 @@ function updateIB(dt){
     if(g.deathT>1.6&&!trig.ibEnd){trig.ibEnd=true;playCS(IB_END,()=>{calmT=.6;},null,true);}return;}
   if(!g.active)return;
   const pcx=p.x+p.w/2,fl=ibFloor(),mn=2.5*TILE,mx=WORLD_W-2.5*TILE;
-  g.phase=g.hp>12?1:g.hp>6?2:3;
+  g.phase=g.hp>g.max*2/3?1:g.hp>g.max/3?2:3;
   if(g.phase===2&&!g.said2){g.said2=true;toast('牠發怒了！冰錐會沿著冰面一路刺出來，跳起來躲');}
   if(g.phase===3&&!g.said3){g.said3=true;toast('冰層開始崩落：小心天花板掉下來的冰柱');}
   g.t+=dt;if(g.wary>0)g.wary-=dt;
@@ -7211,7 +7234,7 @@ function drawIB(dt){
 }
 
 // ---------- Boss：停擺的大鐘（第六章，解謎型）----------
-// 直接打不動。打亮場上的燈籠開關（每個亮著的時間有限），全部亮起時齒輪卡住機關、鐘心打開，才打得到鐘心那盞燈。
+// 鐘身下半隨時打得到（扣 1，2026-12-01.0）。打亮場上的燈籠開關（每個亮著的時間有限），全部亮起時齒輪卡住機關、鐘心打開，才打得到鐘心那盞燈。
 // 三個階段：開關 2 個（地面）→ 2 個（高台）→ 3 個（高台＋中央）；攻擊：指針掃地（跳過）、落下的齒輪、鐘聲衝擊波。
 const TB_LAYOUT=[null,[[4,16],[31,16]],[[9.5,12],[25.5,12]],[[9.5,12],[25.5,12],[17.5,16]]];
 const TB_INTRO=[
@@ -7225,7 +7248,7 @@ const TB_INTRO=[
   {c:'cap',t:'整座鐘的齒輪突然咬合起來。停了很久的分針，轟地一聲掃向地面。'},
   {c:'say',t:'它⋯⋯不想讓任何人碰那口鐘。'},
   {c:'cam',x:4*TILE,d:.9},
-  {c:'cap',t:'直接打大鐘是打不動的。用「攻擊」打亮場上的燈籠開關，讓齒輪卡住鐘的機關；開關全部亮起來，鐘心就會打開。'},
+  {c:'cap',t:'跳起來打大鐘的鐘身，就能讓它受傷。用「攻擊」打亮場上的燈籠開關，讓齒輪卡住鐘的機關；開關全部亮起來，鐘心就會打開，打裡面那盞燈傷害加倍。'},
   {c:'cap',t:'開關亮著的時間有限，要在熄掉之前全部打亮。指針貼著地面掃過來時跳起來躲；右邊角落的暖燈座鐘可以回血。'},
   {c:'cam',x:null,d:.5}
 ];
@@ -7273,14 +7296,22 @@ const TB_END=[
 ];
 function tbFloor(){return 16*TILE;}
 function tbLayout(ph){return TB_LAYOUT[ph].map(([c,g])=>({c,g,lit:false,t:0}));}
-function spawnTB(){tb={hp:12,max:12,phase:1,st:'idle',t:0,atkT:2.2,flash:0,active:false,dead:false,deathT:0,open:0,openT:0,sw:tbLayout(1),sweeps:[],cogs:[],waves:[],wake:0,tilt:0,tiltT:0,dmgPh:0,eye:0};}
+function spawnTB(){tb={hp:24,max:24,phase:1,st:'idle',t:0,atkT:2.2,flash:0,active:false,dead:false,deathT:0,open:0,openT:0,sw:tbLayout(1),sweeps:[],cogs:[],waves:[],wake:0,tilt:0,tiltT:0,dmgPh:0,eye:0};}
 function startTB(){
   if(!tb)spawnTB();tb.active=true;tb.wake=1;tb.st='idle';tb.t=0;tb.atkT=2;bossSealed=true;
   $('bossName').textContent='停擺的大鐘';document.body.classList.add('boss');updateBossBar();setMusic('clockboss');calmT=.8;
-  if(!trig.tbHint){trig.tbHint=true;flashHint('打亮所有燈籠開關，鐘心才會打開',['bA'],7);}
+  if(!trig.tbHint){trig.tbHint=true;flashHint('跳起來打鐘身也有效；打亮全部開關，打鐘心傷害加倍',['bA'],7);}
 }
 function tbSwBox(s){return {x:s.c*TILE-14,y:s.g*TILE-58,w:30,h:44};}
-const TB_CY=10.5*TILE;
+const TB_CY=10.5*TILE,TB_R=96;
+function tbBody(){return {x:18*TILE-TB_R,y:TB_CY+TB_R*.5,w:TB_R*2,h:TB_R*.5+22};}
+function tbDie(cx,cy){const g=tb;g.hp=0;g.dead=true;g.active=false;g.deathT=0;slowT=.6;g.sweeps=[];g.cogs=[];g.waves=[];sfx('bossdie');sfx('toll');shake=10;rings.push({x:cx,y:cy,t:0,c:'255,214,140'});}
+// 換階段（機關室轉動）：鐘心關上時，或平常打鐘身打到門檻時
+function tbPhaseCheck(){const g=tb;if(!g||g.dead||(g.st!=='idle'&&g.st!=='close'))return;
+  const np=g.hp>g.max*2/3?1:g.hp>g.max/3?2:3;if(np===g.phase)return;
+  g.phase=np;g.tiltT=1.6;shake=Math.max(shake,8);sfx('rumble');sfx('toll');
+  toast(np===2?'整個機關室轉動了！開關移到了兩邊的高台上（從角落的小台階跳上去）':'機關室又轉了一圈！這次有三個開關');
+  g.sw=tbLayout(g.phase);if(g.st==='idle'){g.atkT=Math.max(g.atkT,1.4);}}
 function tbCoreY(k){const fl=tbFloor();return fl-50-(fl-50-TB_CY)*(1-k);}
 function tbCore(){return {x:18*TILE-30,y:tbCoreY(tb.open)-36,w:60,h:70};}
 // 攻擊、技能打到：先看燈籠開關，再看打開的鐘心
@@ -7293,10 +7324,18 @@ function hitTB(box,n,melee){
     else if(!trig.tbSw1){trig.tbSw1=true;toast('開關亮了！趁它熄掉之前，把其他的開關也打亮');}}
   if(g.st==='open'&&g.open>.6&&hit(box,tbCore())){
     if(melee&&hitSet.has(g))return any;if(melee)hitSet.add(g);
-    for(let k=0;k<Math.max(1,n);k++){if(g.dead||g.st!=='open')break;g.hp--;g.dmgPh++;g.flash=.12;freeze=.05;shake=Math.max(shake,3);sfx('bosshit');
+    for(let k=0;k<Math.max(1,n);k++){if(g.dead||g.st!=='open')break;g.hp-=2;g.dmgPh++;g.flash=.12;freeze=.05;shake=Math.max(shake,3);sfx('bosshit');
       const cx=18*TILE,cy=tbFloor()-80;burst(cx,cy,8,'#ffe3ad');for(let m=0;m<6;m++)spawnFly(cx,cy,120);updateBossBar();
-      if(g.hp<=0){g.dead=true;g.active=false;g.deathT=0;slowT=.6;g.sweeps=[];g.cogs=[];g.waves=[];sfx('bossdie');sfx('toll');shake=10;rings.push({x:cx,y:cy,t:0,c:'255,214,140'});break;}
+      if(g.hp<=0){tbDie(cx,cy);break;}
       if(g.dmgPh>=4){g.st='close';g.t=0;}}
+    return true;}
+  // 待辦 Q2（2026-12-01.0）：鐘身下半（跳起來打得到）隨時扣 1；鐘心打開時打燈＝弱點（扣 2）
+  if(hit(box,tbBody())){
+    if(melee&&hitSet.has(g))return any;if(melee)hitSet.add(g);
+    const cx=18*TILE,cy=TB_CY+TB_R*.75;
+    for(let k=0;k<Math.max(1,n);k++){if(g.dead)break;g.hp--;g.flash=.08;freeze=.04;shake=Math.max(shake,2);sfx('bosshit');burst(clamp(box.x+box.w/2,cx-TB_R,cx+TB_R),cy,5,'#c9a45a');updateBossBar();
+      if(g.hp<=0){tbDie(cx,cy);break;}}
+    if(!g.dead){if(!trig.tbBodyHint){trig.tbBodyHint=true;toast('鐘身也打得到！讓鐘心打開，打那盞燈傷害加倍');}tbPhaseCheck();}
     any=true;}
   return any;
 }
@@ -7323,9 +7362,7 @@ function updateTB(dt){
   else if(g.st==='jam'){if(g.t>1){g.st='open';g.t=0;g.dmgPh=0;sfx('portal');}}
   else if(g.st==='open'){g.open=Math.min(1,g.open+dt*2.2);if(g.t>(g.phase===3?4.4:5.2)){g.st='close';g.t=0;}}
   else if(g.st==='close'){g.open=Math.max(0,g.open-dt*2.5);if(g.open<=0&&g.t>.5){
-    const np=g.hp>8?1:g.hp>4?2:3;if(np!==g.phase){g.phase=np;g.tiltT=1.6;shake=Math.max(shake,8);sfx('rumble');sfx('toll');
-      toast(np===2?'整個機關室轉動了！開關移到了兩邊的高台上（從角落的小台階跳上去）':'機關室又轉了一圈！這次有三個開關');}
-    g.sw=tbLayout(g.phase);g.st='idle';g.t=0;g.atkT=1.4;}}
+    tbPhaseCheck();g.sw=tbLayout(g.phase);g.st='idle';g.t=0;g.atkT=1.4;}}
   if(g.st==='open'&&!trig.tbOpenHint){trig.tbOpenHint=true;flashHint('鐘心打開了！打那盞燈（技能也打得到）',['bA'],4);}
   // 指針掃地
   for(let i=g.sweeps.length-1;i>=0;i--){const s=g.sweeps[i];s.t+=dt;if(s.t>s.warn)s.x+=s.vx*dt;
@@ -7361,7 +7398,7 @@ function drawTB(dt){
   ctx.save();ctx.globalAlpha=al;
   // 大鐘本體
   const gg=ctx.createRadialGradient(cx,cy,R*.2,cx,cy,R);gg.addColorStop(0,'rgba(255,226,170,.22)');gg.addColorStop(1,'rgba(255,214,140,.05)');
-  ctx.fillStyle=gg;ctx.beginPath();ctx.arc(cx,cy,R,0,6.283);ctx.fill();
+  ctx.fillStyle=gg;ctx.beginPath();ctx.arc(cx,cy,R,0,6.283);ctx.fill();if(g.flash>0&&g.open<.1){ctx.fillStyle='rgba(255,240,210,.35)';ctx.fill();}
   ctx.strokeStyle='#3e3022';ctx.lineWidth=8;ctx.stroke();ctx.strokeStyle='rgba(201,164,90,.85)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,R*.9,0,6.283);ctx.stroke();
   ctx.strokeStyle='rgba(240,225,195,.7)';ctx.lineWidth=2.4;for(let k=0;k<12;k++){const an=k/12*6.283;ctx.beginPath();ctx.moveTo(cx+Math.cos(an)*R*.74,cy+Math.sin(an)*R*.74);ctx.lineTo(cx+Math.cos(an)*R*.84,cy+Math.sin(an)*R*.84);ctx.stroke();}
   // 外圈齒輪（卡住時不轉）
@@ -9880,11 +9917,11 @@ function mainQuest(){
     return Q('第二章・往倒過來的小鎮','穿過鏡廳裡浮現的門，前往倒過來的小鎮。');}
   if(ch===3){if(!F.guideDone)return Q('第三章・提燈的倒影',v('T4')?'從「師父的工坊」右邊的門進入「燈火長廊」，面對提燈的倒影：隨時打得到，他施法、收招時傷害加倍。':'踩地上的符文翻轉天地，一路往右，找到「師父的工坊」。');
     return Q('第三章・往燈芯礦坑','燈火長廊盡頭的地板裂開了，穿過門往下前往燈芯礦坑。');}
-  if(ch===4){if(!F.drillDone)return Q('第四章・掘燈者',v('M6')?'在「崩塌前哨」進入崩落礦道：回頭打壞掘燈者的三個散熱孔，再打它的燈芯核心。':'靠近發光的燈座用燈鏈盪過裂谷，往礦坑深處前進。');
+  if(ch===4){if(!F.drillDone)return Q('第四章・掘燈者',v('M6')?'在「崩塌前哨」進入崩落礦道：掘燈者隨時打得到；打發燙的散熱孔、打開後的燈芯核心傷害加倍。':'靠近發光的燈座用燈鏈盪過裂谷，往礦坑深處前進。');
     return Q('第四章・往結冰的湖面','穿過崩落礦道盡頭結霜的門，前往結冰的湖面。');}
-  if(ch===5){if(!F.iceDone)return Q('第五章・冰湖下的怪物',v('I9')?'在「湖心冰台」進入冰湖下：等牠的影子游到薄冰底下，用「破冰」把牠震出冰面。':'在冰上滑起來跳過破洞、用「破冰」砸開薄冰，往湖心前進。');
+  if(ch===5){if(!F.iceDone)return Q('第五章・冰湖下的怪物',v('I9')?'在「湖心冰台」進入冰湖下：隔著冰打牠的影子也有效；用「破冰」把牠震出冰面，打額頭的燈傷害加倍。':'在冰上滑起來跳過破洞、用「破冰」砸開薄冰，往湖心前進。');
     return Q('第五章・往停擺的鐘樓','冰湖盡頭的冰壁裂開了，穿過門前往停擺的鐘樓。');}
-  if(ch===6){if(!F.towerDone)return Q('第六章・停擺的大鐘',v('G9')?'從「鐘頂前廳」進入大鐘機關室：打亮所有燈籠開關，鐘心打開時打那盞燈。':'打亮燈籠開關啟動機關，沿著平台一路往上爬。');
+  if(ch===6){if(!F.towerDone)return Q('第六章・停擺的大鐘',v('G9')?'從「鐘頂前廳」進入大鐘機關室：跳起來打鐘身隨時有效；打亮所有燈籠開關，鐘心打開時打那盞燈傷害加倍。':'打亮燈籠開關啟動機關，沿著平台一路往上爬。');
     return Q('第六章・往祭典的夜空','大鐘旁的牆板打開了，穿過小門前往紙燈籠祭典的夜空。');}
   if(ch===7){if(!F.festHalf)return Q('第七章・停不下來的祭鼓',v('K11')?'從「鼓樓前庭」進入鼓樓頂：跟著鼓點攻擊，鼓面亮起來的那一拍傷害加倍。':'乘著風之路一路往前飛（上下閃過屋簷和紙鳶怪），到「鼓樓前庭」。');
     if(!F.festDone)return Q('第七章・夜空裡的祭鼓','大鼓被風捲上天了：走進鼓樓頂，在夜空中跟著拍子把它打倒。');
