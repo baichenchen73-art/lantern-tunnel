@@ -675,6 +675,7 @@ body:not(.pc) #restartBtn{display:none}
           <button id="ch8TestBtn"><b>第八章</b><span>被墨水淹沒的書庫</span></button>
           <button id="ch9TestBtn" class="devOnly"><b>第九章</b><span>暴風雪的山路</span></button>
           <button id="ch9BossBtn" class="devOnly"><b>第九章 Boss</b><span>山頂的雪怪</span></button>
+          <button id="xRealmBtn" class="devOnly"><b>衝刺密境</b><span>測試（製作中）</span></button>
         </div>
         <div class="actions"><button class="primary" id="closeJump">返回</button></div>
       </div>
@@ -862,11 +863,23 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-01.1';
+const GAME_VERSION='2026-12-02.0';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-02.0','待辦製作期第 5 次：技能密境（待辦 R4）第 2 部分／共 4 部分——衝刺密境「趕上」4 個房間（還在製作中，只能從捷徑進入）',[
+    '新增（待辦 R4 部分②）：衝刺密境「趕上」，在第一章「雙光之間」牆上燈匠刻紋的後面，共 4 個房間：燈匠的門後 → 光門迴廊 → 崩落的路 → 差一步。目前還在製作中，只能從封面「捷徑」裡的「衝刺密境（製作中）」進入；正式流程裡的刻紋仍然推不開，等第 4 部分再打開',
+    '新增：「光門」——光做成的門，走過去會被擋住，只有衝刺的瞬間穿得過去；如果衝刺剛好停在光門裡，會自動再往前衝一小段，不會卡在門裡',
+    '新增：燈匠的門後——一開始有存檔燈籠和回到「雙光之間」的傳送門；要「跳起來、在空中再衝刺一次」才過得去的寬裂谷，以及第一道光門（兩處第一次走到都有一句提示）',
+    '新增：光門迴廊——連續的光門、低矮通道裡的光門、兩道靠很近的光門（要等衝刺冷卻好再衝第二次），中間夾著裂谷和小怪',
+    '新增：崩落的路——一往前走，身後的路就從左邊開始崩落、變成一片黑暗追上來；被追上會扣 1 血、回到起點的燈籠；跑到前面那盞燈前，崩塌就會停下。崩塌追趕途中掉進裂谷，會直接送回起點，不會因為「掉下去」和「被追上」重複扣兩次血',
+    '新增：差一步——前面有一點會逃跑的光，靠近時就開始往前逃；走路追不上，要一直衝刺才追得上；讓它逃到盡頭的話，會回到原處重新開始',
+    '新增：抓住那點光後，會聽到衝刺高人留下的聲音片段（「那天，我只差一步」，只給一半線索，「她」是誰不說）',
+    '新增：密境「突破」——第一次抓住那點光，衝刺熟練度的上限 +1（Lv.2 → Lv.3），房間盡頭的「密境之心」亮起，並出現回到「雙光之間」的傳送門；突破只給一次',
+    '新增：地圖多一個「衝刺密境」區域按鈕；密境房間是青綠色的燈匠風格（背景、光門、密境之心都是手繪風）',
+    '系統：密境寫成一張共用的表，之後的二段跳密境（第 3 部分）和屬性試煉（待辦 R5）可以直接沿用'
+  ]],
   ['2026-12-01.1','待辦製作期第 4 次：開始做「技能密境」（待辦 R4，第 1 部分／共 4 部分）——身法熟練度、技能頁與地圖頁的顯示、密境入口的刻紋',[
     '新增（待辦 R4 部分①）：「身法熟練度」——第一章選的衝刺或二段跳，平常多用就會累積熟練度（每衝刺／二段跳一次 +1，衝刺撞到敵人再 +2，二段跳震到敵人共 +3），分成 Lv.1～Lv.5，升級時會跳出「衝刺熟練度提升到 Lv.2！」並亮一圈光',
     '新增（待辦 R4 部分①）：熟練度越高，能力越強——衝刺：冷卻每級少 0.03 秒（0.55 → 最低 0.43）、衝刺中不受傷的時間每級多 0.02 秒（0.22 → 0.30）、撞擊範圍變大；二段跳：起跳不受傷的時間每級多 0.02 秒（0.25 → 0.33）、腳下震波每級寬一點（Lv.5 約 1.4 倍）',
@@ -1725,6 +1738,36 @@ const ROOMS={
     build(r,W,H){r(0,0,W,1);r(0,0,1,H);r(W-1,0,1,5);r(0,8,W,2);r(7,5,3,1);},
     spawns:[{t:'flyer',c:9,r:3}],lant:[],props:[{t:'shard',c:3,g:8,id:'s1'}],events:[],
     exits:[{s:'R',a:5,b:7,to:'R3',c:5,g:13,f:1}]},
+  // 待辦 R4 部分②（2026-12-02.0）：衝刺密境「趕上」——第一章「雙光之間」牆上燈匠刻紋後面的密境（4 房；現在只能從捷徑「衝刺密境（製作中）」進入）
+  // 光門＝格子 12：平常擋路，衝刺中可以穿過去；X3 身後的路會崩落追上來；X4 要追上一點逃跑的光
+  X1:{mpos:[40,-20],name:'燈匠的門後',W:40,H:14,theme:'mist',realmKey:'dash',start:{x:6*TILE+6,y:12*TILE-26},
+    build(r,W,H){r(0,0,W,1);r(0,0,1,H);r(W-1,0,1,9);r(0,12,14,2);r(20,12,20,2);r(28,1,1,11,12);r(33,9,3,1);},
+    spawns:[{t:'flyer',c:34,r:6}],lant:[{c:9,g:12}],props:[],
+    portals:[{c:3.4,g:12,to:'R3',pc:7,pg:18,name:'雙光之間'}],
+    events:[{id:'x1in',enter:true,steps:[
+      {c:'cap',t:'刻紋後面，是一條很窄、一直往前延伸的路。'},
+      {c:'cam',x:24*TILE,d:1.2},{c:'cap',t:'牆上刻著一行字：「再快一步。」'},{c:'cam',x:null,d:.6}]},
+      {id:'x1gap',x:10*TILE,steps:[{c:'cap',t:'太遠了，普通的跳躍過不去——跳起來，在空中再衝刺一次。'}]},
+      {id:'x1gate',x:23*TILE,steps:[{c:'cap',t:'一道光做的門。走過去會被擋住，衝刺的瞬間卻穿得過去。'}]}],
+    exits:[{s:'R',a:9,b:11,to:'X2',c:1.2,g:12,f:1}]},
+  X2:{mpos:[76,-20],name:'光門迴廊',W:48,H:14,theme:'mist',realmKey:'dash',
+    build(r,W,H){r(0,0,W,1);r(0,0,1,9);r(W-1,0,1,9);r(0,12,10,2);r(6,1,1,11,12);r(16,12,10,2);r(17,1,7,8);r(21,9,1,3,12);r(32,12,16,2);r(36,1,1,11,12);r(40,1,1,11,12);},
+    spawns:[{t:'flyer',c:12,r:5},{t:'walker',c:44,r:12}],lant:[],props:[],
+    events:[{id:'x2in',enter:true,steps:[{c:'cap',t:'一道接一道的光門。每一道，都只肯讓「趕路的人」通過。'}]}],
+    exits:[{s:'L',a:9,b:11,to:'X1',c:38,g:12,f:-1},{s:'R',a:9,b:11,to:'X3',c:1.2,g:12,f:1}]},
+  X3:{mpos:[124,-20],name:'崩落的路',W:64,H:14,theme:'mist',realmKey:'dash',
+    realm:{chase:{start:6,stop:51,home:3,spd:190}},
+    build(r,W,H){r(0,0,W,1);r(0,0,1,9);r(W-1,0,1,9);r(0,12,12,2);r(17,12,11,2);r(22,1,1,11,12);r(33,12,11,2);r(38,1,1,11,12);r(41,1,1,11,12);r(49,12,15,2);r(53,1,1,11,12);},
+    spawns:[],lant:[{c:3,g:12},{c:59,g:12}],props:[],
+    events:[{id:'x3in',enter:true,steps:[{c:'cap',t:'腳下的石板在發抖。一往前走，身後的路就會開始崩落。'},{c:'cap',t:'——別回頭，跑到前面那盞燈。'}]}],
+    exits:[{s:'L',a:9,b:11,to:'X2',c:46,g:12,f:-1},{s:'R',a:9,b:11,to:'X4',c:1.2,g:12,f:1}]},
+  X4:{mpos:[188,-20],name:'差一步',W:58,H:14,theme:'mist',realmKey:'dash',
+    realm:{ember:{c:12,g:12,end:50,spd:285}},
+    build(r,W,H){r(0,0,W,1);r(0,0,1,9);r(W-1,0,1,H);r(0,12,22,2);r(27,12,31,2);r(36,1,1,11,12);r(44,1,1,11,12);},
+    spawns:[],lant:[],props:[{t:'rcore',c:52,g:12,ab:'dash'}],
+    portals:[{c:55,g:12,to:'R3',pc:7,pg:18,name:'雙光之間',needFlag:'realmDash',doneFlag:'realmDash'}],
+    events:[{id:'x4in',enter:true,steps:[{c:'cam',x:14*TILE,d:1},{c:'cap',t:'前面有一點光，像是有人提著燈，一直往前跑。'},{c:'cam',x:null,d:.6}]}],
+    exits:[{s:'L',a:9,b:11,to:'X3',c:61,g:12,f:-1}]},
   R4:{mpos:[118,20],name:'深井',W:30,H:14,theme:'deep',map:[6,2,2,1],
     build(r,W,H){r(0,0,W,1);r(0,0,1,9);r(W-1,0,1,9);r(0,12,12,2);r(16,12,14,2);if(!F.crystal)r(25,9,2,3,3);r(18,1,6,2);},
     spawns:[{t:'walker',c:20,r:12},{t:'flyer',c:7,r:5},{t:'thief',c:6,r:12}],
@@ -2990,7 +3033,8 @@ const TH={
   old:{bg1:'#251e19',bg2:'#0d0a08',far:'#2c241e',tile:'#3a3129',speck:'#463b31',top:'#6e5c46',moss:'#8a7558',spore:'230,210,170'}
 };
 let W=1,H=1,WORLD_W=32,WORLD_H=32,grid=[],level=null;
-const solid=(i,j)=>{if(i<0||i>=W||j<0||j>=H)return false;return grid[j][i]!==0;};
+let gatePass=false;// 衝刺密境的「光門」（格子 12）：只有玩家衝刺移動時可以穿過
+const solid=(i,j)=>{if(i<0||i>=W||j<0||j>=H)return false;const v=grid[j][i];return v!==0&&!(v===12&&gatePass);};
 
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const stal=[];for(let i=0;i<60;i++)stal.push({x:rnd()*2600,w:14+rnd()*40,h:30+rnd()*120,top:rnd()<.6});
@@ -3077,6 +3121,7 @@ function loadRoom(id){
   spawnEnemies();parts.length=0;if(coins.length&&mode==='play'){wallet+=coins.length;updateCoin();}coins=[];pshots=[];skCast=0;skFx=[];skWalls=[];skZones=[];skDelay=[];scarf=[];shots=[];boss=null;ib=null;tb=null;kb=null;sb=null;yb=null;bossSealed=false;document.body.classList.remove('boss');
   refreshPortals();mirror=null;hist=[];gb=null;grav=1;SH=[];hook=null;dr=null;document.body.classList.remove('nearHook');bubbles=[];document.body.classList.toggle('uw',level.waterTop!=null);lastOxyF=-1;
   waters=(level.water||[]).map(w=>({x0:w.a*TILE,x1:w.b*TILE,y:w.g*TILE+8,ink:!!w.ink}));initBoats();p.wet=false;kindleT=0;kindleTarget=null;nearSconceOn=false;document.body.classList.remove('nearSconce');
+  realm=initRealm();
   sconces=id==='B1'?SCONCES.map(q=>({...q,lit:!!F.bossDone,smoke:0})):[];ghosts.length=0;snapCam=true;
   flightRun=(level.flight&&(id==='K9'||id==='K10')&&quests.beat&&quests.beat.status==='active')?{room:id,ok:true,hinted:false}:null;
   document.body.classList.toggle('flying',!!level.flight);{const il=$('bI')&&$('bI').querySelector('.lbl');if(il)il.textContent=level.flight?'下降':'破冰';}
@@ -3341,6 +3386,97 @@ function drawRealmMark(q,x,gy){const cx=x+16,top=gy-80,on=!!ability,rgb=ability=
   ctx.stroke();
   ctx.strokeStyle='rgba(26,20,36,.6)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx-14,gy-6);ctx.lineTo(cx-8,gy-6);ctx.moveTo(cx+8,gy-6);ctx.lineTo(cx+14,gy-6);ctx.stroke();
   ctx.restore();}
+
+// ---------- 技能密境（待辦 R4） ----------
+// 部分②（2026-12-02.0）：衝刺密境「趕上」X1～X4；部分③ 會加二段跳密境（Y），之後的屬性試煉（待辦 R5）也沿用這張表
+const REALMS={
+  dash:{name:'衝刺密境「趕上」',flag:'realmDash',first:'X1',rooms:['X1','X2','X3','X4']},
+};
+let realm=null;
+function startXRealm(){
+  slot=3;resetState();
+  F.dummy=true;ability='dash';updateAbilityUI();
+  ['R1','R2','R3'].forEach(id=>visited.add(id));lit.add('R1:27');lit.add('R3:10');trig.lantern=true;trig.r3in=true;
+  wallet=80;updateCoin();
+  loadRoom('X1');const pos={x:6*TILE+6,y:12*TILE-26};placePlayer(pos);
+  checkpoint={room:'X1',...pos};hp=maxHp;updateHP();csFade=0;csFadeT=0;
+  setMode('play');pendingName=null;onEnterRoom();
+}
+function inGate(){const i0=Math.floor(p.x/TILE),i1=Math.floor((p.x+p.w-.01)/TILE),j0=Math.floor(p.y/TILE),j1=Math.floor((p.y+p.h-.01)/TILE);
+  for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++)if(j>=0&&j<H&&i>=0&&i<W&&grid[j][i]===12)return true;return false;}
+function initRealm(){const R=level&&level.realm;if(!R)return null;
+  if(R.chase)return {k:'chase',on:false,done:false,x:-60,startX:R.chase.start*TILE,stopX:R.chase.stop*TILE,spd:R.chase.spd,home:{x:R.chase.home*TILE+6,y:12*TILE-26}};
+  if(R.ember){const y0=R.ember.g*TILE-16;return {k:'ember',x:R.ember.c*TILE,x0:R.ember.c*TILE,y:y0,y0,end:R.ember.end*TILE,spd:R.ember.spd,st:F.realmDash?'gone':'wait',t:0};}
+  return null;}
+function updateRealm(dt){const R=realm;if(!R||mode!=='play'||cs)return;
+  if(R.k==='chase'){
+    if(!R.on){if(!R.done&&p.x>R.startX&&p.x<R.stopX){R.on=true;R.x=-40;if(!trig.xChaseHint){trig.xChaseHint=true;toast('身後的路在崩落——快跑！');}sfx('hurt');shake=4;}return;}
+    R.x=Math.min(R.stopX,R.x+R.spd*dt);shake=Math.max(shake,1.1);
+    if(Math.random()<dt*26)parts.push({x:R.x+Math.random()*24,y:TILE+Math.random()*(WORLD_H-2*TILE),vx:-30,vy:140+Math.random()*90,life:.7,t:0,c:'#4a4660'});
+    if(p.safe&&p.safe.x<R.x+48)p.safe={x:R.home.x,y:R.home.y,g:1};
+    if(R.x>=R.stopX){R.on=false;R.done=true;R.x=-60;toast('崩塌停在燈前了。');rings.push({x:R.stopX,y:11*TILE,t:0,c:'140,235,220'});return;}
+    if(p.x+p.w*.5<R.x){// 被崩塌追上
+      R.on=false;R.x=-60;
+      if(fallLock||fallT>0)return;// 剛掉下去被送回起點的那一下不再重複扣血
+      hp--;updateHP();sfx('hurt');shake=6;hurtV=.5;if(hp<=0){die();return;}
+      Object.assign(p,{x:R.home.x,y:R.home.y,vx:0,vy:0});dashT=0;fallT=FALL_PAUSE;fallLock=true;quietInv=0;invuln=FALL_PAUSE+1;fadeIn=.6;
+      toast('被崩落的路追上了⋯⋯回到起點的燈旁');}
+    return;}
+  if(R.k==='ember'){
+    if(R.st==='gone'||R.st==='caught')return;R.t+=dt;
+    const px=p.x+p.w/2,py=p.y+p.h/2;
+    if(R.st==='wait'){R.y=R.y0+Math.sin(clock*2)*4;if(px>R.x-170&&px<R.x-4){R.st='run';if(!trig.xEmberHint){trig.xEmberHint=true;toast('那點光在逃——用衝刺追上它！');}}}
+    else if(R.st==='run'){R.x+=R.spd*dt;R.y=R.y0+Math.sin(clock*6)*7;
+      if(Math.abs(px-R.x)<24&&Math.abs(py-R.y)<26){R.st='caught';realmCatch('dash');return;}
+      if(R.x>=R.end){R.st='lost';R.t=0;toast('差一步⋯⋯那點光又回到了原處');}}
+    else if(R.st==='lost'&&R.t>1.2){R.st='wait';R.x=R.x0;R.t=0;rings.push({x:R.x,y:R.y0,t:0,c:'140,235,220'});}
+    if(R.st!=='lost'&&Math.random()<dt*22)parts.push({x:R.x+(Math.random()-.5)*8,y:R.y+(Math.random()-.5)*8,vx:R.st==='run'?-R.spd*.25:(Math.random()-.5)*20,vy:(Math.random()-.5)*24,life:.5,t:0,c:'#9ff0e2'});
+  }
+}
+// 密境過關：給「突破」（熟練度上限 +1），只給一次；之後的試煉可以共用
+function realmBreak(key){const D=REALMS[key];if(!D||F[D.flag])return;F[D.flag]=true;
+  const P=profOf(key);P.brk=(P.brk||0)+1;if(P.capMsg)P.capMsg=false;profApply();
+  toast(`突破！${key==='dash'?'衝刺':'二段跳'}熟練度的上限提高到 Lv.${Math.min(PROF_MAX,PROF_CAP0+P.brk)}`);
+  rings.push({x:p.x+p.w/2,y:p.y+p.h/2,t:0,c:'140,235,220'});burst(p.x+p.w/2,p.y+p.h/2,18,'#9ff0e2');sfx('treasure');
+  refreshPortals();refreshMini();saveGame();}
+function realmCatch(key){
+  playCS([
+    {c:'cap',t:'你抓住了那點光。'},
+    {c:'cap',t:'光裡傳來一個很遠、很喘的聲音——'},
+    {c:'cap',t:'「⋯⋯就差一步。那天，我只差一步。」'},
+    {c:'cap',t:'「要是再快一點，就能拉住那隻手了。」'},
+    {c:'cap',t:'「所以我一直跑。跑到這條路，都記住了我的腳步。」'},
+    {c:'fn',fn:()=>{realmBreak(key);if(realm&&realm.k==='ember')realm.st='gone';return null;}},
+    {c:'cap',t:'聲音停了。那點光落進你的燈裡——身後，燈匠的門亮了起來。'}
+  ],()=>{calmT=.6;});
+}
+function drawLightGate(x,y,i,j){const top=j===0||grid[j-1][i]!==12,bot=j===H-1||grid[j+1][i]!==12,on=dashT>0;
+  const a=(on?.75:.45)+.15*Math.sin(clock*4+j*.9);
+  ctx.fillStyle=`rgba(140,235,220,${on?.22:.13})`;ctx.fillRect(x+6,y,20,TILE+.5);
+  ctx.strokeStyle=`rgba(170,245,232,${a})`;ctx.lineWidth=1.6;ctx.beginPath();
+  ctx.moveTo(x+8,y);ctx.lineTo(x+8+Math.sin(clock*3+j)*1.2,y+TILE);ctx.moveTo(x+24,y);ctx.lineTo(x+24+Math.sin(clock*3.4+j)*1.2,y+TILE);ctx.stroke();
+  ctx.strokeStyle=`rgba(170,245,232,${a*.6})`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+16,y+8);ctx.lineTo(x+21,y+16);ctx.lineTo(x+16,y+24);ctx.lineTo(x+11,y+16);ctx.closePath();ctx.stroke();
+  if(top||bot){ctx.fillStyle='#2b4250';ctx.strokeStyle=OUT;ctx.lineWidth=1.2;const yy=top?y:y+TILE-6;ctx.fillRect(x+3,yy,26,6);ctx.strokeRect(x+3.5,yy+.5,25,5);}
+  if(j%3===1)lights.push({x:x+16,y:y+16,r:60,c:'140,235,220',g:on?.2:.1});}
+function drawRealm(){const R=realm;
+  if(R.k==='chase'&&R.on){const x=R.x;
+    ctx.save();const g=ctx.createLinearGradient(x-120,0,x+10,0);g.addColorStop(0,'rgba(6,6,12,.96)');g.addColorStop(1,'rgba(6,6,12,0)');
+    ctx.fillStyle='rgba(6,6,12,.96)';ctx.fillRect(camX-10,0,Math.max(0,x-120-camX+10),WORLD_H);ctx.fillStyle=g;ctx.fillRect(x-120,0,130,WORLD_H);
+    ctx.strokeStyle='rgba(140,235,220,.55)';ctx.lineWidth=1.5;ctx.beginPath();for(let yy=0;yy<=WORLD_H;yy+=22){const xx=x-6+Math.sin(yy*.13+clock*9)*7;yy?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy);}ctx.stroke();ctx.restore();}
+  if(R.k==='ember'&&R.st!=='gone'&&R.st!=='caught'){const a=R.st==='lost'?Math.max(0,1-R.t/1.2):1;
+    glowAt(R.x,R.y,34,.55*a,'140,235,220');lights.push({x:R.x,y:R.y,r:150,c:'140,235,220',g:.3*a});
+    ctx.save();ctx.globalAlpha=a;ctx.fillStyle='#effffb';ctx.beginPath();ctx.arc(R.x,R.y,5.5,0,6.283);ctx.fill();
+    ctx.strokeStyle='rgba(159,240,226,.8)';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(R.x,R.y,9+Math.sin(clock*8)*1.5,0,6.283);ctx.stroke();ctx.restore();}
+}
+function drawRealmCore(q,x,gy){const cx=x+16,on=!!F.realmDash;
+  ctx.save();ctx.strokeStyle=OUT;ctx.lineWidth=1.3;ctx.lineJoin='round';
+  ctx.fillStyle='#34485a';ctx.beginPath();ctx.moveTo(cx-16,gy);ctx.lineTo(cx-11,gy-22);ctx.lineTo(cx+11,gy-22);ctx.lineTo(cx+16,gy);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.fillStyle='#425a6e';ctx.fillRect(cx-14,gy-27,28,6);ctx.strokeRect(cx-13.5,gy-26.5,27,5);
+  ctx.strokeStyle='rgba(140,235,220,.6)';ctx.beginPath();ctx.moveTo(cx-8,gy-12);ctx.lineTo(cx+4,gy-12);ctx.moveTo(cx+1,gy-15);ctx.lineTo(cx+5,gy-12);ctx.lineTo(cx+1,gy-9);ctx.stroke();
+  const oy=gy-40+Math.sin(clock*2)*3;
+  if(on){glowAt(cx,oy,30,.6,'140,235,220');lights.push({x:cx,y:oy,r:140,c:'140,235,220',g:.28});ctx.fillStyle='#9ff0e2';ctx.beginPath();ctx.arc(cx,oy,6,0,6.283);ctx.fill();}
+  else{ctx.strokeStyle='rgba(150,170,180,.5)';ctx.beginPath();ctx.arc(cx,oy,6,0,6.283);ctx.stroke();}
+  ctx.restore();}
 function realmMarkUpdate(){for(const q of props){if(q.t!=='rmark')continue;
   const near=!!ability&&Math.abs(q.c*TILE+16-(p.x+p.w/2))<44&&Math.abs(q.g*TILE-(p.y+p.h))<12;q.near=near;
   if(near&&!q.told){q.told=true;toast(trig.rmarkSeen?'燈匠的刻紋還推不開。':'牆上燈匠的刻紋，和你的光一樣⋯⋯現在還推不開');trig.rmarkSeen=true;}}}
@@ -3595,7 +3731,7 @@ const TRACKS={
   swamp:{root:47,sc:[0,3,5,6,7,10],bpm:50,pad:[[0,6,15],[-1,6,12]],mel:.14,oct:0,filt:600,sub:true,drip:true},
   heart:{root:55,sc:[0,2,4,7,9],bpm:56,pad:[[0,4,7,14],[-3,4,9,12],[5,9,12,16]],mel:.4,oct:1,filt:1300}
 };
-const ROOM_TRACK={WB:'ch9',W1:'ch9',W2:'ch9',W3:'ch9',W4:'ch9',W5:'ch9',W6:'ch9',W7:'ch9',W8:'ch9',W9:'ch9',W10:'ch9',W11:'ch9',W12:'ch9',W13:'ch9',W14:'ch9',W15:'ch9',W16:'ch9',W17:'ch9',L1:'ch8',L2:'ch8',L3:'ch8',L4:'ch8',L5:'ch8',L6:'ch8',L7:'ch8',L8:'ch8',L9:'ch8',L10:'ch8',L11:'ch8',L12:'ch8',L13:'ch8',LB:'hush',K1:'ch7',K2:'ch7',K3:'ch7',K4:'ch7',K5:'ch7',K6:'ch7',K7:'ch7',K8:'ch7',K9:'ch7',K10:'ch7',K11:'ch7',KB:'hush',KB2:'ch7',G1:'ch6',G2:'ch6',G3:'ch6',G4:'ch6',G5:'ch6',G6:'ch6',G7:'ch6',G8:'ch6',G9:'ch6',GB:'ch6',I1:'ch5',I2:'ch5',I3:'ch5',I4:'ch5',I5:'ch5',I6:'ch5',I7:'ch5',I8:'ch5',I9:'ch5',I7U:'hush',IB:'hush',M1:'ch4',M2:'ch4',M3:'ch4',M4:'ch4',M5:'ch4',M6:'ch4',T1:'ch3',T2:'ch3',T3:'ch3',T4:'ch3',D1:'ch2',D2:'ch2',D3:'ch2',old:'ch1',R1:'ch1',R2:'ch1',R3:'ch1',S1:'ch1',R4:'ch1',S2:'ch1',R5:'ch1',N1:'ch1',N2:'ch1',R6:'ch1',C1:'ch2',C2:'ch2',C3:'ch2',C4:'ch2',C5:'ch2'};
+const ROOM_TRACK={X1:'ch1',X2:'ch1',X3:'ch1',X4:'ch1',WB:'ch9',W1:'ch9',W2:'ch9',W3:'ch9',W4:'ch9',W5:'ch9',W6:'ch9',W7:'ch9',W8:'ch9',W9:'ch9',W10:'ch9',W11:'ch9',W12:'ch9',W13:'ch9',W14:'ch9',W15:'ch9',W16:'ch9',W17:'ch9',L1:'ch8',L2:'ch8',L3:'ch8',L4:'ch8',L5:'ch8',L6:'ch8',L7:'ch8',L8:'ch8',L9:'ch8',L10:'ch8',L11:'ch8',L12:'ch8',L13:'ch8',LB:'hush',K1:'ch7',K2:'ch7',K3:'ch7',K4:'ch7',K5:'ch7',K6:'ch7',K7:'ch7',K8:'ch7',K9:'ch7',K10:'ch7',K11:'ch7',KB:'hush',KB2:'ch7',G1:'ch6',G2:'ch6',G3:'ch6',G4:'ch6',G5:'ch6',G6:'ch6',G7:'ch6',G8:'ch6',G9:'ch6',GB:'ch6',I1:'ch5',I2:'ch5',I3:'ch5',I4:'ch5',I5:'ch5',I6:'ch5',I7:'ch5',I8:'ch5',I9:'ch5',I7U:'hush',IB:'hush',M1:'ch4',M2:'ch4',M3:'ch4',M4:'ch4',M5:'ch4',M6:'ch4',T1:'ch3',T2:'ch3',T3:'ch3',T4:'ch3',D1:'ch2',D2:'ch2',D3:'ch2',old:'ch1',R1:'ch1',R2:'ch1',R3:'ch1',S1:'ch1',R4:'ch1',S2:'ch1',R5:'ch1',N1:'ch1',N2:'ch1',R6:'ch1',C1:'ch2',C2:'ch2',C3:'ch2',C4:'ch2',C5:'ch2'};
 function roomTrack(id){if(id==='WB')return yb&&yb.active?'snowboss':'ch9';if(id==='LB')return sb&&sb.active?'swordboss':F.inkDone?'ch8':'hush';if(id==='KB2')return (kb&&kb.active)?'festboss':'ch7';if(id==='KB')return (kb&&kb.active)?'festboss':F.festDone?'ch7':'hush';if(id==='GB')return (tb&&!tb.dead&&!F.towerDone)?'clockboss':'ch6';if(id==='IB')return (ib&&!ib.dead&&!F.iceDone)?'boss2':'hush';if(id==='M7')return (dr&&!dr.dead&&!F.drillDone)?'boss':'ch4';if(id==='T5')return (gb&&!gb.dead&&!F.guideDone)?'boss':'ch3';if(id==='D4')return (mirror&&!mirror.dead&&!F.mirrorDone)?'boss':'ch2';if(id==='B1')return (!F.bossDone&&boss&&!boss.dead)?(boss.form===2?'boss2':'boss'):'ch1';return ROOM_TRACK[id]||'ch1';}
 function setMusic(key,force){
   pendingMusic=key;if(!AC)return;if(key===curKey&&!force)return;curKey=key;
@@ -3889,8 +4025,8 @@ function physP(dt){
   else if(hook){}
   else if(p.swim){p.vy=Math.min(p.vy+260*dt,110);p.vy*=Math.pow(.55,dt);}
   else{const g=S.gravity*(p.vy*grav>0?1.25:1)*grav;p.vy=grav>0?Math.min(p.vy+g*dt,p.glide?GLIDE_VY:900):Math.max(p.vy+g*dt,-900);}
-  const impact=Math.abs(p.vy);moveX(p,p.vx*dt);
-  const was=p.grounded,fb=p.y+p.h;p.grounded=false;moveY(p,p.vy*dt);standOnBoat(fb);
+  gatePass=dashT>0;const impact=Math.abs(p.vy);moveX(p,p.vx*dt);
+  const was=p.grounded,fb=p.y+p.h;p.grounded=false;moveY(p,p.vy*dt);gatePass=false;standOnBoat(fb);
   if(!was&&p.grounded&&impact>250){p.sq=Math.min(.32,impact/2400);sfx('land');dust(p.x+p.w/2,p.y+p.h,8);}
   if(p.grounded){
     airDash=true;airJump=true;
@@ -4097,9 +4233,10 @@ function update(dt){
     {const db={x:p.x-DASH_W/2,y:p.y+2-(DASH_W-6)/2,w:p.w+DASH_W,h:p.h-4+(DASH_W-6)};
       for(const e of enemies)if(!e.dead&&!e.ghost&&e.t!=='dummy'&&!dashHits.has(e)&&hit(db,e)){dashHits.add(e);hitEnemy(e);dashFx(e.x+e.w/2,e.y+e.h/2);profGain(2);}
       if(!dashHits.has('boss')&&skillHitBoss(db,1)){dashHits.add('boss');dashFx(p.x+p.w/2+p.face*16,p.y+p.h/2);}}
+    if(dashT<=0&&inGate())dashT=.016;// 衝刺結束時還卡在光門裡 → 再往前衝一點，直到穿出去
     if(dashT<=0)p.vx=p.face*S.speed;
   }
-  realmMarkUpdate();
+  realmMarkUpdate();updateRealm(dt);
   // 角色對話
   nearNpc=null;
   for(const n of npcs){if(!n.fade&&Math.abs((n.x+n.w/2)-(p.x+p.w/2))<44&&Math.abs((n.y+n.h)-(p.y+p.h))<36){nearNpc=n;break;}}
@@ -4762,6 +4899,7 @@ function drawProp(q){
   if((q.t==='skylamp'||q.t==='bunting'||q.t==='drum'||q.t==='warmstall'||q.t==='wishlamp'||q.t==='mask')&&drawFestProp(q,x,gy))return;
   if(q.t==='embers'){drawEmbers(q,x,gy);return;}
   if(q.t==='rmark'){drawRealmMark(q,x,gy);return;}
+  if(q.t==='rcore'){drawRealmCore(q,x,gy);return;}
   if(q.t==='sil'){drawSil(q,x,gy);return;}
   if(q.t==='stele'){ctx.save();ctx.strokeStyle=OUT;ctx.lineWidth=1.3;ctx.lineJoin='round';const cx=x+16;
     rr(cx-22,gy-6,44,6,2);fs('#5a6070');ctx.beginPath();ctx.moveTo(cx-17,gy-6);ctx.lineTo(cx-17,gy-66);ctx.quadraticCurveTo(cx,gy-78,cx+17,gy-66);ctx.lineTo(cx+17,gy-6);ctx.closePath();fs('#7a8292');
@@ -5428,6 +5566,7 @@ function render(dt){
       ctx.beginPath();ctx.moveTo(x+16,y+30);ctx.lineTo(x+24,y+10);ctx.lineTo(x+30,y+30);ctx.fill();
       continue;
     }
+    if(v===12){drawLightGate(x,y,i,j);continue;}
     if(v===7)continue;
     if(v===6){drawPlankTile(x,y,i,j);continue;}
     if(v===8||v===9){drawFestTile(x,y,i,j,v);continue;}
@@ -5459,6 +5598,7 @@ function render(dt){
     ctx.fillStyle=`rgba(${TT.spore},${.35+.35*Math.sin(clock*1.5+s.ph)})`;if(TT.pages){ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(clock*.9+s.ph)*.8);ctx.fillRect(-s.r*1.7,-s.r*1.1,s.r*3.4,s.r*2.2);ctx.restore();}else{ctx.beginPath();ctx.arc(x,y,s.r,0,6.283);ctx.fill();}
   }
   for(const q of props)drawProp(q);
+  if(realm)drawRealm();
   for(const m of mechs)drawMech(m);
   if(tlamps.length||fbridges.length||melted.size)drawThaw();
   if(level.winds)drawWinds();
@@ -5799,6 +5939,10 @@ function CLOCK_T(o){return Object.assign({bg:['#2c2118','#1b140e','#080504'],glo
 function LIB_T(o){return Object.assign({bg:['#241c22','#16121a','#060508'],glow:'255,196,130',lay:['rgba(84,62,52,.42)','rgba(40,28,26,.88)'],fog:'210,190,170',top:[118,84,56],deep:[34,24,20],rim:'240,205,150',moss:'26,24,40',mush:null,bulb:null,dark:.64,spore:'240,226,196',ruins:false,lib:true,snow:true,pages:true},o||{});}
 function FEST_T(o){return Object.assign({bg:['#1a1d4a','#11143a','#05061a'],glow:'255,180,110',lay:['rgba(60,62,120,.42)','rgba(28,26,62,.88)'],fog:'210,190,235',top:[128,66,58],deep:[34,22,30],rim:'255,190,140',moss:'230,170,120',mush:null,bulb:'255,190,120',dark:.58,spore:'255,200,140',ruins:false,fest:true},o||{});}
 const THEMES={
+  X1:{bg:['#1d3446','#142838','#08111a'],glow:'140,235,220',lay:['rgba(70,120,140,.45)','rgba(36,66,84,.82)'],fog:'170,225,230',top:[60,84,104],deep:[18,26,36],rim:'140,220,215',moss:'95,170,155',mush:'120,230,210',bulb:'160,240,225',dark:.7,spore:'190,240,235',ruins:true},
+  X2:{bg:['#1d3446','#142838','#08111a'],glow:'140,235,220',lay:['rgba(70,120,140,.45)','rgba(36,66,84,.82)'],fog:'170,225,230',top:[60,84,104],deep:[18,26,36],rim:'140,220,215',moss:'95,170,155',mush:'120,230,210',bulb:'160,240,225',dark:.7,spore:'190,240,235',ruins:true},
+  X3:{bg:['#1d3446','#142838','#08111a'],glow:'140,235,220',lay:['rgba(70,120,140,.45)','rgba(36,66,84,.82)'],fog:'170,225,230',top:[60,84,104],deep:[18,26,36],rim:'140,220,215',moss:'95,170,155',mush:'120,230,210',bulb:'160,240,225',dark:.7,spore:'190,240,235',ruins:true},
+  X4:{bg:['#1d3446','#142838','#08111a'],glow:'140,235,220',lay:['rgba(70,120,140,.45)','rgba(36,66,84,.82)'],fog:'170,225,230',top:[60,84,104],deep:[18,26,36],rim:'140,220,215',moss:'95,170,155',mush:'120,230,210',bulb:'160,240,225',dark:.7,spore:'190,240,235',ruins:true},
   old:{bg:['#2a2019','#17110d','#0a0806'],glow:'230,170,110',lay:['rgba(74,56,42,.5)','rgba(46,34,26,.82)'],fog:'200,170,130',top:[96,78,60],deep:[36,28,22],rim:'215,175,125',moss:'125,105,72',mush:null,bulb:null,dark:.52,spore:'230,210,170',ruins:false},
   R1:{bg:['#2b2356','#1a2140','#0a0d1a'],glow:'130,200,220',lay:['rgba(76,84,150,.5)','rgba(40,44,90,.82)'],fog:'160,170,230',top:[64,60,104],deep:[20,19,38],rim:'150,155,225',moss:'95,170,155',mush:'120,230,210',bulb:'200,170,255',dark:.68,spore:'190,230,240',ruins:false},
   R2:{bg:['#262a4a','#1a2234','#0b0e18'],glow:'150,170,215',lay:['rgba(84,94,136,.5)','rgba(44,50,82,.84)'],fog:'170,180,215',top:[70,72,102],deep:[22,24,36],rim:'160,170,215',moss:'110,160,150',mush:'140,220,200',bulb:'180,190,255',dark:.68,spore:'200,215,240',ruins:true},
@@ -6296,7 +6440,7 @@ function drawMini(){
   t.fillStyle=Math.floor(clock*3)%2?'#ffffff':'#b9a6ff';t.beginPath();t.arc(cw/2,ch/2,2.6,0,6.283);t.fill();
 }
 // 紙地圖：只顯示一部分（放大），可以拖曳、縮放、依區域跳轉
-const MAP_REGIONS=[['第一章 地道',/^(R|S|N|B)/],['倒映湖',/^C/],['湖底',/^D/],['倒過來的小鎮',/^T/],['燈芯礦坑',/^M/],['結冰的湖面',/^I/],['鐘樓',/^G/],['祭典夜空',/^K/],['墨水書庫',/^L/],['暴風雪的山路',/^W/]];
+const MAP_REGIONS=[['第一章 地道',/^(R|S|N|B)/],['倒映湖',/^C/],['湖底',/^D/],['倒過來的小鎮',/^T/],['燈芯礦坑',/^M/],['結冰的湖面',/^I/],['鐘樓',/^G/],['祭典夜空',/^K/],['墨水書庫',/^L/],['暴風雪的山路',/^W/],['衝刺密境',/^X/]];
 let MV=null,mapRegOn=-1;
 function mapAllB(){const B=mapBounds(false);B.x0-=3;B.y0-=4;B.x1+=3;B.y1+=3;return B;}
 function mapSize(){const m=$('mapCv'),cw=m.clientWidth||1;const ch=Math.round(clamp(Math.min(innerHeight*(innerHeight<520?.41:.5),cw*.62),130,520));return [cw,ch];}
@@ -10179,6 +10323,7 @@ $('ch7TestBtn').onclick=()=>needPlatform(startCh7Test);
 $('ch8TestBtn').onclick=()=>needPlatform(startCh8Test);
 $('ch9TestBtn').onclick=()=>needPlatform(startCh9Test);
 $('ch9BossBtn').onclick=()=>needPlatform(startCh9Boss);
+$('xRealmBtn').onclick=()=>needPlatform(startXRealm);
 $('jumpBtn').onclick=()=>{$('jumpOv').classList.add('show');};
 $('closeJump').onclick=()=>$('jumpOv').classList.remove('show');
 document.querySelectorAll('#jumpList button').forEach(b=>b.addEventListener('click',()=>$('jumpOv').classList.remove('show')));
