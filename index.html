@@ -675,8 +675,9 @@ body:not(.pc) #restartBtn{display:none}
           <button id="ch8TestBtn"><b>第八章</b><span>被墨水淹沒的書庫</span></button>
           <button id="ch9TestBtn" class="devOnly"><b>第九章</b><span>暴風雪的山路</span></button>
           <button id="ch9BossBtn" class="devOnly"><b>第九章 Boss</b><span>山頂的雪怪</span></button>
-          <button id="xRealmBtn" class="devOnly"><b>衝刺密境</b><span>測試（製作中）</span></button>
-          <button id="yRealmBtn" class="devOnly"><b>二段跳密境</b><span>測試（製作中）</span></button>
+          <button id="xRealmBtn" class="devOnly"><b>衝刺密境</b><span>測試：直接進入</span></button>
+          <button id="yRealmBtn" class="devOnly"><b>二段跳密境</b><span>測試：直接進入</span></button>
+          <button id="ch10TestBtn" class="devOnly"><b>最終章（製作中）</b><span>湖心</span></button>
         </div>
         <div class="actions"><button class="primary" id="closeJump">返回</button></div>
       </div>
@@ -864,11 +865,29 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-02.1';
+const GAME_VERSION='2026-12-03.1';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-03.1','最終章「湖心」製作期第 1 次：第 1 部分／共 7 部分——湖面前段 4 房、湖心的記憶、燈照到才有路（製作中，只能從捷徑進入）；設定加「畫面震動」開關',[
+    '新增（最終章部分①）：最終章「湖心」的前四個房間——冰湖岸、裂開的冰面、霧裡的燈影、湖上的燈台。進入時播放章名卡「最終章　湖心」（副標「湖的正中央，亮著一點很小的光。」）和開場字幕。目前還在製作中，只能從封面「捷徑」→「最終章（製作中）」進入；正式流程仍停在第九章山頂的終點燈籠，第九章的結尾沒有改',
+    '新增（最終章的主要機制）：「燈照到才有路」——湖面裂開的地方，主角的燈靠近時（大約 3 格半以內）裂縫上才會浮出一層薄冰，可以站上去；燈離開以後冰又淡回虛線、踩不住。「裂開的冰面」先教一段平的冰橋和一塊浮冰，「霧裡的燈影」有兩段要跳過去的浮冰坑，還有一條往上的浮冰小路通到高處',
+    '新增（最終章的主要玩法）：「湖心的記憶」——冰裡凍著發光的記憶碎片，燈靠近時會變亮，碰到就照出「那天」的一段畫面（這次放了 3 段：「出門前」「比賽」「很輕的響聲」，全章預計 12 段）；找到時會提示（n/12）並存檔',
+    '新增：任務欄最終章的主線「最終章 湖心」，會寫目前找回幾段湖心的記憶；收集冊多一欄「湖心的記憶」（找到的會顯示內容，沒找到的寫在哪個房間的冰裡）；地圖多一個區域「湖心」',
+    '新增：最終章的背景（夜裡結冰的湖、比較暗、暖色的燈光）和背景音樂（比第九章安靜、慢一點）',
+    '新增（待辦 U 技能特效的準備）：設定頁多一個「畫面震動」開關（預設「開」）；關掉以後打中敵人、Boss 招式時畫面不會晃',
+    '說明：最終章接下來還要做——湖心中段房間和更多記憶、最終章的特色怪與回血點、最終章的商人、倒影揭曉、最終 Boss「師父」、最後的選擇、結局與回到地上小鎮的尾聲；全部做完、可以從頭玩到結局後，才會把第九章山頂的終點換成通往湖心的動畫'
+  ]],
+  ['2026-12-03.0','待辦製作期第 7 次：技能密境（待辦 R4）第 4 部分／共 4 部分——正式流程打開燈匠的門，技能密境第一版完成',[
+    '新增（待辦 R4 部分④）：第一章「雙光之間」牆上燈匠的刻紋現在推得開了——第一章選了衝刺或二段跳以後，走到刻紋前會亮起來、出現「按「進入」」（手機是右下的「進入」鈕，電腦是進入鍵），按下去就走進自己那個能力的密境：選衝刺的進「衝刺密境「趕上」」，選二段跳的進「二段跳密境「往上找」」（沒選的那個這一輪進不去）',
+    '新增：任務欄多一個支線「燈匠的門」——看過刻紋、或走進密境以後就會列出來，寫著要往密境最裡面走；走完（拿到「突破」）以後從任務欄收起，地圖→任務頁會顯示「完成」',
+    '新增：走完密境以後，刻紋上方多一圈光和「已突破」三個字；燈匠的門還開著，想再練習可以隨時再進去（突破只給一次）',
+    '調整：刻紋的提示改了——第一次靠近是「牆上燈匠的刻紋，和你的光一樣亮了起來——按「進入」」（會指出進入鈕），之後是「燈匠的刻紋亮著——按「進入」」，走完以後是「燈匠的門還開著——按「進入」可以再走一次」；原本的「現在還推不開」拿掉了',
+    '調整：刻紋打開以後，拱門裡面會透出那個能力顏色的淡光（衝刺是青綠、二段跳是淡紫）；打 Boss 的時候不會出現「進入」',
+    '修正：從密境走回「雙光之間」以後存檔，讀檔會被送回密境裡的燈籠（因為讀檔回到「最後碰到的燈籠」）——現在從密境回到「雙光之間」時，存檔點會改回「雙光之間」的燈籠',
+    '調整：封面「捷徑」裡兩個密境的按鈕從「測試（製作中）」改成「測試：直接進入」（只在測試用的捷徑裡，公開網址看不到）',
+  ]],
   ['2026-12-02.1','待辦製作期第 6 次：技能密境（待辦 R4）第 3 部分／共 4 部分——二段跳密境「往上找」4 個房間（還在製作中，只能從捷徑進入）',[
     '新增（待辦 R4 部分③）：二段跳密境「往上找」，和衝刺密境一樣在第一章「雙光之間」燈匠刻紋的後面（第一章選二段跳的人之後會走到這裡），共 4 個往上爬的直井：往上的井 → 蹤跡燈 → 漲上來的霧 → 看得更遠。目前還在製作中，只能從封面「捷徑」裡的「二段跳密境（製作中）」進入，正式流程的刻紋還推不開（第 4 部分才打開）',
     '新增：「蹤跡燈」——井壁上熄掉的小燈，站在它旁邊二段跳，起跳的震波會把它點亮；點亮後，原本只看得到虛線輪廓的「蹤跡台」（藏起來的踏腳石）會出現，可以站上去繼續往上爬。點亮過的燈離開房間再回來也會一直亮著；第一次走到燈旁邊有提示',
@@ -1670,7 +1689,7 @@ const TX=t=>(TXO[t]!=null&&TXO[t]!=='')?TXO[t]:t;
 const $=id=>document.getElementById(id);
 
 // ---------- 設定 ----------
-const DEFAULTS={perf:0,speed:220,jump:3.3,gravity:1500,bs:60,padA:.55,musicVol:.6,sfxVol:.8};
+const DEFAULTS={perf:0,speed:220,jump:3.3,gravity:1500,bs:60,padA:.55,musicVol:.6,sfxVol:.8,shake:1};
 const SPECS=[
   {k:'speed',label:'移動速度',min:120,max:360,step:10,fmt:v=>String(v)},
   {k:'jump',label:'跳躍高度（格）',min:2,max:5,step:0.1,fmt:v=>(+v).toFixed(1)},
@@ -1679,7 +1698,8 @@ const SPECS=[
   {k:'padA',label:'按鍵透明度（沒在按的時候）',min:.15,max:1,step:.05,fmt:v=>Math.round(v*100)+'%'},
   {k:'musicVol',label:'背景音樂音量',min:0,max:1,step:.05,fmt:v=>Math.round(v*100)+'%'},
   {k:'perf',label:'畫面效能（舊手機選「流暢」）',min:0,max:2,step:1,fmt:v=>['自動','高畫質','流暢'][v]},
-  {k:'sfxVol',label:'音效音量',min:0,max:1,step:.05,fmt:v=>Math.round(v*100)+'%'}
+  {k:'sfxVol',label:'音效音量',min:0,max:1,step:.05,fmt:v=>Math.round(v*100)+'%'},
+  {k:'shake',label:'畫面震動（打中時畫面晃一下）',min:0,max:1,step:1,fmt:v=>['關','開'][v]}
 ];
 let S={...DEFAULTS};
 try{const raw=localStorage.getItem('tunnel.s1.settings');if(raw)S={...DEFAULTS,...JSON.parse(raw)};}catch(e){}
@@ -2549,6 +2569,35 @@ const ROOMS={
     spawns:[],lant:[{c:24,g:14,goal:10,needFlag:'snowDone'}],props:[{t:'tlamp',c:7,g:14},{t:'tlamp',c:19,g:14},{t:'tlamp',c:32,g:14}],
     events:[],
     exits:[{s:'L',a:11,b:13,to:'W17',c:30,g:12,f:-1}]},
+  // 最終章「湖心」部分①（2026-12-03.1）：製作中，只能從捷徑「最終章（製作中）」進入；正式流程仍停在山頂的終點燈籠
+  // 格子 14＝「燈照到才存在的冰」：離主角的燈 LAMP_REACH 以內才站得上去
+  H1:{mpos:[3740,-60],name:'冰湖岸',W:36,H:14,
+    build(r,W,H){r(0,0,W,1);r(0,0,1,H);r(W-1,0,1,9);r(0,12,W,2);r(15,11,3,1);},
+    spawns:[],lant:[{c:5,g:12}],
+    props:[{t:'sign',c:10,g:12,text:'湖心'},{t:'lmem',c:22,g:12,id:'hm1'}],
+    events:[{id:'h1in',enter:true,steps:[
+      {c:'title',n:'最終章',t:'湖心',sub:'湖的正中央，亮著一點很小的光。'},
+      {c:'cam',x:20*TILE,d:1.1},
+      {c:'cap',t:'山下的湖結了一整面冰。風停了，安靜得聽得見燈芯在燒。'},
+      {c:'cap',t:'冰面底下，一片一片亮著很淡的光——像是有人把記憶凍在了裡面。'},
+      {c:'say',t:'那天傍晚⋯⋯就是在這裡。'},
+      {c:'cam',x:null,d:.6}]}],
+    exits:[{s:'R',a:9,b:11,to:'H2',c:1.2,g:12,f:1}]},
+  H2:{mpos:[3776,-60],name:'裂開的冰面',W:46,H:14,
+    build(r,W,H){r(0,0,W,1);r(0,0,1,9);r(W-1,0,1,9);r(0,12,10,2);r(10,12,6,1,14);r(16,12,8,2);r(26,11,4,1,14);r(31,12,15,2);},
+    spawns:[],lant:[],props:[{t:'lmem',c:37,g:12,id:'hm2'}],
+    events:[{id:'h2in',enter:true,steps:[{c:'wait',d:.3},{c:'cam',x:13*TILE,d:.9},{c:'cap',t:'前面的冰裂開了，底下是黑得看不見底的湖水。'},{c:'cap',t:'可是燈一靠近，裂縫上就浮出一層薄薄的冰。'},{c:'cam',x:null,d:.5},{c:'say',t:'燈照到的地方⋯⋯才有路。'}]}],
+    exits:[{s:'L',a:9,b:11,to:'H1',c:34,g:12,f:-1},{s:'R',a:9,b:11,to:'H3',c:1.2,g:16,f:1}]},
+  H3:{mpos:[3822,-64],name:'霧裡的燈影',W:50,H:18,
+    build(r,W,H){r(0,0,W,1);r(0,0,1,13);r(W-1,0,1,13);r(0,16,12,2);r(13,14,2,1,14);r(17,13,2,1,14);r(22,16,10,2);r(28,14,2,1,14);r(25,12,2,1,14);r(20,10,4,1);r(33,14,2,1,14);r(37,14,2,1,14);r(40,16,10,2);},
+    spawns:[],lant:[],props:[{t:'lmem',c:21,g:10,id:'hm3'}],
+    events:[{id:'h3in',enter:true,steps:[{c:'wait',d:.3},{c:'cap',t:'霧從冰縫裡冒上來。燈光照不到的地方，什麼也看不見。'}]}],
+    exits:[{s:'L',a:13,b:15,to:'H2',c:44,g:12,f:-1},{s:'R',a:13,b:15,to:'H4',c:1.2,g:12,f:1}]},
+  H4:{mpos:[3872,-60],name:'湖上的燈台',W:30,H:14,
+    build(r,W,H){r(0,0,W,1);r(0,0,1,9);r(W-1,0,1,H);r(0,12,W,2);},
+    spawns:[],lant:[{c:9,g:12}],props:[{t:'sign',c:22,g:12,text:'製作中'}],
+    events:[{id:'h4in',enter:true,steps:[{c:'wait',d:.3},{c:'cap',t:'冰面上立著一座小小的燈台。湖心的那點光，好像近了一點。'}]}],
+    exits:[{s:'L',a:9,b:11,to:'H3',c:48,g:16,f:-1}]},
 };
 const EV_LANTERN=[
   {c:'say',t:'這盞燈⋯⋯也是師父的手藝。'},
@@ -2564,6 +2613,14 @@ const SHARD_TEXT={
   s1:'取得記憶碎片。腦中浮現一個畫面：師父的工坊裡，兩個小小的身影並肩點著燈。',
   s2:'取得記憶碎片。腦中浮現一個畫面：有人提著燈走在前面，回頭對你說「別怕」。'
 };
+// 最終章「湖心」（2026-12-03.1 部分①）：湖心的記憶——冰裡的記憶碎片，燈靠近才亮，碰到就照出那天的一段（全章預計 12 片）
+const LAKE_MEM_TOTAL=12;
+const LAKE_MEM={
+  hm1:{title:'出門前',steps:[{c:'cap',t:'冰裡照出一個畫面：那天早上，師父把兩盞新做好的燈放在工作台上。'},{c:'cap',t:'「湖結冰了。今天別去湖邊。」兩個學徒都點了頭。'},{c:'cap',t:'出了門，誰也沒再提這句話。'}]},
+  hm2:{title:'比賽',steps:[{c:'cap',t:'冰裡照出一個畫面：傍晚，湖面亮得像一面鏡子。'},{c:'cap',t:'「比賽吧，」有人說，「看誰的燈照得比較遠。」'},{c:'say',t:'⋯⋯我們兩個，都笑著跑了出去。'}]},
+  hm3:{title:'很輕的響聲',steps:[{c:'cap',t:'冰裡照出一個畫面：腳下的冰，發出很輕很輕的響聲。'},{c:'cap',t:'後面有人在喊著什麼。風太大了，聽不清楚。'},{c:'say',t:'那句話⋯⋯我一直沒聽清楚。'}]}
+};
+const lakeMemN=()=>Object.keys(LAKE_MEM).filter(k=>trig&&trig['lm:'+k]).length;
 const ICE_MEM={
   im1:[{c:'cap',t:'冰層裡凍著一個畫面：結冰的湖上，兩個小學徒在比賽滑冰。其中一個摔倒了，另一個笑著伸出手。'},{c:'cap',t:'伸手的那一個，提著和你一模一樣的燈。可是他的臉，被冰裡的氣泡擋住了。'},{c:'say',t:'⋯⋯我記得這片湖。我記得，有人拉過我的手。'}],
   im2:[{c:'cap',t:'更深的冰裡，凍著另一個畫面：一盞燈，很慢很慢地往下沉。'},{c:'cap',t:'有一隻小手伸向它，差一點點就抓到了。畫面在那裡停住，像是誰不想再看下去。'},{c:'say',t:'那是⋯⋯誰的手？'}]
@@ -3080,7 +3137,9 @@ const TH={
 let W=1,H=1,WORLD_W=32,WORLD_H=32,grid=[],level=null;
 let gatePass=false;// 衝刺密境的「光門」（格子 12）：只有玩家衝刺移動時可以穿過
 let traceMap=null,traceLit=new Set(),traceLamps=[];// 二段跳密境的「蹤跡台」（格子 13）：對應的蹤跡燈被二段跳震波點亮後才站得上去
-const solid=(i,j)=>{if(i<0||i>=W||j<0||j>=H)return false;const v=grid[j][i];if(v===13)return !!traceMap&&traceLit.has(traceMap[j*W+i]);return v!==0&&!(v===12&&gatePass);};
+const LAMP_REACH=3.4*TILE;// 最終章（2026-12-03.1）：格子 14「燈照到才存在的冰」——離主角的燈這個距離以內才站得上去
+const lampReach=(i,j)=>{const dx=(i+.5)*TILE-(p.x+p.w/2),dy=(j+.5)*TILE-(p.y+p.h/2);return dx*dx+dy*dy<LAMP_REACH*LAMP_REACH;};
+const solid=(i,j)=>{if(i<0||i>=W||j<0||j>=H)return false;const v=grid[j][i];if(v===14)return lampReach(i,j);if(v===13)return !!traceMap&&traceLit.has(traceMap[j*W+i]);return v!==0&&!(v===12&&gatePass);};
 
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const stal=[];for(let i=0;i<60;i++)stal.push({x:rnd()*2600,w:14+rnd()*40,h:30+rnd()*120,top:rnd()<.6});
@@ -3303,6 +3362,19 @@ function startCh9Test(){
   checkpoint={room:'W1',...pos};hp=maxHp;updateHP();csFade=0;csFadeT=0;
   setMode('play');pendingName=null;onEnterRoom();
 }
+// 最終章部分①（2026-12-03.1）：捷徑「最終章（製作中）」——第九章雪怪已打倒
+function startCh10Test(){
+  slot=3;resetState();
+  Object.assign(F,{dummy:true,bossDone:true,mirrorDone:true,guideDone:true,drillDone:true,iceDone:true,towerDone:true,festHalf:true,festDone:true,inkDone:true,snowDone:true,amulet:true,grip:true,skillTest:true,companion:'fox'});story.npc.fox='accept';ability='djump';updateAbilityUI();chapterDone=true;
+  for(const id in ROOMS)if(id!=='old'&&id[0]!=='H')visited.add(id);
+  for(const id in ROOMS)if(id[0]!=='H')for(const l of ROOMS[id].lant)lit.add(id+':'+l.c);
+  trig.lantern=true;trig.bossIntro=true;trig.c5end=true;trig.mirrorIntro=true;trig.gbIntro=true;trig.drillIntro=true;trig.ibIntro=true;trig.tbIntro=true;trig.kbIntro=true;trig.kb2Intro=true;trig.kbLand=true;trig.sbHalf=true;trig.ybHalf=true;trig.ybIntro=true;
+  for(const id of ['smith','clock','teller','post','cart','scribe'])trig['sil:'+id]=1;
+  testSkill(10);wallet=420;oil=2;updateCoin();updateOilUI();
+  loadRoom('H1');const pos={x:3.6*TILE,y:12*TILE-26};placePlayer(pos);placeComp();
+  checkpoint={room:'H1',...pos};hp=maxHp;updateHP();csFade=0;csFadeT=0;
+  setMode('play');pendingName=null;onEnterRoom();
+}
 function startCh7Test(){
   slot=3;resetState();
   Object.assign(F,{dummy:true,bossDone:true,mirrorDone:true,guideDone:true,drillDone:true,iceDone:true,towerDone:true,amulet:true,grip:true,skillTest:true});ability='djump';updateAbilityUI();chapterDone=true;testSkill(7);
@@ -3432,6 +3504,14 @@ function drawRealmMark(q,x,gy){const cx=x+16,top=gy-80,on=!!ability,rgb=ability=
   else{ctx.moveTo(cx-8,gy-28);ctx.lineTo(cx+8,gy-28);}
   ctx.stroke();
   ctx.strokeStyle='rgba(26,20,36,.6)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx-14,gy-6);ctx.lineTo(cx-8,gy-6);ctx.moveTo(cx+8,gy-6);ctx.lineTo(cx+14,gy-6);ctx.stroke();
+  // 部分④：打開後門縫透出光；走完的密境刻紋上方多一圈「已突破」的光環與字
+  const D=REALMS[ability];
+  if(D){ctx.fillStyle=`rgba(${rgb},${.10+.08*pul})`;ctx.beginPath();ctx.moveTo(cx-16,gy-2);ctx.lineTo(cx-16,top+26);ctx.quadraticCurveTo(cx,top+5,cx+16,top+26);ctx.lineTo(cx+16,gy-2);ctx.closePath();ctx.fill();
+    ctx.textAlign='center';ctx.font='12px "Noto Serif TC","Songti TC",serif';
+    if(F[D.flag]){ctx.strokeStyle=`rgba(${rgb},.8)`;ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(cx,top-6,7+1.5*pul,0,6.283);ctx.stroke();
+      ctx.fillStyle=`rgba(${rgb},.95)`;ctx.fillText('已突破',cx,top-18);}
+    if(q.near&&!cs){ctx.fillStyle='rgba(255,226,170,.9)';ctx.fillText(pcText('按「進入」'),cx,gy+14);}
+    ctx.textAlign='left';}
   ctx.restore();}
 
 // ---------- 技能密境（待辦 R4） ----------
@@ -3597,6 +3677,15 @@ function drawTraceTile(x,y,i,j){const k=traceMap&&traceMap[j*W+i],on=k!=null&&tr
     if((i*7+j)%3===0){ctx.strokeStyle='rgba(214,196,255,.35)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+10,y+8);ctx.lineTo(x+14,y+11);ctx.lineTo(x+19,y+8);ctx.stroke();}
     if(i%2===0)lights.push({x:x+16,y:y+8,r:46,c:'214,196,255',g:.1});}
   else{ctx.save();ctx.setLineDash([3,5]);ctx.strokeStyle=`rgba(214,196,255,${.16+.08*Math.sin(clock*2+i*.7)})`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+(lE?3:0),y+2.5);ctx.lineTo(x+TILE-(rE?3:0),y+2.5);ctx.moveTo(x+(lE?3:0),y+14.5);ctx.lineTo(x+TILE-(rE?3:0),y+14.5);if(lE){ctx.moveTo(x+3,y+2.5);ctx.lineTo(x+3,y+14.5);}if(rE){ctx.moveTo(x+TILE-3,y+2.5);ctx.lineTo(x+TILE-3,y+14.5);}ctx.stroke();ctx.restore();}}
+// 最終章（2026-12-03.1）：燈照到才存在的冰——燈靠近時從虛線浮成一層薄冰，離開後又淡回去
+function drawLampIce(x,y,i,j){const cx=x+16,cy=y+16,d=Math.hypot(cx-(p.x+p.w/2),cy-(p.y+p.h/2)),a=Math.max(0,Math.min(1,(LAMP_REACH-d)/26+.5));
+  const lE=!(i>0&&grid[j][i-1]===14),rE=!(i<W-1&&grid[j][i+1]===14),x0=x+(lE?2:0),x1=x+TILE-(rE?2:-.5),h=12;
+  if(a>0){ctx.save();ctx.globalAlpha=a;ctx.fillStyle='#bcd6ee';ctx.beginPath();ctx.moveTo(x0+(lE?4:0),y);ctx.lineTo(x1-(rE?4:0),y+(i%2?1:0));ctx.lineTo(x1,y+(rE?4:0));ctx.lineTo(x1-(rE?3:0),y+h);ctx.lineTo(x0+(lE?3:0),y+h-(i%3===0?1.5:0));ctx.lineTo(x0,y+(lE?4:0));ctx.closePath();ctx.fill();
+    ctx.strokeStyle=OUT;ctx.lineWidth=1.2;ctx.stroke();
+    ctx.strokeStyle='rgba(255,250,235,.75)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x0+(lE?5:0),y+2.5);ctx.lineTo(x1-(rE?5:0),y+2.5);ctx.stroke();
+    if((i*5+j)%3===0){ctx.strokeStyle='rgba(70,100,140,.55)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+9,y+4);ctx.lineTo(x+14,y+8);ctx.lineTo(x+12,y+11);ctx.stroke();}
+    ctx.restore();if(i%2===0)lights.push({x:cx,y:y+6,r:40,c:'220,236,255',g:.08*a});}
+  if(a<1){ctx.save();ctx.setLineDash([3,5]);ctx.strokeStyle=`rgba(220,236,255,${(.22+.08*Math.sin(clock*2+i*.7))*(1-a)})`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+(lE?3:0),y+2.5);ctx.lineTo(x+TILE-(rE?3:0),y+2.5);ctx.stroke();ctx.restore();}}
 function drawTraces(){for(const L of traceLamps){const x=L.c*TILE+16,gy=L.g*TILE,on=L.lit;
   ctx.save();ctx.strokeStyle=OUT;ctx.lineWidth=1.3;ctx.fillStyle='#2e2846';
   ctx.fillRect(x-2.5,gy-30,5,30);ctx.strokeRect(x-2,gy-29.5,4,29.5);ctx.fillRect(x-9,gy-4,18,4);ctx.strokeRect(x-8.5,gy-3.5,17,3.5);
@@ -3605,9 +3694,26 @@ function drawTraces(){for(const L of traceLamps){const x=L.c*TILE+16,gy=L.g*TILE
   if(on){glowAt(x+12,ly-2,26,.5*L.glow,'214,196,255');lights.push({x:x+12,y:ly,r:110,c:'214,196,255',g:.22*L.glow});}
   else{ctx.strokeStyle=`rgba(214,196,255,${.25+.2*Math.sin(clock*3)})`;ctx.setLineDash([2,4]);ctx.beginPath();ctx.arc(x+12,ly-2,13,0,6.283);ctx.stroke();}
   ctx.restore();}}
-function realmMarkUpdate(){for(const q of props){if(q.t!=='rmark')continue;
-  const near=!!ability&&Math.abs(q.c*TILE+16-(p.x+p.w/2))<44&&Math.abs(q.g*TILE-(p.y+p.h))<12;q.near=near;
-  if(near&&!q.told){q.told=true;toast(trig.rmarkSeen?'燈匠的刻紋還推不開。':'牆上燈匠的刻紋，和你的光一樣⋯⋯現在還推不開');trig.rmarkSeen=true;}}}
+// 部分④（2026-12-03.0）：刻紋在正式流程打開——靠近按「進入」就走進自己那個能力的密境
+let nearMark=null;
+function realmMarkUpdate(){nearMark=null;for(const q of props){if(q.t!=='rmark')continue;
+  const D=REALMS[ability],near=!!D&&!bossSealed&&Math.abs(q.c*TILE+16-(p.x+p.w/2))<44&&Math.abs(q.g*TILE-(p.y+p.h))<12;q.near=near;
+  if(near)nearMark=q;
+  if(near&&!q.told){q.told=true;
+    if(F[D.flag])toast('燈匠的門還開著——按「進入」可以再走一次');
+    else if(!trig.rmarkSeen)flashHint('牆上燈匠的刻紋，和你的光一樣亮了起來——按「進入」',['bE'],5);
+    else toast('燈匠的刻紋亮著——按「進入」');
+    trig.rmarkSeen=true;}}}
+function enterRealmMark(){const D=REALMS[ability];if(!D)return;const st=ROOMS[D.first].start,cx=nearMark?nearMark.c*TILE+16:p.x+p.w/2,gy=nearMark?nearMark.g*TILE:p.y+p.h;
+  p.vx=0;dashT=0;nearMark=null;const rgb=ability==='djump'?'214,196,255':'140,235,220';
+  rings.push({x:cx,y:gy-40,t:0,c:rgb});for(let k=0;k<20;k++)spawnFly(cx+(Math.random()-.5)*36,gy-40+(Math.random()-.5)*60,80);
+  shake=3;setAtkLabel('攻擊');sfx('portal');trig['rm_'+ability]=true;
+  trans={phase:'out',t:-.25,e:{to:D.first,tp:true,px:st.x,py:st.y,f:1}};ptrs.clear();evalBtns();}
+// 任務欄：燈匠的門（密境支線）
+function realmQuest(all){const D=REALMS[ability];if(!D)return null;const done=!!F[D.flag];
+  if(!trig.rmarkSeen&&!trig['rm_'+ability]&&!done)return null;if(done&&!all)return null;
+  return {id:'realm',title:'燈匠的門',done,desc:done?`${D.name}走完了，${ability==='dash'?'衝刺':'二段跳'}熟練度的上限提高了。燈匠的門還開著，想再走一次就從「雙光之間」的刻紋進去。`:
+    `第一章「雙光之間」牆上燈匠的刻紋，和你的光一樣亮著。走到刻紋前按「進入」，走進${D.name}，一直走到最裡面那點光。`};}
 function grant(ab){
   ability=ab;updateAbilityUI();
   burst(p.x+p.w/2,p.y+p.h/2,30,ab==='dash'?'#9ff0e2':'#d6c4ff');shake=4;
@@ -3840,6 +3946,7 @@ const TRACKS={
   swordboss:{root:50,sc:[0,2,5,7,9],bpm:96,pad:[[0,7,14],[-3,4,12],[5,9,14],[2,7,12]],mel:.22,oct:1,filt:1250,pluck:true,arp:true,pulse:true,sub:true},
   festboss:{root:55,sc:[0,2,4,7,9],bpm:100,pad:[[0,4,7,14],[-3,4,9,12],[5,9,12,16],[2,7,11,14]],mel:.2,oct:1,filt:1300,pluck:true,sub:true},
   snowboss:{root:45,sc:[0,1,3,7,8],bpm:90,pad:[[0,7,15],[-4,3,12],[-2,5,13],[-5,2,10]],mel:.2,oct:1,filt:1150,pulse:true,sub:true,toll:true,drum:true},
+  ch10:{root:53,sc:[0,2,5,7,9],bpm:52,pad:[[0,7,16],[-3,4,12],[-5,2,11],[-1,5,14]],mel:.28,oct:1,filt:1000,sub:true,toll:true},
   ch9:{root:48,sc:[0,2,3,7,8],bpm:58,pad:[[0,7,15],[-4,3,12],[-2,5,14],[-5,2,10]],mel:.26,oct:1,filt:900,sub:true,toll:true},
   ch8:{root:50,sc:[0,2,5,7,9],bpm:56,pad:[[0,7,14],[-3,4,12],[5,9,14],[2,7,12]],mel:.32,oct:1,filt:1050,pluck:true,sub:true,drip:true},
   ch7:{root:55,sc:[0,2,4,7,9],bpm:66,pad:[[0,4,7,14],[-3,4,9,12],[5,9,12,16],[2,7,11,14]],mel:.36,oct:1,filt:1400,pluck:true,drum:true},
@@ -3859,7 +3966,7 @@ const TRACKS={
   swamp:{root:47,sc:[0,3,5,6,7,10],bpm:50,pad:[[0,6,15],[-1,6,12]],mel:.14,oct:0,filt:600,sub:true,drip:true},
   heart:{root:55,sc:[0,2,4,7,9],bpm:56,pad:[[0,4,7,14],[-3,4,9,12],[5,9,12,16]],mel:.4,oct:1,filt:1300}
 };
-const ROOM_TRACK={Y1:'ch1',Y2:'ch1',Y3:'ch1',Y4:'ch1',X1:'ch1',X2:'ch1',X3:'ch1',X4:'ch1',WB:'ch9',W1:'ch9',W2:'ch9',W3:'ch9',W4:'ch9',W5:'ch9',W6:'ch9',W7:'ch9',W8:'ch9',W9:'ch9',W10:'ch9',W11:'ch9',W12:'ch9',W13:'ch9',W14:'ch9',W15:'ch9',W16:'ch9',W17:'ch9',L1:'ch8',L2:'ch8',L3:'ch8',L4:'ch8',L5:'ch8',L6:'ch8',L7:'ch8',L8:'ch8',L9:'ch8',L10:'ch8',L11:'ch8',L12:'ch8',L13:'ch8',LB:'hush',K1:'ch7',K2:'ch7',K3:'ch7',K4:'ch7',K5:'ch7',K6:'ch7',K7:'ch7',K8:'ch7',K9:'ch7',K10:'ch7',K11:'ch7',KB:'hush',KB2:'ch7',G1:'ch6',G2:'ch6',G3:'ch6',G4:'ch6',G5:'ch6',G6:'ch6',G7:'ch6',G8:'ch6',G9:'ch6',GB:'ch6',I1:'ch5',I2:'ch5',I3:'ch5',I4:'ch5',I5:'ch5',I6:'ch5',I7:'ch5',I8:'ch5',I9:'ch5',I7U:'hush',IB:'hush',M1:'ch4',M2:'ch4',M3:'ch4',M4:'ch4',M5:'ch4',M6:'ch4',T1:'ch3',T2:'ch3',T3:'ch3',T4:'ch3',D1:'ch2',D2:'ch2',D3:'ch2',old:'ch1',R1:'ch1',R2:'ch1',R3:'ch1',S1:'ch1',R4:'ch1',S2:'ch1',R5:'ch1',N1:'ch1',N2:'ch1',R6:'ch1',C1:'ch2',C2:'ch2',C3:'ch2',C4:'ch2',C5:'ch2'};
+const ROOM_TRACK={H1:'ch10',H2:'ch10',H3:'ch10',H4:'ch10',Y1:'ch1',Y2:'ch1',Y3:'ch1',Y4:'ch1',X1:'ch1',X2:'ch1',X3:'ch1',X4:'ch1',WB:'ch9',W1:'ch9',W2:'ch9',W3:'ch9',W4:'ch9',W5:'ch9',W6:'ch9',W7:'ch9',W8:'ch9',W9:'ch9',W10:'ch9',W11:'ch9',W12:'ch9',W13:'ch9',W14:'ch9',W15:'ch9',W16:'ch9',W17:'ch9',L1:'ch8',L2:'ch8',L3:'ch8',L4:'ch8',L5:'ch8',L6:'ch8',L7:'ch8',L8:'ch8',L9:'ch8',L10:'ch8',L11:'ch8',L12:'ch8',L13:'ch8',LB:'hush',K1:'ch7',K2:'ch7',K3:'ch7',K4:'ch7',K5:'ch7',K6:'ch7',K7:'ch7',K8:'ch7',K9:'ch7',K10:'ch7',K11:'ch7',KB:'hush',KB2:'ch7',G1:'ch6',G2:'ch6',G3:'ch6',G4:'ch6',G5:'ch6',G6:'ch6',G7:'ch6',G8:'ch6',G9:'ch6',GB:'ch6',I1:'ch5',I2:'ch5',I3:'ch5',I4:'ch5',I5:'ch5',I6:'ch5',I7:'ch5',I8:'ch5',I9:'ch5',I7U:'hush',IB:'hush',M1:'ch4',M2:'ch4',M3:'ch4',M4:'ch4',M5:'ch4',M6:'ch4',T1:'ch3',T2:'ch3',T3:'ch3',T4:'ch3',D1:'ch2',D2:'ch2',D3:'ch2',old:'ch1',R1:'ch1',R2:'ch1',R3:'ch1',S1:'ch1',R4:'ch1',S2:'ch1',R5:'ch1',N1:'ch1',N2:'ch1',R6:'ch1',C1:'ch2',C2:'ch2',C3:'ch2',C4:'ch2',C5:'ch2'};
 function roomTrack(id){if(id==='WB')return yb&&yb.active?'snowboss':'ch9';if(id==='LB')return sb&&sb.active?'swordboss':F.inkDone?'ch8':'hush';if(id==='KB2')return (kb&&kb.active)?'festboss':'ch7';if(id==='KB')return (kb&&kb.active)?'festboss':F.festDone?'ch7':'hush';if(id==='GB')return (tb&&!tb.dead&&!F.towerDone)?'clockboss':'ch6';if(id==='IB')return (ib&&!ib.dead&&!F.iceDone)?'boss2':'hush';if(id==='M7')return (dr&&!dr.dead&&!F.drillDone)?'boss':'ch4';if(id==='T5')return (gb&&!gb.dead&&!F.guideDone)?'boss':'ch3';if(id==='D4')return (mirror&&!mirror.dead&&!F.mirrorDone)?'boss':'ch2';if(id==='B1')return (!F.bossDone&&boss&&!boss.dead)?(boss.form===2?'boss2':'boss'):'ch1';return ROOM_TRACK[id]||'ch1';}
 function setMusic(key,force){
   pendingMusic=key;if(!AC)return;if(key===curKey&&!force)return;curKey=key;
@@ -4195,6 +4302,8 @@ function updateTrans(dt){
 }
 function onEnterRoom(){
   snapBoats();
+  // 部分④（2026-12-03.0）：從密境回到「雙光之間」→ 存檔點改回這裡的燈籠（不然讀檔會回到密境裡）
+  if(level.id==='R3'&&checkpoint&&/^[XY]\d/.test(checkpoint.room)&&lit.has('R3:10'))checkpoint={room:'R3',x:10*TILE+16-p.w/2,y:18*TILE-p.h};
   if(pendingName){toast(pendingName);pendingName=null;}
   saveGame();
   if(level.id==='KB'||level.id==='LB'||level.id==='WB')bossRetryReset();// 待辦 T1：進 Boss 房（含讀檔回來）都從第一階段開始
@@ -4371,9 +4480,11 @@ function update(dt){
   nearPortal=null;
   if(!nearNpc)for(const q of portals){if(bossSealed)break;if(Math.abs(q.x-(p.x+p.w/2))<30&&p.grounded&&Math.abs(p.y+p.h-q.g*TILE)<8){nearPortal=q;break;}}
   updateBoatNear();
-  setAtkLabel(nearNpc?'對話':(nearPortal||nearBoat||boatCanLeave())?'進入':'攻擊');
+  if(nearNpc||nearPortal)nearMark=null;
+  setAtkLabel(nearNpc?'對話':(nearPortal||nearMark||nearBoat||boatCanLeave())?'進入':'攻擊');
   if(nearPortal&&nearPortal.boss&&!(nearPortal.doneFlag?F[nearPortal.doneFlag]:F.bossDone)&&!trig['ph_'+nearPortal.to]){trig['ph_'+nearPortal.to]=true;flashHint(`前方是強敵「${nearPortal.bossName||'熄燈者'}」，準備好就按「進入」`,['bE'],5);}
   if(input.ip&&nearPortal&&ctrl&&p.grounded){input.ip=false;enterPortal(nearPortal);return;}
+  if(input.ip&&nearMark&&ctrl&&p.grounded&&!trans){input.ip=false;enterRealmMark();return;}
   if(input.ip&&ctrl&&!nearNpc&&(nearBoat||boatCanLeave())){input.ip=false;if(nearBoat)boardBoat(nearBoat);else leaveBoat();return;}
   if(nearNpc&&!seenTalkHint){seenTalkHint=true;flashHint('靠近角色時，按旁邊的「對話」鈕說話',['bE'],4);}
   if(input.ip&&nearNpc&&ctrl&&p.grounded){input.ip=false;p.vx=0;startTalk(nearNpc.id);return;}
@@ -4757,6 +4868,9 @@ function update(dt){
     if(q.t==='tool'&&quests.tool&&quests.tool.status==='active'&&hit(p,{x:q.c*TILE+4,y:q.g*TILE-30,w:24,h:30})){
       quests.tool.status='ready';burst(q.c*TILE+16,q.g*TILE-14,20,'#dfe6f0');toast('找到了師姊的燈鉗！');
     }
+    if(q.t==='lmem'&&!trig['lm:'+q.id]&&LAKE_MEM[q.id]&&hit(p,{x:q.c*TILE+2,y:q.g*TILE-46,w:28,h:42})){trig['lm:'+q.id]=1;sfx('treasure');
+      rings.push({x:q.c*TILE+16,y:q.g*TILE-26,t:0,c:'255,226,170'});burst(q.c*TILE+16,q.g*TILE-26,20,'#ffe6b0');refreshMini();
+      playCS(LAKE_MEM[q.id].steps,()=>{calmT=.6;toast(`找回湖心的記憶「${LAKE_MEM[q.id].title}」（${lakeMemN()}/${LAKE_MEM_TOTAL}）`);saveGame();});return;}
     if(q.t==='icememory'&&!trig[q.id]&&Math.hypot(p.x+p.w/2-(q.c*TILE+16),p.y+p.h/2-q.g*TILE)<110){trig[q.id]=true;sfx('treasure');rings.push({x:q.c*TILE+16,y:q.g*TILE,t:0,c:'200,232,255'});
       dropCoins(q.c*TILE+16,q.g*TILE,12);playCS(ICE_MEM[q.id],()=>{calmT=.6;});return;}
     if(q.t==='shard'&&!shards.has(q.id)&&hit(p,{x:q.c*TILE+4,y:q.g*TILE-40,w:24,h:34})){
@@ -5310,6 +5424,15 @@ function drawProp(q){
     ctx.lineWidth=Math.max(2,R*.045);ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(mA)*R*.7,cy+Math.sin(mA)*R*.7);ctx.stroke();
     ctx.strokeStyle=OUT;ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(cx,cy,Math.max(4,R*.06),0,6.283);fs('#c9a45a');
     ctx.restore();lights.push({x:cx,y:cy,r:R*1.5,c:'255,214,150',g:q.back?.14:.08});
+  }else if(q.t==='lmem'&&!trig['lm:'+q.id]){
+    const cx=x+16,cy=gy-26+Math.sin(clock*1.8+x)*2.5,d=Math.hypot(p.x+p.w/2-cx,p.y+p.h/2-cy),near=Math.max(0,Math.min(1,(LAMP_REACH+60-d)/120));
+    glowAt(cx,cy,22+near*14,.18+.35*near,'255,226,170');lights.push({x:cx,y:cy,r:50+near*40,c:'255,226,170',g:.08+.14*near});
+    ctx.save();ctx.strokeStyle=OUT;ctx.lineWidth=1.3;ctx.lineJoin='round';
+    ctx.beginPath();ctx.moveTo(cx-1,cy-14);ctx.lineTo(cx+8,cy-4);ctx.lineTo(cx+5,cy+11);ctx.lineTo(cx-6,cy+12);ctx.lineTo(cx-9,cy-2);ctx.closePath();
+    ctx.fillStyle=`rgba(${Math.round(190+60*near)},${Math.round(215+20*near)},${Math.round(240-40*near)},${.55+.4*near})`;ctx.fill();ctx.stroke();
+    ctx.strokeStyle=`rgba(255,240,210,${.25+.5*near})`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx-4,cy-6);ctx.lineTo(cx+2,cy+1);ctx.lineTo(cx-1,cy+7);ctx.stroke();
+    if(near>.2){ctx.fillStyle=`rgba(255,230,170,${.6*near})`;ctx.beginPath();ctx.arc(cx+1,cy+2,2.2,0,6.283);ctx.fill();}
+    ctx.restore();
   }else if(q.t==='shard'&&!shards.has(q.id)){
     const cx=x+16,cy=gy-24+Math.sin(clock*2.4)*3;
     glowAt(cx,cy,26,.55,'140,235,220');lights.push({x:cx,y:cy,r:70,c:'140,235,220',g:.2});
@@ -5658,7 +5781,7 @@ function render(dt){
   const k=csCam?2.2:7;
   camX+=(tx-camX)*Math.min(1,dt*k);camY+=(ty-camY)*Math.min(1,dt*7);
   if(shake>0&&!paused)shake=Math.max(0,shake-dt*(cs&&cs.s&&cs.s.c==='shake'?0:30));
-  const sx=camX+(Math.random()-.5)*shake,sy=camY+(Math.random()-.5)*shake;
+  const shk=S.shake===0?0:shake,sx=camX+(Math.random()-.5)*shk,sy=camY+(Math.random()-.5)*shk;
   const mist=true;lights.length=0;
   if(mist)drawMistBG(sx+(level.flight&&level.flight.arena?clock*140:0),sy);else{
   drawBG(th);
@@ -5696,6 +5819,7 @@ function render(dt){
     }
     if(v===12){drawLightGate(x,y,i,j);continue;}
     if(v===13){drawTraceTile(x,y,i,j);continue;}
+    if(v===14){drawLampIce(x,y,i,j);continue;}
     if(v===7)continue;
     if(v===6){drawPlankTile(x,y,i,j);continue;}
     if(v===8||v===9){drawFestTile(x,y,i,j,v);continue;}
@@ -6062,6 +6186,7 @@ let mistLayers=[],fogs=[],TT=null;
   for(const L of mistLayers)for(let i=0;i<28;i++)L.sh.push({x:r()*2600,w:70+r()*150,h:90+r()*210,top:r()<.5});
   for(let i=0;i<6;i++)fogs.push({x:r()*1600,y:.25+r()*.65,w:320+r()*520,h:50+r()*80,sp:5+r()*9,a:.07+r()*.07});
 })();
+function LAKE_T(o){return ICE_T(Object.assign({bg:['#1c2040','#11142c','#04050c'],glow:'255,214,150',lay:['rgba(90,110,160,.36)','rgba(36,44,80,.86)'],fog:'200,212,244',top:[188,206,230],deep:[28,34,56],rim:'240,244,255',bulb:'255,226,170',spore:'255,226,170',dark:.74,snow:false},o||{}));}
 function SNOW_T(o){return ICE_T(Object.assign({bg:['#2a3048','#1a1f33','#080a12'],glow:'255,205,150',lay:['rgba(120,135,170,.38)','rgba(50,58,86,.86)'],fog:'215,225,245',top:[196,208,224],deep:[34,40,56],rim:'240,246,255',dark:.66,blizzard:true},o||{}));}
 function ICE_T(o){return Object.assign({bg:['#22385a','#152640','#060c18'],glow:'190,225,255',lay:['rgba(120,160,200,.38)','rgba(52,80,116,.84)'],fog:'215,232,252',top:[205,222,238],deep:[40,54,76],rim:'240,248,255',moss:'240,248,255',mush:null,bulb:'200,235,255',dark:.6,spore:'240,248,255',ruins:false,frozen:true,snow:true},o||{});}
 function CLOCK_T(o){return Object.assign({bg:['#2c2118','#1b140e','#080504'],glow:'255,200,130',lay:['rgba(110,84,56,.42)','rgba(52,38,26,.86)'],fog:'230,205,170',top:[112,86,58],deep:[34,25,17],rim:'245,205,145',moss:'190,160,100',mush:null,bulb:'255,214,150',dark:.64,spore:'255,226,180',ruins:false,clock:true},o||{});}
@@ -6118,6 +6243,7 @@ const THEMES={
   K7:FEST_T({glow:'255,170,100',dark:.58}),K8:FEST_T({glow:'255,200,130',dark:.54}),K9:FEST_T({dark:.62}),K10:FEST_T({bg:['#141846','#0c1034','#030414'],dark:.6}),K11:FEST_T({dark:.56}),KB:FEST_T({bg:['#2a1830','#1a1024','#06040c'],glow:'255,150,100',dark:.6}),KB2:FEST_T({bg:['#1c1c52','#141646','#06061c'],glow:'255,170,110',dark:.5}),
   L1:LIB_T(),L2:LIB_T({dark:.6}),L3:LIB_T({dark:.68}),L4:LIB_T({dark:.62}),L5:LIB_T({bg:['#1e1a26','#13101a','#050408'],dark:.62}),L6:LIB_T({glow:'255,210,150',dark:.56}),L7:LIB_T({dark:.64}),
   L8:LIB_T({dark:.7}),L9:LIB_T({dark:.64}),L10:LIB_T({bg:['#1c1a28','#12101c','#040408'],dark:.62}),L11:LIB_T({glow:'255,210,150',dark:.56}),L12:LIB_T({dark:.6}),L13:LIB_T({dark:.62}),LB:LIB_T({bg:['#20162a','#140e1c','#05030a'],dark:.66}),
+  H1:LAKE_T({dark:.68}),H2:LAKE_T(),H3:LAKE_T({bg:['#161a34','#0d1024','#03040a'],fog:'180,196,236',dark:.8}),H4:LAKE_T({glow:'255,206,140',dark:.64}),
   W1:SNOW_T(),W2:SNOW_T({dark:.7}),W3:SNOW_T({dark:.68}),W4:SNOW_T({glow:'255,200,140',dark:.56}),W5:SNOW_T({dark:.72}),W6:SNOW_T({bg:['#262a40','#171a2c','#06070e'],dark:.7}),W7:SNOW_T({dark:.7}),W8:SNOW_T({bg:['#262a40','#171a2c','#06070e'],dark:.7}),W9:SNOW_T({dark:.74}),W10:SNOW_T({glow:'255,200,140',dark:.62}),W11:SNOW_T({bg:['#1f2336','#13162a','#05060c'],dark:.76}),W12:SNOW_T({dark:.66}),W13:SNOW_T({glow:'255,190,130',dark:.6}),W14:SNOW_T({bg:['#1f2336','#13162a','#05060c'],dark:.72}),W15:SNOW_T({dark:.74}),W16:SNOW_T({dark:.7}),W17:SNOW_T({glow:'255,190,130',dark:.62}),WB:SNOW_T({bg:['#2c3046','#1a1d30','#07080f'],dark:.64}),
   I7U:ICE_T({bg:['#0e2038','#081628','#02060e'],lay:['rgba(40,80,130,.45)','rgba(16,36,64,.88)'],fog:'130,180,230',glow:'200,230,255',dark:.74,snow:false}),
   R6:{bg:['#3a3020','#231c18','#0c0a08'],glow:'255,210,140',lay:['rgba(120,100,66,.45)','rgba(66,54,38,.84)'],fog:'230,200,150',top:[98,84,66],deep:[30,24,20],rim:'240,205,145',moss:'165,150,95',mush:'255,220,140',bulb:'255,232,175',dark:.6,spore:'255,230,180',ruins:true}
@@ -6573,7 +6699,7 @@ function drawMini(){
   t.fillStyle=Math.floor(clock*3)%2?'#ffffff':'#b9a6ff';t.beginPath();t.arc(cw/2,ch/2,2.6,0,6.283);t.fill();
 }
 // 紙地圖：只顯示一部分（放大），可以拖曳、縮放、依區域跳轉
-const MAP_REGIONS=[['第一章 地道',/^(R|S|N|B)/],['倒映湖',/^C/],['湖底',/^D/],['倒過來的小鎮',/^T/],['燈芯礦坑',/^M/],['結冰的湖面',/^I/],['鐘樓',/^G/],['祭典夜空',/^K/],['墨水書庫',/^L/],['暴風雪的山路',/^W/],['衝刺密境',/^X/],['二段跳密境',/^Y/]];
+const MAP_REGIONS=[['第一章 地道',/^(R|S|N|B)/],['倒映湖',/^C/],['湖底',/^D/],['倒過來的小鎮',/^T/],['燈芯礦坑',/^M/],['結冰的湖面',/^I/],['鐘樓',/^G/],['祭典夜空',/^K/],['墨水書庫',/^L/],['暴風雪的山路',/^W/],['湖心',/^H/],['衝刺密境',/^X/],['二段跳密境',/^Y/]];
 let MV=null,mapRegOn=-1;
 function mapAllB(){const B=mapBounds(false);B.x0-=3;B.y0-=4;B.x1+=3;B.y1+=3;return B;}
 function mapSize(){const m=$('mapCv'),cw=m.clientWidth||1;const ch=Math.round(clamp(Math.min(innerHeight*(innerHeight<520?.41:.5),cw*.62),130,520));return [cw,ch];}
@@ -10140,6 +10266,10 @@ function collHTML(){
     h+=`<p style="margin-top:12px">那天的搜救：找回 ${L.filter(([,q])=>trig['sil:'+q.id]).length} / ${L.length} 段。</p>`;
     for(const [id,q] of L){if(trig['sil:'+q.id])h+=`<div class="quest done coll"><b>${q.who}</b><p>「${q.say}」（${ROOMS[id].name}）</p></div>`;
       else h+=`<div class="quest coll miss"><b>？？？</b><p>${visited.has(id)?`還凍在「${ROOMS[id].name}」的某處，需要燈光。`:'還凍在山路上，還沒走到的地方。'}</p></div>`;}}
+  if([...visited].some(r=>r[0]==='H')){const L=[];for(const id in ROOMS)if(id[0]==='H')for(const q of (ROOMS[id].props||[]))if(q.t==='lmem')L.push([id,q]);
+    h+=`<p style="margin-top:12px">湖心的記憶：找回 ${lakeMemN()} / ${LAKE_MEM_TOTAL} 段。</p>`;
+    for(const [id,q] of L){if(trig['lm:'+q.id])h+=`<div class="quest done coll"><b>${LAKE_MEM[q.id].title}</b><p>${LAKE_MEM[q.id].steps.map(s=>s.t).join('')}</p></div>`;
+      else h+=`<div class="quest coll miss"><b>？？？</b><p>${visited.has(id)?`還凍在「${ROOMS[id].name}」的冰裡，需要燈光。`:'還凍在湖面上，還沒走到的地方。'}</p></div>`;}}
   return h;
 }
 const QSTAT={active:'進行中',ready:'可以回報',done:'已完成'};
@@ -10231,8 +10361,8 @@ function renderShop(){
 }
 function openShop(){renderShop();$('shop').classList.add('show');checkRotate();}
 function questHTML(){
-  const ids=Object.keys(quests),m=mainQuest(),mh=m?`<div class="quest"><b>${m.chap}</b><small>主線</small><p>${m.sub?'【'+m.sub+'】':''}${m.step}</p></div>`:'';
-  if(!ids.length)return mh+'<p>目前沒有支線任務。和倒影居民說說話吧。</p>';
+  const ids=Object.keys(quests),m=mainQuest(),rq=realmQuest(true),mh=(m?`<div class="quest"><b>${m.chap}</b><small>主線</small><p>${m.sub?'【'+m.sub+'】':''}${m.step}</p></div>`:'')+(rq?`<div class="quest ${rq.done?'done':''}"><b>${rq.title}</b><small>${rq.done?'完成':'密境'}</small><p>${rq.desc}</p></div>`:'');
+  if(!ids.length)return mh+(rq?'':'<p>目前沒有支線任務。和倒影居民說說話吧。</p>');
   return mh+ids.map(id=>{const q=quests[id],Q=QUESTS[id];return `<div class="quest ${q.status}"><b>${Q.title}</b><small>${QSTAT[q.status]}</small><p>${Q.desc(q)}</p></div>`;}).join('');
 }
 function setTab(t){
@@ -10243,8 +10373,8 @@ function setTab(t){
 
 // ---------- 任務欄（待辦 F 第 1 部分，2026-11-20.0）----------
 // 地圖格下方的獨立系統：第一個永遠是目前章節的主線，下面是進行中的支線。平常只顯示名稱，點一下展開「在做什麼、下一步」。
-function chapterOf(id){if(!id||id==='old')return 1;const c=id[0];return c==='W'?9:c==='L'?8:c==='K'?7:c==='G'?6:c==='I'?5:c==='M'?4:c==='T'?3:(c==='C'||c==='D')?2:1;}
-const CH_NAME={1:'地道',2:'倒映湖',3:'倒過來的小鎮',4:'燈芯礦坑',5:'結冰的湖面',6:'停擺的鐘樓',7:'紙燈籠祭典的夜空',8:'被墨水淹沒的書庫',9:'暴風雪的山路'};
+function chapterOf(id){if(!id||id==='old')return 1;const c=id[0];return c==='H'?10:c==='W'?9:c==='L'?8:c==='K'?7:c==='G'?6:c==='I'?5:c==='M'?4:c==='T'?3:(c==='C'||c==='D')?2:1;}
+const CH_NAME={1:'地道',2:'倒映湖',3:'倒過來的小鎮',4:'燈芯礦坑',5:'結冰的湖面',6:'停擺的鐘樓',7:'紙燈籠祭典的夜空',8:'被墨水淹沒的書庫',9:'暴風雪的山路',10:'湖心'};
 function mainQuest(){
   if(!level)return null;const ch=chapterOf(level.id),v=id=>visited.has(id);
   // 待辦 G（2026-11-23.1）：任務欄主線用劇本的章名（「第一章 地道」），目前要做的事（例如「熄燈者」）寫在章名下面
@@ -10285,6 +10415,10 @@ function mainQuest(){
     if(v('W5'))return Q('第九章・暴風雪的山路','敲亮搜救燈，趁冰還沒凍回去，穿過冰牆、放下吊橋，往山上走。'+sq);
     if(v('W3'))return Q('第九章・暴風雪的山路','凍住的絞盤只有在搜救燈的光裡才會轉：敲亮燈，放下吊橋。');
     return Q('第九章・暴風雪的山路','用「攻擊」敲亮凍住的搜救燈：燈光圈裡的冰會融化，趁燈還亮著穿過去。'+sq);}
+  // 最終章（2026-12-03.1 部分①，製作中）
+  if(ch===10){const mn=lakeMemN(),mq=`（湖心的記憶 ${mn}/${LAKE_MEM_TOTAL}）`;
+    if(v('H4'))return Q('最終章・湖心','湖心的那點光就在前面⋯⋯（製作中，之後的路還沒開放）'+mq);
+    return Q('最終章・湖心','沿著結冰的湖面往湖心走：燈照到的地方，裂縫上才會浮出冰。碰一碰冰裡發光的記憶。'+mq);}
   return null;
 }
 let qOpen=null,qSig='',qRef=null,qPrevSt={},qDoneAt={},qFold=false;
@@ -10295,6 +10429,7 @@ function trackQDone(){if(quests!==qRef){qRef=quests;qPrevSt={};qDoneAt={};for(co
   const now=performance.now();for(const id in quests){const st=quests[id].status;if(st==='done'&&qPrevSt[id]&&qPrevSt[id]!=='done')qDoneAt[id]=now;qPrevSt[id]=st;}}
 function questRows(){
   const rows=[];const m=mainQuest();if(m)rows.push({id:'main',main:true,title:m.chap,sub:m.sub,desc:(m.sub?'【'+m.sub+'】':'')+m.step,ready:false});
+  {const rq=realmQuest(false);if(rq)rows.push({id:'realm',title:rq.title,desc:rq.desc});}
   const now=performance.now();for(const id in qDoneAt){if(now-qDoneAt[id]>6000){delete qDoneAt[id];continue;}if(QUESTS[id])rows.push({id,title:QUESTS[id].title,desc:'這個支線完成了！',done:true});}
   const ids=Object.keys(quests).filter(id=>QUESTS[id]&&quests[id].status!=='done');
   ids.sort((a,b)=>(quests[b].status==='ready')-(quests[a].status==='ready'));
@@ -10458,6 +10593,7 @@ $('ch9TestBtn').onclick=()=>needPlatform(startCh9Test);
 $('ch9BossBtn').onclick=()=>needPlatform(startCh9Boss);
 $('xRealmBtn').onclick=()=>needPlatform(startXRealm);
 $('yRealmBtn').onclick=()=>needPlatform(startYRealm);
+$('ch10TestBtn').onclick=()=>needPlatform(startCh10Test);
 $('jumpBtn').onclick=()=>{$('jumpOv').classList.add('show');};
 $('closeJump').onclick=()=>$('jumpOv').classList.remove('show');
 document.querySelectorAll('#jumpList button').forEach(b=>b.addEventListener('click',()=>$('jumpOv').classList.remove('show')));
