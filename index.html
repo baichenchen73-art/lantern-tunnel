@@ -871,11 +871,26 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-04.1';
+const GAME_VERSION='2026-12-05.0';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-05.0','最終章「湖心」製作期第 4 次：第 4 部分／共 7 部分——湖心 3 房、倒影的真實身分揭曉、郵差的信打開、湖心的記憶 11～12（製作中，只能從捷徑進入）；待辦 U-③ 焰火派系特效',[
+    '新增（最終章部分④）：「外圈的盡頭」右邊打開了（原本的「製作中」告示與牆拿掉），接著是湖心的三個房間——「最後一段薄冰」「兩盞燈」「湖心」',
+    '新增（最終章部分④）：「最後一段薄冰」——兩段只有燈照到才會浮出來的冰、三隻回聲；中間有一座小石台，上面放著湖心的記憶',
+    '新增（倒影揭曉）：走進「兩盞燈」，提燈的倒影在湖的正中央等你。兩盞燈碰在一起時，倒影的臉第一次被照清楚——他是另一個學徒，「停在那天傍晚、一直沒有長大的他」；水裡推你上去的那隻手是他的；「他沒有死」——他也被撈上了岸，天亮前坐著馬車離開了鎮上；倒影是你放不下的那句「都是我害的」，「是你自己，一直回來這裡找他」',
+    '新增（郵差的信）：如果在「沒有地址的信」把信交給了倒影，他會在這裡把信還給你——信本來就是寫給你的；信上寫著「那天被抱上岸的，不只你一個」「他要我告訴你：不是你的錯」。沒有帶信的話，倒影改說「因為你從來沒有問。⋯⋯而有人，也一直不肯說。」',
+    '新增（最終章部分④）：「湖心」——燈籠、兩盞燈的神龕（坐下回血）；冰面上刻著一圈一圈的燈紋，最深的地方亮著「第三盞燈」；右邊是「製作中」告示（最終 Boss 在下一部分）',
+    '新增（湖心的記憶 11～12，全部 12 段到齊）：「燈罩上的名字」（師父在兩盞燈上各寫一個名字）、「那句話」（冰裂開前，後面的人一直喊「回來！前面的冰太薄了——回來！」）；12 段全部找回時，生命上限 +1',
+    '調整（任務欄）：最終章的主線說明會跟著進度變——倒影揭曉後改成「他還活著。往湖心最深的地方走，去問那個一直不肯說的人」，到了湖心改成「湖心最深的地方，亮著第三盞燈」',
+    '調整（待辦 U-③ 焰火派系特效）：焰火三招放出時都會先有一下「蓄火」——小火苗往手上聚，放出的瞬間爆開一圈火星',
+    '調整（待辦 U-③）火球：改成手繪的火團（墨線外框、不規則的外焰、亮黃的芯），後面拖著火舌，越飛越大一點；打中時爆開一朵手繪爆炎、噴出火星、冒一縷煙。三連火球：打中時地面再燒出一道焦痕和兩小撮火。火砲：外面多一圈外焰，飛過的地面一路燒起火舌、留下焦痕；打中時大爆炎＋兩邊焦痕＋一排火舌，並有一下短暫的停頓',
+    '調整（待辦 U-③）火焰斬：弧線外緣長出一排手繪火舌、揮過的地方噴出火星；烈焰斬：地面留下焦痕、冒煙，燃燒的地面改成一排有墨線外框的手繪火舌（也修正了火舌畫在地面以下的問題）；炎龍斬：火龍有龍頭（角、眼睛）和長長的火焰身體',
+    '調整（待辦 U-③）爆炎：爆開的火焰圈改成一圈不規則的手繪火舌，腳下兩邊燒出焦痕和一排小火舌、火星四射、煙圈往外散；連環爆每一爆都有；爆炎陣：沿著圈有一圈小火舌在燒',
+    '調整（不能光污染）：焰火特效和寒霜共用同一個特效池與數量上限（流暢模式減半）；火球發光比以前淡、火焰都畫在敵人與 Boss 預告底下，焦痕、火星、煙都在 1 秒內淡掉',
+    '說明：最終章接下來還要做——最終 Boss「師父」前半與後半、最後的選擇、結局與尾聲；完成前正式流程仍停在第九章山頂的終點燈籠。技能特效接下來是暖光派系（U-④）'
+  ]],
   ['2026-12-04.1','最終章「湖心」製作期第 3 次：第 3 部分／共 7 部分——湖心外圈 4 房、第十章商人、郵差的信交給倒影、湖心的記憶 8～10（製作中，只能從捷徑進入）；待辦 U-② 寒霜派系特效',[
     '新增（最終章部分③）：「天亮前」右邊打開了（原本的「製作中」告示與牆拿掉），接著是湖心外圈的四個房間——「湖心外圈」「冰上的帳篷」「沒有地址的信」「外圈的盡頭」；仍然只能從封面「捷徑 → 最終章（製作中）」進入，正式流程還是停在第九章山頂的終點燈籠',
     '新增（最終章部分③）：「湖心外圈」——兩段只有燈照到才會浮出來的冰（一段平的、一段高一格要跳上去），兩隻回聲；「冰上的帳篷」有存檔燈籠；「外圈的盡頭」是五段高低不同的浮冰跳台，中間一座實心冰台，右邊有存檔燈籠和新的「製作中」告示（右邊暫時是牆）',
@@ -2690,11 +2705,71 @@ const ROOMS={
         {c:'cam',x:null,d:.6}]}],
     exits:[{s:'L',a:9,b:11,to:'H11',c:30,g:12,f:-1},{s:'R',a:9,b:11,to:'H13',c:1.2,g:16,f:1}]},
   H13:{mpos:[4208,-64],name:'外圈的盡頭',W:46,H:18,
-    build(r,W,H){r(0,0,W,1);r(0,0,1,13);r(W-1,0,1,H);r(0,16,8,2);r(9,15,3,1,14);r(14,13,3,1,14);r(19,11,4,1);r(25,13,3,1,14);r(30,15,3,1,14);r(35,16,11,2);},
-    spawns:[{t:'echo',c:16,r:8},{t:'echo',c:31,r:10}],lant:[{c:39,g:16}],props:[{t:'lmem',c:20,g:11,id:'hm10'},{t:'sign',c:43,g:16,text:'製作中'}],
+    build(r,W,H){r(0,0,W,1);r(0,0,1,13);r(W-1,0,1,13);r(0,16,8,2);r(9,15,3,1,14);r(14,13,3,1,14);r(19,11,4,1);r(25,13,3,1,14);r(30,15,3,1,14);r(35,16,11,2);},
+    spawns:[{t:'echo',c:16,r:8},{t:'echo',c:31,r:10}],lant:[{c:39,g:16}],props:[{t:'lmem',c:20,g:11,id:'hm10'}],
     events:[{id:'h13in',enter:true,steps:[{c:'wait',d:.3},{c:'cam',x:22*TILE,d:1},{c:'cap',t:'冰面在這裡斷成一塊一塊。湖心的光，就在對岸。'},{c:'cam',x:null,d:.6}]}],
-    exits:[{s:'L',a:13,b:15,to:'H12',c:36,g:12,f:-1}]},
+    exits:[{s:'L',a:13,b:15,to:'H12',c:36,g:12,f:-1},{s:'R',a:13,b:15,to:'H14',c:1.2,g:12,f:1}]},
+  // 最終章部分④（2026-12-05.0）：湖心 H14～H16＋倒影揭曉（兩盞燈並在一起時）＋郵差的信打開＋湖心的記憶 hm11～hm12（集滿 12 段有獎勵）
+  H14:{mpos:[4254,-60],name:'最後一段薄冰',W:44,H:14,
+    build(r,W,H){r(0,0,W,1);r(0,0,1,9);r(W-1,0,1,9);r(0,12,8,2);r(8,12,6,1,14);r(14,12,7,2);r(21,12,7,1,14);r(28,12,16,2);r(16,10,3,1);},
+    spawns:[{t:'echo',c:11,r:8},{t:'echo',c:24,r:8},{t:'echo',c:37,r:7}],lant:[],props:[{t:'lmem',c:17,g:10,id:'hm11'}],
+    events:[{id:'h14in',enter:true,steps:[{c:'wait',d:.3},{c:'cam',x:22*TILE,d:1},{c:'cap',t:'冰薄得像一層紙。回聲擠在燈光外面，一句一句地喊。'},{c:'cam',x:null,d:.6},{c:'say',t:'⋯⋯快到了。'}]}],
+    exits:[{s:'L',a:9,b:11,to:'H13',c:44,g:16,f:-1},{s:'R',a:9,b:11,to:'H15',c:1.2,g:12,f:1}]},
+  H15:{mpos:[4300,-60],name:'兩盞燈',W:36,H:14,
+    build(r,W,H){r(0,0,W,1);r(0,0,1,9);r(W-1,0,1,9);r(0,12,W,2);},
+    spawns:[],lant:[],props:[],
+    events:[
+      // 倒影揭曉：兩盞燈並在一起時，照出倒影的臉——另一個學徒（他沒有死）。帶著郵差的信（F.letterGiven）時，信在這裡打開
+      {id:'h15reveal',x:5*TILE,steps:[
+        {c:'face',f:1},{c:'cam',x:18*TILE,d:1},
+        {c:'actor',id:'guide',x:21*TILE,by:12*TILE,f:-1,a:0},{c:'actorFade',id:'guide',to:1,d:1},
+        {c:'cap',t:'湖的正中央。倒影提著燈站在那裡，像是等了很久。'},
+        {c:'walk',x:18.9*TILE},{c:'face',f:1},
+        {c:'talk',who:'guide',t:'你來了。'},
+        {c:'talk',who:'me',t:'你到底是誰？為什麼你的燈，和我的一模一樣？'},
+        {c:'talk',who:'guide',t:'把燈舉起來。靠近一點。'},
+        {c:'fn',fn:()=>{F.revealed=true;story.choices.reveal=true;try{rings.push({x:19.4*TILE,y:12*TILE-30,t:0,c:'255,226,170'});burst(19.4*TILE,12*TILE-30,24,'#fff0c8');sfx('lantern');}catch(e){}return null;}},
+        {c:'cap',t:'兩盞燈碰在一起。光疊起來的那一刻，冰底下所有的記憶一起亮了。'},
+        {c:'cap',t:'倒影的臉，第一次被照清楚——是另一個學徒。還是那天傍晚的樣子。'},
+        {c:'talk',who:'me',t:'⋯⋯是你。那天，和我比賽的⋯⋯'},
+        {c:'talk',who:'guide',t:'我是你記得的他。停在那天傍晚，一直沒有長大的他。'},
+        {c:'talk',who:'me',t:'水裡推我上去的那隻手⋯⋯是你的。'},
+        {c:'talk',who:'me',t:'我一直以為，你是為了救我才⋯⋯'},
+        {c:'talk',who:'guide',t:'他沒有死。'},
+        {c:'cap',t:'湖面很安靜。安靜得聽得見燈芯在燒。'},
+        {c:'talk',who:'guide',t:'他也被撈上了岸。天亮前，坐著馬車離開了鎮上。'},
+        {c:'talk',who:'guide',t:'車窗裡那點朝著湖的燈光，就是他的燈。'},
+        {c:'talk',who:'me',t:'那為什麼⋯⋯從來沒有人告訴我？'},
+        {c:'fn',fn:()=>F.letterGiven?H15_LETTER:H15_NOLETTER},
+        {c:'talk',who:'guide',t:'地道裡的我，是你放不下的那句「都是我害的」。'},
+        {c:'talk',who:'guide',t:'是你自己，一直回來這裡找他。'},
+        {c:'talk',who:'guide',t:'你的燈和我的燈，本來就是一對。你每想起一段，燈就回應你一次。'},
+        {c:'talk',who:'guide',t:'湖心最深的地方，有人一直不肯說。去問他吧。'},
+        {c:'talk',who:'guide',t:'最後那段路，我在那裡等你。'},
+        {c:'actor',id:'guide',f:1},{c:'actorWalk',id:'guide',x:30*TILE,spd:70},{c:'actorFade',id:'guide',to:0,d:1.2},
+        {c:'cam',x:null,d:.6},{c:'say',t:'⋯⋯他還活著。'}]}],
+    exits:[{s:'L',a:9,b:11,to:'H14',c:42,g:12,f:-1},{s:'R',a:9,b:11,to:'H16',c:1.2,g:12,f:1}]},
+  H16:{mpos:[4338,-60],name:'湖心',W:32,H:14,
+    build(r,W,H){r(0,0,W,1);r(0,0,1,9);r(W-1,0,1,H);r(0,12,W,2);},
+    spawns:[],lant:[{c:6,g:12}],props:[{t:'lmem',c:14,g:12,id:'hm12'},{t:'twinshrine',c:20,g:12,w:2},{t:'sign',c:28,g:12,text:'製作中'}],
+    events:[{id:'h16in',enter:true,steps:[{c:'wait',d:.3},{c:'cam',x:22*TILE,d:1},
+      {c:'cap',t:'湖的正中央，冰面上刻著一圈一圈的燈紋，像是有人在這裡守了很多年。'},
+      {c:'cap',t:'最深的地方，有一盞燈一直亮著。不是你的，也不是他的。'},
+      {c:'cam',x:null,d:.6},{c:'say',t:'⋯⋯第三盞燈。'}]}],
+    exits:[{s:'L',a:9,b:11,to:'H15',c:34,g:12,f:-1}]},
 };
+// 最終章部分④（2026-12-05.0）：H15 倒影揭曉時——帶著郵差的信（已交給倒影）／沒有帶
+const H15_LETTER=[
+  {c:'cap',t:'倒影從懷裡拿出那封信——郵差託你帶來的那封。'},
+  {c:'talk',who:'guide',t:'「湖邊的那個孩子」。這封信，本來就是寫給你的。'},
+  {c:'cap',t:'你拆開信封。郵差的字歪歪斜斜的：'},
+  {c:'cap',t:'「孩子：那天被抱上岸的，不只你一個。」'},
+  {c:'cap',t:'「另一個孩子天亮前被接走了。他要我告訴你：不是你的錯。」'},
+  {c:'cap',t:'「這句話，我拖了好多年才寫下來。對不起。」'},
+  {c:'fn',fn:()=>{F.letterRead=true;story.choices.letterRead=true;return null;}},
+  {c:'talk',who:'me',t:'⋯⋯不是我的錯。'}];
+const H15_NOLETTER=[
+  {c:'talk',who:'guide',t:'因為你從來沒有問。⋯⋯而有人，也一直不肯說。'}];
 // 最終章部分③（2026-12-04.1）：H12 倒影的對話——帶著郵差的信／沒有帶
 const H12_LETTER=[
   {c:'talk',who:'me',t:'我一直在追你。⋯⋯郵差先生託我帶一封信，收件人寫著「湖邊的那個孩子」。'},
@@ -2736,7 +2811,10 @@ const LAKE_MEM={
   // 最終章部分③（2026-12-04.1）：湖心外圈的記憶 hm8～hm10（那天之後）
   hm8:{title:'空著的位子',steps:[{c:'cap',t:'冰裡照出一個畫面：那年冬天之後，工坊的工作台旁邊，一直空著一張小椅子。'},{c:'cap',t:'師父每天照樣點燈、修燈，只是再也沒有叫過那個名字。'},{c:'say',t:'⋯⋯我也一次都沒有問。'}]},
   hm9:{title:'沒有寄出的信',steps:[{c:'cap',t:'冰裡照出一個畫面：郵差站在結冰的湖邊，手裡拿著一封信。'},{c:'cap',t:'收件人那一欄寫了又擦，最後只留下：「湖邊的那個孩子」。'},{c:'say',t:'⋯⋯原來，他也一直放不下。'}]},
-  hm10:{title:'又結冰的傍晚',steps:[{c:'cap',t:'冰裡照出一個畫面：很多年以後，湖又第一次結冰的傍晚。'},{c:'cap',t:'你提著燈去送貨，走到湖邊，聽見有人在喊你的名字。'},{c:'say',t:'⋯⋯然後，我就掉進了這裡。'}]}
+  hm10:{title:'又結冰的傍晚',steps:[{c:'cap',t:'冰裡照出一個畫面：很多年以後，湖又第一次結冰的傍晚。'},{c:'cap',t:'你提著燈去送貨，走到湖邊，聽見有人在喊你的名字。'},{c:'say',t:'⋯⋯然後，我就掉進了這裡。'}]},
+  // 最終章部分④（2026-12-05.0）：hm11（揭曉前）、hm12（揭曉後，回答 hm3「聽不清楚的那句話」）
+  hm11:{title:'燈罩上的名字',steps:[{c:'cap',t:'冰裡照出一個畫面：師父在兩盞燈的燈罩上，一筆一筆寫上名字。'},{c:'cap',t:'「一盞一個。這樣，就不會拿錯了。」'},{c:'say',t:'⋯⋯另一個名字，我怎麼也想不起來。'}]},
+  hm12:{title:'那句話',steps:[{c:'cap',t:'冰裡照出一個畫面：冰裂開前，後面那個人一直在喊。'},{c:'cap',t:'這次聽清楚了：「回來！前面的冰太薄了——回來！」'},{c:'say',t:'⋯⋯原來，他一直在叫我回去。'}]}
 };
 // 最終章特色怪「回聲」（2026-12-04.0）：被留在湖上、沒有人接住的話。在燈照不到的暗處才會靠近；一進燈光就被照住（打得到），
 // 停一下會撲過來一次，之後退回暗處。暗處的回聲摸不到也打不到
@@ -4152,7 +4230,7 @@ const TRACKS={
   swamp:{root:47,sc:[0,3,5,6,7,10],bpm:50,pad:[[0,6,15],[-1,6,12]],mel:.14,oct:0,filt:600,sub:true,drip:true},
   heart:{root:55,sc:[0,2,4,7,9],bpm:56,pad:[[0,4,7,14],[-3,4,9,12],[5,9,12,16]],mel:.4,oct:1,filt:1300}
 };
-const ROOM_TRACK={H1:'ch10',H2:'ch10',H3:'ch10',H4:'ch10',H5:'ch10',H6:'ch10',H7:'ch10',H8:'ch10',H9:'ch10',H10:'ch10',H11:'ch10',H12:'ch10',H13:'ch10',Y1:'ch1',Y2:'ch1',Y3:'ch1',Y4:'ch1',X1:'ch1',X2:'ch1',X3:'ch1',X4:'ch1',WB:'ch9',W1:'ch9',W2:'ch9',W3:'ch9',W4:'ch9',W5:'ch9',W6:'ch9',W7:'ch9',W8:'ch9',W9:'ch9',W10:'ch9',W11:'ch9',W12:'ch9',W13:'ch9',W14:'ch9',W15:'ch9',W16:'ch9',W17:'ch9',L1:'ch8',L2:'ch8',L3:'ch8',L4:'ch8',L5:'ch8',L6:'ch8',L7:'ch8',L8:'ch8',L9:'ch8',L10:'ch8',L11:'ch8',L12:'ch8',L13:'ch8',LB:'hush',K1:'ch7',K2:'ch7',K3:'ch7',K4:'ch7',K5:'ch7',K6:'ch7',K7:'ch7',K8:'ch7',K9:'ch7',K10:'ch7',K11:'ch7',KB:'hush',KB2:'ch7',G1:'ch6',G2:'ch6',G3:'ch6',G4:'ch6',G5:'ch6',G6:'ch6',G7:'ch6',G8:'ch6',G9:'ch6',GB:'ch6',I1:'ch5',I2:'ch5',I3:'ch5',I4:'ch5',I5:'ch5',I6:'ch5',I7:'ch5',I8:'ch5',I9:'ch5',I7U:'hush',IB:'hush',M1:'ch4',M2:'ch4',M3:'ch4',M4:'ch4',M5:'ch4',M6:'ch4',T1:'ch3',T2:'ch3',T3:'ch3',T4:'ch3',D1:'ch2',D2:'ch2',D3:'ch2',old:'ch1',R1:'ch1',R2:'ch1',R3:'ch1',S1:'ch1',R4:'ch1',S2:'ch1',R5:'ch1',N1:'ch1',N2:'ch1',R6:'ch1',C1:'ch2',C2:'ch2',C3:'ch2',C4:'ch2',C5:'ch2'};
+const ROOM_TRACK={H1:'ch10',H2:'ch10',H3:'ch10',H4:'ch10',H5:'ch10',H6:'ch10',H7:'ch10',H8:'ch10',H9:'ch10',H10:'ch10',H11:'ch10',H12:'ch10',H13:'ch10',H14:'ch10',H15:'ch10',H16:'ch10',Y1:'ch1',Y2:'ch1',Y3:'ch1',Y4:'ch1',X1:'ch1',X2:'ch1',X3:'ch1',X4:'ch1',WB:'ch9',W1:'ch9',W2:'ch9',W3:'ch9',W4:'ch9',W5:'ch9',W6:'ch9',W7:'ch9',W8:'ch9',W9:'ch9',W10:'ch9',W11:'ch9',W12:'ch9',W13:'ch9',W14:'ch9',W15:'ch9',W16:'ch9',W17:'ch9',L1:'ch8',L2:'ch8',L3:'ch8',L4:'ch8',L5:'ch8',L6:'ch8',L7:'ch8',L8:'ch8',L9:'ch8',L10:'ch8',L11:'ch8',L12:'ch8',L13:'ch8',LB:'hush',K1:'ch7',K2:'ch7',K3:'ch7',K4:'ch7',K5:'ch7',K6:'ch7',K7:'ch7',K8:'ch7',K9:'ch7',K10:'ch7',K11:'ch7',KB:'hush',KB2:'ch7',G1:'ch6',G2:'ch6',G3:'ch6',G4:'ch6',G5:'ch6',G6:'ch6',G7:'ch6',G8:'ch6',G9:'ch6',GB:'ch6',I1:'ch5',I2:'ch5',I3:'ch5',I4:'ch5',I5:'ch5',I6:'ch5',I7:'ch5',I8:'ch5',I9:'ch5',I7U:'hush',IB:'hush',M1:'ch4',M2:'ch4',M3:'ch4',M4:'ch4',M5:'ch4',M6:'ch4',T1:'ch3',T2:'ch3',T3:'ch3',T4:'ch3',D1:'ch2',D2:'ch2',D3:'ch2',old:'ch1',R1:'ch1',R2:'ch1',R3:'ch1',S1:'ch1',R4:'ch1',S2:'ch1',R5:'ch1',N1:'ch1',N2:'ch1',R6:'ch1',C1:'ch2',C2:'ch2',C3:'ch2',C4:'ch2',C5:'ch2'};
 function roomTrack(id){if(id==='WB')return yb&&yb.active?'snowboss':'ch9';if(id==='LB')return sb&&sb.active?'swordboss':F.inkDone?'ch8':'hush';if(id==='KB2')return (kb&&kb.active)?'festboss':'ch7';if(id==='KB')return (kb&&kb.active)?'festboss':F.festDone?'ch7':'hush';if(id==='GB')return (tb&&!tb.dead&&!F.towerDone)?'clockboss':'ch6';if(id==='IB')return (ib&&!ib.dead&&!F.iceDone)?'boss2':'hush';if(id==='M7')return (dr&&!dr.dead&&!F.drillDone)?'boss':'ch4';if(id==='T5')return (gb&&!gb.dead&&!F.guideDone)?'boss':'ch3';if(id==='D4')return (mirror&&!mirror.dead&&!F.mirrorDone)?'boss':'ch2';if(id==='B1')return (!F.bossDone&&boss&&!boss.dead)?(boss.form===2?'boss2':'boss'):'ch1';return ROOM_TRACK[id]||'ch1';}
 function setMusic(key,force){
   pendingMusic=key;if(!AC)return;if(key===curKey&&!force)return;curKey=key;
@@ -5064,7 +5142,10 @@ function update(dt){
     }
     if(q.t==='lmem'&&!trig['lm:'+q.id]&&LAKE_MEM[q.id]&&hit(p,{x:q.c*TILE+2,y:q.g*TILE-46,w:28,h:42})){trig['lm:'+q.id]=1;sfx('treasure');
       rings.push({x:q.c*TILE+16,y:q.g*TILE-26,t:0,c:'255,226,170'});burst(q.c*TILE+16,q.g*TILE-26,20,'#ffe6b0');refreshMini();
-      playCS(LAKE_MEM[q.id].steps,()=>{calmT=.6;toast(`找回湖心的記憶「${LAKE_MEM[q.id].title}」（${lakeMemN()}/${LAKE_MEM_TOTAL}）`);saveGame();});return;}
+      playCS(LAKE_MEM[q.id].steps,()=>{calmT=.6;toast(`找回湖心的記憶「${LAKE_MEM[q.id].title}」（${lakeMemN()}/${LAKE_MEM_TOTAL}）`);
+        // 最終章部分④：12 段全部找回 → 生命上限 +1、補滿生命
+        if(lakeMemN()>=LAKE_MEM_TOTAL&&!F.lmAll){F.lmAll=true;maxHp++;hp=maxHp;updateHP();sfx('lantern');setTimeout(()=>toast('湖心的記憶全部找回來了！生命上限 +1'),2600);}
+        saveGame();});return;}
     if(q.t==='icememory'&&!trig[q.id]&&Math.hypot(p.x+p.w/2-(q.c*TILE+16),p.y+p.h/2-q.g*TILE)<110){trig[q.id]=true;sfx('treasure');rings.push({x:q.c*TILE+16,y:q.g*TILE,t:0,c:'200,232,255'});
       dropCoins(q.c*TILE+16,q.g*TILE,12);playCS(ICE_MEM[q.id],()=>{calmT=.6;});return;}
     if(q.t==='shard'&&!shards.has(q.id)&&hit(p,{x:q.c*TILE+4,y:q.g*TILE-40,w:24,h:34})){
@@ -6497,7 +6578,7 @@ const THEMES={
   K7:FEST_T({glow:'255,170,100',dark:.58}),K8:FEST_T({glow:'255,200,130',dark:.54}),K9:FEST_T({dark:.62}),K10:FEST_T({bg:['#141846','#0c1034','#030414'],dark:.6}),K11:FEST_T({dark:.56}),KB:FEST_T({bg:['#2a1830','#1a1024','#06040c'],glow:'255,150,100',dark:.6}),KB2:FEST_T({bg:['#1c1c52','#141646','#06061c'],glow:'255,170,110',dark:.5}),
   L1:LIB_T(),L2:LIB_T({dark:.6}),L3:LIB_T({dark:.68}),L4:LIB_T({dark:.62}),L5:LIB_T({bg:['#1e1a26','#13101a','#050408'],dark:.62}),L6:LIB_T({glow:'255,210,150',dark:.56}),L7:LIB_T({dark:.64}),
   L8:LIB_T({dark:.7}),L9:LIB_T({dark:.64}),L10:LIB_T({bg:['#1c1a28','#12101c','#040408'],dark:.62}),L11:LIB_T({glow:'255,210,150',dark:.56}),L12:LIB_T({dark:.6}),L13:LIB_T({dark:.62}),LB:LIB_T({bg:['#20162a','#140e1c','#05030a'],dark:.66}),
-  H1:LAKE_T({dark:.68}),H2:LAKE_T(),H3:LAKE_T({bg:['#161a34','#0d1024','#03040a'],fog:'180,196,236',dark:.8}),H4:LAKE_T({glow:'255,206,140',dark:.64}),H5:LAKE_T({dark:.82}),H6:LAKE_T({bg:['#161a34','#0d1024','#03040a'],dark:.8}),H7:LAKE_T({glow:'255,206,140',dark:.62}),H8:LAKE_T({bg:['#121630','#0a0d20','#020308'],fog:'170,186,230',dark:.84}),H9:LAKE_T({bg:['#2a2a4a','#1a1c36','#0a0b18'],glow:'255,206,150',dark:.66}),H10:LAKE_T({bg:['#24264a','#16183a','#070814'],dark:.8}),H11:LAKE_T({bg:['#2c2c50','#1c1e3a','#0b0c1a'],glow:'255,206,150',dark:.6}),H12:LAKE_T({bg:['#2e2e52','#1e203c','#0c0d1c'],glow:'255,214,170',dark:.66}),H13:LAKE_T({bg:['#30325a','#202444','#0d0f20'],fog:'190,200,236',dark:.74}),
+  H1:LAKE_T({dark:.68}),H2:LAKE_T(),H3:LAKE_T({bg:['#161a34','#0d1024','#03040a'],fog:'180,196,236',dark:.8}),H4:LAKE_T({glow:'255,206,140',dark:.64}),H5:LAKE_T({dark:.82}),H6:LAKE_T({bg:['#161a34','#0d1024','#03040a'],dark:.8}),H7:LAKE_T({glow:'255,206,140',dark:.62}),H8:LAKE_T({bg:['#121630','#0a0d20','#020308'],fog:'170,186,230',dark:.84}),H9:LAKE_T({bg:['#2a2a4a','#1a1c36','#0a0b18'],glow:'255,206,150',dark:.66}),H10:LAKE_T({bg:['#24264a','#16183a','#070814'],dark:.8}),H11:LAKE_T({bg:['#2c2c50','#1c1e3a','#0b0c1a'],glow:'255,206,150',dark:.6}),H12:LAKE_T({bg:['#2e2e52','#1e203c','#0c0d1c'],glow:'255,214,170',dark:.66}),H13:LAKE_T({bg:['#30325a','#202444','#0d0f20'],fog:'190,200,236',dark:.74}),H14:LAKE_T({bg:['#2a2c52','#1a1c3c','#0a0b18'],fog:'190,200,236',dark:.8}),H15:LAKE_T({bg:['#34365e','#232648','#0e1022'],glow:'255,220,170',dark:.58}),H16:LAKE_T({bg:['#383a62','#26294c','#0f1124'],glow:'255,214,160',dark:.56}),
   W1:SNOW_T(),W2:SNOW_T({dark:.7}),W3:SNOW_T({dark:.68}),W4:SNOW_T({glow:'255,200,140',dark:.56}),W5:SNOW_T({dark:.72}),W6:SNOW_T({bg:['#262a40','#171a2c','#06070e'],dark:.7}),W7:SNOW_T({dark:.7}),W8:SNOW_T({bg:['#262a40','#171a2c','#06070e'],dark:.7}),W9:SNOW_T({dark:.74}),W10:SNOW_T({glow:'255,200,140',dark:.62}),W11:SNOW_T({bg:['#1f2336','#13162a','#05060c'],dark:.76}),W12:SNOW_T({dark:.66}),W13:SNOW_T({glow:'255,190,130',dark:.6}),W14:SNOW_T({bg:['#1f2336','#13162a','#05060c'],dark:.72}),W15:SNOW_T({dark:.74}),W16:SNOW_T({dark:.7}),W17:SNOW_T({glow:'255,190,130',dark:.62}),WB:SNOW_T({bg:['#2c3046','#1a1d30','#07080f'],dark:.64}),
   I7U:ICE_T({bg:['#0e2038','#081628','#02060e'],lay:['rgba(40,80,130,.45)','rgba(16,36,64,.88)'],fog:'130,180,230',glow:'200,230,255',dark:.74,snow:false}),
   R6:{bg:['#3a3020','#231c18','#0c0a08'],glow:'255,210,140',lay:['rgba(120,100,66,.45)','rgba(66,54,38,.84)'],fog:'230,200,150',top:[98,84,66],deep:[30,24,20],rim:'240,205,145',moss:'165,150,95',mush:'255,220,140',bulb:'255,232,175',dark:.6,spore:'255,230,180',ruins:true}
@@ -10313,9 +10394,11 @@ function castSkill(){
   if(skCd>0||skCast>0||hook||p.swim&&t.id==='heal')return;
   const cx=p.x+p.w/2,cy=p.y+p.h/2-2,dir=p.face||1,st=evoStage(t.id),lv=skillLv(t.id),sm=skSM(t.id),dmg=skDmg(t);
   if(t.id==='fireball'){
-    if(st===0)pshots.push({k:'fire',x:cx+dir*14,y:cy,vx:dir*360,vy:0,r:7*sm,t:0,life:1.4,dmg});
-    else if(st===1)for(const vy of [-90,0,90])pshots.push({k:'fire',x:cx+dir*14,y:cy,vx:dir*350,vy,r:6.5*sm,t:0,life:1.2,dmg});
-    else{pshots.push({k:'fire',x:cx+dir*18,y:cy-2,vx:dir*300,vy:0,r:10*sm,t:0,life:1.8,dmg:dmg*2,hit:new Set()});shake=Math.max(shake,3);}
+    // 待辦 U-③（2026-12-05.0）：①蓄火爆開；火球越飛越大、拖著火舌；三連火球扇形散開；火砲飛過的地面一路燒起火舌、留下焦痕
+    if(st===0)pshots.push({k:'fire',st:0,x:cx+dir*14,y:cy,vx:dir*360,vy:0,r:7*sm,r0:7*sm,grow:.25,t:0,life:1.4,dmg});
+    else if(st===1)for(const vy of [-90,0,90])pshots.push({k:'fire',st:1,x:cx+dir*14,y:cy,vx:dir*350,vy,r:6.5*sm,r0:6.5*sm,grow:.4,t:0,life:1.2,dmg});
+    else{pshots.push({k:'fire',st:2,x:cx+dir*18,y:cy-2,vx:dir*300,vy:0,r:10*sm,r0:10*sm,grow:.3,t:0,life:1.8,dmg:dmg*2,hit:new Set(),trail:0,tn:0});shake=Math.max(shake,3);}
+    fireCharge(cx,cy,dir,st>=2?10:6,st>=2);
     sfx('spit');sfx('charge');}
   else if(t.id==='icicle'){
     // 待辦 U-②：①蓄力爆開；冰錐連射＝三根往外散開、越飛越大；冰槍＝飛過的地面一路冒出越來越大的冰刺
@@ -10326,14 +10409,20 @@ function castSkill(){
     sfx('crystal');}
   else if(t.id==='heal'){if(hp>=maxHp){toast('生命已經是滿的');return;}skCast=.6;skHealAmt=1+(lv>=3?1:0)+(lv>=5?1:0)+(st>=2?1:0);skHealInv=st>=1?1.5:0;sfx('oil');}
   else if(t.id==='flameslash'){const W=80*sm*(st>=1?1.35:1),Hh=64*sm*(st>=1?1.2:1),box={x:dir>0?p.x+p.w-4:p.x-W+4,y:p.y+13-Hh/2,w:W,h:Hh};skHitArea(box,dmg,false);
-    skFx.push({k:'slash',x:cx,y:cy,dir,t:0,life:.28,sc:W/80});atkT=0;slashT=.16;sfx('swing');sfx('boom');
+    skFx.push({k:'slash',x:cx,y:cy,dir,t:0,life:.28,sc:W/80,st});atkT=0;slashT=.16;sfx('swing');sfx('boom');
+    // 待辦 U-③：揮過的弧線噴出火星；烈焰斬起地面留下焦痕、冒煙
+    fireCharge(cx,cy,dir,4,false);for(let k=0;k<(st>=1?7:4);k++){const a=(dir>0?0:Math.PI)+(Math.random()-.5)*2.4,rr=40*W/80;fireEmbers(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr*.8,1,90);}
+    if(st>=1){const gy=frostGround(cx+dir*W*.5,p.y+p.h-4,2);if(gy!=null){fireScorch(cx+dir*12,gy,W*.7,dir,1.1);fireSmoke(cx+dir*W*.6,gy-6,2,16);}}
     if(st>=1)skZones.push({k:'burn',x:box.x,y:box.y+box.h*.35,w:box.w,h:box.h*.65,t:0,life:1.6,tick:.5,tt:.5});
-    if(st>=2)pshots.push({k:'fire',x:cx+dir*24,y:cy,vx:dir*430,vy:0,r:11*sm,t:0,life:.75,dmg,hit:new Set(),dragon:true});}
+    if(st>=2)pshots.push({k:'fire',st:2,x:cx+dir*24,y:cy,vx:dir*430,vy:0,r:11*sm,t:0,life:.75,dmg,hit:new Set(),dragon:true});}
   else if(t.id==='blast'){const R=84*sm*(st>=1?1.15:1),bx=cx,by=cy;
     const boom=()=>{const box={x:bx-R,y:by-R*.75,w:R*2,h:R*1.5};skHitArea(box,dmg,true);
       for(let i=shots.length-1;i>=0;i--){const q=shots[i];if(Math.hypot(q.x-bx,q.y-by)<R+10){burst(q.x,q.y,5,'#ffb35a');shots.splice(i,1);}}
-      skFx.push({k:'blast',x:bx,y:by,t:0,life:.45,R});shake=Math.max(shake,5);sfx('boom');};
-    boom();if(st>=1)skDelay.push({t:.35,fn:boom});if(st>=2)skDelay.push({t:.5,fn:()=>skZones.push({k:'ring',cx:bx,cy:by,R,x:bx-R,y:by-R*.75,w:R*2,h:R*1.5,t:0,life:3,tick:.5,tt:.5})});}
+      skFx.push({k:'blast',x:bx,y:by,t:0,life:.45,R,seed:(Math.random()*97)|0});shake=Math.max(shake,5);sfx('boom');
+      // 待辦 U-③：爆開時火星四射、煙圈往外散，腳下兩邊燒出焦痕和一排火舌（連環爆、爆炎陣一層比一層多）
+      fireEmbers(bx,by,st>=1?12:8,200);fireSmoke(bx,by,st>=1?4:3,R*.35);
+      const gy=frostGround(bx,p.y+p.h-4,2);if(gy!=null){for(const sd of [-1,1]){fireScorch(bx,gy,R*.6,sd,1);for(let k=1;k<=(st>=1?3:2);k++)fireTongue(bx+sd*k*R*.28,gy,12+k*3,k*.04,.5);}}};
+    fireCharge(bx,by,p.face||1,8,true);boom();if(st>=1)skDelay.push({t:.35,fn:boom});if(st>=2)skDelay.push({t:.5,fn:()=>skZones.push({k:'ring',cx:bx,cy:by,R,x:bx-R,y:by-R*.75,w:R*2,h:R*1.5,t:0,life:3,tick:.5,tt:.5})});}
   else if(t.id==='icewall'){const mk=(dd)=>{let wx=cx+dd*40;if(solid(Math.floor(wx/TILE),Math.floor(cy/TILE)))wx=cx+dd*16;
       let wy,wh=70*sm*(st>=1?1.35:1);if(grav<0)wy=p.y;else{let gy=p.y+p.h;const ci=Math.floor(wx/TILE);for(let j=Math.floor((p.y+p.h-2)/TILE);j<Math.min(H,Math.floor((p.y+p.h)/TILE)+6);j++){if(solid(ci,j)){gy=j*TILE;break;}}wy=gy-wh;}
       skWalls.push({x:wx-8,y:wy,w:16,h:wh,t:0,life:4*sm*(st>=1?1.6:1),st,seed:(Math.random()*97)|0});
@@ -10393,23 +10482,26 @@ function updateSkills(dt){
     if(skCast<=0){hp=Math.min(maxHp,hp+skHealAmt);if(skHealInv)invuln=Math.max(invuln,skHealInv);updateHP();sfx('heal');rings.push({x:p.x+p.w/2,y:p.y+p.h/2,t:0,c:'255,220,150'});for(let k=0;k<14;k++)spawnFly(p.x+p.w/2,p.y+p.h/2,110);}}
   for(let i=pshots.length-1;i>=0;i--){const q=pshots[i];q.t+=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;
     if(q.k==='ice'&&q.grow)q.r=q.r0*Math.min(1.5,1+q.t*q.grow);
+    if(q.k==='fire'&&!q.fox){if(q.grow)q.r=q.r0*Math.min(1.35,1+q.t*q.grow);(q.tail||(q.tail=[])).unshift(q.x,q.y);if(q.tail.length>(q.dragon?40:24))q.tail.length=q.dragon?40:24;
+      if(q.trail!=null){q.trail+=Math.abs(q.vx)*dt;if(q.trail>=30){q.trail-=30;q.tn++;const gy=frostGround(q.x,q.y,5);if(gy!=null){fireTongue(q.x-Math.sign(q.vx)*6,gy,10+Math.min(14,q.tn*1.6),0,.5);if(q.tn%2===0)fireScorch(q.x,gy,22,-Math.sign(q.vx),.9);}}}}
     if(q.k==='ice'&&q.trail!=null){q.trail+=Math.abs(q.vx)*dt;if(q.trail>=26){q.trail-=26;q.tn++;const gy=frostGround(q.x,q.y,5);
       if(gy!=null){const h=12+Math.min(30,q.tn*3.2);frostSpike(q.x-Math.sign(q.vx)*8,gy,h,7+h*.18,(q.tn%2?1:-1)*(.12+Math.random()*.2),0,.55+Math.min(.25,q.tn*.03));if(q.tn%2===0)frostCrack(q.x,gy,16+Math.min(14,q.tn*1.5),-Math.sign(q.vx),.7);}}}
     if(Math.random()<dt*(q.k==='ice'?30:50))parts.push({x:q.x-Math.sign(q.vx)*6,y:q.y+(Math.random()-.5)*4,vx:-q.vx*.1,vy:(Math.random()-.5)*30,life:.3,t:0,c:q.k==='fire'?'#ffb35a':'#dff2ff'});
-    if(q.t>q.life||solid(Math.floor(q.x/TILE),Math.floor(q.y/TILE))){if(q.k==='ice')frostHit(q.x,q.y,Math.min(1,q.st||0),null);else burst(q.x,q.y,6,'#ffb35a');pshots.splice(i,1);continue;}
+    if(q.t>q.life||solid(Math.floor(q.x/TILE),Math.floor(q.y/TILE))){if(q.k==='ice')frostHit(q.x,q.y,Math.min(1,q.st||0),null);else if(!q.fox)fireHit(q.x,q.y,Math.min(1,q.st||0),null);else burst(q.x,q.y,6,'#ffb35a');pshots.splice(i,1);continue;}
     const box={x:q.x-q.r,y:q.y-q.r,w:q.r*2,h:q.r*2};let hitT=false;
     for(const e of enemies){if(e.dead||e.ghost||!hit(box,e))continue;if(q.hit&&q.hit.has(e))continue;
       for(let k=0;k<q.dmg&&!e.dead;k++)hitEnemy(e);
       if(q.k==='ice'&&!e.dead){const fz=q.frz||1.2;e.stun=Math.max(e.stun||0,fz);e.frz=fz;e.vx=0;}
       if(q.k==='ice'){frostHit(q.x,q.y,q.st||0,e);q.fxDone=true;}
-      if(q.hit){q.hit.add(e);if(q.k!=='ice')burst(q.x,q.y,8,'#ffb35a');continue;}
+      if(q.k==='fire'&&!q.fox&&q.hit){fireHit(q.x,q.y,q.st||0,e);}
+      if(q.hit){q.hit.add(e);if(q.k!=='ice'&&q.fox)burst(q.x,q.y,8,'#ffb35a');continue;}
       hitT=true;break;}
-    if(!hitT&&!(q.hit&&q.hitBoss)){const hb=skillHitBoss(box,q.dmg);if(hb){if(q.k==='ice')frostHit(q.x,q.y,q.st||0,null);if(q.hit){q.hitBoss=true;if(q.k!=='ice')burst(q.x,q.y,10,'#ffb35a');}else{hitT=true;q.fxDone=q.k==='ice';}}}
+    if(!hitT&&!(q.hit&&q.hitBoss)){const hb=skillHitBoss(box,q.dmg);if(hb){if(q.k==='ice')frostHit(q.x,q.y,q.st||0,null);if(q.hit){q.hitBoss=true;if(q.k==='fire'&&!q.fox)fireHit(q.x,q.y,q.st||0,null);else if(q.k!=='ice')burst(q.x,q.y,10,'#ffb35a');}else{hitT=true;q.fxDone=q.k==='ice';}}}
     if(!hitT&&mechs.length)hitT=hitSwitches(box);
     if(!hitT&&tlamps.length)hitT=hitTLamps(box);
     if(!hitT&&quests.watches)hitT=hitWatches(box);
     if(!hitT&&quests.masks)hitT=hitMasks(box);
-    if(hitT){if(q.k==='ice'){if(!q.fxDone)frostShards(q.x,q.y,4,120);}else burst(q.x,q.y,q.fox?7:12,'#ffb35a');rings.push({x:q.x,y:q.y,t:0,c:q.k==='fire'?'255,170,90':'200,235,255'});if(q.k==='fire')sfx(q.fox?'hit':'boom');pshots.splice(i,1);}
+    if(hitT){if(q.k==='ice'){if(!q.fxDone)frostShards(q.x,q.y,4,120);}else if(!q.fox)fireHit(q.x,q.y,q.st||0,null);else burst(q.x,q.y,7,'#ffb35a');rings.push({x:q.x,y:q.y,t:0,c:q.k==='fire'?'255,170,90':'200,235,255'});if(q.k==='fire')sfx(q.fox?'hit':'boom');pshots.splice(i,1);}
   }
 }
 // ---------- 夥伴系統（第八章部分⑦，2026-11-21.0）----------
@@ -10474,16 +10566,28 @@ function drawComp(){if(jointFx){const a=1-jointFx.t/jointFx.life,ox=jointFx.x+jo
 // 待辦 U-②（2026-12-04.1）：技能的範圍特效（火陣、斬擊、爆炎、凍結圈、冰牆、寒霜特效）畫在敵人、Boss（含預告）和子彈底下，不會蓋住它們
 function drawSkillUnder(){
   for(const z of skZones){const a=Math.min(1,(z.life-z.t)/.4);ctx.save();ctx.globalAlpha=a;
-    if(z.k==='ring'){ctx.strokeStyle=`rgba(255,140,60,${.55+.2*Math.sin(clock*12)})`;ctx.lineWidth=5;ctx.beginPath();ctx.ellipse(z.cx,z.cy,z.R,z.R*.75,0,0,6.283);ctx.stroke();
-      ctx.strokeStyle='rgba(255,226,160,.8)';ctx.lineWidth=2;ctx.stroke();glowAt(z.cx,z.cy,z.R*.8,.25,'255,140,60');lights.push({x:z.cx,y:z.cy,r:z.R*1.4,c:'255,150,80',g:.2*a});}
-    else{for(let k=0;k<Math.ceil(z.w/14);k++){const fx=z.x+7+k*14,fh=10+6*Math.sin(clock*14+k*1.7),by=z.y+z.h;ctx.fillStyle='rgba(255,140,60,.75)';ctx.beginPath();ctx.moveTo(fx-6,by);ctx.quadraticCurveTo(fx,by-fh*2,fx+6,by);ctx.fill();ctx.fillStyle='rgba(255,226,160,.85)';ctx.beginPath();ctx.moveTo(fx-3,by);ctx.quadraticCurveTo(fx,by-fh,fx+3,by);ctx.fill();}
-      lights.push({x:z.x+z.w/2,y:z.y+z.h,r:z.w*.9,c:'255,150,80',g:.18*a});}
+    if(z.k==='ring'){ctx.strokeStyle=`rgba(255,140,60,${.4+.15*Math.sin(clock*12)})`;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(z.cx,z.cy,z.R,z.R*.75,0,0,6.283);ctx.stroke();
+      // 待辦 U-③：爆炎陣＝沿著圈一圈手繪小火舌在燒（墨線輪廓），發光比以前淡
+      const n=LOW?10:16;for(let k=0;k<n;k++){const an=k/n*6.283+clock*.6,x=z.cx+Math.cos(an)*z.R,y=z.cy+Math.sin(an)*z.R*.75,fh=(9+5*Math.sin(clock*13+k*2.1))*(z.t<.2?z.t/.2:1);drawFlameTongue(x,y+4,fh,5,a*.9,k);}
+      glowAt(z.cx,z.cy,z.R*.7,.14,'255,140,60');lights.push({x:z.cx,y:z.cy,r:z.R*1.4,c:'255,150,80',g:.16*a});}
+    else{if(z.gy===undefined){const g=frostGround(z.x+z.w/2,z.y,5);z.gy=g!=null&&g<=z.y+z.h+4?g:z.y+z.h;}const by=z.gy;ctx.strokeStyle=`rgba(40,24,18,${.45*a})`;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(z.x,by);ctx.lineTo(z.x+z.w,by);ctx.stroke();
+      for(let k=0;k<Math.ceil(z.w/14);k++){const fx=z.x+7+k*14,fh=(10+6*Math.sin(clock*14+k*1.7))*(z.t<.15?z.t/.15:1);drawFlameTongue(fx,by,fh*1.6,6,a,k);}
+      lights.push({x:z.x+z.w/2,y:z.y+z.h,r:z.w*.9,c:'255,150,80',g:.15*a});}
     ctx.restore();}
   for(const f of skFx){const a=Math.max(0,1-f.t/f.life);ctx.save();if(f.sc&&f.sc!==1){ctx.translate(f.x,f.y);ctx.scale(f.sc,f.sc);ctx.translate(-f.x,-f.y);}
     if(f.k==='slash'||f.k==='drain'){const base=f.dir>0?0:Math.PI,fire=f.k==='slash';ctx.lineCap='round';
       for(const [r,lw,c] of fire?[[48,16,`rgba(255,120,50,${a*.45})`],[42,6,`rgba(255,226,160,${a*.95})`]]:[[40,10,`rgba(255,220,150,${a*.4})`],[36,4,`rgba(255,245,215,${a*.9})`]]){ctx.strokeStyle=c;ctx.lineWidth=lw;ctx.beginPath();ctx.arc(f.x,f.y,r,base-1.25,base+1.25);ctx.stroke();}
-      lights.push({x:f.x+f.dir*36,y:f.y,r:120,c:fire?'255,150,70':'255,220,150',g:.26*a});}
-    else if(f.k==='blast'){const rr=f.R*(.35+.65*(f.t/f.life));glowAt(f.x,f.y,rr,.55*a,'255,150,70');ctx.strokeStyle=`rgba(255,205,130,${a})`;ctx.lineWidth=4*a+1;ctx.beginPath();ctx.arc(f.x,f.y,rr,0,6.283);ctx.stroke();lights.push({x:f.x,y:f.y,r:f.R*1.6,c:'255,150,70',g:.3*a});}
+      // 待辦 U-③：火焰斬的弧線外緣長出一排手繪火舌（墨線輪廓），烈焰斬以上更多更長
+      if(fire){const n=f.st>=1?9:6;ctx.lineWidth=1;for(let k=0;k<n;k++){const an=base-1.1+2.2*k/(n-1),fl=(9+(f.st>=1?5:0))*(.7+.3*Math.sin(clock*30+k*2))*a,r0=44;
+        const x0=f.x+Math.cos(an)*r0,y0=f.y+Math.sin(an)*r0,nx=Math.cos(an),ny=Math.sin(an),tx=-ny*3.4,ty=nx*3.4;
+        ctx.beginPath();ctx.moveTo(x0-tx,y0-ty);ctx.quadraticCurveTo(x0+nx*fl*.6-tx*.2,y0+ny*fl*.6-ty*.2,x0+nx*fl+tx*.6,y0+ny*fl+ty*.6);ctx.quadraticCurveTo(x0+nx*fl*.4+tx,y0+ny*fl*.4+ty,x0+tx,y0+ty);ctx.closePath();
+        ctx.fillStyle=`rgba(255,150,60,${.85*a})`;ctx.fill();ctx.strokeStyle=`rgba(90,40,20,${.7*a})`;ctx.stroke();}}
+      lights.push({x:f.x+f.dir*36,y:f.y,r:120,c:fire?'255,150,70':'255,220,150',g:.22*a});}
+    else if(f.k==='blast'){const rr=f.R*(.35+.65*(f.t/f.life)),sd=f.seed||0;glowAt(f.x,f.y,rr*.8,.32*a,'255,150,70');
+      // 待辦 U-③：爆開的火焰圈＝一圈不規則的手繪火舌（墨線輪廓），中心一層淡淡的熱光；很快淡掉
+      ctx.lineJoin='round';ctx.beginPath();const n=14;for(let k=0;k<=n*2;k++){const an=k/(n*2)*6.283,rk=k%2?rr*(1.08+((sd+k*13)%7)*.025):rr*.86;const x=f.x+Math.cos(an)*rk,y=f.y+Math.sin(an)*rk*.8;k?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.closePath();
+      ctx.fillStyle=`rgba(255,140,60,${.22*a})`;ctx.fill();ctx.strokeStyle=`rgba(255,196,120,${a})`;ctx.lineWidth=3*a+1;ctx.stroke();ctx.strokeStyle=`rgba(90,40,20,${.55*a})`;ctx.lineWidth=1;ctx.stroke();
+      lights.push({x:f.x,y:f.y,r:f.R*1.6,c:'255,150,70',g:.24*a});}
     else if(f.k==='freeze'){const rr=f.R*Math.min(1,f.t/f.life*1.6);ctx.strokeStyle=`rgba(225,245,255,${a})`;ctx.lineWidth=3;ctx.setLineDash([8,6]);ctx.beginPath();ctx.arc(f.x,f.y,rr,0,6.283);ctx.stroke();ctx.setLineDash([]);glowAt(f.x,f.y,rr*.6,.2*a,'200,235,255');lights.push({x:f.x,y:f.y,r:f.R,c:'200,235,255',g:.1*a});}
     ctx.restore();}
   for(const w of skWalls)drawIceWall(w);
@@ -10502,9 +10606,10 @@ function drawIceWall(w){const rise=Math.min(1,w.t/.14),endT=w.life-w.t,a=endT<.5
   glowAt(w.x+w.w/2,by-vh/2,24,.22*a,'200,235,255');lights.push({x:w.x+w.w/2,y:by-vh/2,r:70,c:'200,235,255',g:.1*a});}
 function drawPShots(){
   for(const q of pshots){
-    if(q.k==='fire'){glowAt(q.x,q.y,22,.8,'255,160,80');lights.push({x:q.x,y:q.y,r:80,c:'255,160,80',g:.22});
+    if(q.k==='fire'){if(q.fox){glowAt(q.x,q.y,22,.8,'255,160,80');lights.push({x:q.x,y:q.y,r:80,c:'255,160,80',g:.22});
       ctx.save();ctx.strokeStyle=OUT;ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(q.x,q.y,q.r,0,6.283);ctx.fillStyle='#ff9a4a';ctx.fill();ctx.stroke();
       ctx.fillStyle='#ffe3ad';ctx.beginPath();ctx.arc(q.x+Math.sign(q.vx)*1.5,q.y-1,3,0,6.283);ctx.fill();ctx.restore();}
+      else drawFireShot(q);}
     else drawIcicleShot(q);
   }
   if(skCast>0){const a=1-skCast/.6;glowAt(p.x+p.w/2,p.y+p.h/2,30+a*20,.4+a*.3,'255,220,150');lights.push({x:p.x+p.w/2,y:p.y+p.h/2,r:120,c:'255,220,150',g:.2});}
@@ -10539,7 +10644,9 @@ function updateFrost(dt){
     o.t+=dt;
     if(o.k==='shard'){o.vy+=420*dt;o.x+=o.vx*dt;o.y+=o.vy*dt;o.ang+=dt*8;}
     else if(o.k==='mist'){o.x+=o.vx*dt;o.y+=o.vy*dt;o.vx*=Math.pow(.3,dt);}
-    else if(o.k==='mote'){const k=Math.min(1,dt*14);o.x+=(o.tx-o.x)*k;o.y+=(o.ty-o.y)*k;}
+    else if(o.k==='mote'||o.k==='fmote'){const k=Math.min(1,dt*14);o.x+=(o.tx-o.x)*k;o.y+=(o.ty-o.y)*k;}
+    else if(o.k==='ember'){o.vy-=70*dt;o.vx*=Math.pow(.35,dt);o.vy*=Math.pow(.6,dt);o.x+=o.vx*dt;o.y+=o.vy*dt;}
+    else if(o.k==='smoke'){o.x+=o.vx*dt;o.y+=o.vy*dt;o.vx*=Math.pow(.3,dt);}
     else if(o.k==='cluster'&&o.e){if(o.e.dead||!(o.e.frz>0)){o.e=null;if(o.t<o.life-.18)o.t=o.life-.18;}else{o.x=o.e.x+o.e.w/2;if(o.t>o.life-.2)o.t=o.life-.2;}}
     if(o.t>=o.life){
       // ⑦ 碎裂＋⑧ 霜霧：冰刺、冰晶從頂端融化後碎掉，留下霜霧
@@ -10570,12 +10677,61 @@ function drawFrostFx(){
     else if(o.k==='crack')drawFrostCrack(o,f<.6?1:Math.max(0,(1-f)/.4));
     else if(o.k==='shard'){ctx.save();ctx.translate(o.x,o.y);ctx.rotate(o.ang);ctx.globalAlpha=fa;ctx.beginPath();ctx.moveTo(0,-3.2*o.s);ctx.lineTo(2*o.s,1.8*o.s);ctx.lineTo(-1.8*o.s,1.4*o.s);ctx.closePath();ctx.fillStyle='#eaf6ff';ctx.fill();ctx.strokeStyle='#3e6a9a';ctx.lineWidth=.8;ctx.stroke();ctx.restore();}
     else if(o.k==='mist'){const a=.2*fa*Math.min(1,o.t/.1),r=o.s*(1+f*.8);ctx.save();ctx.fillStyle=`rgba(222,240,255,${a})`;ctx.beginPath();ctx.ellipse(o.x,o.y,r,r*.55,0,0,6.283);ctx.fill();ctx.fillStyle=`rgba(240,250,255,${a*.8})`;ctx.beginPath();ctx.ellipse(o.x-r*.3,o.y-r*.12,r*.5,r*.3,0,0,6.283);ctx.fill();ctx.restore();}
+    else if(o.k==='ember'){const a=fa*(o.t<.05?o.t/.05:1),c=f<.5?'255,214,140':'255,140,60';ctx.save();ctx.strokeStyle=`rgba(${c},${a})`;ctx.lineWidth=1.6*o.s;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(o.x,o.y);ctx.lineTo(o.x-o.vx*.03,o.y-o.vy*.03);ctx.stroke();ctx.restore();}
+    else if(o.k==='smoke'){const a=.2*fa*Math.min(1,o.t/.12),r=o.s*(1+f*1.1);ctx.save();ctx.fillStyle=`rgba(70,58,58,${a})`;ctx.beginPath();ctx.ellipse(o.x,o.y,r,r*.7,0,0,6.283);ctx.fill();ctx.strokeStyle=`rgba(40,30,30,${a*.9})`;ctx.lineWidth=1;ctx.beginPath();ctx.arc(o.x-r*.2,o.y-r*.1,r*.55,3.6,5.6);ctx.stroke();ctx.restore();}
+    else if(o.k==='tongue'){const rise=Math.min(1,o.t/.1),h=o.h*(rise<1?rise*(2-rise):1)*(f>.5?1-(f-.5)/.5*.8:1)*(.85+.15*Math.sin(clock*28+o.seed));drawFlameTongue(o.x,o.y,h,4+o.h*.18,f>.5?1-(f-.5)/.5:1,o.seed);}
+    else if(o.k==='scorch')drawScorch(o,f<.5?1:Math.max(0,(1-f)/.5));
+    else if(o.k==='fboom'){const r=(10+Math.min(1,f*2.5)*22)*o.s,a=fa;ctx.save();ctx.lineJoin='round';ctx.beginPath();const n=9;for(let k=0;k<=n*2;k++){const an=k/(n*2)*6.283+o.seed,rk=k%2?r*(1+((o.seed+k*7)%5)*.08):r*.5;const x=o.x+Math.cos(an)*rk,y=o.y+Math.sin(an)*rk;k?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.closePath();
+      ctx.fillStyle=`rgba(255,150,60,${.7*a})`;ctx.fill();ctx.strokeStyle=`rgba(90,40,20,${.8*a})`;ctx.lineWidth=1.2;ctx.stroke();ctx.fillStyle=`rgba(255,232,170,${.85*a})`;ctx.beginPath();ctx.arc(o.x,o.y,r*.38,0,6.283);ctx.fill();ctx.restore();
+      if(o.t<.15)glowAt(o.x,o.y,r*1.3,.3*(1-o.t/.15),'255,170,90');}
+    else if(o.k==='fmote'){ctx.save();ctx.globalAlpha=.9*fa+.1;ctx.fillStyle='#ffcf8a';ctx.strokeStyle='rgba(120,50,20,.8)';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(o.x,o.y-3);ctx.quadraticCurveTo(o.x+2.4,o.y,o.x,o.y+2);ctx.quadraticCurveTo(o.x-2.4,o.y,o.x,o.y-3);ctx.fill();ctx.stroke();ctx.restore();}
+    else if(o.k==='fpop'){const r=(8+f*18)*o.s;ctx.save();ctx.globalAlpha=fa;ctx.strokeStyle='rgba(120,50,20,.85)';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(o.x,o.y,r,0,6.283);ctx.stroke();
+      ctx.strokeStyle='rgba(255,200,120,.95)';ctx.lineWidth=1.6;ctx.beginPath();for(let k=0;k<7;k++){const a=k*.898+o.seed*.1;ctx.moveTo(o.x+Math.cos(a)*r*.5,o.y+Math.sin(a)*r*.5);ctx.lineTo(o.x+Math.cos(a)*r*1.1,o.y+Math.sin(a)*r*1.1);}ctx.stroke();ctx.restore();
+      glowAt(o.x,o.y,14*o.s,.28*fa,'255,170,90');}
     else if(o.k==='mote'){ctx.save();ctx.globalAlpha=.9*fa+.1;ctx.strokeStyle='#dff2ff';ctx.lineWidth=1;ctx.beginPath();for(let k=0;k<3;k++){const a=k*1.047+o.seed;ctx.moveTo(o.x-Math.cos(a)*2.6,o.y-Math.sin(a)*2.6);ctx.lineTo(o.x+Math.cos(a)*2.6,o.y+Math.sin(a)*2.6);}ctx.stroke();ctx.restore();}
     else if(o.k==='pop'){const r=(8+f*18)*o.s;ctx.save();ctx.globalAlpha=fa;ctx.strokeStyle='rgba(62,106,154,.9)';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(o.x,o.y,r,0,6.283);ctx.stroke();
       ctx.strokeStyle='rgba(230,246,255,.95)';ctx.lineWidth=1.4;ctx.beginPath();for(let k=0;k<6;k++){const a=k*1.047+o.seed*.1;ctx.moveTo(o.x+Math.cos(a)*r*.55,o.y+Math.sin(a)*r*.55);ctx.lineTo(o.x+Math.cos(a)*r*1.15,o.y+Math.sin(a)*r*1.15);}ctx.stroke();ctx.restore();
       glowAt(o.x,o.y,14*o.s,.3*fa,'210,240,255');}
   }
 }
+// ---------- 待辦 U-③（2026-12-05.0）：焰火派系特效（蓄火→火舌拖尾、越飛越大→命中爆炎＋焦痕＋火舌→火星與煙慢慢散）----------
+// 和寒霜共用同一個物件池（fxNew）與數量上限；手繪火舌（墨線輪廓）＋少量發光；畫在敵人、Boss 預告和子彈底下
+function fireCharge(cx,cy,dir,n,big){for(let k=0;k<(LOW?Math.ceil(n/2):n);k++){const a=Math.random()*6.283,r=(big?44:24)+Math.random()*14,o=fxNew('fmote',cx+Math.cos(a)*r,cy+Math.sin(a)*r,.16+Math.random()*.08);o.tx=cx+dir*8;o.ty=cy;}
+  const g=fxNew('fpop',cx+dir*10,cy,big?.3:.22);g.s=big?1.4:1;fireEmbers(cx+dir*10,cy,big?4:2,110);}
+function fireEmbers(x,y,n,sp){n=LOW?Math.ceil(n/2):n;for(let k=0;k<n;k++){const a=-Math.PI/2+(Math.random()-.5)*3,v=(sp||120)*(.4+Math.random()*.8),o=fxNew('ember',x+(Math.random()-.5)*8,y+(Math.random()-.5)*8,.45+Math.random()*.35);o.vx=Math.cos(a)*v;o.vy=Math.sin(a)*v;o.s=.7+Math.random()*.6;}}
+function fireSmoke(x,y,n,r){n=LOW?Math.ceil(n/2):n;for(let k=0;k<n;k++){const o=fxNew('smoke',x+(Math.random()-.5)*(r||16),y+(Math.random()-.5)*8,.6+Math.random()*.25);o.vx=(Math.random()-.5)*30;o.vy=-18-Math.random()*16;o.s=(r||16)*(.45+Math.random()*.35);}}
+function fireTongue(x,gy,h,dl,life){const o=fxNew('tongue',x,gy,life||.5);o.h=h;o.dl=dl||0;return o;}
+function fireScorch(x,gy,len,dir,life){const o=fxNew('scorch',x,gy,life||1);o.h=len;o.dir=dir;return o;}
+// ③ 命中：第一型＝爆炎＋火星＋一縷煙；三連火球／烈焰斬起＝再加地面焦痕和小火舌；火砲＝大爆炎、兩邊焦痕、一圈火舌、稍長的停頓
+function fireHit(x,y,st,e){const ex=e?e.x+e.w/2:x,gy=frostGround(ex,e?e.y+e.h-4:y,3);
+  const b=fxNew('fboom',x,y,st>=2?.34:.24);b.s=st>=2?1.6:st>=1?1:.75;
+  fireEmbers(x,y,st>=2?12:st>=1?8:5,st>=2?220:150);fireSmoke(x,y,st>=2?3:1,st>=2?22:14);
+  if(st>=1&&gy!=null){fireScorch(ex,gy,st>=2?34:20,1,1);if(st>=2)fireScorch(ex,gy,30,-1,1);for(let k=0;k<(st>=2?5:2);k++)fireTongue(ex+(k-(st>=2?2:.5))*9,gy,10+(st>=2?8:3)-Math.abs(k-2)*2,k*.03,.45);}
+  if(st>=2){freeze=Math.max(freeze,.06);shake=Math.max(shake,4);}}
+// 手繪小火舌：水滴形往上燒、墨線輪廓、亮芯
+function drawFlameTongue(x,by,h,w,a,seed){if(h<1||a<=0)return;const sw=Math.sin(clock*9+(seed||0))*w*.35;ctx.save();ctx.globalAlpha=Math.min(1,a);ctx.lineJoin='round';
+  ctx.beginPath();ctx.moveTo(x-w,by);ctx.quadraticCurveTo(x-w*.9,by-h*.55,x+sw,by-h);ctx.quadraticCurveTo(x+w*.9,by-h*.5,x+w,by);ctx.closePath();ctx.fillStyle='rgba(255,140,56,.9)';ctx.fill();ctx.strokeStyle='rgba(90,40,20,.75)';ctx.lineWidth=1;ctx.stroke();
+  ctx.beginPath();ctx.moveTo(x-w*.45,by);ctx.quadraticCurveTo(x-w*.3,by-h*.35,x+sw*.6,by-h*.6);ctx.quadraticCurveTo(x+w*.3,by-h*.3,x+w*.45,by);ctx.closePath();ctx.fillStyle='rgba(255,230,160,.95)';ctx.fill();ctx.restore();}
+// 焦黑的地面裂痕：先帶一點紅熱的邊，慢慢冷掉變灰
+function drawScorch(o,a){let r=o.seed+1;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280;};const n=5,len=o.h*Math.min(1,o.t/.1),hot=Math.max(0,1-o.t/(o.life*.6));
+  ctx.save();ctx.globalAlpha=a;ctx.lineCap='round';
+  for(const [col,lw,dy] of [[`rgba(255,${120+80*hot|0},60,${.75*hot})`,2.6,0],['rgba(36,24,20,.85)',1.3,0]]){r=o.seed+1;ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();let px=o.x,py=o.y+1+dy;ctx.moveTo(px,py);
+    for(let k=0;k<n;k++){px+=o.dir*len/n;py=o.y+1+dy+(rnd()-.5)*3;ctx.lineTo(px,py);if(rnd()<.5){const bx=px+o.dir*(3+rnd()*6)*Math.min(1,len/20),by=py+(rnd()<.5?-1:1)*(2+rnd()*2.5);ctx.moveTo(px,py);ctx.lineTo(bx,by);ctx.moveTo(px,py);}}ctx.stroke();}
+  ctx.fillStyle=`rgba(30,20,18,${.22*a})`;ctx.beginPath();ctx.ellipse(o.x+o.dir*len*.4,o.y+1.5,len*.5,2.2,0,0,6.283);ctx.fill();ctx.restore();}
+// 火球／火砲／炎龍本體：手繪火團（不規則外形、墨線輪廓、亮芯）＋往後拖的火舌；火砲多一圈外焰，炎龍有龍頭和長長的身體
+function drawFireShot(q){const d=Math.sign(q.vx)||1,r=q.r,T=q.tail||[];
+  glowAt(q.x,q.y,10+r*1.6,.42,'255,160,80');lights.push({x:q.x,y:q.y,r:50+r*3,c:'255,160,80',g:.16});
+  ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
+  // 火舌拖尾：越後面越細、越暗
+  for(let k=2;k<T.length;k+=2){const f=k/T.length,rr=r*(q.dragon?1-f*.6:.9-f*.75);if(rr<.8)continue;const tx=T[k],ty=T[k+1]+Math.sin(clock*20+k)*1.5;
+    ctx.fillStyle=`rgba(255,${150-f*60|0},60,${.55*(1-f)})`;ctx.beginPath();ctx.arc(tx,ty,rr,0,6.283);ctx.fill();}
+  ctx.translate(q.x,q.y);const ang=Math.atan2(q.vy,Math.abs(q.vx)*1)*d;ctx.rotate(ang);ctx.scale(d,1);
+  const fl=Math.sin(clock*26+q.x*.05);
+  const body=(R,c,lw)=>{ctx.beginPath();ctx.moveTo(R*1.05,0);ctx.quadraticCurveTo(R*.9,-R*.95,-R*.2,-R*.95);ctx.quadraticCurveTo(-R*1.2,-R*.9-fl*1.5,-R*2.2,-R*.35+fl*2);ctx.quadraticCurveTo(-R*1.3,-R*.1,-R*1.9,R*.45-fl*1.5);ctx.quadraticCurveTo(-R*.9,R*1.05,R*.2,R*.92);ctx.quadraticCurveTo(R*1,R*.8,R*1.05,0);ctx.closePath();ctx.fillStyle=c;ctx.fill();if(lw){ctx.strokeStyle='rgba(80,34,16,.9)';ctx.lineWidth=lw;ctx.stroke();}};
+  if(q.st>=2&&!q.dragon)body(r*1.35,'rgba(255,110,40,.55)',0);
+  body(r,'#ff8a3c',1.2);body(r*.62,'#ffc46e',0);ctx.fillStyle='#fff0c8';ctx.beginPath();ctx.arc(r*.2,-r*.05,r*.32,0,6.283);ctx.fill();
+  if(q.dragon){ctx.strokeStyle='rgba(80,34,16,.9)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(r*.4,-r*.7);ctx.lineTo(-r*.4,-r*1.6);ctx.lineTo(-r*.1,-r*.8);ctx.moveTo(r*.7,r*.25);ctx.lineTo(r*1.4,r*.6);ctx.stroke();ctx.fillStyle='#2a1a12';ctx.beginPath();ctx.arc(r*.45,-r*.3,1.6,0,6.283);ctx.fill();}
+  ctx.restore();}
 // 冰錐／冰槍本體：手繪不規則冰刺＋刻面＋拖在後面的霜（冰槍更大、有兩層）
 function drawIcicleShot(q){const d=Math.sign(q.vx)||1,sc=q.r/5,ang=Math.atan2(q.vy,q.vx*d)*d;
   glowAt(q.x,q.y,10+q.r*1.4,.35,'200,235,255');lights.push({x:q.x,y:q.y,r:40+q.r*3,c:'200,235,255',g:.1});
@@ -10780,7 +10936,9 @@ function mainQuest(){
     return Q('第九章・暴風雪的山路','用「攻擊」敲亮凍住的搜救燈：燈光圈裡的冰會融化，趁燈還亮著穿過去。'+sq);}
   // 最終章（2026-12-03.1 部分①，製作中）
   if(ch===10){const mn=lakeMemN(),mq=`（湖心的記憶 ${mn}/${LAKE_MEM_TOTAL}）`;
-    if(v('H4'))return Q('最終章・湖心','湖心的那點光就在前面⋯⋯（製作中，之後的路還沒開放）'+mq);
+    if(v('H16'))return Q('最終章・湖心','湖心最深的地方，亮著第三盞燈⋯⋯（製作中，之後的路還沒開放）'+mq);
+    if(F.revealed)return Q('最終章・湖心','他還活著。往湖心最深的地方走，去問那個一直不肯說的人。'+mq);
+    if(v('H4'))return Q('最終章・湖心','湖心的那點光就在前面。跟著倒影，走到湖的正中央。'+mq);
     return Q('最終章・湖心','沿著結冰的湖面往湖心走：燈照到的地方，裂縫上才會浮出冰。碰一碰冰裡發光的記憶。'+mq);}
   return null;
 }
