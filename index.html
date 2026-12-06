@@ -236,6 +236,7 @@ body.flying .btn .ring{fill:rgba(16,13,24,.16)}
 body.nearAct #bE{display:flex}
 #bE .t-talk,#bE.talk .t-enter{display:none}
 #bE.talk .t-talk{display:inline}
+#bE .t-carry,#bE.carry span.t-enter{display:none}#bE.carry .t-carry{display:inline}
 #bE .ring{stroke:#ffd88c}
 .btn .cd{fill:none;stroke:#9ff0e2;stroke-width:4;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50px 50px;stroke-dasharray:295.3;stroke-dashoffset:295.3}
 .btn .badge{position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#ffd88c;color:#1a1420;
@@ -376,8 +377,19 @@ body.pc #pad{display:none!important}
 .skdetail b{font-size:15px}.skdetail p{margin:2px 0 4px!important}
 .skdetail .actions{margin-top:4px;justify-content:flex-start}
 .skguide{border:1.5px solid #c9a24a;border-radius:6px;padding:6px 10px;margin:0 0 6px;background:rgba(255,243,220,.7);font-size:12.5px;line-height:1.6}
-#skHud{display:none;align-items:center;gap:6px;font-size:12px;color:#f3e8cf;text-shadow:0 1px 3px #000}
+#skHud{display:none;flex-direction:column;align-items:flex-start;gap:3px;font-size:12px;color:#f3e8cf;text-shadow:0 1px 3px #000}
 body.hasSkill #skHud{display:flex}
+body:not(.pc) #skHud{display:none!important}
+#skHud .skr{display:flex;align-items:center;gap:6px}
+#skHud .skr.jump .bar i{background:#fff3c4;box-shadow:0 0 6px #ffd88c}
+/* 待辦 X：手機 3 顆技能鍵（跳躍鍵上方一小段弧） */
+#bK2,#bK3{display:none}
+#bK2 .skIco,#bK3 .skIco{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:54%;height:54%;pointer-events:none;display:grid;place-items:center}
+#bK2 .skIco svg,#bK3 .skIco svg{width:100%;height:100%;filter:drop-shadow(0 0 6px rgba(255,214,140,.6))}
+#bK2.withIco svg .ic,#bK2.withIco svg circle[fill],#bK3.withIco svg .ic,#bK3.withIco svg circle[fill]{display:none}
+#bK2.withIco .lbl,#bK3.withIco .lbl{white-space:nowrap;font-size:calc(var(--bs)*.14)}
+body.hasSk2 #bK2{display:flex}body.hasSk3 #bK3{display:flex}
+.btn.cdJump{animation:cdJump .3s ease-out}@keyframes cdJump{40%{filter:brightness(1.6)}}
 #skHud .bar{width:46px;height:5px;border:1px solid rgba(240,225,195,.6);border-radius:3px;overflow:hidden;background:rgba(16,13,24,.6)}
 #skHud .bar i{display:block;height:100%;width:100%;background:#ffd88c}
 #bK{right:calc(var(--bs)*2.62);bottom:calc(var(--bs)*1.12);width:calc(var(--bs)*.9);height:calc(var(--bs)*.9);display:none}
@@ -585,9 +597,12 @@ body:not(.pc) .hudbtn svg{width:17px;height:17px}
 #pad #bA{right:0;bottom:calc(var(--bs)*.62);width:calc(var(--bs)*1.22);height:calc(var(--bs)*1.22);font-size:calc(var(--bs)*.25)}
 #pad #bJ{right:calc(var(--bs)*1.32);bottom:0;width:var(--bs);height:var(--bs);font-size:calc(var(--bs)*.25)}
 #pad #bD{right:calc(var(--bs)*.18);bottom:calc(var(--bs)*1.98);width:calc(var(--bs)*.8);height:calc(var(--bs)*.8)}
-#pad #bK{right:calc(var(--bs)*1.34);bottom:calc(var(--bs)*1.2);width:calc(var(--bs)*.76);height:calc(var(--bs)*.76)}
+#pad #bK{right:calc(var(--bs)*1.25);bottom:calc(var(--bs)*1.12);width:calc(var(--bs)*.66);height:calc(var(--bs)*.66)}
+#pad #bK2{right:calc(var(--bs)*1.72);bottom:calc(var(--bs)*1.67);width:calc(var(--bs)*.66);height:calc(var(--bs)*.66)}
+#pad #bK3{right:calc(var(--bs)*1.12);bottom:calc(var(--bs)*2.12);width:calc(var(--bs)*.66);height:calc(var(--bs)*.66)}
+#pad #bK .lbl,#pad #bK2 .lbl,#pad #bK3 .lbl{font-size:calc(var(--bs)*.13)}
 #pad #bF,#pad #bC,#pad #bI{right:calc(var(--bs)*2.42);bottom:calc(var(--bs)*1.14);width:calc(var(--bs)*.88);height:calc(var(--bs)*.88)}
-#pad #bX{right:calc(var(--bs)*2.3);bottom:calc(var(--bs)*2.12);width:calc(var(--bs)*.8);height:calc(var(--bs)*.8)}
+#pad #bX{right:calc(var(--bs)*2.44);bottom:calc(var(--bs)*2.14);width:calc(var(--bs)*.8);height:calc(var(--bs)*.8)}
 #pad #bO,#pad #bE{left:auto;right:calc(var(--bs)*2.48);bottom:calc(var(--bs)*.06);width:calc(var(--bs)*.92);height:calc(var(--bs)*.92)}
 #pad #bO .lbl,#pad #bE .lbl{font-size:calc(var(--bs)*.17)}
 body.nearAct #pad #bO{display:none!important}
@@ -696,7 +711,7 @@ body:not(.pc) #restartBtn{display:none}
         <div id="cold" aria-label="寒冷"><svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M10 2v16M3.1 6l13.8 8M3.1 14l13.8-8M7.6 3.4 10 5l2.4-1.6M7.6 16.6 10 15l2.4 1.6"/></svg><span>寒冷</span><span class="bar"><i id="coldBar"></i></span></div>
         <div id="coin">✦ 0</div>
         <div id="items" aria-label="道具"></div>
-        <div id="skHud"><span id="skHudName">技能</span><span class="bar"><i id="skHudBar"></i></span></div>
+        <div id="skHud"></div>
         <div id="dsHud"><span id="dsHudName">衝刺</span><span class="bar"><i id="dsHudBar"></i></span></div>
         <div id="jtHud"><span id="jtHudName">合擊</span><span class="bar"><i id="jtHudBar"></i></span></div>
         <div id="oxy"></div>
@@ -737,7 +752,9 @@ body:not(.pc) #restartBtn{display:none}
         <div class="btn" id="bF" aria-label="點燈"></div>
         <div class="btn" id="bC" aria-label="燈鏈"></div>
         <div class="btn" id="bI" aria-label="破冰"></div>
-        <div class="btn" id="bK" aria-label="技能"></div>
+        <div class="btn" id="bK" aria-label="技能 1"></div>
+        <div class="btn" id="bK2" aria-label="技能 2"></div>
+        <div class="btn" id="bK3" aria-label="技能 3"></div>
         <div class="btn" id="bD" aria-label="衝刺"></div>
         <div class="btn" id="bA" aria-label="攻擊"></div>
         <div class="btn" id="bJ" aria-label="跳躍"></div>
@@ -871,11 +888,35 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-05.0';
+const GAME_VERSION='2026-12-06.1';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-06.1','待辦 W6 第一部分：第九章「寒冷」更嚴＋點亮的搜救燈可以提起來帶著走（取暖點減少和待辦 W2 燈籠變少一起做）',[
+    '調整（待辦 W6）：第九章的「寒冷」從暖到滿，由約 24 秒改成約 8 秒；滿了之後一樣每 3 秒凍傷扣 1 點生命',
+    '新增（待辦 W6）：點亮的搜救燈可以「提起來」帶著走——站在亮著的搜救燈旁邊，手機右下會出現「提燈」鍵（電腦按「對話／進入」鍵，預設 E），提起來後燈跟著你約 6 秒，這段時間不會變冷、寒冷會慢慢退掉；燈上的圓環轉完就熄了，燈回到原來的燈柱上（可以再敲亮）',
+    '說明（待辦 W6）：提在手上的燈只會暖身子，不會融冰、不會轉動吊橋絞盤；燈被提走時，原本燈光圈裡融開的冰會凍回去——要想好先後',
+    '說明（待辦 W6）：山頂雪怪 Boss 房的三盞搜救燈不能提走（Boss 的打法需要它們留在原地）',
+    '調整（待辦 W6）：快凍僵的提示提早出現——寒冷過一半就開始滴答響（快滿時響得更急），畫面邊緣的霜也更早浮上來',
+    '進度：取暖點變少（燈籠、炭火堆、搜救燈只留關鍵位置）要和待辦 W2「存檔燈籠變少」一起做，下一次排程處理；這一版機器人走第九章 15 個一般房間，寒冷最高到滿、但都來得及取暖，凍傷 0 次'
+  ]],
+  ['2026-12-06.0','待辦 X（學會的技能每招一個按鍵、各自冷卻、拿掉換招費用）＋待辦 W7（技能冷卻拉長一倍、普攻打中縮短冷卻）；最終章暫停往下加房間，等「第十章新設計」確認',[
+    '新增（待辦 X）：學會的招式全部都能直接施放——每一招一個按鍵、各自冷卻，最多 3 招；不再有「裝備」這件事',
+    '新增（待辦 X）：電腦版預設 L／U／I＝技能樹左到右的第 1～3 招（只算學會的招，例如只學會中間和右邊，就是 L＝中間那招、U＝右邊那招）',
+    '新增（待辦 X）：按鍵設定多了「技能 2」「技能 3」兩列，可以改成別的鍵或綁到滑鼠鍵（和別的動作重複時自動交換）；舊的按鍵設定如果 U、I 已經被用掉，會自動換一個沒人用的鍵',
+    '調整（待辦 X）：滑鼠中鍵、前側鍵＝技能 1（原本是「目前裝備的技能」）；後側鍵仍是合擊',
+    '調整（待辦 X）：電腦版左上的技能冷卻條改成最多 3 條，每條寫著按鍵和招式名稱',
+    '新增（待辦 X）：手機版跳躍鍵上方排成一小段弧的 3 顆技能鍵（還沒學會的不顯示），每顆有招式圖示、名稱和自己的冷卻圓環；合擊鍵往左挪一點，讓出位置',
+    '調整（待辦 X）：手機版左上的技能冷卻條拿掉（每顆技能鍵上的圓環就看得到冷卻），左上不會太擠',
+    '調整（待辦 X）：技能頁拿掉「裝備」按鈕、「裝備中」標籤和換招要花的 30 光屑；學會的招式上面改標它的按鍵（手機標「技能 1～3」），說明欄寫「按 L 鍵施放」這類提示',
+    '調整（待辦 X）：學會新招式時的解鎖畫面與教學提示，會直接指向那一招自己的按鍵（手機會圈出那一顆技能鍵）',
+    '調整（待辦 X）：第三章工坊的師父不用再找他換招——他那裡是選派系、重置強化、轉職的地方（技能頁說明文字一起改）',
+    '舊存檔：已經學會的招式全部可以施放，照技能樹左到右排在 L／U／I',
+    '調整（待辦 W7）：所有技能的冷卻大約拉長一倍——火球 3.2 秒、火焰斬 4.4 秒、爆炎 8 秒、冰錐 3.6 秒、冰牆 10 秒、凍結 14 秒、治療光 16 秒、護盾 20 秒、吸取 12 秒；進化過的招式每一段再長 15%（例：火砲約 4.2 秒）',
+    '新增（待辦 W7）：普攻打中敵人或 Boss，三招的冷卻都會各縮短 0.4 秒（每揮一下算一次，同時打到好幾隻也是 0.4 秒）；技能條和手機技能鍵會閃一下，讓你看得到冷卻往前跳——「普攻打幾下 → 放技能」',
+    '說明：第十章「湖心」照 啊一 的待辦 Z1 要重新設計，新設計清單和支線新設計清單（待辦 W5）已經寫好給 啊一 確認；確認之前最終章先不往下加新房間（捷徑「最終章（製作中）」的內容和上一版一樣）'
+  ]],
   ['2026-12-05.0','最終章「湖心」製作期第 4 次：第 4 部分／共 7 部分——湖心 3 房、倒影的真實身分揭曉、郵差的信打開、湖心的記憶 11～12（製作中，只能從捷徑進入）；待辦 U-③ 焰火派系特效',[
     '新增（最終章部分④）：「外圈的盡頭」右邊打開了（原本的「製作中」告示與牆拿掉），接著是湖心的三個房間——「最後一段薄冰」「兩盞燈」「湖心」',
     '新增（最終章部分④）：「最後一段薄冰」——兩段只有燈照到才會浮出來的冰、三隻回聲；中間有一座小石台，上面放著湖心的記憶',
@@ -1724,7 +1765,7 @@ const TUNE_DEF=[
   ['oxy','水下空氣秒數',25,5,180,5],
   ['oxyAmulet','有護符時的空氣秒數',40,5,240,5],
   ['regen','燈台／泉水回血間隔（秒）',2.5,.5,10,.5],
-  ['coldFill','第九章：寒冷從暖到滿的秒數',24,6,120,1],
+  ['coldFill','第九章：寒冷從暖到滿的秒數',8,3,120,1],
   ['coldWarm','第九章：燈火旁從滿到暖的秒數',4,1,30,.5],
   ['coldTick','第九章：寒冷滿了以後每幾秒扣 1 血',3,1,20,.5],
   ['coldLampR','第九章：燈籠／炭火取暖範圍（格）',3.5,1,10,.5]
@@ -3527,8 +3568,8 @@ function placePlayer(pos){oxyMax=F&&F.amulet?TUNE.oxyAmulet:TUNE.oxy;oxy=oxyMax;
 }
 function resetState(){
   $('finish').classList.remove('show');comp=null;jointCd=0;jointFx=null;
-  story={choices:{},npc:{},accept:0,seal:0};seenTalkHint=false;wallet=0;wick=0;wickBought=0;shade=false;oil=0;quests={};skill=normSkill();skCd=0;skCast=0;pshots=[];skSel=null;shieldT=0;skZones=[];skDelay=[];skBossSeen=-1;updateSkillUI();maxHp=TUNE.maxHp;lostMsg=0;coins=[];updateCoin();updateOilUI();F={dummy:false,crystal:false};lit.clear();shards.clear();visited.clear();ability=null;trig={};hint=null;updateAbilityUI();
-  tut=99;showTut();dying=0;fadeIn=0;trans=null;transFade=0;finished=false;cold=0;coldHurtT=0;
+  story={choices:{},npc:{},accept:0,seal:0};seenTalkHint=false;wallet=0;wick=0;wickBought=0;shade=false;oil=0;quests={};skill=normSkill();skCd=0;skCdM={};skCdMx={};skCast=0;pshots=[];skSel=null;shieldT=0;skZones=[];skDelay=[];skBossSeen=-1;updateSkillUI();maxHp=TUNE.maxHp;lostMsg=0;coins=[];updateCoin();updateOilUI();F={dummy:false,crystal:false};lit.clear();shards.clear();visited.clear();ability=null;trig={};hint=null;updateAbilityUI();
+  tut=99;showTut();dying=0;fadeIn=0;trans=null;transFade=0;finished=false;cold=0;coldHurtT=0;carryT=0;carryQ=null;
 }
 const SAVE_BASE='tunnel.save.v1';let slot=1;
 const skey=n=>SAVE_BASE+'.s'+n;
@@ -3735,7 +3776,7 @@ function startSample(){
   checkpoint={room:'R3',...pos};hp=maxHp;updateHP();csFade=0;csFadeT=0;
   setMode('play');pendingName=null;onEnterRoom();
 }
-function respawn(){bossRetryReset();shieldT=0;cold=0;coldHurtT=0;quietInv=0;loadRoom(checkpoint.room);pendingName=null;placePlayer(checkpoint);hp=maxHp;updateHP();fadeIn=.6;invuln=1.5;fallT=.5;fallLock=true;if(lostMsg>0){toast(`倒下時失去了 ${lostMsg} 光屑`);lostMsg=0;}}
+function respawn(){bossRetryReset();shieldT=0;cold=0;coldHurtT=0;carryT=0;carryQ=null;quietInv=0;loadRoom(checkpoint.room);pendingName=null;placePlayer(checkpoint);hp=maxHp;updateHP();fadeIn=.6;invuln=1.5;fallT=.5;fallLock=true;if(lostMsg>0){toast(`倒下時失去了 ${lostMsg} 光屑`);lostMsg=0;}}
 // 待辦 T1（2026-11-29.1）：玩家倒下後重新挑戰 Boss 一律從頭打、滿血——取消祭鼓、書靈劍仙、雪怪「打過一半就從後半開始」的階段存檔
 function bossRetryReset(){if(!F.festDone)F.festHalf=false;if(!F.inkDone)trig.sbHalf=false;if(!F.snowDone)trig.ybHalf=false;}
 function die(){hp=0;updateHP();dying=1.2;coins=[];sfx('die');lostMsg=Math.floor(wallet/2);wallet-=lostMsg;updateCoin();burst(p.x+p.w/2,p.y+p.h/2,24,'#e9e3f6');}
@@ -4283,11 +4324,11 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('but
 document.addEventListener('visibilitychange',()=>{if(AC){if(document.hidden)AC.suspend();else AC.resume();}});
 
 // ---------- 輸入 ----------
-const input={L:false,R:false,J:false,jp:false,ap:false,dp:false,op:false,fp:false,ip:false,cp:false,sp:false,kp:false,xp:false};
+const input={L:false,R:false,J:false,jp:false,ap:false,dp:false,op:false,fp:false,ip:false,cp:false,sp:false,kp:false,kp2:false,kp3:false,xp:false};
 const keys=new Set();
 // 按鍵設定（電腦版）：每個動作一個可自訂的主按鍵；方向鍵、滑鼠左右鍵、Esc 固定保留
-const KEY_ACTS=[['left','向左'],['right','向右'],['jump','跳躍'],['attack','攻擊（另有滑鼠左鍵）'],['dash','衝刺（另有滑鼠右鍵）'],['talk','對話／進入'],['fire','點燈'],['oil','燈油'],['chain','燈鏈'],['slam','破冰'],['skill','技能（另有滑鼠中鍵、前側鍵）'],['joint','聯合技能（有夥伴時；另有滑鼠後側鍵、左右鍵一起按）'],['skillmenu','技能頁面'],['map','地圖'],['quest','收合／展開任務欄']];
-const KEY_DEF={left:'a',right:'d',jump:' ',attack:'j',dash:'k',talk:'e',fire:'f',oil:'q',chain:'shift',slam:'s',skill:'l',joint:'r',skillmenu:'n',map:'m',quest:'t'};
+const KEY_ACTS=[['left','向左'],['right','向右'],['jump','跳躍'],['attack','攻擊（另有滑鼠左鍵）'],['dash','衝刺（另有滑鼠右鍵）'],['talk','對話／進入'],['fire','點燈'],['oil','燈油'],['chain','燈鏈'],['slam','破冰'],['skill','技能 1（另有滑鼠中鍵、前側鍵）'],['skill2','技能 2'],['skill3','技能 3'],['joint','聯合技能（有夥伴時；另有滑鼠後側鍵、左右鍵一起按）'],['skillmenu','技能頁面'],['map','地圖'],['quest','收合／展開任務欄']];
+const KEY_DEF={left:'a',right:'d',jump:' ',attack:'j',dash:'k',talk:'e',fire:'f',oil:'q',chain:'shift',slam:'s',skill:'l',skill2:'u',skill3:'i',joint:'r',skillmenu:'n',map:'m',quest:'t'};
 const KEY_EXTRA={arrowleft:'left',arrowright:'right',arrowup:'jump',arrowdown:'slam'};
 // 待辦 Q3（2026-11-29.0）：電腦版滑鼠也能放技能、合擊。按鍵設定可以把動作綁到滑鼠中鍵、側鍵（mouse1／mouse3／mouse4）
 const MOUSE_NAME={mouse0:'滑鼠左鍵',mouse1:'滑鼠中鍵',mouse2:'滑鼠右鍵',mouse3:'滑鼠後側鍵',mouse4:'滑鼠前側鍵'};
@@ -4297,6 +4338,8 @@ let KB={...KEY_DEF};try{const r=JSON.parse(localStorage.getItem('tunnel.keys')||
 // 舊存的按鍵設定沒有「任務欄」（2026-11-23.0）：T 被用掉就換一個沒人用的鍵
 if(Object.keys(KB).some(a=>a!=='quest'&&KB[a]===KB.quest)){const used=new Set(Object.keys(KB).filter(a=>a!=='quest').map(a=>KB[a]));KB.quest=['t','y','u','h','g','b','x','c','z','o','p'].find(k=>!used.has(k))||'';}
 if(Object.keys(KB).some(a=>a!=='joint'&&KB[a]===KB.joint)){const used=new Set(Object.values(KB));KB.joint=['r','u','h','g','y','x','c','z','t','b'].find(k=>!used.has(k))||'';}
+// 待辦 X（2026-12-06.0）：舊存的按鍵設定沒有「技能 2／技能 3」：U、I 被用掉就換一個沒人用的鍵
+for(const a of ['skill2','skill3'])if(Object.keys(KB).some(x=>x!==a&&KB[x]===KB[a])){const used=new Set(Object.keys(KB).filter(x=>x!==a).map(x=>KB[x]));KB[a]=['u','i','o','p','h','g','y','x','c','z','b'].find(k=>!used.has(k))||'';}
 const saveKB=()=>{try{localStorage.setItem('tunnel.keys',JSON.stringify(KB));}catch(e){}};
 function keyName(k){if(MOUSE_NAME[k])return MOUSE_NAME[k];return k===' '?'空白鍵':k==='shift'?'Shift':k==='control'?'Ctrl':k==='alt'?'Alt':k==='tab'?'Tab':k==='enter'?'Enter':k==='backspace'?'Backspace':k.length===1?k.toUpperCase():k.charAt(0).toUpperCase()+k.slice(1);}
 const kl=a=>{const n=keyName(KB[a]);return /鍵$/.test(n)?n:n+' 鍵';};
@@ -4334,12 +4377,14 @@ addEventListener('keydown',e=>{
   if(act==='talk')input.ip=true;
   if(act==='slam')input.sp=true;
   if(act==='skill')input.kp=true;
+  if(act==='skill2')input.kp2=true;
+  if(act==='skill3')input.kp3=true;
   if(act==='joint')input.xp=true;
 });
 
 addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
 let lastTouch=0,padIdleOn=false;
-const btns=['L','R','J','A','D','O','F','C','I','K','E','X'].map(id=>({id,el:$('b'+id),on:false}));
+const btns=['L','R','J','A','D','O','F','C','I','K','K2','K3','E','X'].map(id=>({id,el:$('b'+id),on:false}));
 const ptrs=new Map();
 // 待辦 P2：按鍵縮小後，可點範圍仍比畫出來的圓大一圈；一根手指只算「離它最近」的那一顆，避免同時按到兩顆。
 // 燈油／進入共用同一個位置：手指還按著時兩者互換（例如進了門、離開 NPC），不會順便觸發另一個（oeHold）
@@ -4358,7 +4403,7 @@ function evalBtns(){
     const on=hit.has(b);
     if(on&&!b.on&&(b.id==='O'||b.id==='E')&&hold){b.on=on;b.el.classList.toggle('on',on);continue;}
     if(on&&!b.on){b.el.classList.remove('pop');void b.el.offsetWidth;b.el.classList.add('pop');try{if(navigator.vibrate)navigator.vibrate(8);}catch(e){}
-      if(b.id==='J')input.jp=true;if(b.id==='A')input.ap=true;if(b.id==='D')input.dp=true;if(b.id==='O')input.op=true;if(b.id==='F')input.fp=true;if(b.id==='C')input.cp=true;if(b.id==='I')input.sp=true;if(b.id==='K')input.kp=true;if(b.id==='E')input.ip=true;if(b.id==='X')input.xp=true;}
+      if(b.id==='J')input.jp=true;if(b.id==='A')input.ap=true;if(b.id==='D')input.dp=true;if(b.id==='O')input.op=true;if(b.id==='F')input.fp=true;if(b.id==='C')input.cp=true;if(b.id==='I')input.sp=true;if(b.id==='K')input.kp=true;if(b.id==='K2')input.kp2=true;if(b.id==='K3')input.kp3=true;if(b.id==='E')input.ip=true;if(b.id==='X')input.xp=true;}
     b.on=on;b.el.classList.toggle('on',on);
   }
   oeHold=btns.some(b=>(b.id==='O'||b.id==='E')&&b.on);
@@ -4388,7 +4433,7 @@ addEventListener('resize',()=>setTimeout(joyDraw,60));
 function mouseKeyFor(act){if(/^mouse/.test(KB[act]||''))return keyName(KB[act]);for(const n of ['mouse1','mouse4','mouse3'])if(mouseAct(+n.slice(5))===act)return keyName(n);return '滑鼠';}
 function mouseAct(b){const n='mouse'+b;for(const a in KB)if(KB[a]===n)return a;return MOUSE_DEF[n]||null;}
 function fireAct(act){if(act==='jump')input.jp=true;else if(act==='attack')input.ap=true;else if(act==='dash')input.dp=true;else if(act==='chain')input.cp=true;else if(act==='oil')input.op=true;
-  else if(act==='fire')input.fp=true;else if(act==='talk')input.ip=true;else if(act==='slam')input.sp=true;else if(act==='skill')input.kp=true;else if(act==='joint')input.xp=true;
+  else if(act==='fire')input.fp=true;else if(act==='talk')input.ip=true;else if(act==='slam')input.sp=true;else if(act==='skill')input.kp=true;else if(act==='skill2')input.kp2=true;else if(act==='skill3')input.kp3=true;else if(act==='joint')input.xp=true;
   else if(act==='skillmenu'){if($('skillOv').classList.contains('show'))closeSkillOv();else if(document.body.classList.contains('skillOn'))openSkill();}
   else if(act==='map')openMap();else if(act==='quest')toggleQFold();}
 // 按鍵設定等待新按鍵時，按滑鼠中鍵／右鍵／側鍵就綁到滑鼠（左鍵保留給點選畫面）
@@ -4635,7 +4680,7 @@ function update(dt){
   }
   if(dying>0){dying-=dt;input.jp=input.ap=input.dp=false;if(dying<=0)respawn();return;}
   // 掉落後的留白（待辦 I）：回到安全的地方後先停一下、不吃任何按鍵，之後要放開再按方向鍵才會動
-  if(fallT>0){fallT-=dt;p.vx=0;p.vy=0;input.jp=input.ap=input.dp=input.sp=input.kp=input.cp=input.op=input.ip=input.fp=input.xp=false;
+  if(fallT>0){fallT-=dt;p.vx=0;p.vy=0;input.jp=input.ap=input.dp=input.sp=input.kp=input.kp2=input.kp3=input.cp=input.op=input.ip=input.fp=input.xp=false;
     if(Math.random()<dt*20)spawnFly(p.x+p.w/2+(Math.random()-.5)*20,p.y+p.h,30);if(invuln>0)invuln-=dt;return;}
   if(fallLock&&!input.L&&!input.R)fallLock=false;
   if(calmT>0)calmT-=dt;
@@ -4751,7 +4796,12 @@ function update(dt){
   if(!nearNpc)for(const q of portals){if(bossSealed)break;if(Math.abs(q.x-(p.x+p.w/2))<30&&p.grounded&&Math.abs(p.y+p.h-q.g*TILE)<8){nearPortal=q;break;}}
   updateBoatNear();
   if(nearNpc||nearPortal)nearMark=null;
-  setAtkLabel(nearNpc?'對話':(nearPortal||nearMark||nearBoat||boatCanLeave())?'進入':'攻擊');
+  nearCarry=null;
+  if(!nearNpc&&!nearPortal&&!nearMark&&!nearBoat&&carryT<=0&&level.id!=='WB'&&coldOn()&&p.grounded)for(const q of tlamps){if(q.on>0&&!q.carried&&Math.abs(q.cx-(p.x+p.w/2))<40&&Math.abs(q.g*TILE-(p.y+p.h))<12){nearCarry=q;break;}}
+  setAtkLabel(nearNpc?'對話':(nearPortal||nearMark||nearBoat||boatCanLeave())?'進入':nearCarry?'提燈':'攻擊');
+  if(nearCarry&&!trig.carryHint&&!cs){trig.carryHint=true;flashHint(platform==='pc'?'燈還亮著。提起它，帶著走一段（按「對話」）':'燈還亮著。提起它，帶著走一段（按「提燈」）',['bE'],5);}
+  if(input.ip&&nearCarry&&ctrl){input.ip=false;const q=nearCarry;carryT=CARRY_D;carryQ=q;q.carried=true;q.on=0;nearCarry=null;sfx('lantern');rings.push({x:p.x+p.w/2,y:p.y+6,t:0,c:'255,214,140'});
+    if(!trig.carryTook){trig.carryTook=true;toast('燈在手裡，暖著。火光正一點一點變小⋯⋯');}}
   if(nearPortal&&nearPortal.boss&&!(nearPortal.doneFlag?F[nearPortal.doneFlag]:F.bossDone)&&!trig['ph_'+nearPortal.to]){trig['ph_'+nearPortal.to]=true;flashHint(`前方是強敵「${nearPortal.bossName||'熄燈者'}」，準備好就按「進入」`,['bE'],5);}
   if(input.ip&&nearPortal&&ctrl&&p.grounded){input.ip=false;enterPortal(nearPortal);return;}
   if(input.ip&&nearMark&&ctrl&&p.grounded&&!trans){input.ip=false;enterRealmMark();return;}
@@ -4764,7 +4814,7 @@ function update(dt){
   if(input.ap){input.ap=false;if(ctrl&&atkCd<=0){atkT=.12;atkCd=F.drumBeat?.25:.32;slashT=.16;hitSet=new Set();sfx('swing');}}
   if(slashT>0)slashT-=dt;
   if(atkT>0){
-    atkT-=dt;
+    atkT-=dt;const foe0=foeHpSum();
     const aw=shade?50:36,ah=shade?44:36;
     const hb=p.face>0?{x:p.x+p.w-2,y:p.y-(ah-26)/2-1,w:aw,h:ah}:{x:p.x-aw+2,y:p.y-(ah-26)/2-1,w:aw,h:ah};
     for(const e of enemies)if(!e.dead&&!hitSet.has(e)&&!e.ghost&&hit(hb,e))hitEnemy(e);
@@ -4789,6 +4839,7 @@ function update(dt){
     if(boss&&boss.active&&!boss.dead&&boss.form!==2&&!hitSet.has(boss)&&hit(hb,{x:boss.x-24,y:boss.y-44,w:48,h:84}))hitBoss(hb);
     if(boss&&boss.active&&!boss.dead&&boss.form===2)for(const sh of shades)if(!sh.gone&&!hitSet.has(sh)&&hit(hb,{x:sh.x-14,y:sh.y-26,w:28,h:52}))hitShade(sh);
     for(let i=shots.length-1;i>=0;i--){const q=shots[i];if(q.kind!=='wave'&&q.kind!=='lwave'&&hit(hb,{x:q.x-q.r,y:q.y-q.r,w:q.r*2,h:q.r*2})){for(let k=0;k<5;k++)spawnFly(q.x,q.y,90);burst(q.x,q.y,6,q.kind==='orb'?'#8f7cc9':'#d9ff9a');shots.splice(i,1);}}
+    if(!hitSet.has('skRefund')&&foeHpSum()<foe0){hitSet.add('skRefund');skMeleeRefund();}
   }
   // 點燈
   let ns=null;
@@ -4804,7 +4855,9 @@ function update(dt){
       if(litCount()===2)toast('燈台亮了兩座，打熄燈者傷害加倍！');}
   }
   if(input.op){input.op=false;if(ctrl)useOil();}
-  if(input.kp){input.kp=false;if(ctrl&&!slam&&dashT<=0&&kindleT<=0)castSkill();}
+  if(input.kp){input.kp=false;if(ctrl&&!slam&&dashT<=0&&kindleT<=0)castSkill(0);}
+  if(input.kp2){input.kp2=false;if(ctrl&&!slam&&dashT<=0&&kindleT<=0)castSkill(1);}
+  if(input.kp3){input.kp3=false;if(ctrl&&!slam&&dashT<=0&&kindleT<=0)castSkill(2);}
   if(input.xp){input.xp=false;if(ctrl&&!slam&&dashT<=0&&kindleT<=0)castJoint();}
   updateSkills(dt);updateComp(dt);
   if(mechs.length)updateMechs(dt);updateThaw(dt);
@@ -6197,6 +6250,7 @@ function render(dt){
     if(p.sleep)drawCreature(p.x+p.w/2,p.y+p.h,p.w*1.25,p.h*.62,p.face,true);
     else if(grav<0){ctx.save();ctx.translate(0,2*(p.y+p.h/2));ctx.scale(1,-1);drawPlayer(dt);ctx.restore();}
     else drawPlayer(dt);
+    if(carryT>0)drawCarryLamp();
   }
   drawLightFX(dt);
   for(const q of parts){ctx.globalAlpha=Math.max(0,1-q.t/q.life);ctx.fillStyle=q.c;ctx.fillRect(q.x-1.5,q.y-1.5,3,3);}
@@ -6234,7 +6288,7 @@ function render(dt){
   if(fa>0){ctx.fillStyle=`rgba(5,4,9,${fa})`;ctx.fillRect(0,0,cssW,cssH);}
   if(yb&&level.id==='WB'&&yb.white>.01)drawWhiteout();
   if(yb&&level.id==='WB'&&yb.st==='avalanche'&&yb.cast<2&&yb.t>.3&&!cs)drawAvWarn();
-  if(cold>.4&&coldOn())drawColdEdge();
+  if(cold>.28&&coldOn())drawColdEdge();
   if(hurtV>0){
     hurtV-=dt;const a=Math.max(0,hurtV/.5*.55);
     const g=ctx.createRadialGradient(cssW/2,cssH/2,Math.min(cssW,cssH)*.3,cssW/2,cssH/2,Math.max(cssW,cssH)*.72);
@@ -6252,7 +6306,7 @@ function render(dt){
 }
 
 // ---------- 角色 ----------
-function setAtkLabel(t){if(attackLabel!==t){attackLabel=t;const on=t==='對話'||t==='進入';document.body.classList.toggle('nearAct',on);$('bE').classList.toggle('talk',t==='對話');}}
+function setAtkLabel(t){if(attackLabel!==t){attackLabel=t;const on=t==='對話'||t==='進入'||t==='提燈';document.body.classList.toggle('nearAct',on);$('bE').classList.toggle('talk',t==='對話');$('bE').classList.toggle('carry',t==='提燈');}}
 function enterPortal(q){
   p.vx=0;dashT=0;const cy=q.g*TILE-44;
   rings.push({x:q.x,y:cy,t:0,c:F.bossDone?'255,210,140':'150,110,230'});
@@ -8380,7 +8434,7 @@ function drawMech(m){
 const THAW_R=4.5*TILE,THAW_D=6.5,FB_STEP=.3;
 let tlamps=[],iceCells=[],melted=new Set(),fbridges=[],thawFx=[],sils=[];
 function initThaw(){
-  tlamps=props.filter(q=>q.t==='tlamp');for(const q of tlamps){q.on=0;q.rad=0;q.cx=q.c*TILE+16;q.cy=q.g*TILE-44;}
+  tlamps=props.filter(q=>q.t==='tlamp');for(const q of tlamps){q.on=0;q.rad=0;q.carried=false;q.cx=q.c*TILE+16;q.cy=q.g*TILE-44;}if(carryQ&&!tlamps.includes(carryQ))carryQ=null;
   sils=props.filter(q=>q.t==='sil');for(const q of sils){q.on=false;q.sayT=0;q.mv=0;q.cx=q.c*TILE+16;q.cy=q.g*TILE-24;}
   iceCells=[];melted=new Set();thawFx=[];
   for(let j=0;j<H;j++)for(let i=0;i<W;i++)if(grid[j][i]===10)iceCells.push([i,j]);
@@ -8422,14 +8476,19 @@ function updateThaw(dt){
 // ---------- 第九章：寒冷（2026-11-25.1，待辦 O2）----------
 // 在第九章的山路上，離開燈火時「寒冷」會慢慢上升（約 TUNE.coldFill 秒滿）；滿了以後每 TUNE.coldTick 秒凍傷扣 1 點生命。
 // 取暖的地方：存檔燈籠旁、點亮的搜救燈光圈裡（時間流動的地方也是暖的）、搜救隊留下的炭火堆。主角自己提的燈不算。
+// 待辦 W6（2026-12-06.1）：點亮的搜救燈可以提起來帶著走 CARRY_D 秒（只會暖身子，不會融冰）；Boss 房的三盞不能提
+const CARRY_D=6;let carryT=0,carryQ=null,nearCarry=null;
 let cold=0,coldHurtT=0,coldWarm=false,coldBeep=0,lastColdW=-1,lastColdWarm=null;
 function coldOn(){return !!level&&chapterOf(level.id)===9&&!level.flight;}
 function warmSource(){const cx=p.x+p.w/2,cy=p.y+p.h/2;
+  if(carryT>0)return 'carry';
   for(const L of lanterns){const lx=L.x+L.w/2+11,ly=L.y+L.h-40;if(Math.hypot(cx-lx,cy-ly)<TUNE.coldLampR*TILE)return 'lantern';}
   for(const q of props)if(q.t==='embers'){const ex=q.c*TILE+(q.w||2)*TILE/2,ey=q.g*TILE-16;if(Math.hypot(cx-ex,cy-ey)<TUNE.coldLampR*TILE)return 'embers';}
   if(tlamps.length&&thawAt(cx,cy))return 'tlamp';
   return null;}
 function updateCold(dt){
+  if(carryT>0){carryT=Math.max(0,carryT-dt);if(carryT<=0||!coldOn()){carryT=0;if(carryQ)carryQ.carried=false;carryQ=null;sfx('tick');burst(p.x+p.w/2+p.face*10,p.y+4,8,'#cfe6ff');
+      if(!trig.carryOutHint){trig.carryOutHint=true;toast('手裡的燈熄了。它回到了原來的地方。');}}}
   if(!coldOn()){if(cold||document.body.classList.contains('cold9')){cold=0;coldHurtT=0;document.body.classList.remove('cold9','coldHi');}return;}
   document.body.classList.add('cold9');
   const w=warmSource();coldWarm=!!w;
@@ -8439,11 +8498,11 @@ function updateCold(dt){
   else{cold=Math.min(1,cold+dt/TUNE.coldFill);
     if(cold>.25&&Math.random()<dt*(cold*6))parts.push({x:p.x+p.w/2+(Math.random()-.5)*14,y:p.y+4,vx:p.face*-30,vy:-12,life:.7,t:0,c:'rgba(235,245,255,.75)'});}
   if(!trig.coldHint&&cold>.1&&!cs){trig.coldHint=true;flashHint('好冷⋯⋯左上的「寒冷」滿了會凍傷。到燈籠、點亮的搜救燈或炭火旁取暖',[],6);}
-  if(cold>.75&&!w){coldBeep-=dt;if(coldBeep<=0){coldBeep=1.5;sfx('tick');}
+  if(cold>.55&&!w){coldBeep-=dt;if(coldBeep<=0){coldBeep=cold>.8?.9:1.5;sfx('tick');}
     if(!trig.coldHiHint){trig.coldHiHint=true;toast('快凍僵了！趕快找燈火取暖');}}
   else coldBeep=0;
   if(cold>=1&&!w){coldHurtT+=dt;if(coldHurtT>=TUNE.coldTick){coldHurtT=0;coldBite();}}else if(!w)coldHurtT=Math.min(coldHurtT,TUNE.coldTick*.5);
-  document.body.classList.toggle('coldHi',cold>.75&&!w);
+  document.body.classList.toggle('coldHi',cold>.55&&!w);
   updateColdUI();
 }
 function coldBite(){if(dying>0||cs)return;
@@ -8452,7 +8511,7 @@ function coldBite(){if(dying>0||cs)return;
   if(hp<=0)die();}
 function updateColdUI(){const w=Math.round(cold*50);if(w!==lastColdW){lastColdW=w;const b=$('coldBar');if(b)b.style.width=(w*2)+'%';}
   if(coldWarm!==lastColdWarm){lastColdWarm=coldWarm;const c=$('cold');if(c)c.classList.toggle('warm',coldWarm);}}
-function drawColdEdge(){const a=clamp((cold-.4)/.6,0,1)*(coldWarm?.55:1);if(a<=.01)return;
+function drawColdEdge(){const a=clamp((cold-.28)/.72,0,1)*(coldWarm?.55:1);if(a<=.01)return;
   ctx.save();const g=ctx.createRadialGradient(cssW/2,cssH/2,Math.min(cssW,cssH)*.34,cssW/2,cssH/2,Math.max(cssW,cssH)*.7);
   g.addColorStop(0,'rgba(220,240,255,0)');g.addColorStop(1,`rgba(220,240,255,${.5*a})`);ctx.fillStyle=g;ctx.fillRect(0,0,cssW,cssH);
   ctx.strokeStyle=`rgba(245,252,255,${.8*a})`;ctx.lineWidth=1.5;ctx.lineCap='round';ctx.beginPath();
@@ -8508,12 +8567,18 @@ function drawFrostTile(x,y,i,j){
   if(!g(i,j+1)){ctx.moveTo(x,y+TILE-.6);ctx.lineTo(x+TILE,y+TILE-.6);}if(!g(i,j-1)){ctx.moveTo(x,y+.6);ctx.lineTo(x+TILE,y+.6);}ctx.stroke();
   if(!g(i,j+1)&&!solid(i,j+1)&&h%2===0){const rx=x+6+(h>>4)%20;ctx.fillStyle='rgba(215,240,255,.85)';ctx.beginPath();ctx.moveTo(rx-3,y+TILE);ctx.lineTo(rx+3,y+TILE);ctx.lineTo(rx,y+TILE+8+(h>>6)%8);ctx.closePath();ctx.fill();}
 }
+function drawCarryLamp(){const f=p.face||1,hx=p.x+p.w/2+f*13,hy=p.y+6+Math.sin(clock*3)*1.5,a=carryT/CARRY_D,sc=.62+.18*a;
+  drawLampFig(hx,hy,Math.sin(clock*2.6)*.1,sc,'#ffd88c',true);glowAt(hx,hy+10*sc,26*sc+10*a,.4+.25*a);
+  ctx.save();ctx.strokeStyle=carryT<1.6&&Math.floor(clock*6)%2?'rgba(255,140,110,.95)':'rgba(255,226,170,.9)';ctx.lineWidth=2.4;ctx.lineCap='round';
+  ctx.beginPath();ctx.arc(hx,hy+10*sc,14,-Math.PI/2,-Math.PI/2+a*6.283);ctx.stroke();ctx.restore();
+  lights.push({x:hx,y:hy+10,r:70+50*a,c:'255,200,120',g:.18});}
 function drawTLamp(q){
   const x=q.c*TILE+16,gy=q.g*TILE,on=q.on>0,hx=x,hy=gy-58;
   ctx.save();ctx.strokeStyle=OUT;ctx.lineWidth=1.3;ctx.lineJoin='round';
   rr(x-8,gy-5,16,5,2);fs('#5a6a7a');rr(x-2.4,gy-62,4.8,58,1.4);fs('#4a5a6a');
   ctx.strokeStyle='#2a2238';ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(x-9,gy-60);ctx.lineTo(x+9,gy-60);ctx.stroke();
   ctx.restore();
+  if(q.carried){ctx.save();ctx.strokeStyle=OUT;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(hx,gy-60);ctx.lineTo(hx,gy-50);ctx.arc(hx+3,gy-50,3,Math.PI,Math.PI*.2,true);ctx.stroke();ctx.restore();return;}
   drawLampFig(hx,hy,on?Math.sin(clock*2.2+q.c)*.08:0,1.15,on?'#ffd88c':'#6a7890',on);
   if(on){const a=q.on/THAW_D;glowAt(hx,hy+14,34,.55+.1*Math.sin(clock*5));
     ctx.save();ctx.strokeStyle=q.on<1.6&&Math.floor(clock*6)%2?'rgba(255,140,110,.95)':'rgba(255,226,170,.95)';ctx.lineWidth=3;ctx.lineCap='round';
@@ -10229,13 +10294,31 @@ const skDmg=t=>t.dmg?Math.max(1,Math.round(t.dmg*skPM(t.id))):0;
 const skillType=id=>{for(const f of SKILL_FACTIONS)for(const t of f.types)if(t.id===id)return t;return null;};
 const skillFac=()=>SKILL_FACTIONS.find(f=>f.id===skill.fac)||null;
 const skillLv=id=>(skill.lv&&skill.lv[id])||0;
-function skillCdOf(t){return +(t.cd*(F&&F.windWick?.9:1)).toFixed(2);}
+// 待辦 W7（2026-12-06.0）：技能冷卻約拉長一倍；進化過的招式每一段再長 15%
+const SK_CD_MUL=2,SK_REFUND=.4;
+function skillCdOf(t){return +(t.cd*SK_CD_MUL*(1+.15*evoStage(t.id))*(F&&F.windWick?.9:1)).toFixed(1);}
 function skillSpent(){let n=0;for(const id in (skill.lv||{}))for(let k=0;k<skill.lv[id];k++)n+=SKILL_LV_COST[k];return n;}
-function normSkill(o){const r=Object.assign({fac:null,owned:[],eq:null,lv:{},picks:0,evo:{},used:0,jobPending:false},o||{});if(!r.evo)r.evo={};return r;}
+function normSkill(o){const r=Object.assign({fac:null,owned:[],eq:null,lv:{},picks:0,evo:{},used:0,jobPending:false},o||{});if(!r.evo)r.evo={};
+  return r;}
+// 每招各自的冷卻：skCdM[招式]＝剩下秒數、skCdMx[招式]＝這次的總秒數
+let skCdM={},skCdMx={};
+// 待辦 X（2026-12-06.0）：不再「裝備」——學會的招式照技能樹左到右的順序放進技能 1～3（電腦 L／U／I）
+const skSlots=()=>{const f=skillFac();return f?f.types.filter(t=>t.ready&&skill.owned.includes(t.id)).map(t=>t.id).slice(0,3):[];};
+const SK_KEYS=['skill','skill2','skill3'],SK_BTN=['bK','bK2','bK3'];
+function skSlotOf(id){return skSlots().indexOf(id);}
+function foeHpSum(){let n=0;for(const e of enemies)if(!e.dead&&!e.ghost)n+=e.hp||0;
+  for(const g of [boss,mirror,dr,ib,tb,kb,sb,yb,gb])if(g&&!g.dead&&typeof g.hp==='number')n+=g.hp;return n;}
+// 待辦 W7：普攻打中敵人或 Boss（每一下揮擊算一次）→ 三招的冷卻都縮短 0.4 秒
+function skMeleeRefund(){let any=false;for(const id in skCdM)if(skCdM[id]>0){skCdM[id]=Math.max(0,skCdM[id]-SK_REFUND);any=true;}
+  if(!any)return;const hb=$('skHud');if(hb){for(const r of hb.querySelectorAll('.skr')){r.classList.remove('jump');void r.offsetWidth;r.classList.add('jump');}setTimeout(()=>{for(const r of hb.querySelectorAll('.skr'))r.classList.remove('jump');},260);}
+  for(const b of SK_BTN){const el=$(b);if(el&&el.offsetWidth){el.classList.remove('cdJump');void el.offsetWidth;el.classList.add('cdJump');}}}
 let skCd=0,skCdMax=1,skCast=0,pshots=[],skSel=null,skGuide=false,skFx=[],skWalls=[],shieldT=0,shieldN=1,shieldRef=false,skZones=[],skDelay=[],skHealAmt=1,skHealInv=0,skBossSeen=-1;
-function updateSkillUI(){const t=skill.eq?skillType(skill.eq):null,on=!!(t&&skill.fac);document.body.classList.toggle('hasSkill',on);
+function updateSkillUI(){const sl=skSlots();skill.eq=sl[0]||null;const t=skill.eq?skillType(skill.eq):null,on=!!(t&&skill.fac);document.body.classList.toggle('hasSkill',on);
+  document.body.classList.toggle('hasSk2',sl.length>=2);document.body.classList.toggle('hasSk3',sl.length>=3);
+  {const hd=$('skHud');if(hd){hd.innerHTML=sl.map((id,i)=>`<div class="skr" data-sk="${id}"><span>${platform==='pc'&&KB[SK_KEYS[i]]?keyName(KB[SK_KEYS[i]])+'・':''}${skName(skillType(id))}</span><span class="bar"><i></i></span></div>`).join('');for(const r of hd.querySelectorAll('.skr'))r._v=-1;}}
+  for(let i=1;i<3;i++){const bk=$(SK_BTN[i]),id=sl[i];if(!bk)continue;let ic=bk.querySelector('.skIco');if(!ic){ic=document.createElement('span');ic.className='skIco';bk.appendChild(ic);}
+    ic.innerHTML=id?skSvg(id,40):'';bk.classList.toggle('withIco',!!id);const lb=bk.querySelector('.lbl');if(lb)lb.textContent=id?skName(skillType(id)):'技能';}
   document.body.classList.toggle('skillOn',!!(skill.fac||(F&&F.skillTest)));const sb=$('skillBtn');if(sb)sb.classList.toggle('ping',skill.picks>0||!!(skill.fac&&skChances()>0&&skill.owned.some(id=>evoStage(id)<2)));
-  if(on){$('skHudName').textContent=(platform==='pc'?keyName(KB.skill)+'・':'')+skName(t);}
   const bk=$('bK');if(bk){let ic=bk.querySelector('.skIco');if(!ic){ic=document.createElement('span');ic.className='skIco';bk.appendChild(ic);}
     ic.innerHTML=on?skSvg(t.id,40):'';bk.classList.toggle('withIco',on);const lb=bk.querySelector('.lbl');if(lb)lb.textContent=on?skName(t):'技能';}}
 const SK_ICON={
@@ -10261,8 +10344,8 @@ function renderSkills(){
   const fac=skillFac(),spent=skillSpent(),canSwap=skMode==='npc'||F.skillTest,canFac=canSwap||skill.jobPending,ch=Math.max(0,skChances());
   let h=`<div class="skhead"><div class="skribbon">基礎技能</div><div class="skbal">✦ ${wallet}・<span class="skch">燈火機會 ×${ch}</span>${skill.picks?`・可學會 ${skill.picks} 招`:''}</div><div class="skbtns">`
     +`<button data-act="reset" ${fac&&spent&&canSwap?'':'disabled'}><i>↺</i>重置天賦</button><button data-act="job" ${fac&&ch>0?'':'disabled'}><i>⇄</i>轉職</button><button data-act="guide"><i>☆</i>流派推薦</button></div></div>`;
-  if(!canFac||(fac&&!canSwap))h+=`<div class="sknote">${fac?'強化（光屑）、進化與轉職（燈火機會：每打倒一個 Boss 得到 1 次）、學會新招式，隨時都能在這裡做；<b>更換裝備的招式、重置強化</b>要到第三章「師父的工坊」找師父。':'燈火的派系要到第三章「師父的工坊」找師父選擇。'}</div>`;
-  const introH=trig.skIntro?'':`<div class="skintro"><b>技能怎麼用？</b><ol><li${fac?' class="done"':''}>到第三章「師父的工坊」找師父，選一個燈火的<b>派系</b>。${fac?'（已完成）':''}</li><li>點<b>大圓圈</b>學會招式，再按「裝備」。</li><li>${platform==='pc'?`在遊戲裡按 <b>${esc(kl('skill'))}</b> 施放`:'遊戲畫面右下會出現<b>「技能」按鈕</b>，按下去施放'}；用完要等冷卻圓環轉完。</li><li><b>六角形</b>是強化：花光屑提升威力和範圍（每招最多 5 級）。</li><li>最下面是<b>進化</b>：每打倒一個 Boss 得到 1 次燈火機會，可以讓招式進化（例：火球 → 三連火球 → 火砲），或轉職換派系。</li></ol><button data-intro="1">知道了</button></div>`;
+  if(!canFac||(fac&&!canSwap))h+=`<div class="sknote">${fac?'強化（光屑）、進化與轉職（燈火機會：每打倒一個 Boss 得到 1 次）、學會新招式，隨時都能在這裡做；<b>重置強化</b>要到第三章「師父的工坊」找師父。':'燈火的派系要到第三章「師父的工坊」找師父選擇。'}</div>`;
+  const introH=trig.skIntro?'':`<div class="skintro"><b>技能怎麼用？</b><ol><li${fac?' class="done"':''}>到第三章「師父的工坊」找師父，選一個燈火的<b>派系</b>。${fac?'（已完成）':''}</li><li>點<b>大圓圈</b>學會招式。學會的招式<b>都能直接用</b>，最多 3 招、各自冷卻。</li><li>${platform==='pc'?`在遊戲裡按 <b>${esc(SK_KEYS.map(a=>keyName(KB[a])).join('／'))}</b> 施放第 1～3 招`:'遊戲畫面右下、跳躍鍵上方會出現<b>技能鍵</b>（學會幾招就有幾顆），按下去施放'}；用完要等冷卻圓環轉完；<b>普攻打中敵人</b>會讓冷卻快一點。</li><li><b>六角形</b>是強化：花光屑提升威力和範圍（每招最多 5 級）。</li><li>最下面是<b>進化</b>：每打倒一個 Boss 得到 1 次燈火機會，可以讓招式進化（例：火球 → 三連火球 → 火砲），或轉職換派系。</li></ol><button data-intro="1">知道了</button></div>`;
   {const pi=profInfo();if(pi){let st='';for(let k=1;k<=PROF_MAX;k++)st+=`<i class="${k<=pi.lv?'on':k>pi.cap?'lock':''}"></i>`;
     h+=`<div class="skprof ${pi.ab}"><div class="skribbon">身法</div><div class="skpb"><b>${pi.name}</b><span class="skst">${st}</span><span>熟練度 Lv.${pi.lv}</span><span class="skpbar"><i style="width:${Math.round(pi.pct*100)}%"></i></span><small>${profNote(pi)}</small><p>${profEffect()}</p></div></div>`;}}
   if(skGuide)h+='<div class="skguide">'+SKILL_FACTIONS.map(f=>`<b>${esc(f.name)}派</b>：${esc(f.tip)}`).join('<br>')+'</div>';
@@ -10275,9 +10358,9 @@ function renderSkills(){
     const nOwn=skill.owned.length;
     h+=`<div class="skrootrow"><button class="sknode root on ${skSel==='root'?'sel':''}" data-sel="root"><span class="ring">${skSvg(fac.id,44)}</span><b>${esc(fac.name)}</b><small>${nOwn}/3</small></button></div>`;
     h+=`<div class="skcols ${nOwn?'lit':''}"><span class="skroot-stem"></span>`;
-    for(const t of fac.types){const own=skill.owned.includes(t.id),eq=skill.eq===t.id,lv=skillLv(t.id),st=evoStage(t.id);
+    for(const t of fac.types){const own=skill.owned.includes(t.id),sn=skSlotOf(t.id),eq=sn>=0,lv=skillLv(t.id),st=evoStage(t.id);
       h+=`<div class="skcol ${own?'lit':''}">`
-        +`<button class="sknode ${own?'on':'off'} ${eq?'eq':''} ${skSel===t.id?'sel':''}" data-sel="${t.id}"><span class="ring">${skSvg(t.id,38)}</span>${eq?'<em class="tag">裝備中</em>':''}<b>${esc(own?skName(t):t.name)}</b><small>${own?'1/1':'0/1'}</small></button>`
+        +`<button class="sknode ${own?'on':'off'} ${eq?'eq':''} ${skSel===t.id?'sel':''}" data-sel="${t.id}"><span class="ring">${skSvg(t.id,38)}</span>${eq?`<em class="tag">${platform==='pc'&&KB[SK_KEYS[sn]]?keyName(KB[SK_KEYS[sn]]):'技能 '+(sn+1)}</em>`:''}<b>${esc(own?skName(t):t.name)}</b><small>${own?'1/1':'0/1'}</small></button>`
         +`<button class="sknode hexn ${own&&lv?'on':'off'} ${skSel==='lv:'+t.id?'sel':''}" data-sel="lv:${t.id}"><span class="ring">${hexSvg(SK_ICON.hex,own&&lv)}</span><b>強化</b><small>${lv}/${SKILL_LV_MAX}</small></button>`
         +`<button class="sknode ${own&&st?'on':'off'} ${skSel==='evo:'+t.id?'sel':''}" data-sel="evo:${t.id}"><span class="ring" style="width:44px;height:44px">${skSvg(own&&st?t.id:'lock',28)}</span><b>進化</b><small>${st}/2</small></button>`
         +'</div>';}
@@ -10285,7 +10368,7 @@ function renderSkills(){
   }
   h+='</div>';
   // 詳細說明與按鈕
-  let d=introH||'<p>點一下技能樹上的圓圈或六角形，可以看說明、學會、裝備或升級。</p>',acts='';
+  let d=introH||'<p>點一下技能樹上的圓圈或六角形，可以看說明、學會或升級。</p>',acts='';
   if(skSel&&skSel.startsWith('fac:')){const f=SKILL_FACTIONS.find(x=>x.id===skSel.slice(4));
     d=`<b>${esc(f.name)}派</b><p>${esc(f.desc)}</p><p>${esc(f.tip)}</p><small>招式：${f.types.map(t=>esc(t.name)).join('・')}</small>`;acts=canFac?`<button class="primary" data-fac="${f.id}">選擇${esc(f.name)}派</button>`:'<button disabled>到「師父的工坊」找師父選擇</button>';}
   else if(fac&&skSel==='root'){d=`<b>${esc(fac.name)}派</b><p>${esc(fac.desc)}</p><p>已學會 ${skill.owned.length}/3 招。第三章選派系並學會第一招，打倒第四章、第五章的 Boss 後各再學會一招。每打倒一個 Boss 也會得到 1 次燈火機會，可以進化招式或轉職。</p>`;}
@@ -10298,14 +10381,12 @@ function renderSkills(){
     d=`<b>${esc(t.name)}・進化</b><p>每次進化用 1 次燈火機會（學會燈火技藝之後，每打倒一個 Boss 得到 1 次，目前 ${ch} 次）。</p>`+E.map((e,i)=>`<p>${i<st?'✔':'○'} <b>${esc(e[0])}</b>：${esc(e[1])}</p>`).join('');
     if(!own)acts='<button disabled>要先學會這一招</button>';else if(st>=2)acts='<button disabled>已經進化到最後一段</button>';
     else acts=ch>0?`<button class="primary" data-evo="${t.id}">進化成「${esc(E[st][0])}」（燈火機會 ×1）</button>`:'<button disabled>打倒 Boss 可獲得燈火機會</button>';}
-  else if(fac&&skSel&&skillType(skSel)){const t=skillType(skSel),own=skill.owned.includes(t.id),eq=skill.eq===t.id,cost=skill.eq?SKILL_SWAP_COST:0;
+  else if(fac&&skSel&&skillType(skSel)){const t=skillType(skSel),own=skill.owned.includes(t.id),sn=skSlotOf(t.id),eq=sn>=0;
     const st=evoStage(t.id);d=`<b>${esc(own?skName(t):t.name)}</b>${t.ready?'':'<small>（招式效果製作中）</small>'}<p>${esc(t.desc)}</p>${st?`<p>進化：${esc(SKILL_EVO[t.id][st-1][1])}</p>`:''}<small>冷卻 ${skillCdOf(t)} 秒${t.dmg?'・威力 '+skDmg(t):''}${skillLv(t.id)?'・強化 '+skillLv(t.id)+' 級':''}</small>`;
     if(!own){if(skill.picks>0)acts=`<button class="primary" data-learn="${t.id}">學會這一招（剩 ${skill.picks} 次）</button>`;
       else acts=F.skillTest?`<button data-unlock="${t.id}">測試：解鎖</button>`:'<button disabled>尚未解鎖（之後的章節選擇）</button>';}
-    else if(eq)acts='<button disabled>裝備中</button>';
     else if(!t.ready)acts='<button disabled>招式製作中，下一部分開放</button>';
-    else if(!canSwap&&skill.eq)acts='<button disabled>到「師父的工坊」找師父更換</button>';
-    else acts=`<button class="primary" data-eq="${t.id}" ${wallet<cost?'disabled':''}>${cost?'裝備（✦ '+cost+'）':'裝備（免費）'}</button>`;}
+    else acts=`<button disabled>${platform==='pc'?`按 ${esc(kl(SK_KEYS[sn]))}${sn===0?'（或'+esc(mouseKeyFor('skill'))+'）':''}施放`:`按右下第 ${sn+1} 顆技能鍵施放`}</button>`;}
   h+=`<div class="skdetail" id="skDetail">${d}<div class="actions">${acts}${F.skillTest&&fac?'<button data-resetfac="1">測試：重新選派系</button>':''}</div></div></div>`;
   L.innerHTML=h;
   const on=(sel,fn)=>L.querySelectorAll(sel).forEach(b=>b.onclick=()=>{fn(b);sfx('ui');renderSkills();});
@@ -10315,7 +10396,6 @@ function renderSkills(){
   on('button[data-fac]',b=>{skill.fac=b.dataset.fac;skill.owned=[];skill.eq=null;skill.lv={};skill.evo={};skill.jobPending=false;skSel='root';saveGame();updateSkillUI();showSkUnlock('fac',skill.fac);});
   on('button[data-unlock]',b=>{if(!skill.owned.includes(b.dataset.unlock)){skill.owned.push(b.dataset.unlock);onSkillGained(b.dataset.unlock);}saveGame();});
   on('button[data-learn]',b=>{if(skill.picks>0&&!skill.owned.includes(b.dataset.learn)){skill.owned.push(b.dataset.learn);skill.picks--;onSkillGained(b.dataset.learn);}saveGame();});
-  on('button[data-eq]',b=>{const cost=skill.eq?SKILL_SWAP_COST:0;if(wallet<cost)return;wallet-=cost;updateCoin();skill.eq=b.dataset.eq;skCd=0;saveGame();updateSkillUI();toast(`裝備了「${skName(skillType(skill.eq))}」，按「技能」施放`);});
   on('button[data-lv]',b=>{const id=b.dataset.lv,lv=skillLv(id);if(lv>=SKILL_LV_MAX||wallet<SKILL_LV_COST[lv])return;wallet-=SKILL_LV_COST[lv];updateCoin();skill.lv[id]=lv+1;saveGame();});
   on('button[data-resetfac]',()=>{skill=normSkill();skSel=null;saveGame();updateSkillUI();});
   on('button[data-act]',b=>{const a=b.dataset.act;
@@ -10346,7 +10426,7 @@ setInterval(()=>{
   if(mode==='play'&&F){const n=BOSS_FLAGS.filter(k=>F[k]).length;if(skBossSeen>=0&&n>skBossSeen&&skill.fac){updateSkillUI();pendingMsg=pendingMsg||'得到 1 次燈火機會！可以讓一招進化，或轉職換派系（按右上角的技能按鈕）';}skBossSeen=n;}
   if(pendingMsg&&mode==='play'&&!cs&&!paused){toast(pendingMsg);pendingMsg=null;}},700);
 function onSkillGained(id){const t=skillType(id);let auto=false;
-  if(t&&t.ready&&!skill.eq){skill.eq=id;skCd=0;auto=true;updateSkillUI();}
+  if(t&&t.ready){skCdM[id]=0;updateSkillUI();}
   showSkUnlock('skill',id,auto);}
 function showSkUnlock(kind,id,auto){
   const o=$('skUnlock'),esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -10362,11 +10442,11 @@ function showSkUnlock(kind,id,auto){
   if(kind==='evo')how='用了 1 次燈火機會。下次施放就是新的樣子';
   else if(kind==='fac')how='接下來在技能樹點<b>大圓圈</b>學會這一派的招式';
   else if(!t.ready)how='這一招的效果還在製作中，之後的版本就能裝備使用';
-  else if(skill.eq!==id)how='到技能樹按「裝備」換上這一招，就能施放';
-  else if(platform==='pc')how=`<kbd>${esc(keyName(KB.skill))}</kbd><span>${auto?'已自動裝備。':''}按 <b>${esc(kl('skill'))}</b>（或${esc(mouseKeyFor('skill'))}）施放「${esc(t.name)}」</span>`;
-  else how=`<span class="mbtn">${skSvg(id,26)}</span><span>${auto?'已自動裝備。':''}按畫面右下的<b>「技能」按鈕</b>施放</span>`;
+  else if(skSlotOf(id)<0)how='已經學會 3 招了：這一招暫時放不進技能鍵';
+  else if(platform==='pc'){const a=SK_KEYS[skSlotOf(id)];how=`<kbd>${esc(keyName(KB[a]))}</kbd><span>按 <b>${esc(kl(a))}</b>${a==='skill'?'（或'+esc(mouseKeyFor('skill'))+'）':''}施放「${esc(t.name)}」</span>`;}
+  else how=`<span class="mbtn">${skSvg(id,26)}</span><span>按畫面右下、跳躍鍵上方的<b>第 ${skSlotOf(id)+1} 顆技能鍵</b>施放</span>`;
   o.querySelector('.skuHow').innerHTML=how;
-  skuNext=(kind==='skill'&&t&&t.ready&&skill.eq===id&&!trig['skTut_'+id])?id:null;
+  skuNext=(kind==='skill'&&t&&t.ready&&skSlotOf(id)>=0&&!trig['skTut_'+id])?id:null;
   $('mapOv').classList.remove('show');$('skillOv').classList.remove('show');
   o.classList.remove('play');o.classList.add('show');void o.offsetWidth;o.classList.add('play');checkRotate();sfx('lantern');
   setTimeout(()=>{if(o.classList.contains('show'))sfx('treasure');},700);
@@ -10377,8 +10457,9 @@ function placeSkCoach(){
   const c=$('skCoach');if(!skTut){c.classList.remove('show');return;}
   const t=skillType(skTut.id),tip=c.querySelector('.ckTip'),ring=c.querySelector('.ckRing');
   c.classList.toggle('pc',platform==='pc');c.classList.toggle('mob',platform!=='pc');
-  if(platform==='pc'){tip.innerHTML=`按 <kbd>${keyName(KB.skill)}</kbd>（或${mouseKeyFor('skill')}）施放「${t.name}」試試看`;}
-  else{const b=$('bK'),st=$('stage').getBoundingClientRect(),r=b.getBoundingClientRect();
+  const sn=Math.max(0,skSlotOf(skTut.id)),sa=SK_KEYS[sn];
+  if(platform==='pc'){tip.innerHTML=`按 <kbd>${keyName(KB[sa])}</kbd>${sn===0?'（或'+mouseKeyFor('skill')+'）':''}施放「${t.name}」試試看`;}
+  else{const b=$(SK_BTN[sn]),st=$('stage').getBoundingClientRect(),r=b.getBoundingClientRect();
     if(!r.width){c.classList.remove('show');return;}
     const cx=r.left-st.left+r.width/2,cy=r.top-st.top+r.height/2,R=r.width*.75;
     Object.assign(ring.style,{left:(cx-R)+'px',top:(cy-R)+'px',width:R*2+'px',height:R*2+'px'});
@@ -10388,10 +10469,10 @@ function placeSkCoach(){
 function finishSkTut(){const id=skTut.id;skTut=null;trig['skTut_'+id]=true;placeSkCoach();saveGame();
   setTimeout(()=>toast(platform==='pc'?`很好！用完要等技能冷卻條補滿才能再用。按 ${kl('skillmenu')}或右上角的技能按鈕可以升級招式`:'很好！按鈕上的圓環轉完才能再用。右上角的技能按鈕可以升級招式'),300);}
 setInterval(()=>{if(skTut)placeSkCoach();},400);
-function castSkill(){
-  const t=skill.eq&&skill.fac?skillType(skill.eq):null;if(!t)return;
+function castSkill(slot){
+  const sid=skSlots()[slot||0],t=sid?skillType(sid):null;if(!t)return;
   if(!t.ready){toast('這一招的效果還在製作中');return;}
-  if(skCd>0||skCast>0||hook||p.swim&&t.id==='heal')return;
+  if((skCdM[t.id]||0)>0||skCast>0||hook||p.swim&&t.id==='heal')return;
   const cx=p.x+p.w/2,cy=p.y+p.h/2-2,dir=p.face||1,st=evoStage(t.id),lv=skillLv(t.id),sm=skSM(t.id),dmg=skDmg(t);
   if(t.id==='fireball'){
     // 待辦 U-③（2026-12-05.0）：①蓄火爆開；火球越飛越大、拖著火舌；三連火球扇形散開；火砲飛過的地面一路燒起火舌、留下焦痕
@@ -10444,7 +10525,7 @@ function castSkill(){
   else if(t.id==='drain'){const W=68*sm*(st>=1?1.6:1),Hh=44*sm*(st>=1?1.3:1),box={x:dir>0?p.x+p.w-4:p.x-W+4,y:p.y+13-Hh/2,w:W,h:Hh};const got=skHitArea(box,dmg+(st>=1?1:0),false);skFx.push({k:'drain',x:cx,y:cy,dir,t:0,life:.3,sc:W/68});sfx('swing');
     if(got&&hp<maxHp){hp=Math.min(maxHp,hp+(st>=2?2:1));updateHP();sfx('heal');rings.push({x:cx,y:cy,t:0,c:'255,220,150'});for(let k=0;k<10;k++)spawnFly(box.x+box.w/2,cy,90);}
     if(got&&st>=2)invuln=Math.max(invuln,.8);}
-  skCd=skCdMax=skillCdOf(t);
+  skCdM[t.id]=skCdMx[t.id]=skillCdOf(t);skCd=skCdMax=skCdM[t.id];
   if(skTut)finishSkTut();
 }
 function skHitArea(box,dmg,push){let any=false;const mx=box.x+box.w/2;
@@ -10467,6 +10548,7 @@ function skillHitBoss(box,dmg){
 }
 function updateSkills(dt){
   if(skCd>0)skCd=Math.max(0,skCd-dt);
+  for(const id in skCdM)if(skCdM[id]>0)skCdM[id]=Math.max(0,skCdM[id]-dt);
   if(shieldT>0)shieldT-=dt;
   for(let i=skDelay.length-1;i>=0;i--){skDelay[i].t-=dt;if(skDelay[i].t<=0){const fn=skDelay[i].fn;skDelay.splice(i,1);fn();}}
   for(let i=skZones.length-1;i>=0;i--){const z=skZones[i];z.t+=dt;z.tt-=dt;if(z.t>z.life){skZones.splice(i,1);continue;}
@@ -11179,7 +11261,8 @@ function frame(t){
   const idle=mode==='play'&&performance.now()-lastTouch>3000;
   if(idle!==padIdleOn){padIdleOn=idle;document.body.classList.toggle('padIdle',idle);}
   if(!joy&&mode==='play'&&platform!=='pc'){joyHomeT=(joyHomeT||0)-d;if(joyHomeT<=0){joyHomeT=.5;joyDraw();}}
-  if(skill.eq){const v=(skCd>0?skCd/skCdMax:0),ce=$('skillCd');if(ce&&ce._v!==v){ce._v=v;ce.style.strokeDashoffset=295.3-v*295.3;const hb=$('skHudBar');if(hb)hb.style.width=((1-v)*100)+'%';}}
+  if(skill.eq){const sl=skSlots();for(let i=0;i<sl.length;i++){const id=sl[i],v=(skCdM[id]>0?skCdM[id]/(skCdMx[id]||1):0),ce=$(i?'skillCd'+(i+1):'skillCd');if(ce&&ce._v!==v){ce._v=v;ce.style.strokeDashoffset=295.3-v*295.3;}}
+    const hd=$('skHud');if(hd)for(const r of hd.children){const id=r.dataset.sk,v=(skCdM[id]>0?skCdM[id]/(skCdMx[id]||1):0);if(r._v!==v){r._v=v;const bi=r.querySelector('.bar i');if(bi)bi.style.width=((1-v)*100)+'%';}}}
   {const hc=mode==='play'&&!!compDef();if(hc!==hasCompOn){hasCompOn=hc;document.body.classList.toggle('hasComp',hc);if(hc)$('jtHudName').textContent=(platform==='pc'&&KB.joint?keyName(KB.joint)+'・':'')+'合擊';}
     if(hc){const v=jointCd>0?jointCd/JOINT_CD:0,je=$('jointCd');if(je&&je._v!==v){je._v=v;je.style.strokeDashoffset=295.3-v*295.3;$('jtHudBar').style.width=((1-v)*100)+'%';$('bX').classList.toggle('ready',v<=0);}}}
   if(ability==='dash'){const cdEl=$('dashCd'),v=(dashCd>0?dashCd/DASH_CD:0)*295.3;if(cdEl&&cdEl._v!==v){cdEl._v=v;cdEl.style.strokeDashoffset=295.3-v;const db=$('dsHudBar');if(db)db.style.width=((1-v/295.3)*100)+'%';$('dsHud').classList.toggle('ready',v<=0);}
@@ -11228,12 +11311,14 @@ buildSliders();
     F:'<path class="ic thin" d="M50 22 Q62 36 60 48 Q58 60 50 62 Q42 60 40 48 Q38 36 50 22 Z"/><path d="M50 38 Q55 45 53 51 Q51 56 50 56 Q49 56 47 51 Q45 45 50 38 Z" fill="#ffd88c"/><path class="ic thin" d="M28 40 L33 43 M72 40 L67 43 M30 56 L35 55 M70 56 L65 55" style="opacity:.6"/>',
     I:'<path class="ic" d="M50 20 V48 M38 38 L50 50 L62 38"/><path class="ic thin" d="M24 64 H40 L45 58 L52 68 L58 62 H76"/>',
     K:'<path class="ic thin" d="M50 20 L56 40 L76 40 L60 52 L66 72 L50 60 L34 72 L40 52 L24 40 L44 40 Z"/><circle cx="50" cy="48" r="5" fill="#ffd88c"/><circle id="skillCd" class="cd" cx="50" cy="50" r="47"/>',
+    K2:'<path class="ic thin" d="M50 20 L56 40 L76 40 L60 52 L66 72 L50 60 L34 72 L40 52 L24 40 L44 40 Z"/><circle cx="50" cy="48" r="5" fill="#ffd88c"/><circle id="skillCd2" class="cd" cx="50" cy="50" r="47"/>',
+    K3:'<path class="ic thin" d="M50 20 L56 40 L76 40 L60 52 L66 72 L50 60 L34 72 L40 52 L24 40 L44 40 Z"/><circle cx="50" cy="48" r="5" fill="#ffd88c"/><circle id="skillCd3" class="cd" cx="50" cy="50" r="47"/>',
     E:'<g class="t-enter"><path class="ic thin" d="M50 50 m0 -4 a4 4 0 1 1 -4 4 a8 8 0 1 1 8 8 a12 12 0 1 1 -12 -12 a16 16 0 1 1 16 16"/></g><g class="t-talk"><path class="ic thin" d="M27 30 Q27 23 34 23 H66 Q73 23 73 30 V48 Q73 55 66 55 H47 L37 64 L39 55 H34 Q27 55 27 48 Z"/><circle cx="40" cy="39" r="3" fill="#f3e8cf"/><circle cx="50" cy="39" r="3" fill="#f3e8cf"/><circle cx="60" cy="39" r="3" fill="#f3e8cf"/></g>',
     X:'<path class="ic thin" d="M30 62 Q22 46 34 34 Q38 44 46 44 Q44 30 56 22 Q56 36 66 40 Q74 50 66 62 Z"/><path d="M48 50 Q54 56 50 62 Q44 58 48 50 Z" fill="#ffd88c"/><circle id="jointCd" class="cd" cx="50" cy="50" r="47"/>',
     O:'<path class="ic thin" d="M44 22 H56 V30 L64 40 V60 Q64 68 56 68 H44 Q36 68 36 60 V40 L44 30 Z"/><path d="M38.5 50 H61.5 V60 Q61.5 65.5 56 65.5 H44 Q38.5 65.5 38.5 60 Z" fill="#ffd88c" opacity=".85"/>'
   };
-  const LB={E:'<span class="t-enter">進入</span><span class="t-talk">對話</span>',X:'合擊',K:'技能',J:'跳躍',A:'攻擊',D:'衝刺',O:'燈油',F:'點燈',C:'燈鏈',I:'破冰'};
-  ['L','R','J','A','D','O','F','C','I','K','E','X'].forEach((id,i)=>{
+  const LB={E:'<span class="t-enter">進入</span><span class="t-talk">對話</span><span class="t-carry">提燈</span>',X:'合擊',K:'技能',K2:'技能',K3:'技能',J:'跳躍',A:'攻擊',D:'衝刺',O:'燈油',F:'點燈',C:'燈鏈',I:'破冰'};
+  ['L','R','J','A','D','O','F','C','I','K','E','X','K2','K3'].forEach((id,i)=>{
     const el=$('b'+id);
     el.innerHTML=`<svg viewBox="0 0 100 100"><path class="ring" d="${ring(i*2.3+1,44)}"/><path class="ring2" d="${ring(i*3.1+4,38.5)}"/>${IC[id]}</svg>`+(LB[id]?`<span class="lbl">${LB[id]}</span>`:'')+(id==='O'?'<span class="badge" id="oilBadge">0</span>':'');
   });
@@ -11245,7 +11330,7 @@ function renderKeys(){const L=$('keyList');L.innerHTML='';
     row.innerHTML=`<div><b>${label}</b><p>${KB[a]!==KEY_DEF[a]?'預設：'+keyName(KEY_DEF[a]):'預設按鍵'}</p></div>`;
     const b=document.createElement('button');b.textContent=keyCap===a?'請按新按鍵⋯':keyName(KB[a]);b.dataset.act=a;
     b.onclick=()=>{keyCap=keyCap===a?null:a;renderKeys();};row.appendChild(b);L.appendChild(row);}}
-function updateKeyText(){hasCompOn=null;const el=$('platKeys');if(el)el.innerHTML=`電腦版操作：${keyName(KB.left)} / ${keyName(KB.right)} 移動・${keyName(KB.jump)} 跳躍・滑鼠左鍵 攻擊・右鍵 衝刺・中鍵 技能・側鍵 合擊／技能・左右鍵一起按 合擊<br>${keyName(KB.talk)} 對話／進入・${keyName(KB.fire)} 點燈・${keyName(KB.oil)} 燈油・${keyName(KB.chain)} 燈鏈・${keyName(KB.slam)} 破冰・${keyName(KB.skill)} 技能・${KB.joint?keyName(KB.joint)+' 聯合技能・':''}${keyName(KB.skillmenu)} 技能頁面・${keyName(KB.map)} 地圖・${KB.quest?keyName(KB.quest)+' 任務欄・':''}Esc 設定`;showTut();updateSkillUI();}
+function updateKeyText(){hasCompOn=null;const el=$('platKeys');if(el)el.innerHTML=`電腦版操作：${keyName(KB.left)} / ${keyName(KB.right)} 移動・${keyName(KB.jump)} 跳躍・滑鼠左鍵 攻擊・右鍵 衝刺・中鍵 技能 1・側鍵 合擊／技能 1・左右鍵一起按 合擊<br>${keyName(KB.talk)} 對話／進入・${keyName(KB.fire)} 點燈・${keyName(KB.oil)} 燈油・${keyName(KB.chain)} 燈鏈・${keyName(KB.slam)} 破冰・${[KB.skill,KB.skill2,KB.skill3].filter(Boolean).map(keyName).join('／')} 技能 1～3・${KB.joint?keyName(KB.joint)+' 聯合技能・':''}${keyName(KB.skillmenu)} 技能頁面・${keyName(KB.map)} 地圖・${KB.quest?keyName(KB.quest)+' 任務欄・':''}Esc 設定`;showTut();updateSkillUI();}
 updateKeyText();
 $('openKeys').onclick=()=>{$('settings').classList.remove('show');keyCap=null;renderKeys();$('keysOv').classList.add('show');checkRotate();};
 $('keysClose').onclick=()=>{keyCap=null;$('keysOv').classList.remove('show');checkRotate();};
