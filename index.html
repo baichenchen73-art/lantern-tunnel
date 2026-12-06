@@ -888,11 +888,37 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-06.1';
+const GAME_VERSION='2026-12-06.3';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-06.3','待辦 W1：商人不再讓生命上限膨脹',[
+    '調整（待辦 W1）：雜貨店不再賣「燈芯碎片」；第三、五、六、八、九章的商人也不再賣燈芯——這些商人現在只賣消耗品（燈油瓶）和磨亮的燈罩',
+    '調整（待辦 W1）：只有第二章霧燈船娘、第四章礦燈小販、第七章糖燈攤販、第十章撈燈人各賣「一件」生命上限 +1（一次性，買了就沒有；價格 80／120／170／220 光屑）',
+    '調整（待辦 W1）：這四件要先完成那一章的「了解故事」支線才會開賣（第二章守鐘的人、第四章手上沾著煤灰的人、第七章鼓手的節拍、第十章撈燈的人）——這四條支線照待辦 W5 正在製作，做好之前商店裡會顯示「還不賣」',
+    '說明（待辦 W1）：舊存檔已經買過的燈芯碎片和加過的生命上限都保留、不扣回；舊存檔若已買過這四位商人的燈芯碎片，那一件算已經買過',
+    '調整（待辦 W1）：舊書販、糖燈攤販有兩句提到賣燈芯碎片的台詞，改成配合新規則的說法',
+    '說明：全遊戲生命上限來源（照 W1／W5／W8 規則全部改完後）＝起始 5＋四位商人各 1＝約 9（之後加上少數支線與關卡寶物）；改之前最多約 14～15'
+  ]],
+  ['2026-12-06.2','待辦 W2：存檔燈籠變少、燈籠與回血點只回 2 格＋待辦 W6 第二部分：第九章取暖點減少',[
+    '調整（待辦 W2）：點亮燈籠不再回滿生命，改成「存檔＋回復 2 格生命」；同一盞燈籠每次走進那個房間最多回 2 格，離開房間再回來才會再回；要回滿，靠燈油',
+    '說明（待辦 W2）：倒下後在最後點亮的燈籠旁醒來，仍然是滿血（這點沒有改）',
+    '調整（待辦 W2）：各章的回血點（第四章熔爐、第五章暖泉、第六章暖燈座鐘、第七章暖燈攤、第八章硯台、第九章炭火堆、最終章神龕）一樣改成每次走進房間最多回 2 格；用完會跳「這裡的暖意，暫時用完了」',
+    '調整（待辦 W2）：Boss 房裡的回血點保留，但每次挑戰最多回 3 格（第一章熄燈者的燈光、第二章月光漣漪、第三章窗燈、Boss 房的熔爐／暖泉等）；倒下重來會重新計算',
+    '調整（待辦 W2）：存檔燈籠減少，每章大約剩 2 盞（一盞在中段、一盞在 Boss 前；Boss 打倒後出現的那盞照舊）：',
+    '　・第一章：拿掉「底層」那盞（保留落點、雙光之間、燈之廳）；衝刺密境拿掉「崩落的路」右邊那盞、二段跳密境拿掉「漲上來的霧」上面那盞',
+    '　・第二章：拿掉湖岸、霧沼、沉沒的廣場、湖神的祠四盞（保留沉鐘塔、湖心、沉船走廊）',
+    '　・第三章：拿掉倒掛街口、倒鐘廣場（保留吊屋市集、師父的工坊）；第四章：拿掉礦坑入口（保留燭芯巢、崩塌前哨）',
+    '　・第五章：拿掉冰封湖岸、冰上聚落（保留冰窟小屋、湖心冰台）；第六章：拿掉鐘樓底層、鐘擺井、鐘面背後、鐘匠閣樓（保留發條工房、鐘頂前廳）',
+    '　・第七章：拿掉祭典入口、夜市屋簷（保留祭典廣場、鼓樓前庭）；第八章：拿掉書庫入口（保留抄經室、卷軸閣、封印書齋）；第九章：拿掉山腳登山口、搜救隊的營地（保留搜救小屋、雪中的石階、山頂下的避風岩）',
+    '　・最終章「湖心」正在照新設計全部重做，這次先不動',
+    '新增（待辦 W2）：拿掉的燈籠原地改成「場景燈」——一支矮燈架掛著一盞快燒完的小燈，只照亮一小圈；不能存檔、不回血、在第九章也不能取暖',
+    '調整（待辦 W2）：第六、七、八章商人房間的燈籠拿掉後，地圖的「傳送到商人」改成「到過那個房間就能傳送」，會落在商人旁邊（出發點一樣要站在亮著的燈籠旁）',
+    '調整（待辦 W6 第二部分）：第九章拿掉 10 盞不需要的搜救燈（只拿掉不影響融冰、吊橋絞盤、搜救人影的那些）：雪怪的林道 2 盞、雪崩的斷崖 1 盞、雪中的石階 2 盞、冰柱迴廊 2 盞、山腰的稜線 1 盞、凍住的瀑布 1 盞、雪怪的巢穴 1 盞；山頂 Boss 房的三盞保留',
+    '說明（待辦 W6）：第九章的取暖點現在大約是「每一兩個房間一處」——寒冷 8 秒就滿，路上要想好下一個取暖點在哪，或提著搜救燈趕路',
+    '測試：第九章走路機器人（不開無敵、只在血剩 1 時補滿）17 房全部走得過，凍傷 2 次；燈籠第一次點亮回 2 格、同一趟再碰不再回、出房間再回來又回 2 格；炭火堆 12 秒最多回 2 格；從燈籠傳送到第六、七、八章商人都落在地面上'
+  ]],
   ['2026-12-06.1','待辦 W6 第一部分：第九章「寒冷」更嚴＋點亮的搜救燈可以提起來帶著走（取暖點減少和待辦 W2 燈籠變少一起做）',[
     '調整（待辦 W6）：第九章的「寒冷」從暖到滿，由約 24 秒改成約 8 秒；滿了之後一樣每 3 秒凍傷扣 1 點生命',
     '新增（待辦 W6）：點亮的搜救燈可以「提起來」帶著走——站在亮著的搜救燈旁邊，手機右下會出現「提燈」鍵（電腦按「對話／進入」鍵，預設 E），提起來後燈跟著你約 6 秒，這段時間不會變冷、寒冷會慢慢退掉；燈上的圓環轉完就熄了，燈回到原來的燈柱上（可以再敲亮）',
@@ -1879,7 +1905,7 @@ const ROOMS={
   X3:{mpos:[124,-20],name:'崩落的路',W:64,H:14,theme:'mist',realmKey:'dash',
     realm:{chase:{start:6,stop:51,home:3,spd:190}},
     build(r,W,H){r(0,0,W,1);r(0,0,1,9);r(W-1,0,1,9);r(0,12,12,2);r(17,12,11,2);r(22,1,1,11,12);r(33,12,11,2);r(38,1,1,11,12);r(41,1,1,11,12);r(49,12,15,2);r(53,1,1,11,12);},
-    spawns:[],lant:[{c:3,g:12},{c:59,g:12}],props:[],
+    spawns:[],lant:[{c:3,g:12}],props:[{t:'slamp',c:59,g:12}],
     events:[{id:'x3in',enter:true,steps:[{c:'cap',t:'腳下的石板在發抖。一往前走，身後的路就會開始崩落。'},{c:'cap',t:'——別回頭，跑到前面那盞燈。'}]}],
     exits:[{s:'L',a:9,b:11,to:'X2',c:46,g:12,f:-1},{s:'R',a:9,b:11,to:'X4',c:1.2,g:12,f:1}]},
   X4:{mpos:[188,-20],name:'差一步',W:58,H:14,theme:'mist',realmKey:'dash',
@@ -1910,7 +1936,7 @@ const ROOMS={
   Y3:{mpos:[94,-78],name:'漲上來的霧',W:26,H:40,theme:'mist',realmKey:'djump',
     realm:{rise:{start:35,top:5,home:[3,38],spd:80}},
     build(r,W,H){r(0,0,W,1);r(0,0,1,35);r(W-1,5,1,H-5);r(0,38,W,2);r(8,34,5,1);r(15,29,5,1);r(7,24,5,1);r(14,19,5,1);r(6,14,5,1);r(13,9,5,1);r(18,4,7,1);},
-    spawns:[],lant:[{c:3,g:38},{c:21,g:4}],props:[],
+    spawns:[],lant:[{c:3,g:38}],props:[{t:'slamp',c:21,g:4}],
     events:[{id:'y3in',enter:true,steps:[{c:'cap',t:'腳下的霧在發抖。一往上跳，霧就會跟著漲上來。'},{c:'cap',t:'——別往下看，一直跳到上面那盞燈。'}]}],
     exits:[{s:'L',a:35,b:37,to:'Y2',c:25,g:5,f:-1},{s:'R',a:1,b:4,to:'Y4',c:1.2,g:32,f:1}]},
   Y4:{mpos:[120,-72],name:'看得更遠',W:30,H:34,theme:'mist',realmKey:'djump',
@@ -1941,7 +1967,7 @@ const ROOMS={
   R5:{mpos:[118,34],name:'底層',W:36,H:14,theme:'deep',map:[5,3,3,1],
     build(r,W,H){r(0,0,12,1);r(16,0,W-16,1);r(0,0,1,H);r(W-1,0,1,9);r(0,12,22,2);r(25,12,11,2);r(5,9,2,1);r(8,6,2,1);r(12,3,2,1);},
     spawns:[{t:'walker',c:20,r:12},{t:'walker',c:30,r:12},{t:'flyer',c:29,r:5},{t:'thief',c:27,r:12}],
-    lant:[{c:17,g:12}],props:[{t:'tool',c:8,g:6}],npcs:[{id:'guard',c:5,g:9}],
+    lant:[],props:[{t:'slamp',c:17,g:12},{t:'tool',c:8,g:6}],npcs:[{id:'guard',c:5,g:9}],
     events:[{id:'r5in',enter:true,steps:[{c:'wait',d:.5},{c:'say',t:'掉下來了⋯⋯那些石台，好像能爬回上面的洞。'}]}],
     exits:[{s:'U',a:12,b:15,to:'R4',c:10,g:12,f:-1,vy:-220},{s:'R',a:9,b:11,to:'N1',c:1.2,g:12,f:1}]},
   N1:{mpos:[154,34],name:'孢子迴廊',W:32,H:14,
@@ -1979,7 +2005,7 @@ const ROOMS={
     build(r,W,H){r(0,0,W,1);r(0,0,1,H);r(W-1,0,1,9);r(0,12,15,2);r(17,11,2,3);r(21,11,2,3);r(25,12,11,2);r(28,9,3,1);r(14,1,8,2);},
     water:[{a:15,b:25,g:12}],
     spawns:[{t:'jelly',c:16,r:8},{t:'jelly',c:23,r:7},{t:'skimmer',c:31,r:12}],
-    lant:[{c:8,g:12}],props:[],
+    lant:[],props:[{t:'slamp',c:8,g:12}],
     portals:[{c:2.2,g:12,to:'B1',pc:28.6,pg:16,name:'熄燈之間'}],
     events:[{id:'c1in',enter:true,steps:[
       {c:'title',n:'第二章',t:'倒映湖',sub:'湖面映出的，不一定是你。'},
@@ -2014,7 +2040,7 @@ const ROOMS={
     build(r,W,H){r(0,0,W,1);r(0,0,1,9);r(W-1,0,1,9);r(0,12,9,2);r(13,12,6,2);r(23,12,15,2);r(27,9,4,1);r(5,1,5,2);},
     water:[{a:9,b:13,g:12},{a:19,b:23,g:12}],
     spawns:[{t:'skimmer',c:5,r:12},{t:'jelly',c:11,r:8},{t:'jelly',c:21,r:8},{t:'spitter',c:28,r:9},{t:'skimmer',c:33,r:12},{t:'charger',c:26,r:12}],
-    lant:[{c:15,g:12}],props:[{t:'goldlamp',c:29,g:9,id:'g3'}],
+    lant:[],props:[{t:'slamp',c:15,g:12},{t:'goldlamp',c:29,g:9,id:'g3'}],
     events:[{id:'c4in',enter:true,steps:[{c:'wait',d:.3},{c:'say',t:'霧好濃⋯⋯燈籠只照得到眼前一點點。'}]}],
     exits:[{s:'L',a:9,b:11,to:'C3',c:23.5,g:6,f:-1},{s:'R',a:9,b:11,to:'C5',c:1.2,g:12,f:1}]},
   C5:{mpos:[414,20],name:'湖心',W:30,H:14,
@@ -2038,7 +2064,7 @@ const ROOMS={
   D1:{mpos:[414,34],name:'沉沒的廣場',W:34,H:16,waterTop:0,
     build(r,W,H){r(0,0,W,1);r(0,0,1,H);r(W-1,0,1,10);r(W-1,13,1,H-13);r(0,14,W,2);r(8,8,2,6);r(21,5,2,9);r(26,10,4,1);},
     spawns:[{t:'jelly',c:15,r:6},{t:'jelly',c:27,r:7},{t:'angler',c:30,r:11}],
-    lant:[{c:5,g:14}],props:[{t:'goldlamp',c:28,g:10,id:'g1'},{t:'vent',c:15,g:14},{t:'weed',c:3,g:14},{t:'weed',c:12,g:14},{t:'weed',c:24,g:14}],
+    lant:[],props:[{t:'slamp',c:5,g:14},{t:'goldlamp',c:28,g:10,id:'g1'},{t:'vent',c:15,g:14},{t:'weed',c:3,g:14},{t:'weed',c:12,g:14},{t:'weed',c:24,g:14}],
     portals:[{c:2.4,g:14,to:'C5',pc:18.4,pg:10,name:'湖心'}],
     events:[{id:'d1in',enter:true,steps:[{c:'title',n:'第二章・下',t:'湖底',sub:'憋住氣，往更深的地方。'},{c:'wait',d:.4},{c:'say',t:'在水裡⋯⋯憋得住氣嗎？'},
       {c:'cap',t:'在水中按「跳躍」可以往上划。左上角的氣泡是剩下的空氣，靠近冒泡的地方就能補充。'}]}],
@@ -2046,7 +2072,7 @@ const ROOMS={
   D2:{mpos:[448,34],name:'湖神的祠',W:30,H:16,waterTop:7,
     build(r,W,H){r(0,0,W,1);r(0,0,1,10);r(0,13,1,H-13);r(W-1,0,1,10);r(W-1,13,1,H-13);r(0,14,W,2);r(9,7,12,1);r(10,8,1,6);r(19,8,1,6);},
     spawns:[{t:'angler',c:25,r:11}],
-    lant:[{c:11,g:7}],props:[{t:'vent',c:25,g:14},{t:'weed',c:4,g:14},{t:'weed',c:15,g:14},{t:'shard',c:6,g:14,id:'s8'}],
+    lant:[],props:[{t:'slamp',c:11,g:7},{t:'vent',c:25,g:14},{t:'weed',c:4,g:14},{t:'weed',c:15,g:14},{t:'shard',c:6,g:14,id:'s8'}],
     npcs:[{id:'lakegod',c:15.5,g:7}],
     events:[{id:'d2in',enter:true,steps:[{c:'cam',x:15*TILE,d:1.1},{c:'cap',t:'水底竟然有一個小小的空氣泡，裡面蓋著一座祠。有個很吵的聲音在哼歌。'},{c:'cam',x:null,d:.6}]}],
     exits:[{s:'L',a:10,b:12,to:'D1',c:32,g:13,f:-1},{s:'R',a:10,b:12,to:'D3',c:1.2,g:13,f:1}]},
@@ -2065,7 +2091,7 @@ const ROOMS={
   T1:{mpos:[560,30],name:'倒掛街口',W:36,H:14,
     build(r,W,H){r(0,0,W,2);r(0,0,1,H);r(W-1,0,1,9);r(0,12,12,2);r(22,12,14,2);r(15,2,3,2);},
     spawns:[{t:'hanger',c:19,r:2},{t:'flyer',c:30,r:7},{t:'mimic',c:27,r:2}],
-    lant:[{c:6,g:12}],props:[{t:'rune',c:9,g:12},{t:'rune',c:23,g:2,ceil:true}],
+    lant:[],props:[{t:'slamp',c:6,g:12},{t:'rune',c:9,g:12},{t:'rune',c:23,g:2,ceil:true}],
     portals:[{c:2,g:12,to:'D4',pc:24,pg:12,name:'鏡廳'}],
     events:[{id:'t1in',enter:true,steps:[
       {c:'title',n:'第三章',t:'倒過來的小鎮',sub:'天與地，哪一邊才是上面？'},
@@ -2085,7 +2111,7 @@ const ROOMS={
   T3:{mpos:[636,26],name:'倒鐘廣場',W:30,H:18,
     build(r,W,H){r(0,0,W,2);r(0,16,W,2);r(0,0,1,13);r(W-1,5,1,H-5);r(15,2,2,6);r(9,10,4,1);r(19,8,3,1);},
     spawns:[{t:'walker',c:24,r:16},{t:'hanger',c:25,r:2},{t:'flyer',c:11,r:12},{t:'mimic',c:6,r:2}],
-    lant:[{c:3,g:16}],props:[{t:'rune',c:5,g:16},{t:'rune',c:12,g:2,ceil:true},{t:'rune',c:20,g:16},{t:'clock',c:22,g:9}],
+    lant:[],props:[{t:'slamp',c:3,g:16},{t:'rune',c:5,g:16},{t:'rune',c:12,g:2,ceil:true},{t:'rune',c:20,g:16},{t:'clock',c:22,g:9}],
     events:[{id:'t3in',enter:true,steps:[{c:'cam',x:20*TILE,d:1.1},{c:'cap',t:'倒掛的鐘樓指針正倒著走。出口在天花板的另一頭。'},{c:'cam',x:null,d:.6}]}],
     exits:[{s:'L',a:13,b:15,to:'T2',c:38,g:12,f:-1},{s:'R',a:2,b:4,to:'T4',c:1.2,g:12,f:1}]},
   T4:{mpos:[666,20],name:'師父的工坊',W:28,H:14,
@@ -2111,7 +2137,7 @@ const ROOMS={
   M1:{mpos:[724,20],name:'礦坑入口',W:34,H:14,
     build(r,W,H){r(0,0,W,2);r(0,0,1,H);r(W-1,0,1,9);r(0,12,10,2);r(20,12,14,2);},
     spawns:[{t:'wick',c:27,r:12}],
-    lant:[{c:5,g:12}],props:[{t:'hook',c:12.5,g:7},{t:'hook',c:17,g:7}],
+    lant:[],props:[{t:'slamp',c:5,g:12},{t:'hook',c:12.5,g:7},{t:'hook',c:17,g:7}],
     portals:[{c:2,g:12,to:'T5',pc:24,pg:12,name:'燈火長廊'}],
     events:[{id:'m1in',enter:true,steps:[
       {c:'title',n:'第四章',t:'燈芯礦坑',sub:'每一盞燈，都是從黑暗裡挖出來的。'},
@@ -2168,7 +2194,7 @@ const ROOMS={
   I1:{mpos:[1080,20],name:'冰封湖岸',W:34,H:14,
     build(r,W,H){r(0,0,W,1);r(0,0,1,H);r(W-1,0,1,9);r(0,12,12,2);r(12,12,22,2,4);r(4,11,3,1);r(18,12,1,1,5);},
     spawns:[{t:'icefish',c:23,r:12}],
-    lant:[{c:5,g:11}],props:[{t:'sign',c:10,g:12,text:'冰面'},{t:'ember',c:18,g:12,id:'e1'}],
+    lant:[],props:[{t:'slamp',c:5,g:11},{t:'sign',c:10,g:12,text:'冰面'},{t:'ember',c:18,g:12,id:'e1'}],
     portals:[{c:2,g:12,to:'M7',pc:114.5,pg:12,name:'崩落礦道'}],
     events:[{id:'i1in',enter:true,steps:[
       {c:'title',n:'第五章',t:'結冰的湖面',sub:'湖凍住了，冰下的倒影卻還在動。'},
@@ -2224,7 +2250,7 @@ const ROOMS={
     exits:[{s:'U',a:8,b:11,to:'I7',c:40,g:12,f:-1,vy:-240}]},
   I8:{mpos:[1294,20],name:'冰上聚落',W:32,H:14,
     build(r,W,H){r(0,0,W,1);r(0,0,1,9);r(W-1,0,1,9);r(0,12,12,2);r(12,12,8,2,4);r(20,12,12,2);r(15,12,2,1);},
-    spawns:[],lant:[{c:8,g:12}],props:[{t:'icehut',c:4,g:12},{t:'icehut',c:25,g:12},{t:'hotspring',c:15,g:12,w:2}],npcs:[{id:'teller',c:22,g:12}],
+    spawns:[],lant:[],props:[{t:'slamp',c:8,g:12},{t:'icehut',c:4,g:12},{t:'icehut',c:25,g:12},{t:'hotspring',c:15,g:12,w:2}],npcs:[{id:'teller',c:22,g:12}],
     events:[{id:'i8in',enter:true,steps:[{c:'cam',x:16*TILE,d:1},{c:'cap',t:'冰上搭著幾間小屋，屋裡都沒有人，桌上卻擺著還冒著熱氣的茶。'},{c:'cam',x:null,d:.6}]}],
     exits:[{s:'L',a:9,b:11,to:'I7',c:50,g:12,f:-1},{s:'R',a:9,b:11,to:'I9',c:1.2,g:12,f:1}]},
   I9:{mpos:[1326,20],name:'湖心冰台',W:30,H:14,
@@ -2245,7 +2271,7 @@ const ROOMS={
     portals:[{c:2,g:14,to:'IB',pc:31,pg:14,name:'冰湖下'}],
     build(r,W,H){r(0,0,W,1);r(0,0,1,H);r(W-1,0,1,11);r(0,14,W,2);r(3,13,6,1);r(19,11,4,1);r(25,11,1,3);},
     spawns:[{t:'cogbug',c:17,r:14}],
-    lant:[{c:5,g:13}],props:[{t:'sign',c:10,g:14,text:'鐘樓'},{t:'cog',c:14,g:6,r:44,sp:.25},{t:'cog',c:17,g:9,r:24,sp:-.46},{t:'bigclock',c:28,g:6,r:58}],
+    lant:[],props:[{t:'slamp',c:5,g:13},{t:'sign',c:10,g:14,text:'鐘樓'},{t:'cog',c:14,g:6,r:44,sp:.25},{t:'cog',c:17,g:9,r:24,sp:-.46},{t:'bigclock',c:28,g:6,r:58}],
     events:[{id:'g1in',enter:true,steps:[
       {c:'title',n:'第六章',t:'停擺的鐘樓',sub:'時間停在那一天，齒輪卻還在轉。'},
       {c:'cam',x:20*TILE,d:1.1},
@@ -2267,7 +2293,7 @@ const ROOMS={
     build(r,W,H){r(0,0,W,1);r(0,0,1,25);r(W-1,4,1,H-4);r(0,28,W,2);
       r(9,25,6,1);r(16,22,6,1);r(9,19,6,1);r(2,16,6,1);r(9,13,6,1);r(16,10,6,1);r(9,7,6,1);r(16,4,7,1);},
     spawns:[{t:'cogbug',c:11,r:13},{t:'cogbug',c:18,r:22}],
-    lant:[{c:4,g:28}],props:[{t:'pendulum',c:12,g:1,len:20},{t:'cog',c:4,g:6,r:30,sp:.5},{t:'cog',c:20,g:16,r:26,sp:-.6},{t:'windkey',c:3,g:16,id:'k1'}],
+    lant:[],props:[{t:'slamp',c:4,g:28},{t:'pendulum',c:12,g:1,len:20},{t:'cog',c:4,g:6,r:30,sp:.5},{t:'cog',c:20,g:16,r:26,sp:-.6},{t:'windkey',c:3,g:16,id:'k1'}],
     events:[{id:'g3in',enter:true,steps:[{c:'cam',x:12*TILE,d:1},{c:'cap',t:'一根巨大的鐘擺在井裡來回擺盪，每擺一下，整座塔就跟著「喀」一聲。'},{c:'cap',t:'沿著兩旁的平台一層一層往上跳，出口在右上方。'},{c:'cam',x:null,d:.6}]}],
     exits:[{s:'L',a:25,b:27,to:'G2',c:37.5,g:12,f:-1},{s:'R',a:1,b:3,to:'G4',c:1.2,g:12,f:1}]},
   G4:{mpos:[1498,17],name:'發條工房',W:30,H:14,
@@ -2289,7 +2315,7 @@ const ROOMS={
     build(r,W,H){r(0,0,W,1);r(0,0,1,11);r(W-1,0,1,11);r(0,14,15,2);r(25,14,15,2);r(30,11,4,1);},
     spawns:[{t:'flyer',c:9,r:6},{t:'cogbug',c:34,r:14}],
     mechs:[{id:'hand',kind:'rot',px:15,py:15,len:10,a0:-Math.PI/2,a1:0,off:[[14,5,1,9]],on:[[15,14,10,1]],cx:19}],
-    lant:[{c:5,g:14}],props:[{t:'bigclock',c:22,g:6,r:120,back:true},{t:'cog',c:9,g:3,r:28,sp:.5,m:'hand'},{t:'cog',c:32,g:3,r:34,sp:-.4},{t:'lswitch',c:9,g:14,m:'hand'},{t:'pwatch',c:31,g:11,id:'w1'}],
+    lant:[],props:[{t:'slamp',c:5,g:14},{t:'bigclock',c:22,g:6,r:120,back:true},{t:'cog',c:9,g:3,r:28,sp:.5,m:'hand'},{t:'cog',c:32,g:3,r:34,sp:-.4},{t:'lswitch',c:9,g:14,m:'hand'},{t:'pwatch',c:31,g:11,id:'w1'}],
     events:[{id:'g6in',enter:true,steps:[{c:'cam',x:20*TILE,d:1.1},{c:'cap',t:'從背面看，鐘面是一大片透光的玻璃。外面的光照進來，把停住的指針投成兩道長長的影子。'},{c:'say',t:'指針停在⋯⋯好像是傍晚的時候。'},
       {c:'cam',x:15*TILE,d:.9},{c:'cap',t:'斷掉的地板邊上，豎著一根掉下來的巨大指針，剛好擋住去路。牆邊的燈籠開關，好像連著它的齒輪。'},{c:'cam',x:null,d:.6}]}],
     exits:[{s:'L',a:11,b:13,to:'G5',c:21.5,g:5,f:-1},{s:'R',a:11,b:13,to:'G7',c:1.2,g:28,f:1}]},
@@ -2303,7 +2329,7 @@ const ROOMS={
   G8:{mpos:[1618,-32],name:'鐘匠閣樓',W:28,H:14,
     build(r,W,H){r(0,0,W,1);r(0,0,1,9);r(W-1,0,1,9);r(0,12,W,2);r(12,1,5,2);},
     spawns:[],
-    lant:[{c:6,g:12}],props:[{t:'bench',c:16,g:12},{t:'cog',c:24,g:4,r:30,sp:.45}],npcs:[{id:'clockmaker',c:20,g:12},{id:'m6',c:11,g:12}],
+    lant:[],props:[{t:'slamp',c:6,g:12},{t:'bench',c:16,g:12},{t:'cog',c:24,g:4,r:30,sp:.45}],npcs:[{id:'clockmaker',c:20,g:12},{id:'m6',c:11,g:12}],
     events:[{id:'g8in',enter:true,steps:[{c:'cam',x:15*TILE,d:1},{c:'cap',t:'屋頂下的小閣樓。牆上掛滿了停住的懷錶，每一只都停在同一個時間。'},{c:'cap',t:'工作台旁，一個戴著眼鏡的老鐘匠，正把一只懷錶貼在耳邊，靜靜地聽。'},{c:'cam',x:null,d:.6}]}],
     exits:[{s:'L',a:9,b:11,to:'G7',c:20.5,g:4,f:-1},{s:'R',a:9,b:11,to:'G9',c:1.2,g:14,f:1}]},
   G9:{mpos:[1646,-34],name:'鐘頂前廳',W:30,H:16,
@@ -2346,9 +2372,9 @@ const ROOMS={
   // 休息房（K1、K4、K8、K11）是一般地面房間：燈籠存檔點、之後放倒影居民與回血點。風之路只能往前，回頭用地圖上的燈籠傳送。
   K1:{mpos:[1716,-40],name:'祭典入口',W:40,H:16,
     build(r,W,H){r(0,0,W,1);r(0,0,1,H);r(W-1,0,1,11);r(0,14,W,2);r(8,12,3,2);r(20,12,3,2);r(30,13,4,1);},
-    spawns:[],lant:[{c:4,g:14}],
+    spawns:[],lant:[],
     portals:[{c:2,g:14,to:'GB',pc:24.5,pg:16,name:'大鐘機關室'}],
-    props:[{t:'sign',c:12,g:14,text:'祭典'},{t:'bunting',c:1,g:3,w:12},{t:'bunting',c:19,g:4,w:10},{t:'skylamp',c:16,g:6},{t:'skylamp',c:28,g:3},{t:'skylamp',c:35,g:7}],
+    props:[{t:'slamp',c:4,g:14},{t:'sign',c:12,g:14,text:'祭典'},{t:'bunting',c:1,g:3,w:12},{t:'bunting',c:19,g:4,w:10},{t:'skylamp',c:16,g:6},{t:'skylamp',c:28,g:3},{t:'skylamp',c:35,g:7}],
     events:[{id:'k1in',enter:true,steps:[
       {c:'title',n:'第七章',t:'紙燈籠祭典的夜空',sub:'夜空裡的每一盞燈，都在等一陣風。'},
       {c:'cam',x:20*TILE,d:1.1},
@@ -2374,8 +2400,8 @@ const ROOMS={
     exits:[{s:'R',a:0,b:13,to:'K4',c:1.2,g:12,f:1}]},
   K4:{mpos:[1896,-40],name:'夜市屋簷',W:36,H:14,
     build(r,W,H){r(0,0,W,1);r(0,0,1,H);r(W-1,0,1,9);r(0,12,W,2);r(12,10,4,2);r(23,10,4,2);},
-    spawns:[],lant:[{c:6,g:12}],npcs:[{id:'launcher',c:19,g:12},{id:'m7',c:33,g:12}],
-    props:[{t:'warmstall',c:29,g:12,w:2},{t:'sign',c:9,g:12,text:'夜市'},{t:'bunting',c:1,g:2,w:16},{t:'bunting',c:18,g:3,w:16},{t:'skylamp',c:20,g:6},{t:'skylamp',c:31,g:5}],
+    spawns:[],lant:[],npcs:[{id:'launcher',c:19,g:12},{id:'m7',c:33,g:12}],
+    props:[{t:'slamp',c:6,g:12},{t:'warmstall',c:29,g:12,w:2},{t:'sign',c:9,g:12,text:'夜市'},{t:'bunting',c:1,g:2,w:16},{t:'bunting',c:18,g:3,w:16},{t:'skylamp',c:20,g:6},{t:'skylamp',c:31,g:5}],
     events:[{id:'k4in',enter:true,steps:[{c:'cam',x:18*TILE,d:1},{c:'cap',t:'風把你放到了一片屋簷上。屋簷下擺著一整排夜市的攤子，燈籠都點著，鍋子還冒著熱氣，卻沒有人在顧攤。'},{c:'cam',x:19*TILE,d:.8},{c:'cap',t:'屋簷中間，有個綁著頭巾的大哥抓著一盞還沒放出去的紙燈籠，怎麼樣都不肯鬆手。'},{c:'cam',x:29*TILE,d:.8},{c:'cap',t:'角落的暖燈攤還烤著炭火。站在攤子前面，會慢慢恢復生命。'},{c:'cap',t:'風之路只能往前飛。想回到之前的地方，可以打開地圖，用點亮的燈籠傳送。'},{c:'cam',x:null,d:.6}]}],
     exits:[{s:'R',a:9,b:11,to:'K5',c:1.2,g:8,f:1}]},
   K5:{mpos:[1932,-42],name:'風口長橋',W:80,H:14,flight:{v:180},
@@ -2439,9 +2465,9 @@ const ROOMS={
   // 有些路段要上船（墨水河），有些路段下船走地面（書架懸崖、書頁長廊）。倒影居民、特色怪、夥伴、Boss 在之後的部分加入。
   L1:{mpos:[2420,-40],name:'書庫入口',W:36,H:14,
     build(r,W,H){r(0,0,W,1);r(0,0,1,H);r(W-1,0,1,9);r(0,12,W,2);r(15,11,2,1);r(23,10,3,2);},
-    spawns:[],lant:[{c:5,g:12}],npcs:[{id:'m8',c:8.5,g:12}],
+    spawns:[],lant:[],npcs:[{id:'m8',c:8.5,g:12}],
     portals:[{c:2,g:12,to:'KB',pc:24,pg:16,name:'鼓樓頂'}],
-    props:[{t:'sign',c:11,g:12,text:'書庫'},{t:'bookshelf',c:9,g:12,h:5},{t:'bookshelf',c:19,g:12,h:6},{t:'bookshelf',c:29,g:12,h:5},{t:'candle',c:13,g:12},{t:'candle',c:27,g:12}],
+    props:[{t:'slamp',c:5,g:12},{t:'sign',c:11,g:12,text:'書庫'},{t:'bookshelf',c:9,g:12,h:5},{t:'bookshelf',c:19,g:12,h:6},{t:'bookshelf',c:29,g:12,h:5},{t:'candle',c:13,g:12},{t:'candle',c:27,g:12}],
     events:[{id:'l1in',enter:true,steps:[
       {c:'title',n:'第八章',t:'被墨水淹沒的書庫',sub:'字句沉進了墨裡，路卻浮了起來。'},
       {c:'cam',x:20*TILE,d:1.1},
@@ -2532,8 +2558,8 @@ const ROOMS={
   // ---------- 第九章：暴風雪的山路（2026-11-24.1 部分①起製作；2026-11-28.0 部分⑨接上正式流程：書庫天井右邊的門 → W1）----------
   W1:{mpos:[3020,-95],name:'山腳登山口',W:36,H:14,
     build(r,W,H){r(0,0,W,1);r(0,0,1,H);r(W-1,0,1,9);r(0,12,W,2);r(17,1,2,11,10);r(8,11,2,1);r(26,10,3,2);},
-    spawns:[],lant:[{c:4,g:12}],
-    props:[{t:'sign',c:9.5,g:11,text:'山路'},{t:'tlamp',c:14,g:12},{t:'tlamp',c:20,g:12}],
+    spawns:[],lant:[],
+    props:[{t:'tlamp',c:14,g:12},{t:'slamp',c:4,g:12},{t:'sign',c:9.5,g:11,text:'山路'},{t:'tlamp',c:20,g:12}],
     events:[{id:'w1in',enter:true,steps:[
       {c:'title',n:'第九章',t:'暴風雪的山路',sub:'那天傍晚，大家提著燈上山。'},
       {c:'cam',x:16*TILE,d:1.1},
@@ -2574,13 +2600,13 @@ const ROOMS={
   // 第九章部分②（2026-11-25.0）：中段 6 房＋特色怪「凍住的雪怪」（燈光圈外凍成冰雕、打不動；燈光照到才解凍、才打得到）
   W7:{mpos:[3252,-117],name:'雪怪的林道',W:44,H:14,
     build(r,W,H){r(0,0,W,1);r(0,0,1,9);r(W-1,0,1,9);r(0,12,W,2);r(20,11,2,1);r(35,1,2,11,10);},
-    spawns:[{t:'yeti',c:13,r:12},{t:'yeti',c:28,r:12}],lant:[],props:[{t:'sign',c:4,g:12,text:'小心'},{t:'tlamp',c:10,g:12},{t:'tlamp',c:25,g:12},{t:'tlamp',c:32,g:12},{t:'tlamp',c:39,g:12}],
+    spawns:[{t:'yeti',c:13,r:12},{t:'yeti',c:28,r:12}],lant:[],props:[{t:'sign',c:4,g:12,text:'小心'},{t:'tlamp',c:32,g:12},{t:'tlamp',c:39,g:12}],
     events:[{id:'w7in',enter:true,steps:[{c:'cam',x:14*TILE,d:1},{c:'cap',t:'雪地上立著一尊冰雕。冰裡面的東西，眼睛好像動了一下。'},{c:'say',t:'凍住的⋯⋯雪怪？燈一照到，牠就會醒過來吧。'},{c:'cam',x:null,d:.6}]}],
     exits:[{s:'L',a:9,b:11,to:'W6',c:46,g:12,f:-1},{s:'R',a:9,b:11,to:'W8',c:1.2,g:12,f:1}]},
   W8:{mpos:[3296,-117],name:'雪崩的斷崖',W:48,H:18,
     build(r,W,H){r(0,0,W,1);r(0,0,1,9);r(W-1,0,1,9);r(0,12,14,6);r(32,12,16,6);r(14,16,18,2);r(14,14,2,2);r(30,14,2,2);},
     fbridges:[{id:'b3',x:14,y:12,len:18,dir:1,wc:11,wg:12}],
-    spawns:[{t:'yeti',c:37,r:12}],lant:[],props:[{t:'sign',c:4,g:12,text:'斷崖'},{t:'tlamp',c:8,g:12},{t:'tlamp',c:34,g:12},{t:'sil',c:6,g:12,id:'teller',who:'說書婆婆',say:'聽見了嗎？風裡有人在喊名字——（名字被風吹散了）'}],
+    spawns:[{t:'yeti',c:37,r:12}],lant:[],props:[{t:'sign',c:4,g:12,text:'斷崖'},{t:'tlamp',c:8,g:12},{t:'sil',c:6,g:12,id:'teller',who:'說書婆婆',say:'聽見了嗎？風裡有人在喊名字——（名字被風吹散了）'}],
     events:[{id:'w8in',enter:true,steps:[{c:'cam',x:23*TILE,d:1},{c:'cap',t:'雪崩把山路沖斷了。對岸的雪地上，蹲著一團凍住的影子。'},{c:'cam',x:null,d:.6}]}],
     exits:[{s:'L',a:9,b:11,to:'W7',c:42,g:12,f:-1},{s:'R',a:9,b:11,to:'W9',c:1.2,g:12,f:1}]},
   W9:{mpos:[3344,-117],name:'風雪隘口',W:40,H:14,
@@ -2590,23 +2616,23 @@ const ROOMS={
     exits:[{s:'L',a:9,b:11,to:'W8',c:46,g:12,f:-1},{s:'R',a:9,b:11,to:'W10',c:1.2,g:12,f:1}]},
   W10:{mpos:[3384,-117],name:'雪中的石階',W:44,H:14,
     build(r,W,H){r(0,0,W,1);r(0,0,1,9);r(W-1,0,1,9);r(0,12,W,2);r(12,10,2,2);r(14,8,16,4);r(30,10,2,2);},
-    spawns:[{t:'yeti',c:18,r:8},{t:'yeti',c:26,r:8}],lant:[{c:5,g:12}],props:[{t:'tlamp',c:15,g:8},{t:'tlamp',c:23,g:8},{t:'sign',c:37,g:12,text:'石階'}],
+    spawns:[{t:'yeti',c:18,r:8},{t:'yeti',c:26,r:8}],lant:[{c:5,g:12}],props:[{t:'sign',c:37,g:12,text:'石階'}],
     events:[{id:'w10in',enter:true,steps:[{c:'cam',x:22*TILE,d:1},{c:'cap',t:'石階頂上，兩隻雪怪凍在那裡，旁邊各有一盞搜救燈。'},{c:'cam',x:null,d:.6}]}],
     exits:[{s:'L',a:9,b:11,to:'W9',c:38,g:12,f:-1},{s:'R',a:9,b:11,to:'W11',c:1.2,g:12,f:1}]},
   W11:{mpos:[3428,-117],name:'冰柱迴廊',W:44,H:14,
     build(r,W,H){r(0,0,W,1);r(0,0,1,9);r(W-1,0,1,9);r(0,12,W,2);r(10,1,24,8);r(33,9,2,3,10);},
-    spawns:[{t:'yeti',c:15,r:12},{t:'yeti',c:25,r:12}],lant:[],props:[{t:'tlamp',c:12,g:12},{t:'tlamp',c:22,g:12},{t:'tlamp',c:30,g:12},{t:'tlamp',c:37,g:12}],
+    spawns:[{t:'yeti',c:15,r:12},{t:'yeti',c:25,r:12}],lant:[],props:[{t:'tlamp',c:30,g:12},{t:'tlamp',c:37,g:12}],
     events:[{id:'w11in',enter:true,steps:[{c:'wait',d:.3},{c:'cap',t:'山壁底下一條窄窄的迴廊，頭頂垂滿冰柱，跳不高。'}]}],
     exits:[{s:'L',a:9,b:11,to:'W10',c:42,g:12,f:-1},{s:'R',a:9,b:11,to:'W12',c:1.2,g:12,f:1}]},
   W12:{mpos:[3472,-117],name:'山腰的稜線',W:36,H:14,
     build(r,W,H){r(0,0,W,1);r(0,0,1,9);r(W-1,0,1,9);r(0,12,W,2);r(9,11,2,1);r(16,10,3,2);},
-    spawns:[{t:'yeti',c:25,r:12}],lant:[],props:[{t:'tlamp',c:22,g:12},{t:'tlamp',c:31,g:12},{t:'sil',c:29,g:12,id:'post',who:'郵差',say:'湖邊的冰裂開了！有一個孩子被抱上岸了！'}],
+    spawns:[{t:'yeti',c:25,r:12}],lant:[],props:[{t:'tlamp',c:31,g:12},{t:'sil',c:29,g:12,id:'post',who:'郵差',say:'湖邊的冰裂開了！有一個孩子被抱上岸了！'}],
     events:[{id:'w12in',enter:true,steps:[{c:'wait',d:.3},{c:'say',t:'風雪小了一點⋯⋯前面，好像有火光。'}]}],
     exits:[{s:'L',a:9,b:11,to:'W11',c:42,g:12,f:-1},{s:'R',a:9,b:11,to:'W13',c:1.2,g:12,f:1}]},
   // 第九章部分③（2026-11-25.1）：後段 5 房＋回血點「搜救隊留下的炭火堆」；第九章新增「寒冷」（待辦 O2）
   W13:{mpos:[3508,-117],name:'搜救隊的營地',W:36,H:14,
     build(r,W,H){r(0,0,W,1);r(0,0,1,9);r(W-1,0,1,9);r(0,12,W,2);r(24,11,3,1);},
-    spawns:[],lant:[{c:6,g:12}],npcs:[{id:'searcher',c:20,g:12}],props:[{t:'embers',c:14,g:12,w:2},{t:'sign',c:29,g:12,text:'瀑布'}],
+    spawns:[],lant:[],npcs:[{id:'searcher',c:20,g:12}],props:[{t:'slamp',c:6,g:12},{t:'embers',c:14,g:12,w:2},{t:'sign',c:29,g:12,text:'瀑布'}],
     events:[{id:'w13in',enter:true,steps:[{c:'cam',x:15*TILE,d:1},{c:'cap',t:'雪地上一圈石頭圍著炭火堆，炭還紅著。旁邊插著一支燒短的火把。'},{c:'say',t:'搜救隊⋯⋯在這裡歇過腳。火是留給後面的人的吧。'},{c:'cam',x:null,d:.6}]},
       // 第九章部分⑤（2026-11-26.1）：倒影第一次和主角並肩走一段，說破謎題 2「為什麼地道裡有不同場景」（身分仍保密）
       {id:'w13guide',x:3*TILE,steps:[
@@ -2633,12 +2659,12 @@ const ROOMS={
       r(12,1,2,16,10);r(12,17,2,9);
       r(6,23,4,1);r(2,20,3,1);r(5,17,7,1);
       r(15,23,3,1);r(20,20,4,1);r(14,17,4,1);r(19,14,4,1);r(14,11,4,1);r(19,8,6,1);},
-    spawns:[],lant:[],props:[{t:'tlamp',c:9,g:17},{t:'tlamp',c:16,g:17},{t:'tlamp',c:15,g:11}],
+    spawns:[],lant:[],props:[{t:'tlamp',c:9,g:17},{t:'tlamp',c:15,g:11}],
     events:[{id:'w14in',enter:true,steps:[{c:'cam',x:13*TILE,y:12*TILE,d:1},{c:'cap',t:'一整道瀑布凍在半空中，把山壁分成兩半。冰裡面，好像透著一盞燈的影子。'},{c:'cam',x:null,d:.6}]}],
     exits:[{s:'L',a:23,b:25,to:'W13',c:34,g:12,f:-1},{s:'R',a:5,b:7,to:'W15',c:1.2,g:12,f:1}]},
   W15:{mpos:[3570,-135],name:'雪怪的巢穴',W:44,H:14,
     build(r,W,H){r(0,0,W,1);r(0,0,1,9);r(W-1,0,1,9);r(0,12,W,2);r(20,1,2,11,10);r(32,10,3,2);},
-    spawns:[{t:'yeti',c:12,r:12},{t:'yeti',c:27,r:12},{t:'yeti',c:40,r:12}],lant:[],props:[{t:'tlamp',c:9,g:12},{t:'tlamp',c:17,g:12},{t:'tlamp',c:24,g:12},{t:'tlamp',c:37,g:12},{t:'sil',c:34,g:12,id:'cart',who:'趕車的人',say:'天亮前，有一輛馬車離開了鎮上⋯⋯沒有人說是誰。'}],
+    spawns:[{t:'yeti',c:12,r:12},{t:'yeti',c:27,r:12},{t:'yeti',c:40,r:12}],lant:[],props:[{t:'tlamp',c:17,g:12},{t:'tlamp',c:24,g:12},{t:'tlamp',c:37,g:12},{t:'sil',c:34,g:12,id:'cart',who:'趕車的人',say:'天亮前，有一輛馬車離開了鎮上⋯⋯沒有人說是誰。'}],
     events:[{id:'w15in',enter:true,steps:[{c:'wait',d:.3},{c:'cap',t:'岩壁上被抓出一道道爪痕。風聲裡，好像混著很遠很遠的鐘聲。'}]}],
     exits:[{s:'L',a:9,b:11,to:'W14',c:23,g:8,f:-1},{s:'R',a:9,b:11,to:'W16',c:1.2,g:12,f:1}]},
   W16:{mpos:[3614,-135],name:'刻著字的石碑',W:40,H:14,
@@ -2827,7 +2853,7 @@ const H12_NOLETTER=[
   {c:'cap',t:'倒影沒有回答，只是把燈舉高了一點。'}];
 const EV_LANTERN=[
   {c:'say',t:'這盞燈⋯⋯也是師父的手藝。'},
-  {c:'cap',t:'燈籠的光讓人安心。之後倒下時，會在最後點亮的燈籠旁醒來。'}
+  {c:'cap',t:'燈籠的光讓人安心。之後倒下時，會在最後點亮的燈籠旁醒來。燈籠只回 2 格生命——要回滿，靠燈油。'}
 ];
 const SHARD_TEXT={
   s4:'取得記憶碎片。畫面裡，師父第一次把燈鉗交到你手上，嘴上說「別弄壞了」，眼睛卻在笑。',
@@ -2918,9 +2944,9 @@ const MERCH={
   m6:{ch:6,room:'G8',lc:6,name:'發條小販的工具箱',who:'賣發條的小販',short:'發條小販',coat:'#5a5068',pack:'#a88446',hat:'cap',item:'齒輪縫裡的燈芯碎片',price:50,
     first:['滴答、滴答——啊，客人！差點以為是哪顆齒輪掉下來了。','我在鐘樓裡修修補補，順便賣點小東西。','慢慢挑，這裡的時間走得很慢。'],line:'發條上緊了嗎？要買點什麼？'},
   m7:{ch:7,room:'K4',lc:6,name:'糖燈攤販的推車',who:'賣糖燈的攤販',short:'糖燈攤販',coat:'#9a3a2e',pack:'#e0a050',hat:'hood',item:'紙燈籠裡的燈芯碎片',price:55,
-    first:['祭典的夜晚，什麼都要亮亮的！','這些糖燈啊，點起來甜甜的。燈芯碎片也有，從飛走的紙燈籠裡收回來的。','買一點吧，熱鬧一散就收攤了。'],line:'今晚也很熱鬧呢。要買點什麼？'},
+    first:['祭典的夜晚，什麼都要亮亮的！','這些糖燈啊，點起來甜甜的。燈芯也有一根⋯⋯不過，要等你聽過這裡的故事。','買一點吧，熱鬧一散就收攤了。'],line:'今晚也很熱鬧呢。要買點什麼？'},
   m8:{ch:8,room:'L1',lc:5,name:'舊書販的書箱',who:'收舊書的書販',short:'舊書販',coat:'#2e2a3e',pack:'#6a5a4a',hat:'hood',item:'夾在書頁裡的燈芯碎片',price:60,
-    first:['噓，書庫裡要小聲。','我收大家沒看完的書。有時候書頁裡會夾著東西，像這片燈芯。','要看看嗎？不外借，只賣。'],line:'今天收到幾本沒看完的書。要買點什麼？'},
+    first:['噓，書庫裡要小聲。','我收大家沒看完的書。有時候書頁裡會夾著東西——一片乾掉的花，一張沒寄出的信。','要看看嗎？不外借，只賣。'],line:'今天收到幾本沒看完的書。要買點什麼？'},
   m9:{ch:9,room:'W4',lc:6,name:'挑夫的炭火擔',who:'賣炭火的挑夫',short:'炭火挑夫',coat:'#5a6a7a',pack:'#4a3a2c',hat:'fur',item:'雪地裡的燈芯碎片',price:65,
     first:['這麼冷還上山？來，先烤烤手。','我挑著炭火，給搜救的人送上去。走到這裡，就走不動了。','需要什麼就說，山上用得著。'],line:'風雪還沒停。要帶點什麼上山？'},
   // 最終章部分③（2026-12-04.1）：第十章商人——在湖心外圈鑿冰撈燈的人（待辦 S2 的最後一位）
@@ -3496,7 +3522,7 @@ const TUT=[
   {text:'按「跳躍」跳過石塊',btn:['bJ'],done:()=>level.id!=='R1'||p.x>10*TILE},
   {text:'按住「跳躍」可以跳得更高',btn:['bJ'],done:()=>level.id!=='R1'||p.x>17*TILE},
   {text:'按「攻擊」打碎石門前的石殼',btn:['bA'],done:()=>F.dummy},
-  {text:'碰觸燈籠：存檔並回滿生命',btn:[],done:()=>lit.has('R1:27')},
+  {text:'碰觸燈籠：存檔，回復 2 格生命',btn:[],done:()=>lit.has('R1:27')},
   {text:'左上角是地圖，點一下可以放大',btn:[],done:()=>tutT>4}
 ];
 function showTut(){
@@ -3519,7 +3545,14 @@ function toast(t){const el=$('toast');el.textContent=pcText(t);el.classList.add(
 function updateHP(){let h='';for(let i=0;i<maxHp;i++)h+=`<i class="${i<hp?'':'empty'}"></i>`;$('hp').innerHTML=h;}
 function updateAbilityUI(){document.body.classList.toggle('hasDash',ability==='dash');profApply();}
 
+// 待辦 W2（2026-12-06.2）：燈籠與各章回血點只回一部分——每盞燈籠、每個回血點，每次走進這個房間最多回 2 格；滿血要靠燈油（倒下醒來仍是滿血）
+// Boss 房裡的回血點（熄燈者的燈光、月光漣漪、窗燈、熔爐、暖泉⋯⋯）每次挑戰最多回 BOSS_SPOT_HEAL 格（倒下重來會重算）
+const LANT_HEAL=2,SPOT_HEAL=2,BOSS_SPOT_HEAL=3;let spotHeal=new Map(),spotDryHint=false;
+function spotMax(){return (bossSealed||inBossFight())?BOSS_SPOT_HEAL:SPOT_HEAL;}
+function spotCan(q){const v=spotHeal.has(q.t+':'+q.c)?spotHeal.get(q.t+':'+q.c):spotMax();return v>0;}
+function spotUse(q){const k=q.t+':'+q.c,v=spotHeal.has(k)?spotHeal.get(k):spotMax();spotHeal.set(k,v-1);if(v-1<=0&&!spotDryHint){spotDryHint=true;toast('這裡的暖意，暫時用完了。（每次來最多回 '+spotMax()+' 格）');}}
 function loadRoom(id){
+  spotHeal=new Map();spotDryHint=false;
   level={id,...ROOMS[id]};W=level.W;H=level.H;WORLD_W=W*TILE;WORLD_H=H*TILE;
   grid=Array.from({length:H},()=>new Array(W).fill(0));
   level.build((x,y,w,h,v=1)=>{for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)if(i>=0&&i<W&&j>=0&&j<H)grid[j][i]=v;},W,H);
@@ -5046,7 +5079,7 @@ function update(dt){
   if(safeLight){
     if(!trig.lightHint){trig.lightHint=true;flashHint('燈光下會慢慢恢復生命，熄燈者也無法傷害你',[],5);}
     if(hp<maxHp){regenT+=dt;if(Math.random()<dt*6)spawnFly(p.x+p.w/2+(Math.random()-.5)*20,p.y+p.h,30);
-      if(regenT>=TUNE.regen){regenT=0;hp++;updateHP();sfx('heal');rings.push({x:p.x+p.w/2,y:p.y+p.h/2,t:0,c:'255,214,140'});}}
+      if(regenT>=TUNE.regen&&spotCan({t:'blight',c:0})){regenT=0;spotUse({t:'blight',c:0});hp++;updateHP();sfx('heal');rings.push({x:p.x+p.w/2,y:p.y+p.h/2,t:0,c:'255,214,140'});}}
   }else regenT=0;
   // 彈幕
   for(let i=shots.length-1;i>=0;i--){
@@ -5085,7 +5118,7 @@ function update(dt){
     if(onS){
       if(!trig['heal_'+level.id]){trig['heal_'+level.id]=true;flashHint(level.id==='T5'?'倒立靠在窗燈旁，會慢慢恢復生命':'站在月光漣漪上，會慢慢恢復生命',[],5);}
       if(hp<maxHp){springT+=dt;if(Math.random()<dt*6)spawnFly(p.x+p.w/2+(Math.random()-.5)*20,p.y+p.h,30);
-        if(springT>=TUNE.regen){springT=0;hp++;updateHP();sfx('heal');rings.push({x:p.x+p.w/2,y:p.y+p.h/2,t:0,c:'220,240,255'});}}
+        if(springT>=TUNE.regen&&spotCan({t:'bspring',c:0})){springT=0;spotUse({t:'bspring',c:0});hp++;updateHP();sfx('heal');rings.push({x:p.x+p.w/2,y:p.y+p.h/2,t:0,c:'220,240,255'});}}
     }else springT=0;
   }
   if(mirror){updateMirror(dt);if(dying>0)return;}
@@ -5099,7 +5132,7 @@ function update(dt){
   {let atF=null;for(const q of props)if(q.t==='forge'&&p.grounded&&grav>0&&Math.abs(p.y+p.h-q.g*TILE)<6&&Math.abs((p.x+p.w/2)-(q.c*TILE+q.w*TILE/2))<q.w*TILE*.5+26){atF=q;break;}
     if(atF){if(!trig.forgeHint){trig.forgeHint=true;flashHint('蹲在熔爐旁烤火，會慢慢恢復生命',[],4);}
       if(hp<maxHp){forgeT+=dt;if(Math.random()<dt*8)parts.push({x:atF.c*TILE+atF.w*16+(Math.random()-.5)*24,y:atF.g*TILE-24,vx:(Math.random()-.5)*20,vy:-60,life:.6,t:0,c:'#ffb35a'});
-        if(forgeT>=(dr&&dr.active?1.2:2.2)){forgeT=0;hp++;updateHP();sfx('heal');rings.push({x:p.x+p.w/2,y:p.y+p.h/2,t:0,c:'255,170,90'});}}}
+        if(forgeT>=(dr&&dr.active?1.2:2.2)&&spotCan(atF)){forgeT=0;spotUse(atF);hp++;updateHP();sfx('heal');rings.push({x:p.x+p.w/2,y:p.y+p.h/2,t:0,c:'255,170,90'});}}}
     else forgeT=0;}
   {let atS=null;for(const q of props)if((q.t==='hotspring'||q.t==='clockwarm'||q.t==='warmstall'||q.t==='inkstone'||q.t==='embers'||q.t==='twinshrine')&&p.grounded&&grav>0&&Math.abs(p.y+p.h-q.g*TILE)<6&&Math.abs((p.x+p.w/2)-(q.c*TILE+(q.w||1)*TILE/2))<(q.w||1)*TILE*.5+(q.t==='clockwarm'?20:12)){atS=q;break;}
     springQ=atS;
@@ -5109,7 +5142,7 @@ function update(dt){
     if(atS&&atS.t==='inkstone'&&!trig.inkHealHint){trig.inkHealHint=true;flashHint('溫著的硯台：站在書桌前，會慢慢恢復生命',[],4);}
     if(atS&&atS.t==='warmstall'&&!trig.stallHealHint){trig.stallHealHint=true;flashHint('夜市的暖燈攤：站在攤子前面烤烤火，會慢慢恢復生命',[],4);}
     if(atS){if(atS.t==='hotspring'&&!trig.springHint){trig.springHint=true;flashHint('站進冰上的暖泉裡，會慢慢恢復生命',[],4);}
-      if(hp<maxHp){hsT+=dt;if(hsT>=(bossSealed?1.2:2.2)){hsT=0;hp++;updateHP();sfx('heal');rings.push({x:p.x+p.w/2,y:p.y+p.h/2,t:0,c:'255,200,150'});}}}
+      if(hp<maxHp&&spotCan(atS)){hsT+=dt;if(hsT>=(bossSealed?1.2:2.2)){hsT=0;spotUse(atS);hp++;updateHP();sfx('heal');rings.push({x:p.x+p.w/2,y:p.y+p.h/2,t:0,c:'255,200,150'});}}}
     else hsT=0;}
   updateCold(dt);if(dying>0)return;
   if(SH.length){updateShadows(dt);if(dying>0)return;}
@@ -5131,7 +5164,7 @@ function update(dt){
     if(!hit(p,L))continue;
     if(!L.lit){
       L.lit=true;lit.add(level.id+':'+L.c);refreshMini();sfx('lantern');
-      checkpoint={room:level.id,x:L.x+L.w/2-p.w/2,y:L.g*TILE-p.h};hp=maxHp;updateHP();saveGame();
+      checkpoint={room:level.id,x:L.x+L.w/2-p.w/2,y:L.g*TILE-p.h};{const h0=hp;hp=Math.min(maxHp,hp+LANT_HEAL);L.hl=LANT_HEAL-(hp-h0);}updateHP();saveGame();
       burst(L.x+L.w/2,L.y+10,22,'#ffd88c');
       if(L.goal&&!finished&&!(L.goal===1&&chapterDone&&false)){
         finished=true;
@@ -5142,8 +5175,9 @@ function update(dt){
         $('finish').classList.add('show');checkRotate();
       }
       else if(level.id==='R1'&&!trig.lantern){trig.lantern=true;playCS(EV_LANTERN,()=>{calmT=.6;});return;}
-      else toast('燈籠已點亮：進度保存，生命回滿');
-    }else if(hp<maxHp){hp=maxHp;updateHP();}
+      else toast('燈亮了。這裡會記得你。（存檔・回復 2 格生命）');
+    }else if(hp<maxHp&&(L.hl===undefined||L.hl>0)){const h0=hp,left=L.hl===undefined?LANT_HEAL:L.hl;hp=Math.min(maxHp,hp+left);L.hl=left-(hp-h0);updateHP();sfx('heal');rings.push({x:p.x+p.w/2,y:p.y+p.h/2,t:0,c:'255,214,140'});
+      if(L.hl<=0&&!trig.lantDryHint){trig.lantDryHint=true;toast('燈籠只能讓你喘口氣。（每次來，最多回 2 格）');}}
   }
   // 道具
   for(const q of props){
@@ -5491,8 +5525,22 @@ function drawTwinShrine(q,x,gy){const w=(q.w||2)*TILE,cx=x+w/2,heal=springQ===q,
   ctx.restore();
   glowAt(cx,gy-22,heal?50:38,heal?.6:.45,'255,214,150');lights.push({x:cx,y:gy-22,r:heal?170:140,c:'255,214,150',g:heal?.3:.22});
   if(heal&&Math.random()<.25)parts.push({x:cx+(Math.random()-.5)*30,y:gy-26,vx:(Math.random()-.5)*14,vy:-36-Math.random()*20,life:.8,t:0,c:'#ffe3ad'});}
+// 待辦 W2（2026-12-06.2）：拿掉的存檔燈籠改成「場景燈」——牆邊一支矮燈架，掛著一盞快燒完的小燈，只照亮一小圈，不能存檔、不回血、不取暖
+function drawSceneLamp(q,x,gy){const fx=x+16,ch=chapterOf(level.id),fl=.75+.12*Math.sin(clock*2.3+q.c)+.05*Math.sin(clock*7.1+q.c*3),sw=Math.sin(clock*1.3+q.c)*.06,hx=fx+8,hy=gy-38;
+  lights.push({x:hx,y:hy+12,r:70*fl,s:.6,c:'255,190,120',g:.12});glowAt(hx,hy+12,20,.32*fl);
+  ctx.save();ctx.strokeStyle=OUT;ctx.lineWidth=1.2;ctx.lineJoin='round';
+  rr(fx-6,gy-4,12,4,1.5);fs(ch===9||ch===5?'#56657a':'#3e3452');
+  rr(fx-1.8,gy-40,3.6,37,1.2);fs(ch===8?'#5a4030':ch===7?'#6a3428':ch===6?'#5e5236':'#463c5e');
+  ctx.strokeStyle='#2a2238';ctx.lineWidth=1.8;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(fx,gy-39);ctx.quadraticCurveTo(fx+5,gy-44,hx,hy-2);ctx.stroke();
+  ctx.translate(hx,hy);ctx.rotate(sw);ctx.strokeStyle=OUT;ctx.lineWidth=1.1;
+  ctx.beginPath();ctx.moveTo(0,-2);ctx.lineTo(0,2);ctx.stroke();
+  rr(-4.5,2,9,12,2);ctx.fillStyle=`rgba(${ch===7?'240,160,120':'230,180,120'},${.55*fl})`;ctx.fill();ctx.stroke();
+  ctx.fillStyle='#3a3152';ctx.fillRect(-5.5,1,11,2);ctx.fillRect(-5.5,13,11,2);
+  ctx.fillStyle=`rgba(255,240,200,${.8*fl})`;ctx.beginPath();ctx.ellipse(0,8.5,1.3,2.4*fl,0,0,6.283);ctx.fill();
+  ctx.restore();}
 function drawProp(q){
   const x=q.c*TILE,gy=q.g*TILE;
+  if(q.t==='slamp'){drawSceneLamp(q,x,gy);return;}
   if((q.t==='bookshelf'||q.t==='candle'||q.t==='desk'||q.t==='scroll'||q.t==='inkfall'||q.t==='inkstone'||q.t==='inkchar'||q.t==='bookmark'||q.t==='floatbook')&&drawLibProp(q,x,gy))return;
   if((q.t==='skylamp'||q.t==='bunting'||q.t==='drum'||q.t==='warmstall'||q.t==='wishlamp'||q.t==='mask')&&drawFestProp(q,x,gy))return;
   if(q.t==='embers'){drawEmbers(q,x,gy);return;}
@@ -10938,15 +10986,18 @@ function useOil(){
   burst(p.x+p.w/2,p.y+p.h/2,16,'#ffd88c');
 }
 const SHOP=[
-  {name:'燈芯碎片',desc:()=>`集滿 2 片，生命上限 +1（目前 ${wick%2}/2）`,price:25,left:()=>2-wickBought,none:'賣完了',
-    buy(){wickBought++;wick++;if(wick%2===0){maxHp++;hp=maxHp;updateHP();toast('生命上限 +1');}}},
   {name:'磨亮的燈罩',desc:()=>'攻擊範圍變大',price:50,left:()=>shade?0:1,none:'已購買',buy(){shade=true;toast('攻擊範圍變大了');}},
   {name:'燈油瓶',desc:()=>`在任何地方回復 2 格生命，最多帶 3 瓶（目前 ${oil} 瓶）`,price:12,left:()=>3-oil,none:'帶滿了',buy(){oil++;updateOilUI();}}
 ];
 const pr=it=>Math.max(1,Math.round(it.price*(F.discount?.8:1)*TUNE.priceMul));
 let shopWho='grocer';
-function merchItem(id){const M=MERCH[id];if(!M||!M.item)return null;return {name:M.item,desc:()=>`這一章的特產，只有一片。和雜貨店的一樣，集滿 2 片生命上限 +1（目前 ${wick%2}/2）`,price:M.price,left:()=>F['mw_'+id]?0:1,none:'賣完了',
-  buy(){F['mw_'+id]=true;wick++;if(wick%2===0){maxHp++;hp=maxHp;updateHP();toast('生命上限 +1');}}};}
+// 待辦 W1（2026-12-06.3）：商人不再讓生命膨脹——雜貨店和大部分商人只賣消耗品；只有第二、四、七、十章的商人各賣「一件」生命上限 +1，
+// 而且要先完成那一章的「了解故事」支線（F['story'+章]，第二章守鐘的人、第四章手上沾著煤灰的人、第七章鼓手的節拍、第十章撈燈的人——照待辦 W5 製作中）
+const MERCH_HP={m2:{ch:2,price:80,name:'湖底撈起的整根燈芯'},m4:{ch:4,price:120,name:'礦脈最深處的燈芯'},m7:{ch:7,price:170,name:'紙燈籠裡的長燈芯'},m10:{ch:10,price:220,name:'湖心撈起的燈芯'}};
+function merchItem(id){const H=MERCH_HP[id];if(!H)return null;const ok=()=>!!F['story'+H.ch];
+  return {name:H.name,desc:()=>F['mw_'+id]?'已經是你的了。':ok()?'生命上限 +1。只有這一件。':'「這一根，要等你聽完這裡的故事，才賣給你。」（完成這一章的「了解故事」支線後開賣）',
+    price:H.price,left:()=>F['mw_'+id]||!ok()?0:1,none:()=>F['mw_'+id]?'賣完了':'還不賣',
+    buy(){F['mw_'+id]=true;maxHp++;hp=Math.min(maxHp,hp+1);updateHP();toast('生命上限 +1');}};}
 function renderShop(){
   $('shopBal').textContent=`身上的光屑：✦ ${wallet}`;$('shopTitle').textContent=(MERCH[shopWho]||MERCH.grocer).name;
   const list=$('shopList');list.innerHTML='';
@@ -10955,7 +11006,7 @@ function renderShop(){
     const left=it.left();
     row.innerHTML=`<div><b>${it.name}</b><p>${it.desc()}</p></div>`;
     const b=document.createElement('button');
-    b.textContent=left<=0?it.none:`✦ ${pr(it)}`;b.disabled=left<=0||wallet<pr(it);
+    b.textContent=left<=0?(typeof it.none==='function'?it.none():it.none):`✦ ${pr(it)}`;b.disabled=left<=0||wallet<pr(it);
     b.onclick=()=>{if(it.left()<=0||wallet<pr(it))return;wallet-=pr(it);updateCoin();it.buy();renderShop();saveGame();sfx('buy');};
     row.appendChild(b);list.appendChild(row);
   });
@@ -11010,7 +11061,7 @@ function mainQuest(){
   if(ch===9){const sn=silSeen(),sq=sn?`（找回那天的搜救 ${sn}/${SIL_TOTAL}）`:'';
     if(F.snowDone)return Q('第九章・風雪停了','碰一下雪怪倒下的地方亮起的燈。從山頂看得見結冰的湖心⋯⋯'+(PUBLIC_SITE?'（最終章即將推出）':'（最終章製作中）'));
     if(v('WB'))return Q('第九章・山頂的雪怪',trig.ybHalf?'第三階段：地上的冰會裂開（看裂痕預告）、山上會滑下雪崩——跳過去，或站進點亮的燈光裡，雪崩到燈光就會融掉。':'隨時打得到雪怪；敲亮搜救燈、把牠引進燈光裡，冰殼融了傷害加倍。燈光也能取暖。');
-    if(v('W17'))return Q('第九章・暴風雪的山路','山頂就在避風岩的右邊。先在炭火旁暖一暖、回滿生命，再往右走上山頂。'+sq);
+    if(v('W17'))return Q('第九章・暴風雪的山路','山頂就在避風岩的右邊。在炭火旁暖一暖、喘口氣，再往右走上山頂。'+sq);
     if(v('W13'))return Q('第九章・暴風雪的山路','左上的「寒冷」滿了會凍傷：趕在凍僵前，走到下一盞燈或炭火旁取暖，繼續往山頂走。'+sq);
     if(v('W7'))return Q('第九章・暴風雪的山路','雪怪平常凍成冰雕、打不動：敲亮旁邊的搜救燈，趁牠在燈光裡解凍時打倒牠。'+sq);
     if(v('W5'))return Q('第九章・暴風雪的山路','敲亮搜救燈，趁冰還沒凍回去，穿過冰牆、放下吊橋，往山上走。'+sq);
@@ -11063,14 +11114,17 @@ let tpSel=null;
 // 待辦 S2：站在亮著的燈籠旁才能傳送到商人；Boss 戰中不能傳送
 function inBossFight(){return bossSealed||document.body.classList.contains('boss');}
 function atLitLantern(){if(!level)return false;for(const l of level.lant){if(!lit.has(level.id+':'+l.c))continue;if(Math.abs((p.x+p.w/2)-(l.c*TILE+TILE/2))<2.2*TILE&&Math.abs((p.y+p.h)-l.g*TILE)<2*TILE)return true;}return false;}
-function merchOpen(id){const M=MERCH[id];return visited.has(M.room)&&lit.has(M.room+':'+M.lc);}
+function merchLant(M){return ROOMS[M.room].lant.find(l=>l.c===M.lc);}
+// 待辦 W2（2026-12-06.2）：商人房間的燈籠被拿掉時（第六、七、八章），到過那個房間就能傳送過去，落在商人旁邊
+function merchSpot(id){const M=MERCH[id],l=merchLant(M);if(l)return {c:l.c,g:l.g};const n=(ROOMS[M.room].npcs||[]).find(n=>n.id===id);return n?{c:n.c-2,g:n.g}:{c:M.lc,g:12};}
+function merchOpen(id){const M=MERCH[id];return visited.has(M.room)&&(merchLant(M)?lit.has(M.room+':'+M.lc):true);}
 function renderMerchTp(){const el=$('merchTp');if(!el)return;const L=MERCH_IDS.filter(merchOpen);
   if(!L.length){el.innerHTML='';return;}
   const here=atLitLantern(),boss=inBossFight();
   el.innerHTML=`<span>${boss?'Boss 戰中不能傳送':here?'傳送到商人：':'站在亮著的燈籠旁，可以傳送到商人'}</span>`+L.map(id=>`<button data-m="${id}" ${(!here||boss||level.id===MERCH[id].room)?'disabled':''}>第${'一二三四五六七八九十'[MERCH[id].ch-1]}章・${MERCH[id].short}</button>`).join('');
   el.querySelectorAll('button').forEach(b=>b.onclick=()=>merchTeleport(b.dataset.m));}
 function merchTeleport(id){const M=MERCH[id];if(!M||!atLitLantern()||inBossFight()||dying>0||trans||cs)return;
-  const l=ROOMS[M.room].lant.find(l=>l.c===M.lc);if(!l)return;
+  const l=merchSpot(id);
   $('mapOv').classList.remove('show');checkRotate();tpSel=null;
   trans={phase:'out',t:0,e:{to:M.room,tp:true,px:l.c*TILE+6,py:l.g*TILE-p.h,f:1}};dashT=0;}
 function openMap(){renderMerchTp();renderMapItems();tpSel=null;MV=null;mapRegOn=-1;renderMapRegions();$('tpBtn').style.display='none';$('questList').innerHTML=questHTML();$('collList').innerHTML=collHTML();$('mapOv').classList.add('show');setTab('map');checkRotate();}
