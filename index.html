@@ -892,11 +892,19 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-07.1';
+const GAME_VERSION='2026-12-07.2';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-07.2','第十章切換試作・第二版（照 啊一 的意見：① 的鉛筆稿＋② 的燈光圈，看得到的就站得住）',[
+    '修正（啊一：「腳下沒路卻能走，腳下有路卻不能走」）：新的試作房 ED「燈照見的路」——現在站的這一邊永遠畫成實心，畫出來的地面就站得上去；另一邊只用淡淡的鉛筆虛線提示，不會再蓋住腳下的路',
+    '新增：提燈照到的圓圈裡（試作二的燈光圈），另一邊會像水彩一樣淡淡浮出來，鉛筆線也更清楚——但仍然是虛的、站不上去；切換的那一下用試作一的水彩暈開',
+    '新增：「燈路」——兩邊都沒有地面的地方（c36～39），燈照到時會浮出一段介於兩邊之間的路，只有被燈照到時才站得上去，兩邊都看得到',
+    '新增（切換的玩法用途試作）：一位「？？？」在兩邊說的話不一樣——現實裡是冷冷的灰影，說燈早就不見了；那一天裡提著燈、帶著暖光，告訴你燈放在只有那一邊搆得到的高處；把那一邊的燈拿到後，回現實再跟他說話，說法又會不同（簡單的兩邊任務）',
+    '路線：起點 → 現實有坑、那一天有橋 → 現實的高柱擋路、那一天沒有 → 那一天的高台上有燈 → 現實斷掉、那一天有路 → 燈路 → 終點；出口接到之前的三種試作（ED → EA → EB → EC → ED）',
+    '封面捷徑「現實／虛幻（三種試作）」現在先進第二版 ED',
+  ]],
   ['2026-12-07.1','第十章「現實／虛幻」切換的三種試作（給 啊一 選）＋存檔燈要按「點燈」才存檔回血',[
     '新增（待辦 AB1）：啊一 說第十章的切換不要用第三章「倒過來的小鎮」那套——做了三種新的「現實／虛幻」切換表現給 啊一 選；三種都不把畫面或地形上下倒過來、也不分上下兩半，三個試作房間的地形完全一樣，只有「怎麼看見另一邊」和「切換那一下」不同',
     '試作一「記憶顯影」（房間 EA）：另一邊的路畫成淡淡的鉛筆稿疊在畫面上；按「切換」時，那一邊像水彩一樣從主角腳下暈開，原本的世界褪成灰色的鉛筆稿；現實是冷的墨藍色，「那一天」是暖的褐色水彩',
@@ -2872,6 +2880,20 @@ const ROOMS={
       {c:'cap',t:'湖面像一面鏡子。上面是你，下面也是你。'},
       {c:'cap',t:'只是下面那一個，腳下的路不太一樣。'}]}],
     exits:[]},
+  ED:{mpos:[3740,-128],name:'現實與虛幻・試作（第二版）',W:46,H:12,
+    dual:{style:'mix',alt:(r)=>{r(6,10,10,2);r(18,10,18,2);r(27,7,3,1);r(36,10,4,1,14);r(40,10,6,2);},hint:'鉛筆線是另一邊的路。按「切換」過去。'},
+    build:(r)=>{r(0,10,8,2);r(14,10,6,2);r(21,3,2,9);r(23,10,8,2);r(36,10,4,1,14);r(40,10,6,2);},spawns:[],lant:[],
+    props:[{t:'sign',c:3,g:10,text:'第二版',w:0},{t:'mlamp',c:28,g:7,w:1,id:'d1',say:'那天的燈，被你提了回來。'},
+      {t:'dtalk',c:25,g:10,lamp:'d1',
+       real:['？？？：「這裡什麼都沒有。湖結冰了，風很冷。」','？？？：「燈？⋯⋯我的燈，早就不見了。」'],
+       ill:['？？？：「你也看見了嗎？那天的燈，還亮著。」','？？？：「我把它放在高一點的地方。只有這一邊，才搆得到。」'],
+       real2:['？？？：「⋯⋯這盞燈，是我的。」','？？？：「原來它一直留在那一天裡。謝謝你，把它提回來。」'],
+       ill2:['？？？：「去吧。到那一邊，把燈還給我。」']}],
+    events:[{id:'edin',enter:true,steps:[
+      {c:'title',n:'試作・第二版',t:'燈照見的路',sub:'看得到的，就站得住。'},
+      {c:'cap',t:'淡淡的鉛筆線，是另一邊的路。燈照到的地方，看得更清楚。'},
+      {c:'cap',t:'兩邊都沒有的路，燈有時候也照得出來。'}]}],
+    exits:[{s:'R',a:7,b:9,to:'EA',c:1.2,g:10,f:1}]},
   EA:{mpos:[3740,-112],name:'現實與虛幻・試作一',W:46,H:12,
     dual:{style:'wash',alt:DUAL_ALT,hint:'褪成鉛筆線的，是另一邊。按「切換」，讓它顯影。'},
     build:DUAL_BUILD,spawns:[],lant:[],
@@ -2895,7 +2917,7 @@ const ROOMS={
     events:[{id:'ecin',enter:true,steps:[
       {c:'title',n:'試作 3／3',t:'紙的背面',sub:'同一張紙，背面畫著那一天。'},
       {c:'cap',t:'紙背透過來的淡墨，是另一頁的路。'}]}],
-    exits:[{s:'R',a:7,b:9,to:'EA',c:1.2,g:10,f:1}]},
+    exits:[{s:'R',a:7,b:9,to:'ED',c:1.2,g:10,f:1}]},
 };
 // 最終章部分④（2026-12-05.0）：H15 倒影揭曉時——帶著郵差的信（已交給倒影）／沒有帶
 const H15_LETTER=[
@@ -3830,8 +3852,8 @@ function startMirTest(){
   trig.lantern=true;trig.bossIntro=true;trig.c5end=true;trig.mirrorIntro=true;trig.gbIntro=true;trig.drillIntro=true;trig.ibIntro=true;trig.tbIntro=true;trig.kbIntro=true;trig.kb2Intro=true;trig.kbLand=true;trig.sbHalf=true;trig.ybHalf=true;trig.ybIntro=true;
   for(const id of ['smith','clock','teller','post','cart','scribe'])trig['sil:'+id]=1;
   testSkill(10);wallet=420;oil=2;updateCoin();updateOilUI();
-  loadRoom('EA');const pos={x:2*TILE,y:10*TILE-26};placePlayer(pos);placeComp();
-  checkpoint={room:'EA',...pos};hp=maxHp;updateHP();csFade=0;csFadeT=0;
+  loadRoom('ED');const pos={x:2*TILE,y:10*TILE-26};placePlayer(pos);placeComp();
+  checkpoint={room:'ED',...pos};hp=maxHp;updateHP();csFade=0;csFadeT=0;
   setMode('play');pendingName=null;onEnterRoom();
 }
 // ── 鏡湖（Z1 部分①）──────────────────────────────────────────────
@@ -3878,6 +3900,7 @@ function updateMir(dt){
   if(mirFx){mirFx.t+=dt;if(mirFx.t>.6)mirFx=null;}
   if(dualFx){dualFx.t+=dt;if(dualFx.t>DUAL_FX_T)dualFx=null;}
   if(!(level.mir||level.dual)||!mirLay)return;
+  if(level.dual)updateDTalk();
   if(level.dual){const hk='dualHint:'+level.id;if(!trig[hk]&&!cs&&mode==='play'){trig[hk]=true;flashHint(level.dual.hint,['bI'],7);}}
   else if(!trig.mirHint&&!cs&&mode==='play'){trig.mirHint=true;flashHint('湖面下的你，正看著你。按「翻面」，換到那一側。',['bI'],7);}
   for(const q of props){
@@ -3904,7 +3927,7 @@ function buildDualTerrain(){
   let o,c;try{o=mk(1-mirW);c=mk(mirW);}finally{grid=g0;TT=T0;dualBusy=false;}
   dualOtherCv=o[0];terrainCv=c[0];glowBits=c[1];
   const st=level.dual.style;
-  dualSketchCv=st==='wash'?dualSketch(mirLay[1-mirW],1-mirW):null;
+  dualSketchCv=(st==='wash'||st==='mix')?dualSketch(mirLay[1-mirW],1-mirW):null;
   dualBleedCv=null;
   if(st==='page'){const k=.2,b=document.createElement('canvas');b.width=Math.max(1,Math.ceil(WORLD_W*k));b.height=Math.max(1,Math.ceil(WORLD_H*k));const bt=b.getContext('2d');bt.drawImage(dualOtherCv,0,0,b.width,b.height);dualBleedCv=b;}
 }
@@ -3928,10 +3951,11 @@ function dualSketch(lay,w){
   return c;
 }
 function dualOtherProps(a){ctx.save();ctx.globalAlpha*=a;for(const q of props)if(q.w!=null&&q.w!==mirW)drawProp(q);ctx.restore();}
-function dualLampR(){let R=LOW?84:94;if(dualFx){const u=clamp(dualFx.t/DUAL_FX_T,0,1);R*=u<.75?0:(u-.75)/.25;}return R+Math.sin(clock*2.3)*2;}
+function dualLampR(){let R=LOW?84:94;if(dualFx&&(level.dual.style==='lamp'||level.dual.style==='mix')){const u=clamp(dualFx.t/DUAL_FX_T,0,1);R*=u<.75?0:(u-.75)/.25;}return R+Math.sin(clock*2.3)*2;}
 // 世界座標：地形畫完之後、道具之前
 function drawDualWorld(){
   const st=level.dual.style,cx=p.x+p.w/2,cy=p.y+p.h/2-4;
+  if(st==='mix'){drawDualMix();return;}
   if(st==='wash'){
     if(dualSketchCv){ctx.save();ctx.globalAlpha=.6+.15*Math.sin(clock*1.7);ctx.drawImage(dualSketchCv,0,0);ctx.restore();}
     dualOtherProps(.32);
@@ -3969,7 +3993,7 @@ function drawDualScreen(sx,sy){
   }
   if(dualFx&&dualSnap){
     const u=clamp(dualFx.t/DUAL_FX_T,0,1),e=u*u*(3-2*u),px=(dualFx.x-sx)*sc,py=(dualFx.y-sy)*sc,full=Math.hypot(cssW,cssH);
-    if(st==='wash'){
+    if(st==='wash'||st==='mix'){
       const r=Math.max(1,e*full*1.1),path=()=>{ctx.beginPath();for(let a=0,f=1;a<=6.3;a+=.12,f=0){const rr=r*(1+.09*Math.sin(a*7+dualFx.seed)+.05*Math.sin(a*13+dualFx.seed*2)),X=px+Math.cos(a)*rr,Y=py+Math.sin(a)*rr;if(f)ctx.moveTo(X,Y);else ctx.lineTo(X,Y);}ctx.closePath();};
       ctx.save();ctx.beginPath();ctx.rect(0,0,cssW,cssH);path();ctx.clip('evenodd');
       ctx.filter='grayscale(1) contrast(.8) brightness(1.15)';ctx.globalAlpha=1-u*.3;ctx.drawImage(dualSnap,0,0,cssW,cssH);ctx.filter='none';
@@ -4000,10 +4024,51 @@ function dualFlip(){
   try{if(!dualSnap)dualSnap=document.createElement('canvas');if(dualSnap.width!==cv.width||dualSnap.height!==cv.height){dualSnap.width=cv.width;dualSnap.height=cv.height;}dualSnap.getContext('2d').drawImage(cv,0,0);}catch(e){dualSnap=null;}
   setMirWorld(1-mirW,true);mirCd=MIR_CD;trig.mirFlips=(trig.mirFlips||0)+1;
   const st=level.dual.style;dualFx={t:0,x:p.x+p.w/2,y:p.y+p.h/2,dir:p.face||1,seed:Math.random()*6};
-  sfx(st==='lamp'?'lantern':st==='page'?'swipe':'float');
+  sfx(st==='lamp'?'lantern':st==='page'?'swipe':'float');if(st==='mix')dualFx.mix=1;
   const n=LOW?6:12,cx=p.x+p.w/2,cy=p.y+p.h/2;
   for(let k=0;k<n;k++){const a=k/n*6.283;parts.push({x:cx,y:cy,vx:Math.cos(a)*(60+Math.random()*60),vy:Math.sin(a)*(60+Math.random()*60)-30,life:.5,t:0,c:st==='page'?(k%2?'#efe6cf':'#5a4636'):st==='lamp'?'#ffe6b8':(mirW?'#ffcf9a':'#bcd0ff')});}
   quietInv=Math.max(quietInv,.12);invuln=Math.max(invuln,.12);
+}
+
+// ── AB1 第二版（2026-12-07.2）：啊一 選 ①＋② 的風格，並要「看到的＝站得到的」──────────
+// 現在的世界永遠畫成實心（畫出來的地面就站得上去）；另一邊只用淡淡的鉛筆虛線（①）提示；
+// 提燈照到的圓圈（②）裡，另一邊會像水彩一樣淡淡浮出來（仍然是虛的、站不上去）；
+// 燈光還會照出「介於兩邊之間」的燈路（格子 14）：兩邊都有，只有燈照到時才是實的。切換的那一下用 ① 的水彩暈開
+function drawDualGhost(){
+  if(!dualOtherCv)return;const cx=p.x+p.w/2,cy=p.y+p.h/2-4,R=dualLampR();if(R<2)return;
+  ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,6.283);ctx.clip();
+  const T=DUAL_T(1-mirW),g=ctx.createRadialGradient(cx,cy,4,cx,cy,R);g.addColorStop(0,`rgba(${T.glow},.16)`);g.addColorStop(1,`rgba(${T.glow},0)`);ctx.fillStyle=g;ctx.fillRect(cx-R,cy-R,2*R,2*R);
+  ctx.globalAlpha=.34;ctx.drawImage(dualOtherCv,0,0);ctx.restore();
+}
+function drawDualMix(){
+  const cx=p.x+p.w/2,cy=p.y+p.h/2-4,R=dualLampR();
+  if(dualSketchCv){ctx.save();ctx.globalAlpha=.28;ctx.drawImage(dualSketchCv,0,0);ctx.restore();
+    if(R>2){ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,6.283);ctx.clip();ctx.globalAlpha=.8;ctx.drawImage(dualSketchCv,0,0);ctx.restore();}}
+  if(R>2){ctx.save();ctx.lineWidth=1.2;ctx.setLineDash([5,6]);ctx.strokeStyle='rgba(255,236,200,.45)';ctx.beginPath();
+    for(let a=0;a<=6.3;a+=.18){const rr=R+Math.sin(a*5+clock*2)*1.4,X=cx+Math.cos(a)*rr,Y=cy+Math.sin(a)*rr;if(a)ctx.lineTo(X,Y);else ctx.moveTo(X,Y);}ctx.closePath();ctx.stroke();ctx.restore();
+    lights.push({x:cx,y:cy,r:R*1.3,s:.75});}
+  // 另一邊的道具：光圈外很淡，光圈裡清楚一點
+  for(const q of props){if(q.w==null||q.w===mirW)continue;const d=Math.hypot(q.c*TILE+16-cx,q.g*TILE-16-cy);ctx.save();ctx.globalAlpha*=d<R?.6:.18;drawProp(q);ctx.restore();}
+  for(const q of props)if(q.t==='dtalk')drawDTalk(q);
+}
+// 兩邊說法不同的人（試作）：現實裡是冷冷的灰影，那一天裡提著燈、帶著暖光
+let nearDT=null;
+function drawDTalk(q){
+  const x=q.c*TILE+16,by=q.g*TILE,warm=mirW===1;
+  ctx.save();ctx.globalAlpha=warm?1:.8;
+  if(warm){glowAt(x+10,by-30,36,.45,'255,210,150');lights.push({x:x+10,y:by-30,r:90,s:.7,c:'255,210,150',g:.16});}
+  drawCreature(x,by,22,30,-1,!warm);
+  if(warm){ctx.save();ctx.translate(x-12,by-34);ctx.scale(.55,.55);drawLampFig(0,0,Math.sin(clock*2)*.1,1.4);ctx.restore();}
+  ctx.restore();
+  if(nearDT===q&&!cs){ctx.save();ctx.textAlign='center';ctx.font='11px "Noto Serif TC","Songti TC",serif';ctx.fillStyle='rgba(255,226,170,.9)';ctx.fillText(pcText('？？？　按「對話」'),x,by-44);ctx.restore();}
+}
+function updateDTalk(){
+  nearDT=null;if(!level.dual)return;
+  for(const q of props)if(q.t==='dtalk'&&Math.abs(q.c*TILE+16-(p.x+p.w/2))<40&&Math.abs(q.g*TILE-(p.y+p.h))<16&&p.grounded){nearDT=q;break;}
+  if(nearDT&&input.ip&&mode==='play'&&!cs){input.ip=false;const q=nearDT,got=!!trig['ml:'+level.id+':'+q.lamp];
+    const L=mirW?(got?q.ill2:q.ill):(got?q.real2:q.real);
+    if(got&&mirW===0)trig['dt:'+level.id]=1;
+    playCS(L.map(t=>({c:'cap',t})),()=>{calmT=.4;});}
 }
 
 // 「記憶裡的燈」：只在其中一側的小燈（試作房用來教翻面）
@@ -4703,7 +4768,7 @@ const TRACKS={
   swamp:{root:47,sc:[0,3,5,6,7,10],bpm:50,pad:[[0,6,15],[-1,6,12]],mel:.14,oct:0,filt:600,sub:true,drip:true},
   heart:{root:55,sc:[0,2,4,7,9],bpm:56,pad:[[0,4,7,14],[-3,4,9,12],[5,9,12,16]],mel:.4,oct:1,filt:1300}
 };
-const ROOM_TRACK={E0:'ch10',EA:'ch10',EB:'ch10',EC:'ch10',H1:'ch10',H2:'ch10',H3:'ch10',H4:'ch10',H5:'ch10',H6:'ch10',H7:'ch10',H8:'ch10',H9:'ch10',H10:'ch10',H11:'ch10',H12:'ch10',H13:'ch10',H14:'ch10',H15:'ch10',H16:'ch10',Y1:'ch1',Y2:'ch1',Y3:'ch1',Y4:'ch1',X1:'ch1',X2:'ch1',X3:'ch1',X4:'ch1',WB:'ch9',W1:'ch9',W2:'ch9',W3:'ch9',W4:'ch9',W5:'ch9',W6:'ch9',W7:'ch9',W8:'ch9',W9:'ch9',W10:'ch9',W11:'ch9',W12:'ch9',W13:'ch9',W14:'ch9',W15:'ch9',W16:'ch9',W17:'ch9',L1:'ch8',L2:'ch8',L3:'ch8',L4:'ch8',L5:'ch8',L6:'ch8',L7:'ch8',L8:'ch8',L9:'ch8',L10:'ch8',L11:'ch8',L12:'ch8',L13:'ch8',LB:'hush',K1:'ch7',K2:'ch7',K3:'ch7',K4:'ch7',K5:'ch7',K6:'ch7',K7:'ch7',K8:'ch7',K9:'ch7',K10:'ch7',K11:'ch7',KB:'hush',KB2:'ch7',G1:'ch6',G2:'ch6',G3:'ch6',G4:'ch6',G5:'ch6',G6:'ch6',G7:'ch6',G8:'ch6',G9:'ch6',GB:'ch6',I1:'ch5',I2:'ch5',I3:'ch5',I4:'ch5',I5:'ch5',I6:'ch5',I7:'ch5',I8:'ch5',I9:'ch5',I7U:'hush',IB:'hush',M1:'ch4',M2:'ch4',M3:'ch4',M4:'ch4',M5:'ch4',M6:'ch4',T1:'ch3',T2:'ch3',T3:'ch3',T4:'ch3',D1:'ch2',D2:'ch2',D3:'ch2',old:'ch1',R1:'ch1',R2:'ch1',R3:'ch1',S1:'ch1',R4:'ch1',S2:'ch1',R5:'ch1',N1:'ch1',N2:'ch1',R6:'ch1',C1:'ch2',C2:'ch2',C3:'ch2',C4:'ch2',C5:'ch2'};
+const ROOM_TRACK={E0:'ch10',ED:'ch10',EA:'ch10',EB:'ch10',EC:'ch10',H1:'ch10',H2:'ch10',H3:'ch10',H4:'ch10',H5:'ch10',H6:'ch10',H7:'ch10',H8:'ch10',H9:'ch10',H10:'ch10',H11:'ch10',H12:'ch10',H13:'ch10',H14:'ch10',H15:'ch10',H16:'ch10',Y1:'ch1',Y2:'ch1',Y3:'ch1',Y4:'ch1',X1:'ch1',X2:'ch1',X3:'ch1',X4:'ch1',WB:'ch9',W1:'ch9',W2:'ch9',W3:'ch9',W4:'ch9',W5:'ch9',W6:'ch9',W7:'ch9',W8:'ch9',W9:'ch9',W10:'ch9',W11:'ch9',W12:'ch9',W13:'ch9',W14:'ch9',W15:'ch9',W16:'ch9',W17:'ch9',L1:'ch8',L2:'ch8',L3:'ch8',L4:'ch8',L5:'ch8',L6:'ch8',L7:'ch8',L8:'ch8',L9:'ch8',L10:'ch8',L11:'ch8',L12:'ch8',L13:'ch8',LB:'hush',K1:'ch7',K2:'ch7',K3:'ch7',K4:'ch7',K5:'ch7',K6:'ch7',K7:'ch7',K8:'ch7',K9:'ch7',K10:'ch7',K11:'ch7',KB:'hush',KB2:'ch7',G1:'ch6',G2:'ch6',G3:'ch6',G4:'ch6',G5:'ch6',G6:'ch6',G7:'ch6',G8:'ch6',G9:'ch6',GB:'ch6',I1:'ch5',I2:'ch5',I3:'ch5',I4:'ch5',I5:'ch5',I6:'ch5',I7:'ch5',I8:'ch5',I9:'ch5',I7U:'hush',IB:'hush',M1:'ch4',M2:'ch4',M3:'ch4',M4:'ch4',M5:'ch4',M6:'ch4',T1:'ch3',T2:'ch3',T3:'ch3',T4:'ch3',D1:'ch2',D2:'ch2',D3:'ch2',old:'ch1',R1:'ch1',R2:'ch1',R3:'ch1',S1:'ch1',R4:'ch1',S2:'ch1',R5:'ch1',N1:'ch1',N2:'ch1',R6:'ch1',C1:'ch2',C2:'ch2',C3:'ch2',C4:'ch2',C5:'ch2'};
 function roomTrack(id){if(id==='WB')return yb&&yb.active?'snowboss':'ch9';if(id==='LB')return sb&&sb.active?'swordboss':F.inkDone?'ch8':'hush';if(id==='KB2')return (kb&&kb.active)?'festboss':'ch7';if(id==='KB')return (kb&&kb.active)?'festboss':F.festDone?'ch7':'hush';if(id==='GB')return (tb&&!tb.dead&&!F.towerDone)?'clockboss':'ch6';if(id==='IB')return (ib&&!ib.dead&&!F.iceDone)?'boss2':'hush';if(id==='M7')return (dr&&!dr.dead&&!F.drillDone)?'boss':'ch4';if(id==='T5')return (gb&&!gb.dead&&!F.guideDone)?'boss':'ch3';if(id==='D4')return (mirror&&!mirror.dead&&!F.mirrorDone)?'boss':'ch2';if(id==='B1')return (!F.bossDone&&boss&&!boss.dead)?(boss.form===2?'boss2':'boss'):'ch1';return ROOM_TRACK[id]||'ch1';}
 function setMusic(key,force){
   pendingMusic=key;if(!AC)return;if(key===curKey&&!force)return;curKey=key;
@@ -5236,9 +5301,9 @@ function update(dt){
   nearCarry=null;
   if(!nearNpc&&!nearPortal&&!nearMark&&!nearBoat&&carryT<=0&&level.id!=='WB'&&coldOn()&&p.grounded)for(const q of tlamps){if(q.on>0&&!q.carried&&Math.abs(q.cx-(p.x+p.w/2))<40&&Math.abs(q.g*TILE-(p.y+p.h))<12){nearCarry=q;break;}}
   nearLant=null;
-  if(!nearNpc&&!nearPortal&&!nearMark&&!nearBoat&&!boatCanLeave()&&p.grounded&&!(boss&&boss.active&&!boss.dead))for(const L of lanterns){if(Math.abs(L.x+L.w/2-(p.x+p.w/2))<34&&Math.abs(L.g*TILE-(p.y+p.h))<14){nearLant=L;break;}}
+  if(!nearNpc&&!nearDT&&!nearPortal&&!nearMark&&!nearBoat&&!boatCanLeave()&&p.grounded&&!(boss&&boss.active&&!boss.dead))for(const L of lanterns){if(Math.abs(L.x+L.w/2-(p.x+p.w/2))<34&&Math.abs(L.g*TILE-(p.y+p.h))<14){nearLant=L;break;}}
   if(nearLant)nearCarry=null;
-  setAtkLabel(nearNpc?'對話':(nearPortal||nearMark||nearBoat||boatCanLeave())?'進入':nearLant?'點燈':nearCarry?'提燈':'攻擊');
+  setAtkLabel(nearNpc||nearDT?'對話':(nearPortal||nearMark||nearBoat||boatCanLeave())?'進入':nearLant?'點燈':nearCarry?'提燈':'攻擊');
   if(nearLant&&!trig.kindleHint&&!cs){trig.kindleHint=true;flashHint('燈在這裡等你。按「點燈」，點亮它。',['bE'],5);}
   if((input.ip||input.fp)&&nearLant&&ctrl){input.ip=false;input.fp=false;kindleLant(nearLant);}
   if(nearCarry&&!trig.carryHint&&!cs){trig.carryHint=true;flashHint(platform==='pc'?'燈還亮著。提起它，帶著走一段（按「對話」）':'燈還亮著。提起它，帶著走一段（按「提燈」）',['bE'],5);}
@@ -6598,6 +6663,7 @@ function render(dt){
   ctx.setTransform(dpr*sc,0,0,dpr*sc,-sx*dpr*sc,-sy*dpr*sc);
   if(tb&&tb.tilt){const tcx=sx+viewW/2,tcy=sy+viewH/2;ctx.translate(tcx,tcy);ctx.rotate(tb.tilt);ctx.translate(-tcx,-tcy);}
   if(level.id==='old')glowAt(28*TILE,11*TILE+10,90,.32+.1*Math.sin(clock*2),'140,235,220');
+  if(level.dual&&mirLay&&level.dual.style==='mix')drawDualGhost();
   if(terrainCv){ctx.drawImage(terrainCv,0,0);for(const b of glowBits)lights.push(b);}{
   const i0=Math.max(0,Math.floor(sx/TILE)),i1=Math.min(W-1,Math.ceil((sx+viewW)/TILE));
   const j0=Math.max(0,Math.floor(sy/TILE)),j1=Math.min(H-1,Math.ceil((sy+viewH)/TILE));
@@ -7082,7 +7148,7 @@ const THEMES={
   K7:FEST_T({glow:'255,170,100',dark:.58}),K8:FEST_T({glow:'255,200,130',dark:.54}),K9:FEST_T({dark:.62}),K10:FEST_T({bg:['#141846','#0c1034','#030414'],dark:.6}),K11:FEST_T({dark:.56}),KB:FEST_T({bg:['#2a1830','#1a1024','#06040c'],glow:'255,150,100',dark:.6}),KB2:FEST_T({bg:['#1c1c52','#141646','#06061c'],glow:'255,170,110',dark:.5}),
   L1:LIB_T(),L2:LIB_T({dark:.6}),L3:LIB_T({dark:.68}),L4:LIB_T({dark:.62}),L5:LIB_T({bg:['#1e1a26','#13101a','#050408'],dark:.62}),L6:LIB_T({glow:'255,210,150',dark:.56}),L7:LIB_T({dark:.64}),
   L8:LIB_T({dark:.7}),L9:LIB_T({dark:.64}),L10:LIB_T({bg:['#1c1a28','#12101c','#040408'],dark:.62}),L11:LIB_T({glow:'255,210,150',dark:.56}),L12:LIB_T({dark:.6}),L13:LIB_T({dark:.62}),LB:LIB_T({bg:['#20162a','#140e1c','#05030a'],dark:.66}),
-  H1:LAKE_T({dark:.68}),H2:LAKE_T(),H3:LAKE_T({bg:['#161a34','#0d1024','#03040a'],fog:'180,196,236',dark:.8}),H4:LAKE_T({glow:'255,206,140',dark:.64}),H5:LAKE_T({dark:.82}),H6:LAKE_T({bg:['#161a34','#0d1024','#03040a'],dark:.8}),H7:LAKE_T({glow:'255,206,140',dark:.62}),H8:LAKE_T({bg:['#121630','#0a0d20','#020308'],fog:'170,186,230',dark:.84}),H9:LAKE_T({bg:['#2a2a4a','#1a1c36','#0a0b18'],glow:'255,206,150',dark:.66}),H10:LAKE_T({bg:['#24264a','#16183a','#070814'],dark:.8}),H11:LAKE_T({bg:['#2c2c50','#1c1e3a','#0b0c1a'],glow:'255,206,150',dark:.6}),H12:LAKE_T({bg:['#2e2e52','#1e203c','#0c0d1c'],glow:'255,214,170',dark:.66}),H13:LAKE_T({bg:['#30325a','#202444','#0d0f20'],fog:'190,200,236',dark:.74}),H14:LAKE_T({bg:['#2a2c52','#1a1c3c','#0a0b18'],fog:'190,200,236',dark:.8}),H15:LAKE_T({bg:['#34365e','#232648','#0e1022'],glow:'255,220,170',dark:.58}),H16:LAKE_T({bg:['#383a62','#26294c','#0f1124'],glow:'255,214,160',dark:.56}),E0:LAKE_T({bg:['#07080f','#151730','#2a3156'],glow:'255,220,170',dark:.5}),EA:DUAL_T(0),EB:DUAL_T(0),EC:DUAL_T(0),
+  H1:LAKE_T({dark:.68}),H2:LAKE_T(),H3:LAKE_T({bg:['#161a34','#0d1024','#03040a'],fog:'180,196,236',dark:.8}),H4:LAKE_T({glow:'255,206,140',dark:.64}),H5:LAKE_T({dark:.82}),H6:LAKE_T({bg:['#161a34','#0d1024','#03040a'],dark:.8}),H7:LAKE_T({glow:'255,206,140',dark:.62}),H8:LAKE_T({bg:['#121630','#0a0d20','#020308'],fog:'170,186,230',dark:.84}),H9:LAKE_T({bg:['#2a2a4a','#1a1c36','#0a0b18'],glow:'255,206,150',dark:.66}),H10:LAKE_T({bg:['#24264a','#16183a','#070814'],dark:.8}),H11:LAKE_T({bg:['#2c2c50','#1c1e3a','#0b0c1a'],glow:'255,206,150',dark:.6}),H12:LAKE_T({bg:['#2e2e52','#1e203c','#0c0d1c'],glow:'255,214,170',dark:.66}),H13:LAKE_T({bg:['#30325a','#202444','#0d0f20'],fog:'190,200,236',dark:.74}),H14:LAKE_T({bg:['#2a2c52','#1a1c3c','#0a0b18'],fog:'190,200,236',dark:.8}),H15:LAKE_T({bg:['#34365e','#232648','#0e1022'],glow:'255,220,170',dark:.58}),H16:LAKE_T({bg:['#383a62','#26294c','#0f1124'],glow:'255,214,160',dark:.56}),E0:LAKE_T({bg:['#07080f','#151730','#2a3156'],glow:'255,220,170',dark:.5}),EA:DUAL_T(0),ED:DUAL_T(0),EB:DUAL_T(0),EC:DUAL_T(0),
   W1:SNOW_T(),W2:SNOW_T({dark:.7}),W3:SNOW_T({dark:.68}),W4:SNOW_T({glow:'255,200,140',dark:.56}),W5:SNOW_T({dark:.72}),W6:SNOW_T({bg:['#262a40','#171a2c','#06070e'],dark:.7}),W7:SNOW_T({dark:.7}),W8:SNOW_T({bg:['#262a40','#171a2c','#06070e'],dark:.7}),W9:SNOW_T({dark:.74}),W10:SNOW_T({glow:'255,200,140',dark:.62}),W11:SNOW_T({bg:['#1f2336','#13162a','#05060c'],dark:.76}),W12:SNOW_T({dark:.66}),W13:SNOW_T({glow:'255,190,130',dark:.6}),W14:SNOW_T({bg:['#1f2336','#13162a','#05060c'],dark:.72}),W15:SNOW_T({dark:.74}),W16:SNOW_T({dark:.7}),W17:SNOW_T({glow:'255,190,130',dark:.62}),WB:SNOW_T({bg:['#2c3046','#1a1d30','#07080f'],dark:.64}),
   I7U:ICE_T({bg:['#0e2038','#081628','#02060e'],lay:['rgba(40,80,130,.45)','rgba(16,36,64,.88)'],fog:'130,180,230',glow:'200,230,255',dark:.74,snow:false}),
   R6:{bg:['#3a3020','#231c18','#0c0a08'],glow:'255,210,140',lay:['rgba(120,100,66,.45)','rgba(66,54,38,.84)'],fog:'230,200,150',top:[98,84,66],deep:[30,24,20],rim:'240,205,145',moss:'165,150,95',mush:'255,220,140',bulb:'255,232,175',dark:.6,spore:'255,230,180',ruins:true}
