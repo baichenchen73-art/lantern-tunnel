@@ -2,9 +2,17 @@
 chcp 65001 >nul
 cd /d "%~dp0"
 title 地道
+set "SRC=https://github.com/baichenchen73-art/lantern-tunnel-src.git"
+set "CUR="
+for /f "delims=" %%u in ('git remote get-url origin 2^>nul') do set "CUR=%%u"
+if not defined CUR goto pull
+if /i "%CUR%"=="%SRC%" goto pull
+echo 下載來源改成私人儲存庫 lantern-tunnel-src……
+git remote set-url origin "%SRC%"
+:pull
 echo 正在下載最新版……
-git pull --ff-only
-if errorlevel 1 echo 無法更新（可能沒有網路），先用目前的版本開啟。
+git pull --ff-only origin main
+if errorlevel 1 echo 無法更新（可能沒有網路、還沒登入 GitHub，或電腦上有還沒推上去的修改），先用目前的版本開啟。
 where npm >nul 2>nul
 if errorlevel 1 goto browser
 if not exist node_modules\electron (
