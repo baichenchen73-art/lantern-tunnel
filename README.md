@@ -1,7 +1,5 @@
 # 地道
 
-<a href="https://4388.fun/g/25886" target="_blank" rel="noopener"><img src="https://4388.fun/badge-zh.png" width="176" height="44" alt="已收錄於 4388 小遊戲"></a>
-
 [立即線上遊玩](https://baichenchen73-art.github.io/lantern-tunnel/)
 
 不用下載、不用登入，電腦和手機的瀏覽器都能玩。
