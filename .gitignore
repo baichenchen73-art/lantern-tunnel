@@ -1,4 +1,7 @@
 node_modules/
+public/
 .DS_Store
 Thumbs.db
 程式地圖.md
+test_log.txt
+autotest_shots/

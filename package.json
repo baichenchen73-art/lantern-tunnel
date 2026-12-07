@@ -10,6 +10,7 @@
     "map": "node tools/codemap.js"
   },
   "devDependencies": {
-    "electron": "latest"
+    "electron": "latest",
+    "javascript-obfuscator": "^5.11.0"
   }
 }
