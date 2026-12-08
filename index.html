@@ -791,7 +791,7 @@ body:not(.pc) #restartBtn{display:none}
       <div class="card mapcard paper">
         <div class="tabs"><button class="tab on" data-tab="map">地圖</button><button class="tab" data-tab="quest">任務</button><button class="tab" data-tab="coll">收集冊</button></div>
         <div id="tabMap">
-          <div class="mapBar"><div id="mapRegions" class="mapRegions"></div><div class="mapCtl"><button id="mapZoomIn" aria-label="放大">＋</button><button id="mapZoomOut" aria-label="縮小">－</button><button id="mapHere">◎ 目前位置</button></div></div>
+          <div class="mapBar"><div id="mapRegions" class="mapRegions"></div><div class="mapCtl"><button id="mapZoomIn" aria-label="放大">＋</button><button id="mapZoomOut" aria-label="縮小">－</button><button id="mapHere">◎ 目前位置</button><button id="mapWorldBtn" style="display:none">現實</button></div></div>
           <canvas id="mapCv"></canvas>
           <div id="mapItems" aria-label="身上的道具"></div>
           <div id="merchTp" class="merchTp"></div>
@@ -892,11 +892,18 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-08.1';
+const GAME_VERSION='2026-12-08.2';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-08.2','第十章「切換」正式化第一步：兩個世界各有自己的地形畫法＋地圖頁可以切換「現實／那一天」（待辦 Z1 製作第①部分）',[
+    '新增（待辦 Z1 第①部分正式化）：第十章的「現實」改用自己的地形畫法——結冰的湖：冷藍的冰塊、表面一層霜和小霜點、冰裡有一道道裂縫',
+    '新增（待辦 Z1 第①部分正式化）：「那一天」改用自己的地形畫法——那天傍晚的湖邊：一條一條木板鋪成的木棧道、底下的木樁、上面積著小雪堆，底下是踩實的暖褐雪土',
+    '修改（待辦 Z1）：兩邊的地形只畫「站得上去」的地方，燈路仍是燈照到才變實——照 啊一 說的「看到的＝站得到的」',
+    '新增（待辦 Z1 第①部分正式化）：地圖頁多一顆「現實／那一天」的鈕，可以切換看兩張地圖（現實是藍灰色、那一天是暖褐色）；打開地圖時先顯示你現在所在的那一邊；左上的小地圖也跟著你現在的那一邊',
+    '說明：目前只有測試用的「現實／那一天（試作 ED）」房間用到；第十章新房間從下一部分（岸邊 1～4 房）開始照這套做，正式流程不受影響'
+  ]],
   ['2026-12-08.1','存檔燈不能重複回血（待辦 AC2）＋點燈提示只出現第一次（待辦 AC3）＋Boss 被打中的反應（待辦 Z3 第二部分）',[
     '修正（待辦 AC2）：以前在同一盞存檔燈一直按點燈，可以一直回血——現在同一盞燈回過一次血，就「暖過你了」：再按只會存檔、不回血',
     '新增（待辦 AC2）：在另一盞存檔燈點過燈，或倒下之後，剛才那盞燈才會再回血；回血仍是 2 格（W2 照舊），存檔永遠可以',
@@ -3969,9 +3976,57 @@ function buildDualTerrain(){
   let o,c;try{o=mk(1-mirW);c=mk(mirW);}finally{grid=g0;TT=T0;dualBusy=false;}
   dualOtherCv=o[0];terrainCv=c[0];glowBits=c[1];
   const st=level.dual.style;
+  // Z1 部分①正式化（2026-12-08.1）：'mix'（之後第十章的正式切換）兩邊各用自己的手繪地形
+  if(st==='mix'){terrainCv=dualPaint(mirLay[mirW],mirW);dualOtherCv=dualPaint(mirLay[1-mirW],1-mirW);glowBits=[];}
   dualSketchCv=(st==='wash'||st==='mix')?dualSketch(mirLay[1-mirW],1-mirW):null;
   dualBleedCv=null;
   if(st==='page'){const k=.2,b=document.createElement('canvas');b.width=Math.max(1,Math.ceil(WORLD_W*k));b.height=Math.max(1,Math.ceil(WORLD_H*k));const bt=b.getContext('2d');bt.drawImage(dualOtherCv,0,0,b.width,b.height);dualBleedCv=b;}
+}
+// Z1 部分①正式化（2026-12-08.1）：第十章兩個世界各自的地形畫法
+// 現實（w=0）：結冰的湖——冷藍的冰塊、表面一層霜、冰裡有裂縫
+// 那一天（w=1）：那天傍晚的湖邊——木棧道（一條一條的木板＋底下的木樁）、上面積著小雪堆、底下是踩實的暖褐雪土
+// 只畫「站得上去」的格子（1、4、5）；燈路（14）照舊由燈照冰畫
+function dualPaint(lay,w){
+  const c=document.createElement('canvas');c.width=WORLD_W;c.height=WORLD_H;const t=c.getContext('2d');
+  const S=(i,j)=>i>=0&&i<W&&j>=0&&j<H&&(lay[j][i]===1||lay[j][i]===4||lay[j][i]===5);
+  const hs=(i,j,k)=>(((i*92821)^(j*68917)^(k*1013))>>>0),lerp=(a,b,u)=>Math.round(a+(b-a)*u);
+  const P=w?{top:[176,132,96],deep:[70,46,36],ink:'rgba(34,20,14,.92)',rim:'255,236,206'}:{top:[150,186,214],deep:[30,46,78],ink:'rgba(8,12,26,.92)',rim:'226,240,255'};
+  t.lineCap='round';t.lineJoin='round';
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++){
+    if(!S(i,j))continue;let u=0;while(u<3&&S(i,j-u-1))u++;const k=u/3,x=i*TILE,y=j*TILE,h=hs(i,j,1);
+    t.fillStyle=`rgb(${lerp(P.top[0],P.deep[0],k)},${lerp(P.top[1],P.deep[1],k)},${lerp(P.top[2],P.deep[2],k)})`;t.fillRect(x,y,TILE+.6,TILE+.6);
+    if(!w){// 冰：斜的反光條＋裂縫
+      t.strokeStyle=`rgba(230,244,255,${u?.06:.14})`;t.lineWidth=3;t.beginPath();const ox=(h>>3)%20;t.moveTo(x+ox,y+TILE-4);t.lineTo(x+ox+10,y+6);t.stroke();
+      if(h%3===0){t.strokeStyle='rgba(12,20,40,.55)';t.lineWidth=1;t.beginPath();let cx=x+4+(h>>5)%24,cy=y+(u?2:8);t.moveTo(cx,cy);
+        for(let m=0;m<4;m++){cx+=((h>>(m*3))%9)-4;cy+=5+((h>>(m*2+7))%4);t.lineTo(cx,cy);}t.stroke();
+        t.strokeStyle='rgba(220,236,255,.25)';t.beginPath();t.moveTo(cx,cy);t.lineTo(cx+3,cy-4);t.stroke();}
+    }else{// 那一天：雪土裡的小石子、踩過的痕
+      t.fillStyle='rgba(40,26,20,.35)';for(let m=0;m<2;m++){const sx=x+4+((h>>(m*5))%24),sy=y+8+((h>>(m*4+3))%20);t.beginPath();t.ellipse(sx,sy,2.2,1.5,0,0,6.283);t.fill();}
+      if(u===0&&!S(i,j+1)){}// 細節在下面描邊時畫
+    }
+  }
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++){
+    if(!S(i,j))continue;const x=i*TILE,y=j*TILE,h=hs(i,j,2),jt=n=>(((h>>n)%5)-2)*.45,top=!S(i,j-1);
+    t.strokeStyle=P.ink;t.lineWidth=1.7;t.beginPath();
+    if(top){t.moveTo(x,y+jt(1));t.quadraticCurveTo(x+16,y+jt(4)-.5,x+TILE,y+jt(7));}
+    if(!S(i,j+1)&&j<H-1){t.moveTo(x,y+TILE+jt(2));t.lineTo(x+TILE,y+TILE+jt(8));}
+    if(!S(i-1,j)){t.moveTo(x+jt(3),y);t.quadraticCurveTo(x+jt(6)-.5,y+16,x+jt(9),y+TILE);}
+    if(!S(i+1,j)){t.moveTo(x+TILE+jt(3),y);t.quadraticCurveTo(x+TILE+jt(6)+.5,y+16,x+TILE+jt(9),y+TILE);}
+    t.stroke();
+    if(!top)continue;
+    if(!w){// 冰面的霜：一條亮邊＋細小的霜點
+      const g=t.createLinearGradient(0,y,0,y+8);g.addColorStop(0,`rgba(${P.rim},.75)`);g.addColorStop(1,`rgba(${P.rim},0)`);t.fillStyle=g;t.fillRect(x+(S(i-1,j)?0:3),y+1,TILE-(S(i-1,j)?0:3)-(S(i+1,j)?0:3),8);
+      t.fillStyle='rgba(240,248,255,.7)';for(let m=0;m<3;m++)t.fillRect(x+3+((h>>(m*4))%26),y+2+((h>>(m*3+1))%3),1.4,1.4);
+    }else{// 木棧道：表面一排木板（板縫）＋板頭的釘子；底下的木樁；有些地方積著小雪堆
+      t.fillStyle='#8a6440';t.fillRect(x,y,TILE+.6,7);
+      t.strokeStyle='rgba(34,20,14,.75)';t.lineWidth=1;t.beginPath();t.moveTo(x,y+7);t.lineTo(x+TILE,y+7);
+      for(let m=0;m<2;m++){const bx=x+((h>>(m*4))%6)+m*16+8;t.moveTo(bx,y+1);t.lineTo(bx,y+7);}t.stroke();
+      t.strokeStyle='rgba(255,226,180,.35)';t.beginPath();t.moveTo(x+1,y+1.5);t.lineTo(x+TILE-1,y+1.5);t.stroke();
+      if(!S(i,j+1)||h%4===0){const px=x+10+(h>>6)%12;t.fillStyle='#5a3e28';t.fillRect(px,y+7,4,TILE-7);t.strokeStyle='rgba(34,20,14,.7)';t.strokeRect(px,y+7,4,TILE-7);}
+      if(h%3===0){const sx=x+6+(h>>7)%18,sw=8+(h>>9)%8;t.fillStyle='#eef3f8';t.beginPath();t.moveTo(sx-sw,y+1);t.quadraticCurveTo(sx,y-5-(h>>11)%3,sx+sw,y+1);t.closePath();t.fill();t.strokeStyle='rgba(60,44,40,.45)';t.lineWidth=1;t.stroke();}
+    }
+  }
+  return c;
 }
 // 記憶顯影：另一邊的地形畫成鉛筆稿（雙線描邊＋斜排線）
 function dualSketch(lay,w){
@@ -7664,9 +7719,10 @@ function drawRings(dt){
 }
 
 // ---------- 手繪地圖 ----------
-function roomGridFor(id){
+function roomGridFor(id,w){
   const r=ROOMS[id],g=Array.from({length:r.H},()=>new Array(r.W).fill(0));
-  r.build((x,y,w,h,v=1)=>{for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)if(i>=0&&i<r.W&&j>=0&&j<r.H)g[j][i]=v;},r.W,r.H);
+  // Z1 部分①（2026-12-08.1）：第十章的房間有兩張地圖——w=1 時畫「那一天」的地形
+  ((r.dual&&w===1)?r.dual.alt:r.build)((x,y,w,h,v=1)=>{for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)if(i>=0&&i<r.W&&j>=0&&j<r.H)g[j][i]=v;},r.W,r.H);
   // 機關齒輪：打開的橋／倒下的指針畫成地面，還沒打開的閘門／豎著的指針畫成牆（和房間裡看到的一樣）
   for(const m of (r.mechs||[])){const open=!!trig['mech:'+id+':'+m.id];
     for(const [i,j] of mCells(open?m.on:m.off))if(i>=0&&i<r.W&&j>=0&&j<r.H)g[j][i]=1;
@@ -7686,7 +7742,7 @@ function refreshMini(){
   const c=document.createElement('canvas');c.width=(MB.x1-MB.x0)*MPX;c.height=(MB.y1-MB.y0)*MPX;const t=c.getContext('2d');
   for(const id in ROOMS){
     const r=ROOMS[id];if(!r.mpos||!visited.has(id))continue;
-    const g=roomGridFor(id),ox=(r.mpos[0]-MB.x0)*MPX,oy=(r.mpos[1]-MB.y0)*MPX,cur=level&&level.id===id;
+    const g=roomGridFor(id,level&&level.id===id&&level.dual?mirW:0),ox=(r.mpos[0]-MB.x0)*MPX,oy=(r.mpos[1]-MB.y0)*MPX,cur=level&&level.id===id;
     for(let j=0;j<r.H;j++)for(let i=0;i<r.W;i++){
       if(!g[j][i]){t.fillStyle=cur?'rgba(255,210,150,.2)':'rgba(160,140,230,.16)';t.fillRect(ox+i*MPX,oy+j*MPX,MPX,MPX);}
       else if(edgeAir(g,i,j)){t.fillStyle=cur?'rgba(255,225,180,.85)':'rgba(215,205,240,.7)';t.fillRect(ox+i*MPX,oy+j*MPX,MPX,MPX);}
@@ -7730,6 +7786,9 @@ function mapGoRegion(i){const [cw,ch]=mapSize();let x0=1e9,y0=1e9,x1=-1e9,y1=-1e
 function renderMapRegions(){const el=$('mapRegions');if(!el)return;el.innerHTML='';
   MAP_REGIONS.forEach(([name,re],i)=>{if(![...visited].some(id=>ROOMS[id]&&ROOMS[id].mpos&&re.test(id)))return;
     const b=document.createElement('button');b.textContent=name;b.className=mapRegOn===i?'on':'';b.onclick=()=>{mapGoRegion(i);renderMapRegions();sfx('ui');};el.appendChild(b);});}
+// Z1 部分①：地圖頁「現實／那一天」兩張地圖（只有走過第十章的兩個世界的房間時才出現這顆鈕）
+let mapWorld=0;
+function mapWorldUI(){const b=$('mapWorldBtn');if(!b)return;const has=(level&&level.dual)||[...visited].some(id=>ROOMS[id]&&ROOMS[id].dual);b.style.display=has?'':'none';b.textContent=mapWorld?'那一天':'現實';b.title='切換地圖：現實／那一天';}
 function drawPaperMap(){
   const m=$('mapCv');if(!m.clientWidth)return;
   const B=mapAllB();if(B.x1<B.x0)return;
@@ -7741,13 +7800,13 @@ function drawPaperMap(){
   for(const id in ROOMS){
     const r=ROOMS[id];if(!r.mpos||!visited.has(id))continue;
     const [ox,oy]=r.mpos;if(X(ox+r.W)<-20||X(ox)>cw+20||Y(oy+r.H)<-20||Y(oy)>ch+20)continue;
-    const g=roomGridFor(id);
-    t.fillStyle='rgba(255,251,238,.6)';
+    const g=roomGridFor(id,mapWorld),dw=r.dual&&mapWorld===1;
+    t.fillStyle=dw?'rgba(255,236,210,.6)':r.dual?'rgba(236,244,255,.6)':'rgba(255,251,238,.6)';
     for(let j=0;j<r.H;j++)for(let i=0;i<r.W;i++)if(!g[j][i])t.fillRect(X(ox+i),Y(oy+j),k+.4,k+.4);
     for(let j=0;j<r.H;j++)for(let i=0;i<r.W;i++){
       if(!g[j][i]||!edgeAir(g,i,j))continue;
       const h=((i*7919)^(j*104729)^(ox*31))>>>0,jit=((h%7)-3)*.06*k;
-      t.fillStyle=`rgba(58,42,34,${.62+(h%5)*.06})`;t.fillRect(X(ox+i)+jit,Y(oy+j)-jit,k+.5,k+.5);
+      t.fillStyle=r.dual?(dw?`rgba(122,74,40,${.62+(h%5)*.06})`:`rgba(40,58,96,${.62+(h%5)*.06})`):`rgba(58,42,34,${.62+(h%5)*.06})`;t.fillRect(X(ox+i)+jit,Y(oy+j)-jit,k+.5,k+.5);
     }
     if(level&&level.id===id){
       t.strokeStyle='#b0382f';t.lineWidth=1.5;t.setLineDash([5,4]);t.strokeRect(X(ox)-2,Y(oy)-2,r.W*k+4,r.H*k+4);t.setLineDash([]);
@@ -11782,7 +11841,7 @@ function merchTeleport(id){const M=MERCH[id];if(!M||!atLitLantern()||inBossFight
   const l=merchSpot(id);
   $('mapOv').classList.remove('show');checkRotate();tpSel=null;
   trans={phase:'out',t:0,e:{to:M.room,tp:true,px:l.c*TILE+6,py:l.g*TILE-p.h,f:1}};dashT=0;}
-function openMap(){renderMerchTp();renderMapItems();tpSel=null;MV=null;mapRegOn=-1;renderMapRegions();$('tpBtn').style.display='none';$('questList').innerHTML=questHTML();$('collList').innerHTML=collHTML();$('mapOv').classList.add('show');setTab('map');checkRotate();}
+function openMap(){mapWorld=level&&level.dual?mirW:0;mapWorldUI();renderMerchTp();renderMapItems();tpSel=null;MV=null;mapRegOn=-1;renderMapRegions();$('tpBtn').style.display='none';$('questList').innerHTML=questHTML();$('collList').innerHTML=collHTML();$('mapOv').classList.add('show');setTab('map');checkRotate();}
 function mapHTML(box){
   const minX=0,maxX=9.5,minY=1,maxY=4,sw=maxX-minX,sh=maxY-minY;
   box.style.aspectRatio=`${sw} / ${sh}`;
@@ -11948,7 +12007,8 @@ function mapTap(mx,my){
   mc.addEventListener('pointerup',end);mc.addEventListener('pointercancel',end);
   mc.addEventListener('wheel',e=>{e.preventDefault();const q=rel(e);mapZoom(e.deltaY<0?1.18:1/1.18,q[0],q[1]);},{passive:false});
   $('mapZoomIn').onclick=()=>mapZoom(1.4);$('mapZoomOut').onclick=()=>mapZoom(1/1.4);
-  $('mapHere').onclick=()=>{mapHome();drawPaperMap();renderMapRegions();};}
+  $('mapHere').onclick=()=>{mapHome();drawPaperMap();renderMapRegions();};
+  $('mapWorldBtn').onclick=()=>{mapWorld=1-mapWorld;mapWorldUI();drawPaperMap();sfx('ui');};}
 $('tpBtn').onclick=()=>{
   if(!tpSel||dying>0||trans||cs)return;
   if(inBossFight()){toast('Boss 戰中不能傳送');return;}
