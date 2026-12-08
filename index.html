@@ -892,11 +892,23 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-08.0';
+const GAME_VERSION='2026-12-08.1';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-08.1','存檔燈不能重複回血（待辦 AC2）＋點燈提示只出現第一次（待辦 AC3）＋Boss 被打中的反應（待辦 Z3 第二部分）',[
+    '修正（待辦 AC2）：以前在同一盞存檔燈一直按點燈，可以一直回血——現在同一盞燈回過一次血，就「暖過你了」：再按只會存檔、不回血',
+    '新增（待辦 AC2）：在另一盞存檔燈點過燈，或倒下之後，剛才那盞燈才會再回血；回血仍是 2 格（W2 照舊），存檔永遠可以',
+    '新增（待辦 AC2）：「暖過你了」的那盞燈，光會小一圈、燈色暗一點，看得出已經用過；第一次遇到時會提示「在別盞燈點過燈，它才會再暖你」',
+    '新增（待辦 AC2）：哪一盞燈暖過你，會跟著存檔記住，讀檔回來照樣算',
+    '修改（待辦 AC3）：燈旁的小提示「燈芯是冷的。〔F〕點燈」只在還沒點亮的燈旁出現；點亮過的燈不再寫字（手機右下的情境鍵照樣會變成「點燈」）',
+    '修改（待辦 AC3）：完整的點燈動畫（火苗從小變大、光暈擴開）只在第一次點亮那盞燈時播；之後再按點燈，只有火苗輕輕一跳、冒幾顆小火星',
+    '新增（待辦 Z3 第二部分）：打中 Boss 也會跳出手寫的傷害數字——一般是淡紫色小字，打到弱點或傷害加倍時是橘色大字；設定裡的「傷害數字」開關一樣可以關掉',
+    '新增（待辦 Z3 第二部分）：Boss 被打中時身體會晃一下（只是畫面反應，不會打斷 Boss 出招）；流暢模式不晃',
+    '修改（待辦 Z3）：傷害數字改畫在子彈和預告底下，不會蓋住要躲的東西',
+    '測試：九隻 Boss（熄燈者、映照者、提燈的倒影、掘燈者、冰湖下的怪物、鐘心、祭鼓、書靈劍仙、雪怪）都讓機器人實際打過，每一下都有數字、沒有錯誤；存檔燈在電腦（F）和手機（情境鍵）都測過'
+  ]],
   ['2026-12-08.0','存檔燈統一成封面那盞燈、場景燈改成暗暗的小紙燈（待辦 AA1）＋普攻連段與擊中反饋第一部分（待辦 Z2、Z3）',[
     '修改（待辦 AA1）：所有存檔燈都改成和封面那盞一樣的樣子——細細的燈柱、頂端一個彎鉤、掛著有頂蓋和十字骨架的燈，比以前大一號；還沒點的存檔燈，燈芯也留著一點溫溫的火光和一圈淡淡的光，一眼看得出「這盞可以點」',
     '修改（待辦 AA1）：存檔燈的底座每章加一點小裝飾，燈本身不變——第二章一圈水紋、第四章一顆礦石、第五和第九章積著雪、第六章一個小齒輪、第七章燈下掛紅流蘇、第八章靠著一本書',
@@ -3593,7 +3605,7 @@ let maxHp=5;
 const p={x:0,y:0,w:20,h:26,vx:0,vy:0,grounded:false,coyote:0,buffer:0,cut:false,face:1,sq:0,safe:{x:0,y:0},sleep:false};
 let quietInv=0;// 待辦 M2（2026-11-22.1）：上下船的短暫保護，不閃爍、不算受傷
 let hitMarks=[];// 待辦 Z2／Z3（2026-12-08.0）：普攻連段與擊中反饋
-let cmbN=0,cmbWin=0,atkBuf=0,cmbK='h',cmbDmg=1,cmbAir=0,dashEndT=9,dmgNums=[];
+let cmbN=0,cmbWin=0,atkBuf=0,cmbK='h',cmbDmg=1,cmbAir=0,dashEndT=9,dmgNums=[],bossWob=0;
 const CMB={h:{t:.12,cd:.24,w:36,h:36,dy:0,sl:.16},t:{t:.12,cd:.24,w:54,h:22,dy:3,sl:.15},s:{t:.14,cd:.28,w:58,h:46,dy:-2,sl:.2},d:{t:.15,cd:.46,w:46,h:52,dy:-10,sl:.22},a1:{t:.12,cd:.24,w:38,h:38,dy:0,sl:.16},a2:{t:.14,cd:.34,w:46,h:52,dy:-6,sl:.22,ring:1},dt:{t:.14,cd:.32,w:74,h:22,dy:3,sl:.18}};// 待辦 U-①：普通攻擊打中時的手繪「打擊印」
 let hp=maxHp,invuln=0,stunP=0,atkT=0,atkCd=0,slashT=0,hitSet=new Set(),freeze=0,shake=0,dying=0,fadeIn=0,calmT=0;
 let dashT=0,dashCd=0,airDash=true,airJump=true,ghosts=[],ghostT=0;
@@ -3656,10 +3668,11 @@ function pcText(t){
 // 第一次點亮：這盞燈變成可以傳送的燈；之後每次回來都要再按一次才存檔、回血；倒下回到最後一次按了點燈的那盞
 let nearLant=null;
 function kindleLant(L){
-  L.kt=0;rings.push({x:L.x+L.w/2,y:L.y+16,t:0,c:'255,214,140'});
-  if(!L.lit){
+  const first=!L.lit,healed=lantHeal(L);
+  if(first){L.kt=0;rings.push({x:L.x+L.w/2,y:L.y+16,t:0,c:'255,214,140'});}else L.kj=0;
+  if(first){
       L.lit=true;lit.add(level.id+':'+L.c);refreshMini();sfx('lantern');
-      checkpoint={room:level.id,x:L.x+L.w/2-p.w/2,y:L.g*TILE-p.h};{const h0=hp;hp=Math.min(maxHp,hp+LANT_HEAL);L.hl=LANT_HEAL-(hp-h0);}updateHP();saveGame();
+      checkpoint={room:level.id,x:L.x+L.w/2-p.w/2,y:L.g*TILE-p.h};saveGame();
       burst(L.x+L.w/2,L.y+10,22,'#ffd88c');
       if(L.goal&&!finished&&!(L.goal===1&&chapterDone&&false)){
         finished=true;
@@ -3670,22 +3683,32 @@ function kindleLant(L){
         $('finish').classList.add('show');checkRotate();
       }
       else if(level.id==='R1'&&!trig.lantern){trig.lantern=true;playCS(EV_LANTERN,()=>{calmT=.6;});return;}
-      else toast('燈亮了。這裡會記得你。（存檔・回復 2 格生命）');
+      else toast(healed>0?'燈亮了。這裡會記得你。（存檔・回復 '+healed+' 格）':'燈亮了。這裡會記得你。（存檔）');
     return;
   }
-  // 已經點亮過：再點一次＝存檔＋回血（每次進房最多回 2 格，照 W2）
+  // 已經點亮過：再按一次＝存檔；回血照待辦 AC2（同一盞燈回過血就不再回，直到在別盞燈點過燈或倒下）；只有火苗輕輕一跳，不重播點燈動畫（AC3）
   sfx('lantern');checkpoint={room:level.id,x:L.x+L.w/2-p.w/2,y:L.g*TILE-p.h};
-  let healed=0;if(hp<maxHp&&(L.hl===undefined||L.hl>0)){const h0=hp,left=L.hl===undefined?LANT_HEAL:L.hl;hp=Math.min(maxHp,hp+left);L.hl=left-(hp-h0);healed=hp-h0;updateHP();}
-  else if(L.hl===undefined)L.hl=LANT_HEAL;
-  saveGame();burst(L.x+L.w/2,L.y+10,12,'#ffd88c');
-  toast(healed?'燈芯又亮了一點。（存檔・回復 '+healed+' 格）':L.hl<=0&&hp<maxHp?'燈只能讓你喘口氣。（存檔；這次已經回過了）':'燈芯又亮了一點。（存檔）');
+  saveGame();burst(L.x+L.w/2+12,L.y+14,5,'#ffd88c');
+  if(healed>0)toast('燈芯又亮了一點。（存檔・回復 '+healed+' 格）');
+  else if(healed<0&&hp<maxHp){if(!trig.spentHint){trig.spentHint=true;saveGame();toast('這盞燈，已經暖過你了。（存檔；在別盞燈點過燈，它才會再暖你）');}else toast('這盞燈，已經暖過你了。（存檔）');}
+  else toast('燈芯又亮了一點。（存檔）');
 }
-// 靠近存檔燈時：燈旁的小提示＋點燈動畫（火苗從小變大、光暈擴開）
+// 待辦 AC2（2026-12-08.1）：存檔燈不能重複回血——同一盞燈回過一次血就「暖過了」，再按只存檔；
+// 在別盞存檔燈點過燈、或倒下之後，才恢復。記在 trig.spentLant（跟著存檔走，讀檔後照樣成立）。回 2 格（W2）照舊
+function lantKey(L){return level.id+':'+L.c;}
+function lantSpent(L){return trig.spentLant===lantKey(L);}
+function lantHeal(L){
+  if(lantSpent(L))return -1;
+  if(hp>=maxHp){trig.spentLant=null;return 0;}
+  const h0=hp;hp=Math.min(maxHp,hp+LANT_HEAL);updateHP();trig.spentLant=lantKey(L);return hp-h0;
+}
+// 靠近存檔燈時：第一次點亮才有燈旁的小提示＋完整點燈動畫（火苗從小變大、光暈擴開）；之後只有火苗輕輕一跳（待辦 AC3）
 function drawLantKindle(){
-  for(const L of lanterns){if(L.kt==null||L.kt>=1.2)continue;const u=L.kt/1.2,cx=L.x+L.w/2+12,cy=L.y+12;
+  for(const L of lanterns){if(L.kt!=null&&L.kt<1.2){const u=L.kt/1.2,cx=L.x+L.w/2+12,cy=L.y+12;
     glowAt(cx,cy,20+70*u,.5*(1-u),'255,214,140');ctx.strokeStyle=`rgba(255,226,170,${.6*(1-u)})`;ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(cx,cy,10+50*u,0,6.283);ctx.stroke();}
-  if(nearLant&&!cs&&mode==='play'){const L=nearLant,cx=L.x+L.w/2;ctx.save();ctx.textAlign='center';ctx.font='11px "Noto Serif TC","Songti TC",serif';
-    ctx.fillStyle='rgba(255,226,170,.92)';ctx.fillText(L.lit?'燈芯還溫著。':'燈芯是冷的。',cx+6,L.y-42);
+    if(L.kj!=null&&L.kj<.45){const u=L.kj/.45;glowAt(L.x+L.w/2+12,L.y+14,24+10*Math.sin(u*Math.PI),.42*(1-u),'255,214,140');}}
+  if(nearLant&&!nearLant.lit&&!cs&&mode==='play'){const L=nearLant,cx=L.x+L.w/2;ctx.save();ctx.textAlign='center';ctx.font='11px "Noto Serif TC","Songti TC",serif';
+    ctx.fillStyle='rgba(255,226,170,.92)';ctx.fillText('燈芯是冷的。',cx+6,L.y-42);
     ctx.font='10px "Noto Serif TC","Songti TC",serif';ctx.fillStyle='rgba(243,232,207,.75)';ctx.fillText(platform==='pc'?'〔'+keyName(KB.fire)+'〕點燈':'〔點燈〕',cx+6,L.y-30);ctx.restore();}
 }
 function flashHint(text,btn,sec){hint={text,btn,t:sec};showTut();}
@@ -3745,7 +3768,7 @@ function initIcefish(e,s){
 }
 function placePlayer(pos){oxyMax=F&&F.amulet?TUNE.oxyAmulet:TUNE.oxy;oxy=oxyMax;drownT=0;
   grav=1;Object.assign(p,{boat:null,glide:false,fly:!!(level&&level.flight),ghostT:0,x:pos.x,y:pos.y,vx:0,vy:0,grounded:false,coyote:0,buffer:0,sq:0,face:1,safe:{x:pos.x,y:pos.y,g:1},sleep:false});
-  invuln=0;quietInv=0;stunP=0;atkT=0;atkCd=0;slashT=0;atkBuf=0;cmbN=0;cmbWin=0;cmbK='h';cmbDmg=1;dmgNums.length=0;dashT=0;dashCd=0;snapCam=true;slam=0;slamHang=0;fallT=0;fallLock=false;
+  invuln=0;quietInv=0;stunP=0;atkT=0;atkCd=0;slashT=0;atkBuf=0;cmbN=0;cmbWin=0;cmbK='h';cmbDmg=1;dmgNums.length=0;bossWob=0;dashT=0;dashCd=0;snapCam=true;slam=0;slamHang=0;fallT=0;fallLock=false;
   if(p.fly)p.vx=flySpeed();
 }
 function resetState(){
@@ -4295,7 +4318,7 @@ function startSample(){
 function respawn(){bossRetryReset();shieldT=0;cold=0;coldHurtT=0;carryT=0;carryQ=null;quietInv=0;loadRoom(checkpoint.room);pendingName=null;placePlayer(checkpoint);hp=maxHp;updateHP();fadeIn=.6;invuln=1.5;fallT=.5;fallLock=true;if(lostMsg>0){toast(`倒下時失去了 ${lostMsg} 光屑`);lostMsg=0;}}
 // 待辦 T1（2026-11-29.1）：玩家倒下後重新挑戰 Boss 一律從頭打、滿血——取消祭鼓、書靈劍仙、雪怪「打過一半就從後半開始」的階段存檔
 function bossRetryReset(){if(!F.festDone)F.festHalf=false;if(!F.inkDone)trig.sbHalf=false;if(!F.snowDone)trig.ybHalf=false;}
-function die(){hp=0;updateHP();dying=1.2;coins=[];sfx('die');lostMsg=Math.floor(wallet/2);wallet-=lostMsg;updateCoin();burst(p.x+p.w/2,p.y+p.h/2,24,'#e9e3f6');}
+function die(){hp=0;if(trig)trig.spentLant=null;updateHP();dying=1.2;coins=[];sfx('die');lostMsg=Math.floor(wallet/2);wallet-=lostMsg;updateCoin();burst(p.x+p.w/2,p.y+p.h/2,24,'#e9e3f6');}
 function dashFx(x,y){burst(x,y,12,'#9ff0e2');rings.push({x,y,t:0,c:'159,240,226'});shake=Math.max(shake,3);
   for(let k=0;k<6;k++)parts.push({x,y:y+(Math.random()-.5)*20,vx:p.face*(160+Math.random()*160),vy:(Math.random()-.5)*60,life:.25,t:0,c:'#e8fffa'});
   if(!trig.dashHitHint){trig.dashHitHint=true;toast('衝刺中不會受傷，撞到敵人也會造成傷害！');}}
@@ -5194,6 +5217,7 @@ function update(dt){
   // 待辦 U-①（2026-12-04.0）：光污染上限——同時存在的粒子、光點有上限（流暢模式更少），太多時先丟掉最舊的
   {const PM=LOW?150:300,FM=LOW?50:110;if(parts.length>PM)parts.splice(0,parts.length-PM);if(flies.length>FM)flies.splice(0,flies.length-FM);}
   for(let i=hitMarks.length-1;i>=0;i--){hitMarks[i].t+=dt;if(hitMarks[i].t>.24)hitMarks.splice(i,1);}
+  if(bossWob>0)bossWob-=dt;
   for(let i=dmgNums.length-1;i>=0;i--){const q=dmgNums[i];q.t+=dt;q.x+=q.vx*dt;if(q.t>.75)dmgNums.splice(i,1);}
   for(const e of enemies)if(e.jit>0)e.jit-=dt;
   for(let i=ghosts.length-1;i>=0;i--){ghosts[i].t-=dt;if(ghosts[i].t<=0)ghosts.splice(i,1);}
@@ -5676,7 +5700,7 @@ function update(dt){
     if(!c.mag&&c.y>WORLD_H+50)coins.splice(i,1);
   }
   // 燈籠（待辦 AA2，2026-12-07.1）：走過去不會自動存檔回血，要按「點燈」——見 kindleLant()
-  for(const L of lanterns)if(L.kt!=null&&L.kt<1.2)L.kt+=dt;
+  for(const L of lanterns){if(L.kt!=null&&L.kt<1.2)L.kt+=dt;if(L.kj!=null&&L.kj<.45)L.kj+=dt;}
   // 道具
   for(const q of props){
     if(q.t==='hammer'&&quests.hammer&&quests.hammer.status==='active'&&hit(p,{x:q.c*TILE,y:q.g*TILE-34,w:32,h:34})){
@@ -5907,6 +5931,12 @@ function spawnFly(x,y,sp){
   if(flies.length>(LOW?50:140))flies.shift();
   flies.push({x,y,vx:(Math.random()-.5)*sp,vy:(Math.random()-.75)*sp,t:0,life:.7+Math.random()*1.3,ph:Math.random()*6.3,green:Math.random()<.35});
 }
+// 待辦 Z3（2026-12-08.1）：傷害數字畫在子彈底下，不會蓋住子彈與預告
+function drawDmgNums(){
+  for(const q of dmgNums){const u=q.t/.75,al=u<.7?1:1-(u-.7)/.3,yy=q.y-30*(1-Math.pow(1-Math.min(1,u*1.6),2)),big=q.c==='fin',bc=q.c==='b';
+    ctx.save();ctx.translate(q.x,yy);ctx.rotate(-.08);ctx.font=`italic 700 ${big?19:14}px "Noto Serif TC","Songti TC",serif`;ctx.textAlign='center';ctx.lineJoin='round';
+    ctx.strokeStyle=`rgba(30,22,20,${.85*al})`;ctx.lineWidth=3.2;ctx.strokeText(String(q.n),0,0);ctx.fillStyle=big?`rgba(255,170,90,${al})`:bc?`rgba(220,208,255,${al})`:`rgba(255,243,196,${al})`;ctx.fillText(String(q.n),0,0);ctx.restore();}
+}
 function drawLightFX(dt){
   ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';ctx.lineJoin='round';
   for(let i=lampTrail.length-1;i>=0;i--){lampTrail[i].t+=dt;if(lampTrail[i].t>.2)lampTrail.splice(i,1);}
@@ -5948,9 +5978,6 @@ function drawLightFX(dt){
     else if(m.k==='s'){for(const g of [-.5,0,.5]){ctx.moveTo(0,0);ctx.lineTo(m.f*Math.cos(g)*L2,Math.sin(g)*L2);}}
     else if(m.k==='d'||m.k==='a2'){ctx.moveTo(-L2*.8,-L2*.8);ctx.lineTo(L2*.8,L2*.8);ctx.moveTo(L2*.8,-L2*.8);ctx.lineTo(-L2*.8,L2*.8);}
     ctx.stroke();ctx.restore();}
-  for(const q of dmgNums){const u=q.t/.75,al=u<.7?1:1-(u-.7)/.3,yy=q.y-30*(1-Math.pow(1-Math.min(1,u*1.6),2)),big=q.c==='fin';
-    ctx.save();ctx.translate(q.x,yy);ctx.rotate(-.08);ctx.font=`italic 700 ${big?19:14}px "Noto Serif TC","Songti TC",serif`;ctx.textAlign='center';ctx.lineJoin='round';
-    ctx.strokeStyle=`rgba(30,22,20,${.85*al})`;ctx.lineWidth=3.2;ctx.strokeText(String(q.n),0,0);ctx.fillStyle=big?`rgba(255,170,90,${al})`:`rgba(255,243,196,${al})`;ctx.fillText(String(q.n),0,0);ctx.restore();}
   for(let i=flies.length-1;i>=0;i--){
     const q=flies[i];q.t+=dt;if(q.t>q.life){flies.splice(i,1);continue;}
     q.vx+=Math.sin(clock*3.1+q.ph)*40*dt;q.vy+=(-14-q.vy)*dt*1.6;q.vx*=Math.pow(.25,dt);
@@ -5994,8 +6021,10 @@ function glowAt(x,y,r,a,rgb='255,214,140'){const g=ctx.createRadialGradient(x,y,
 function drawLantern(L){
   // 待辦 AA1（2026-12-08.0）：存檔燈＝封面那盞燈——細燈柱、頂端彎鉤、掛著有頂蓋和骨架的燈；比場景燈大、亮；沒點時燈芯還留著一點溫溫的火光，一眼看得出「這盞可以點」
   const fx=L.x+L.w/2,gy=L.y+L.h,ch=chapterOf(level.id),sw=Math.sin(clock*1.6+(L.c||0))*.07,S=1.4,hx=fx+12,hy=gy-66,ly=hy+16*S,top=gy-79,pul=Math.sin(clock*3);
-  lights.push({x:hx,y:ly,r:L.lit?(L.goal?230:185):60,s:L.lit?1:.5,c:L.lit?'255,200,120':'255,190,120',g:L.lit?.22:.12});
-  glowAt(hx,ly,L.lit?(L.goal?56:46):28,L.lit?.58+.08*pul:.2+.05*pul);
+  // 待辦 AC2：這盞燈已經「暖過你了」（回過血、還沒恢復）——光小一圈、暗一點，看得出用過
+  const spent=L.lit&&lantSpent(L),jp=L.kj!=null&&L.kj<.45?Math.sin(L.kj/.45*Math.PI):0;
+  lights.push({x:hx,y:ly,r:L.lit?(L.goal?230:spent?140:185):60,s:L.lit?1:.5,c:L.lit?'255,200,120':'255,190,120',g:L.lit?(spent?.15:.22):.12});
+  glowAt(hx,ly,(L.lit?(L.goal?56:spent?34:46):28)+10*jp,L.lit?(spent?.36+.05*pul:.58+.08*pul)+.2*jp:.2+.05*pul);
   ctx.save();ctx.strokeStyle=OUT;ctx.lineWidth=1.3;ctx.lineJoin='round';ctx.lineCap='round';
   rr(fx-10,gy-6,20,6,2);fs(ch===9||ch===5||ch===10?'#5a6a7a':ch===8?'#5a4232':'#3e3452');
   const pole=new Path2D();pole.moveTo(fx,gy-5);pole.lineTo(fx,top+8);pole.quadraticCurveTo(fx,top,fx+7,top);pole.lineTo(hx,top);
@@ -6010,7 +6039,7 @@ function drawLantern(L){
   else if(ch===8){rr(fx+3,gy-12,7,6,1);fs('#6a3a2e');}
   else if(ch===2){ctx.strokeStyle='rgba(150,200,230,.7)';ctx.beginPath();ctx.ellipse(fx,gy-1,14,2.4,0,0,6.283);ctx.stroke();}
   ctx.restore();
-  ctx.save();ctx.translate(hx,hy);ctx.scale(S,S);drawLampFig(0,0,sw,.95,L.lit?(ch===7?'#ffb48a':'#ffd88c'):'#5e5375',!!L.lit);
+  ctx.save();ctx.translate(hx,hy);ctx.scale(S,S);drawLampFig(0,0,sw,.95,L.lit?(spent?(ch===7?'#d8957a':'#d9b47a'):(ch===7?'#ffb48a':'#ffd88c')):'#5e5375',!!L.lit);
   if(!L.lit){ctx.rotate(sw);ctx.fillStyle=`rgba(255,170,90,${.55+.25*pul})`;ctx.beginPath();ctx.ellipse(0,19,1.6,2.2,0,0,6.283);ctx.fill();}
   if(ch===7){ctx.rotate(L.lit?0:0);ctx.strokeStyle='#7a3a2e';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(0,27.6);ctx.lineTo(0,31);ctx.stroke();ctx.fillStyle='#c0503a';ctx.beginPath();ctx.moveTo(-1.6,31);ctx.lineTo(1.6,31);ctx.lineTo(1,36);ctx.lineTo(-1,36);ctx.closePath();ctx.fill();}
   ctx.restore();
@@ -6803,6 +6832,7 @@ function render(dt){
   for(const b of boats)drawBoat(b);
   drawSkillUnder();
   for(const e of enemies)if(!e.dead){if(e.jit>0){ctx.save();ctx.translate(Math.sin(e.jit*90)*2.4*(e.jit/.14),0);drawEnemy(e);ctx.restore();}else drawEnemy(e);}
+  const bwob=bossWob>0&&!LOW;if(bwob){ctx.save();ctx.translate(Math.sin(bossWob*80)*2.2*(bossWob/.16),0);}// 待辦 Z3：Boss 被打中晃一下（不打斷出招）
   if(boss){
     if(boss.form===2&&!boss.dead)drawShades();
     else if(boss.scale){ctx.save();ctx.translate(boss.x,boss.y);ctx.scale(boss.scale,boss.scale);drawSnuffer({...boss,x:0,y:0},dt,true);ctx.restore();}
@@ -6817,9 +6847,11 @@ function render(dt){
   if(sb&&level.id==='LB')drawSB(dt);
   if(level.id==='WB'&&F.snowDone)drawWBLake();
   if(yb&&level.id==='WB')drawYB(dt);
+  if(bwob)ctx.restore();
   if(SH.length)drawShadows();
   for(const sc of sconces)drawSconce(sc);
   drawPShots();drawComp();
+  drawDmgNums();
   for(const q of shots)drawShot(q);// 待辦 U-②：敵人的子彈永遠畫在玩家技能上面
   for(const c of coins){
     const r=2.6+Math.sin(clock*8+c.ph)*.6;
@@ -7793,7 +7825,16 @@ function startBoss(){
   document.body.classList.add('boss');updateBossBar();calmT=.8;
   if(!trig.bossHint){trig.bossHint=true;flashHint('熄燈者隨時打得到；點亮兩座以上燈台，傷害加倍',[],7);}
 }
-function updateBossBar(){const b=boss||mirror||gb||dr||ib||tb||kb||sb||yb;if(b)$('bossFill').style.width=Math.max(0,b.hp/b.max*100)+'%';}
+function updateBossBar(){const b=boss||mirror||gb||dr||ib||tb||kb||sb||yb;if(b){$('bossFill').style.width=Math.max(0,b.hp/b.max*100)+'%';bossDmgFx(b);}}
+// 待辦 Z3 第二部分（2026-12-08.1）：Boss 被打中也跳傷害數字（弱點／加倍＝橘色大字），身體晃一下；只是畫面反應，不會打斷 Boss 的出招
+function bossPos(b){try{
+  if(b===kb)return (({x,y,w})=>({x:x+w/2,y}))(kbFace());if(b===sb)return {x:sb.x,y:sb.y-44};if(b===yb){const q=ybBox();return {x:q.x+q.w/2,y:q.y};}
+  if(b===tb){const q=tbCore();return {x:q.x+q.w/2,y:q.y};}if(b===ib){const q=ibHead();return {x:q.x+q.w/2,y:Math.min(q.y,ibFloor()-40)};}
+  if(b===dr)return {x:drillFront()-20,y:2*TILE+150};if(b===mirror||b===gb)return {x:b.x+10,y:b.y-6};return {x:b.x,y:b.y-30};}catch(e){return null;}}
+function bossDmgFx(b){
+  if(typeof b.hp!=='number')return;const last=b._lh;b._lh=b.hp;
+  if(last===undefined||!(b.hp<last))return;const n=Math.round((last-Math.max(0,b.hp))*10)/10;if(!(n>0))return;
+  bossWob=.16;const q=bossPos(b);if(q&&isFinite(q.x)&&isFinite(q.y))addDmgNum(q.x,q.y,n,n>=2?'fin':'b');}
 const portalShown=q=>(!q.needBoss||F.bossDone)&&(!q.needTrig||trig[q.needTrig])&&(!q.needFlag||F[q.needFlag]);
 const portalDone=q=>q.doneFlag?!!F[q.doneFlag]:(q.boss?!!F.bossDone:true);
 function refreshPortals(){portals=(level.portals||[]).filter(portalShown).map(q=>({...q,x:q.c*TILE}));}
