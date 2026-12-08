@@ -701,7 +701,7 @@ body:not(.pc) #restartBtn{display:none}
           <button id="xRealmBtn" class="devOnly"><b>衝刺密境</b><span>測試：直接進入</span></button>
           <button id="yRealmBtn" class="devOnly"><b>二段跳密境</b><span>測試：直接進入</span></button>
           <button id="ch10TestBtn" class="devOnly"><b>最終章（製作中）</b><span>湖心</span></button>
-          <button id="ch10MirBtn" class="devOnly"><b>現實／虛幻（三種試作）</b><span>最終章新設計</span></button>
+          <button id="ch10MirBtn" class="devOnly"><b>現實／那一天（試作 ED）</b><span>最終章新設計</span></button>
         </div>
         <div class="actions"><button class="primary" id="closeJump">返回</button></div>
       </div>
@@ -795,7 +795,7 @@ body:not(.pc) #restartBtn{display:none}
           <canvas id="mapCv"></canvas>
           <div id="mapItems" aria-label="身上的道具"></div>
           <div id="merchTp" class="merchTp"></div>
-          <p class="legend" id="mapLegend">拖曳可以移動地圖，＋／－（或滾輪、雙指）可以縮放，上方可以直接跳到各個區域。虛線框是目前房間，圓點是燈籠，菱形是記憶碎片，橢圓是傳送門，紅色叉叉是任務目標，問號是還沒去過的地方。點亮著的燈籠可以傳送；小貨袋是商人，站在亮著的燈籠旁可以直接傳送到商人那裡。</p>
+          <p class="legend" id="mapLegend">拖曳可以移動地圖，＋／－（或滾輪、雙指）可以縮放，上方可以直接跳到各個區域。虛線框是目前房間，掛在彎鉤上的小燈是存檔燈，菱形是記憶碎片，橢圓是傳送門，紅色叉叉是任務目標，問號是還沒去過的地方。點亮著的燈籠可以傳送；小貨袋是商人，站在亮著的燈籠旁可以直接傳送到商人那裡。</p>
         </div>
         <div id="tabQuest" style="display:none"><div id="questList"></div></div>
         <div id="tabColl" style="display:none"><div id="collList"></div></div>
@@ -892,11 +892,27 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-07.2';
+const GAME_VERSION='2026-12-08.0';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-08.0','存檔燈統一成封面那盞燈、場景燈改成暗暗的小紙燈（待辦 AA1）＋普攻連段與擊中反饋第一部分（待辦 Z2、Z3）',[
+    '修改（待辦 AA1）：所有存檔燈都改成和封面那盞一樣的樣子——細細的燈柱、頂端一個彎鉤、掛著有頂蓋和十字骨架的燈，比以前大一號；還沒點的存檔燈，燈芯也留著一點溫溫的火光和一圈淡淡的光，一眼看得出「這盞可以點」',
+    '修改（待辦 AA1）：存檔燈的底座每章加一點小裝飾，燈本身不變——第二章一圈水紋、第四章一顆礦石、第五和第九章積著雪、第六章一個小齒輪、第七章燈下掛紅流蘇、第八章靠著一本書',
+    '修改（待辦 AA1）：不能存檔的「場景燈」改成矮燈架彎鉤上掛的一盞圓圓的小紙燈——沒有頂蓋、沒有骨架，光也更暗，和存檔燈一看就分得出來',
+    '修改（待辦 AA1）：第八章書庫裡的銅燭台（L1～L13、Boss 房）全部換成場景燈，書庫裡只有存檔燈是亮的那種燈',
+    '修改：靠近存檔燈時的「燈芯是冷的。〔F〕點燈」提示字移到燈的上方，不會再壓在燈上；點燈時的光圈也對準燈的位置',
+    '修改（待辦 AA1）：地圖頁上的存檔燈小圖示改成封面燈的小樣子（彎鉤燈柱＋頂蓋＋十字骨架），點亮的是橘色；地圖下方的說明改成「掛在彎鉤上的小燈是存檔燈」',
+    '新增（待辦 Z2 第一部分）：普攻連按會變成連段——地面：① 橫砍 → ② 突刺（往前踏一小步，打得比較遠）→ ③ 長槍掃（範圍最大）→ ④ 下劈（最重的一下，傷害 2，地上揚起塵土）；停手約 0.3 秒，下一下就從橫砍重來',
+    '新增（待辦 Z2 第一部分）：空中攻擊有自己的連段——空中斬 → 迴旋斬（繞身一圈、打到四周，揮的時候下落會慢一下）；衝刺剛結束時按攻擊＝「長突刺」（衝勢不停、刺得很遠）',
+    '新增（待辦 Z2）：攻擊鍵提早按也會被記住約 0.2 秒，上一下收完就馬上接下一下，連段比較順；跳躍、衝刺隨時可以打斷連段',
+    '新增（待辦 Z3 第一部分）：打中的停頓更明顯（約 0.07 秒；連段最後一下約 0.1 秒）；被打到的小怪閃白更久、身體左右抖一下；最後一下（下劈、迴旋斬、長突刺）會把小怪打得更遠、擊倒時多一圈光環，聲音也比較重',
+    '新增（待辦 Z3 第一部分）：每一段的揮擊形狀不一樣（橫砍＝月牙、突刺＝往前刺的長楔形、長槍掃＝大扇形、下劈＝從頭上劈到腳下、迴旋斬＝繞身一圈），打中的斬痕也不一樣（突刺一道直線、長槍掃三道扇形、下劈十字）',
+    '新增（待辦 Z3 第一部分）：打中小怪會跳出手寫的傷害數字（最後一下是較大的橘色數字）；設定頁多一個「傷害數字」開關（預設開）',
+    '說明：這次 Boss 被普攻打中仍然每下扣 1、Boss 的受擊動作還沒做——下一部分和待辦 Y2（Boss 調難）一起做；技能打 Boss 照舊',
+    '修改：封面捷徑「現實／虛幻（三種試作）」改名「現實／那一天（試作 ED）」（只在測試用的捷徑裡）',
+  ]],
   ['2026-12-07.2','第十章切換試作・第二版（照 啊一 的意見：① 的鉛筆稿＋② 的燈光圈，看得到的就站得住）',[
     '修正（啊一：「腳下沒路卻能走，腳下有路卻不能走」）：新的試作房 ED「燈照見的路」——現在站的這一邊永遠畫成實心，畫出來的地面就站得上去；另一邊只用淡淡的鉛筆虛線提示，不會再蓋住腳下的路',
     '新增：提燈照到的圓圈裡（試作二的燈光圈），另一邊會像水彩一樣淡淡浮出來，鉛筆線也更清楚——但仍然是虛的、站不上去；切換的那一下用試作一的水彩暈開',
@@ -1842,7 +1858,7 @@ const TX=t=>(TXO[t]!=null&&TXO[t]!=='')?TXO[t]:t;
 const $=id=>document.getElementById(id);
 
 // ---------- 設定 ----------
-const DEFAULTS={perf:0,speed:220,jump:3.3,gravity:1500,bs:60,padA:.55,musicVol:.6,sfxVol:.8,shake:1};
+const DEFAULTS={perf:0,speed:220,jump:3.3,gravity:1500,bs:60,padA:.55,musicVol:.6,sfxVol:.8,shake:1,dmgNum:1};
 const SPECS=[
   {k:'speed',label:'移動速度',min:120,max:360,step:10,fmt:v=>String(v)},
   {k:'jump',label:'跳躍高度（格）',min:2,max:5,step:0.1,fmt:v=>(+v).toFixed(1)},
@@ -1852,7 +1868,8 @@ const SPECS=[
   {k:'musicVol',label:'背景音樂音量',min:0,max:1,step:.05,fmt:v=>Math.round(v*100)+'%'},
   {k:'perf',label:'畫面效能（舊手機選「流暢」）',min:0,max:2,step:1,fmt:v=>['自動','高畫質','流暢'][v]},
   {k:'sfxVol',label:'音效音量',min:0,max:1,step:.05,fmt:v=>Math.round(v*100)+'%'},
-  {k:'shake',label:'畫面震動（打中時畫面晃一下）',min:0,max:1,step:1,fmt:v=>['關','開'][v]}
+  {k:'shake',label:'畫面震動（打中時畫面晃一下）',min:0,max:1,step:1,fmt:v=>['關','開'][v]},
+  {k:'dmgNum',label:'傷害數字（打中時跳出手寫數字）',min:0,max:1,step:1,fmt:v=>['關','開'][v]}
 ];
 let S={...DEFAULTS};
 try{const raw=localStorage.getItem('tunnel.s1.settings');if(raw)S={...DEFAULTS,...JSON.parse(raw)};}catch(e){}
@@ -3575,7 +3592,9 @@ const speck=(i,j)=>((i*73856093)^(j*19349663))>>>0;
 let maxHp=5;
 const p={x:0,y:0,w:20,h:26,vx:0,vy:0,grounded:false,coyote:0,buffer:0,cut:false,face:1,sq:0,safe:{x:0,y:0},sleep:false};
 let quietInv=0;// 待辦 M2（2026-11-22.1）：上下船的短暫保護，不閃爍、不算受傷
-let hitMarks=[];// 待辦 U-①：普通攻擊打中時的手繪「打擊印」
+let hitMarks=[];// 待辦 Z2／Z3（2026-12-08.0）：普攻連段與擊中反饋
+let cmbN=0,cmbWin=0,atkBuf=0,cmbK='h',cmbDmg=1,cmbAir=0,dashEndT=9,dmgNums=[];
+const CMB={h:{t:.12,cd:.24,w:36,h:36,dy:0,sl:.16},t:{t:.12,cd:.24,w:54,h:22,dy:3,sl:.15},s:{t:.14,cd:.28,w:58,h:46,dy:-2,sl:.2},d:{t:.15,cd:.46,w:46,h:52,dy:-10,sl:.22},a1:{t:.12,cd:.24,w:38,h:38,dy:0,sl:.16},a2:{t:.14,cd:.34,w:46,h:52,dy:-6,sl:.22,ring:1},dt:{t:.14,cd:.32,w:74,h:22,dy:3,sl:.18}};// 待辦 U-①：普通攻擊打中時的手繪「打擊印」
 let hp=maxHp,invuln=0,stunP=0,atkT=0,atkCd=0,slashT=0,hitSet=new Set(),freeze=0,shake=0,dying=0,fadeIn=0,calmT=0;
 let dashT=0,dashCd=0,airDash=true,airJump=true,ghosts=[],ghostT=0;
 // 待辦 R3（2026-11-30.0）：衝刺強化——衝刺中無敵、撞到敵人／Boss 造成 1 傷害；二段跳起跳時震開腳下的敵人、短暫無敵
@@ -3663,11 +3682,11 @@ function kindleLant(L){
 }
 // 靠近存檔燈時：燈旁的小提示＋點燈動畫（火苗從小變大、光暈擴開）
 function drawLantKindle(){
-  for(const L of lanterns){if(L.kt==null||L.kt>=1.2)continue;const u=L.kt/1.2,cx=L.x+L.w/2,cy=L.y+20;
+  for(const L of lanterns){if(L.kt==null||L.kt>=1.2)continue;const u=L.kt/1.2,cx=L.x+L.w/2+12,cy=L.y+12;
     glowAt(cx,cy,20+70*u,.5*(1-u),'255,214,140');ctx.strokeStyle=`rgba(255,226,170,${.6*(1-u)})`;ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(cx,cy,10+50*u,0,6.283);ctx.stroke();}
   if(nearLant&&!cs&&mode==='play'){const L=nearLant,cx=L.x+L.w/2;ctx.save();ctx.textAlign='center';ctx.font='11px "Noto Serif TC","Songti TC",serif';
-    ctx.fillStyle='rgba(255,226,170,.92)';ctx.fillText(L.lit?'燈芯還溫著。':'燈芯是冷的。',cx,L.y-14);
-    ctx.font='10px "Noto Serif TC","Songti TC",serif';ctx.fillStyle='rgba(243,232,207,.75)';ctx.fillText(platform==='pc'?'〔'+keyName(KB.fire)+'〕點燈':'〔點燈〕',cx,L.y-2);ctx.restore();}
+    ctx.fillStyle='rgba(255,226,170,.92)';ctx.fillText(L.lit?'燈芯還溫著。':'燈芯是冷的。',cx+6,L.y-42);
+    ctx.font='10px "Noto Serif TC","Songti TC",serif';ctx.fillStyle='rgba(243,232,207,.75)';ctx.fillText(platform==='pc'?'〔'+keyName(KB.fire)+'〕點燈':'〔點燈〕',cx+6,L.y-30);ctx.restore();}
 }
 function flashHint(text,btn,sec){hint={text,btn,t:sec};showTut();}
 let toastTimer=0;
@@ -3726,7 +3745,7 @@ function initIcefish(e,s){
 }
 function placePlayer(pos){oxyMax=F&&F.amulet?TUNE.oxyAmulet:TUNE.oxy;oxy=oxyMax;drownT=0;
   grav=1;Object.assign(p,{boat:null,glide:false,fly:!!(level&&level.flight),ghostT:0,x:pos.x,y:pos.y,vx:0,vy:0,grounded:false,coyote:0,buffer:0,sq:0,face:1,safe:{x:pos.x,y:pos.y,g:1},sleep:false});
-  invuln=0;quietInv=0;stunP=0;atkT=0;atkCd=0;slashT=0;dashT=0;dashCd=0;snapCam=true;slam=0;slamHang=0;fallT=0;fallLock=false;
+  invuln=0;quietInv=0;stunP=0;atkT=0;atkCd=0;slashT=0;atkBuf=0;cmbN=0;cmbWin=0;cmbK='h';cmbDmg=1;dmgNums.length=0;dashT=0;dashCd=0;snapCam=true;slam=0;slamHang=0;fallT=0;fallLock=false;
   if(p.fly)p.vx=flySpeed();
 }
 function resetState(){
@@ -4990,13 +5009,17 @@ function hurt(fromX){
   burst(p.x+p.w/2,p.y+p.h/2,10,'#ff9d6e');
   if(hp<=0)die();
 }
-function hitEnemy(e){
+function addDmgNum(x,y,n,c){if(S.dmgNum===0)return;if(dmgNums.length>=(LOW?6:14))dmgNums.shift();dmgNums.push({x:x+(Math.random()-.5)*10,y,n,c,t:0,vx:(Math.random()-.5)*30});}
+function hitEnemy(e,dmg=1,kind){
   if(e.t==='yeti'&&e.frozen){if(e.flash<=0){e.flash=.06;sfx('crystal');for(let k=0;k<6;k++)parts.push({x:e.x+e.w/2,y:e.y+e.h/2,vx:(Math.random()-.5)*200,vy:-80-Math.random()*120,life:.3,t:0,c:'#dff4ff'});}hitSet.add(e);
     if(!trig.yetiArmor){trig.yetiArmor=true;toast('凍住的雪怪打不動！敲亮附近的搜救燈，讓牠解凍');}return;}
   if(e.t==='cogbug'&&e.st==='roll'){if(e.flash<=0){e.flash=.06;sfx('crystal');for(let k=0;k<6;k++)parts.push({x:e.x+e.w/2,y:e.y+e.h/2,vx:(Math.random()-.5)*200,vy:-80-Math.random()*120,life:.3,t:0,c:'#ffe3ad'});}hitSet.add(e);
     if(!trig.cogArmor){trig.cogArmor=true;toast('滾動中的齒輪蟲打不動！跳過去，等牠發條鬆掉再打');}return;}
-  e.hp--;e.flash=.12;hitSet.add(e);sfx('hit');freeze=.045;shake=Math.max(shake,2.5);
-  if(hitMarks.length<8)hitMarks.push({x:e.x+e.w/2-p.face*4,y:e.y+e.h/2,t:0,r:Math.random()*6.28,f:p.face});
+  const fin=kind==='d'||kind==='a2'||kind==='dt';
+  // 待辦 Z3（2026-12-08.0）：打中停頓更明顯（約 70 毫秒，最後一下約 95 毫秒）、敵人閃白更亮並抖一下、手寫傷害數字、依連段不同的斬痕
+  e.hp-=dmg;e.flash=.16;e.jit=.14;hitSet.add(e);sfx('hit');if(fin)sfx('bosshit');freeze=Math.max(freeze,fin?.095:.07);shake=Math.max(shake,fin?5:3);
+  if(hitMarks.length<8)hitMarks.push({x:e.x+e.w/2-p.face*4,y:e.y+e.h/2,t:0,r:Math.random()*6.28,f:p.face,k:kind||'h'});
+  addDmgNum(e.x+e.w/2,e.y-4,dmg,fin?'fin':'n');
   if(e.grounded&&!LOW)for(let k=0;k<3;k++)parts.push({x:e.x+e.w/2+(Math.random()-.5)*e.w,y:e.y+e.h,vx:p.face*(30+Math.random()*50),vy:-30-Math.random()*40,life:.3,t:0,c:'rgba(200,190,170,.7)'});
   burst(e.x+e.w/2,e.y+e.h/2,4,'#fff3c4');for(let i=0;i<9;i++)spawnFly(e.x+e.w/2,e.y+e.h/2,150);
   if(e.t==='spitter'){e.stun=0;}
@@ -5008,8 +5031,9 @@ function hitEnemy(e){
   else if(e.t==='cogbug'){if(e.st==='wind'){e.st='spent';e.tm=1.3;}e.stun=.25;e.vx=p.face*140;e.vy=-120;}
   else if(e.t==='charger'){const dz=e.st==='daze';e.stun=dz?.2:.06;e.vx=p.face*(dz?160:50);}
   else if(e.t!=='dummy'){e.stun=F.heavyLamp?.45:.3;e.vx=p.face*(F.heavyLamp?320:220);e.vy=e.t==='walker'?-140:-40;}
+  if(fin&&e.t!=='dummy'&&e.hp>0){e.vx=(e.vx||0)*1.5;if(e.grounded||e.t==='walker')e.vy=Math.min(e.vy||0,-180);e.stun=Math.max(e.stun||0,.4);}
   if(p.grounded)p.vx-=p.face*60;
-  if(e.hp<=0){
+  if(e.hp<=0){if(fin)rings.push({x:e.x+e.w/2,y:e.y+e.h/2,t:0,c:'255,214,140'});
     e.dead=true;burst(e.x+e.w/2,e.y+e.h/2,18,e.t==='flyer'?'#cfc6e6':'#8f7cc9');
     sfx('kill');slowT=.13;rings.push({x:e.x+e.w/2,y:e.y+e.h/2,t:0,c:e.t==='flyer'?'210,200,245':'190,160,255'});
     if(e.t==='thief'&&e.carry){lightStolen=0;for(let k=0;k<24;k++)spawnFly(e.x+e.w/2,e.y,160);rings.push({x:e.x+e.w/2,y:e.y,t:0,c:'255,214,140'});toast('燈光回來了！');}
@@ -5170,6 +5194,8 @@ function update(dt){
   // 待辦 U-①（2026-12-04.0）：光污染上限——同時存在的粒子、光點有上限（流暢模式更少），太多時先丟掉最舊的
   {const PM=LOW?150:300,FM=LOW?50:110;if(parts.length>PM)parts.splice(0,parts.length-PM);if(flies.length>FM)flies.splice(0,flies.length-FM);}
   for(let i=hitMarks.length-1;i>=0;i--){hitMarks[i].t+=dt;if(hitMarks[i].t>.24)hitMarks.splice(i,1);}
+  for(let i=dmgNums.length-1;i>=0;i--){const q=dmgNums[i];q.t+=dt;q.x+=q.vx*dt;if(q.t>.75)dmgNums.splice(i,1);}
+  for(const e of enemies)if(e.jit>0)e.jit-=dt;
   for(let i=ghosts.length-1;i>=0;i--){ghosts[i].t-=dt;if(ghosts[i].t<=0)ghosts.splice(i,1);}
   if(hint){hint.t-=dt;if(hint.t<=0){hint=null;showTut();}}
   if(trans){updateTrans(dt);return;}
@@ -5274,7 +5300,7 @@ function update(dt){
     input.dp=false;
     if(ability==='dash'&&ctrl&&!p.fly&&!p.boat&&dashCd<=0&&dashT<=0&&(p.grounded||airDash)){
       if(!p.grounded)airDash=false;
-      dashT=.2;dashCd=DASH_CD;p.vy=0;p.sq=.12;ghostT=0;sfx('dash');dashHits=new Set();profGain(1);
+      dashT=.2;dashEndT=-.2;dashCd=DASH_CD;p.vy=0;p.sq=.12;ghostT=0;sfx('dash');dashHits=new Set();profGain(1);
       if(invuln<=0)quietInv=DASH_INV;invuln=Math.max(invuln,DASH_INV);
       burst(p.x+p.w/2,p.y+p.h/2,6,'#9ff0e2');
     }
@@ -5318,13 +5344,26 @@ function update(dt){
   input.ip=false;
   // 攻擊
   if(atkCd>0)atkCd-=dt;
-  if(input.ap){input.ap=false;if(ctrl&&atkCd<=0){atkT=.12;atkCd=F.drumBeat?.25:.32;slashT=.16;hitSet=new Set();sfx('swing');}}
+  if(cmbWin>0)cmbWin-=dt;if(dashEndT<9)dashEndT+=dt;
+  if(input.ap){input.ap=false;atkBuf=.2;}
+  if(atkBuf>0){atkBuf-=dt;if(ctrl&&atkCd<=0){atkBuf=0;
+    // 待辦 Z2（2026-12-08.0）：連按普攻＝連段。地面：① 橫砍 → ② 突刺 → ③ 長槍掃 → ④ 下劈（最重）；空中：空中斬 → 迴旋斬；衝刺剛結束時按＝長突刺。停手一下就從第一下重來；跳躍、衝刺隨時可以取消
+    const chain=cmbWin>0;
+    if(!p.grounded){cmbK=chain&&cmbAir===1?'a2':'a1';cmbAir=cmbK==='a1'?1:0;cmbN=0;}
+    else if(dashT>0||dashEndT<.16){cmbK='dt';cmbN=0;cmbAir=0;}
+    else{cmbN=chain?(cmbN+1)%4:0;cmbK='htsd'[cmbN];cmbAir=0;}
+    const C=CMB[cmbK];cmbDmg=cmbK==='d'?2:1;atkT=C.t;atkCd=C.cd*(F.drumBeat?.8:1);slashT=C.sl;hitSet=new Set();
+    cmbWin=cmbK==='d'||cmbK==='a2'?0:atkCd+.3;
+    if(cmbK==='t'&&p.grounded)p.vx+=p.face*150;if(cmbK==='dt')p.vx=p.face*Math.max(Math.abs(p.vx),260);
+    if(cmbK==='a2'&&p.vy>0)p.vy*=.3;
+    sfx('swing');if(cmbK==='d'||cmbK==='s'||cmbK==='dt')sfx('dash');
+    if(cmbK==='d'&&p.grounded&&!LOW){rings.push({x:p.x+p.w/2+p.face*26,y:p.y+p.h,t:0,c:'230,210,170'});for(let k=0;k<6;k++)parts.push({x:p.x+p.w/2+p.face*(16+Math.random()*24),y:p.y+p.h,vx:(Math.random()-.5)*90,vy:-40-Math.random()*60,life:.35,t:0,c:'rgba(200,190,170,.7)'});}}}
   if(slashT>0)slashT-=dt;
   if(atkT>0){
     atkT-=dt;const foe0=foeHpSum();
-    const aw=shade?50:36,ah=shade?44:36;
-    const hb=p.face>0?{x:p.x+p.w-2,y:p.y-(ah-26)/2-1,w:aw,h:ah}:{x:p.x-aw+2,y:p.y-(ah-26)/2-1,w:aw,h:ah};
-    for(const e of enemies)if(!e.dead&&!hitSet.has(e)&&!e.ghost&&hit(hb,e))hitEnemy(e);
+    const C=CMB[cmbK]||CMB.h,aw=(shade?14:0)+C.w,ah=(shade?8:0)+C.h;
+    const hb=C.ring?{x:p.x+p.w/2-aw/2-10,y:p.y+p.h/2-ah/2+C.dy,w:aw+20,h:ah}:p.face>0?{x:p.x+p.w-2,y:p.y-(ah-26)/2-1+C.dy,w:aw,h:ah}:{x:p.x-aw+2,y:p.y-(ah-26)/2-1+C.dy,w:aw,h:ah};
+    for(const e of enemies)if(!e.dead&&!hitSet.has(e)&&!e.ghost&&hit(hb,e))hitEnemy(e,cmbDmg,cmbK);
     if(mirror&&mirror.active&&!mirror.dead&&!hitSet.has(mirror)&&hit(hb,{x:mirror.x,y:mirror.y,w:p.w,h:p.h}))hitMirror();
     for(const sh of SH)if(sh.kind==='bird'&&!sh.dead&&sh.t>sh.warn&&hit(hb,shadowBox(sh))){sh.dead=true;for(let k=0;k<6;k++)spawnFly(sh.x,sh.y0,90);sfx('poof');}
     if(mechs.length)hitSwitches(hb);
@@ -5881,20 +5920,37 @@ function drawLightFX(dt){
   }
   if(slashT>0&&dying<=0){
     // 待辦 U-①（2026-12-04.0）：普通攻擊改成手繪的月牙形揮擊——墨線外框＋暖色核心，從上往下掃出去，後面拖兩道筆刷線，很快淡掉
-    const a=slashT/.16,pr=1-a,cx=p.x+p.w/2,cy=p.y+p.h/2-2,f=p.face,R=shade?34:26,s0=-1.15,s1=-1.15+2.2*Math.min(1,pr*1.6+.25);
+    // 待辦 Z2（2026-12-08.0）：每一段連段有自己的揮擊形狀——橫砍＝月牙、突刺＝往前刺的長楔形、長槍掃＝大扇形、下劈＝從頭上劈到腳下、迴旋斬＝繞身一圈
+    const CK=CMB[cmbK]?cmbK:'h',SL=CMB[CK].sl,a=Math.min(1,slashT/SL),pr=1-a,cx=p.x+p.w/2,cy=p.y+p.h/2-2+(CMB[CK].dy||0)*.5,f=p.face;
+    const SH2={h:[26,-1.15,2.2,7],a1:[26,-1.15,2.2,7],s:[36,-1.7,3.0,10],d:[30,-2.3,2.9,11],a2:[28,-1.6,6.283,8]}[CK],R=(SH2?SH2[0]:26)+(shade?8:0),s0=SH2?SH2[1]:0,s1=s0+(SH2?SH2[2]:0)*Math.min(1,pr*1.6+.25),wd=(SH2?SH2[3]:7)+(shade?2:0);
     const pt=(ang,r)=>[cx+f*Math.cos(ang)*r,cy+Math.sin(ang)*r];
     ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
+    if(!SH2){const L=(CK==='dt'?74:54)*(.55+.45*Math.min(1,pr*2.2)),tx=cx+f*(10+L);
+      ctx.beginPath();ctx.moveTo(cx+f*8,cy-5);ctx.lineTo(tx,cy+1);ctx.lineTo(cx+f*8,cy+6);ctx.quadraticCurveTo(cx+f*14,cy,cx+f*8,cy-5);ctx.closePath();
+      ctx.fillStyle=`rgba(255,236,190,${.7*a})`;ctx.fill();ctx.strokeStyle=`rgba(58,44,38,${.6*a})`;ctx.lineWidth=1.3;ctx.stroke();
+      ctx.strokeStyle=`rgba(255,214,140,${.4*a})`;ctx.lineWidth=1.4;for(const dy of [-9,9]){ctx.beginPath();ctx.moveTo(cx+f*4,cy+dy);ctx.lineTo(cx+f*(L*.75),cy+dy*.4);ctx.stroke();}
+      ctx.restore();lights.push({x:cx+f*L*.7,y:cy,r:95,s:a*.7});}
+    else{
     ctx.beginPath();for(let k=0;k<=10;k++){const g=s0+(s1-s0)*k/10,[x,y]=pt(g,R+2+Math.sin(k*1.7)*.8);k?ctx.lineTo(x,y):ctx.moveTo(x,y);}
-    for(let k=10;k>=0;k--){const g=s0+(s1-s0)*k/10,w=Math.sin(Math.PI*k/10)*(shade?9:7),[x,y]=pt(g,R+2-w);ctx.lineTo(x,y);}ctx.closePath();
+    for(let k=10;k>=0;k--){const g=s0+(s1-s0)*k/10,w=Math.sin(Math.PI*k/10)*wd,[x,y]=pt(g,R+2-w);ctx.lineTo(x,y);}ctx.closePath();
     ctx.fillStyle=`rgba(255,236,190,${.62*a})`;ctx.fill();ctx.strokeStyle=`rgba(58,44,38,${.55*a})`;ctx.lineWidth=1.3;ctx.stroke();
     ctx.strokeStyle=`rgba(255,214,140,${.35*a})`;ctx.lineWidth=1.6;
     for(const dr of [-7,-13]){ctx.beginPath();for(let k=0;k<=6;k++){const g=s0+(s1-s0)*(.15+.7*k/6),[x,y]=pt(g,R+dr);k?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();}
     ctx.restore();
-    lights.push({x:cx+f*R*.8,y:cy,r:95,s:a*.7});
+    lights.push({x:cx+f*R*.8,y:cy,r:95,s:a*.7});}
   }
   for(const m of hitMarks){const k=m.t/.24,al=1-k,sz=10+10*Math.min(1,k*3);ctx.save();ctx.translate(m.x,m.y);ctx.rotate(m.r);
     ctx.beginPath();for(let i=0;i<12;i++){const rr2=i%2?sz*.38:sz*(i%4?.8:1.15),g=i*Math.PI/6;i?ctx.lineTo(Math.cos(g)*rr2,Math.sin(g)*rr2):ctx.moveTo(Math.cos(g)*rr2,Math.sin(g)*rr2);}ctx.closePath();
-    ctx.fillStyle=`rgba(255,248,225,${.85*al})`;ctx.fill();ctx.strokeStyle=`rgba(40,30,28,${.7*al})`;ctx.lineWidth=1.4;ctx.stroke();ctx.restore();}
+    ctx.fillStyle=`rgba(255,248,225,${.85*al})`;ctx.fill();ctx.strokeStyle=`rgba(40,30,28,${.7*al})`;ctx.lineWidth=1.4;ctx.stroke();
+    // 待辦 Z3：依連段不同的斬痕（突刺＝一道直線、長槍掃＝扇形三道、下劈＝十字）
+    ctx.rotate(-m.r);ctx.strokeStyle=`rgba(40,30,28,${.75*al})`;ctx.lineWidth=2.2;const L2=14+14*Math.min(1,k*3);ctx.beginPath();
+    if(m.k==='t'||m.k==='dt'){ctx.moveTo(-m.f*L2,0);ctx.lineTo(m.f*L2*1.2,0);}
+    else if(m.k==='s'){for(const g of [-.5,0,.5]){ctx.moveTo(0,0);ctx.lineTo(m.f*Math.cos(g)*L2,Math.sin(g)*L2);}}
+    else if(m.k==='d'||m.k==='a2'){ctx.moveTo(-L2*.8,-L2*.8);ctx.lineTo(L2*.8,L2*.8);ctx.moveTo(L2*.8,-L2*.8);ctx.lineTo(-L2*.8,L2*.8);}
+    ctx.stroke();ctx.restore();}
+  for(const q of dmgNums){const u=q.t/.75,al=u<.7?1:1-(u-.7)/.3,yy=q.y-30*(1-Math.pow(1-Math.min(1,u*1.6),2)),big=q.c==='fin';
+    ctx.save();ctx.translate(q.x,yy);ctx.rotate(-.08);ctx.font=`italic 700 ${big?19:14}px "Noto Serif TC","Songti TC",serif`;ctx.textAlign='center';ctx.lineJoin='round';
+    ctx.strokeStyle=`rgba(30,22,20,${.85*al})`;ctx.lineWidth=3.2;ctx.strokeText(String(q.n),0,0);ctx.fillStyle=big?`rgba(255,170,90,${al})`:`rgba(255,243,196,${al})`;ctx.fillText(String(q.n),0,0);ctx.restore();}
   for(let i=flies.length-1;i>=0;i--){
     const q=flies[i];q.t+=dt;if(q.t>q.life){flies.splice(i,1);continue;}
     q.vx+=Math.sin(clock*3.1+q.ph)*40*dt;q.vy+=(-14-q.vy)*dt*1.6;q.vx*=Math.pow(.25,dt);
@@ -5923,7 +5979,7 @@ function drawPlayer(dt){
   const shiv=cold>.75&&!coldWarm&&coldOn()?Math.sin(clock*70)*1.2:0;
   drawTraveler({x:cx+shiv,y:gy-bob+(p.sq>0?p.sq*2:0),face:p.face,k:.3*(1-p.sq*.4),col:playerCol(),wind,air:p.grounded?0:clamp(p.vy/500,-1,1),
     walk:walkPh,moving,lean:(dashT>0?.2:clamp(Math.abs(p.vx)/220,0,1)*.07)+(stunP>0?-.22:0)+(slashT>0?.12:0),
-    atk:slashT>0?slashT/.16:0,eyes:stunP>0?'hurt':'open',lamp:true,lampAng:kindleT>0?0:lampAng,light:true,player:true,frontHand:kindleT>0?[30,-62]:undefined});
+    atk:slashT>0?Math.min(1,slashT/.16):0,eyes:stunP>0?'hurt':'open',lamp:true,lampAng:kindleT>0?0:lampAng,light:true,player:true,frontHand:kindleT>0?[30,-62]:undefined});
   for(const q of glowAtWorldPending){
     glowAt(q[0],q[1],slashT>0?36:20,slashT>0?.65:.5);
     if(slashT>0){lampTrail.push({x:q[0],y:q[1],t:0});for(let i=0;i<(shade?3:2);i++)spawnFly(q[0],q[1],70);}
@@ -5936,18 +5992,29 @@ function drawPlayer(dt){
 function glowAt(x,y,r,a,rgb='255,214,140'){const g=ctx.createRadialGradient(x,y,1,x,y,r);g.addColorStop(0,`rgba(${rgb},${a})`);g.addColorStop(1,`rgba(${rgb},0)`);ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);}
 // 待辦 J 第一部分（2026-11-21.0）：場景裡的存檔燈籠改成和標題畫面同一種畫法——石座＋燈柱＋彎鉤，燈籠掛在鉤子上輕輕擺動
 function drawLantern(L){
-  const fx=L.x+L.w/2,gy=L.y+L.h,ch=chapterOf(level.id),sw=Math.sin(clock*1.6+(L.c||0))*.07,hx=fx+11,hy=gy-57,ly=hy+16;
-  lights.push({x:hx,y:ly,r:L.lit?(L.goal?230:180):46,s:L.lit?1:.45,c:L.lit?'255,200,120':null,g:.22});
-  if(L.lit)glowAt(hx,ly,L.goal?48:34,.55+.08*Math.sin(clock*3));
-  ctx.save();ctx.strokeStyle=OUT;ctx.lineWidth=1.3;ctx.lineJoin='round';
-  rr(fx-9,gy-6,18,6,2);fs(ch===9?'#5a6a7a':ch===8?'#5a4232':ch===5?'#5a6a7a':'#3e3452');
-  rr(fx-2.6,gy-61,5.2,55,1.5);fs(ch===9?'#4a5a6a':ch===8?'#6a4a30':ch===7?'#7a3a2e':ch===6?'#6a5a3a':'#4a3f63');
-  ctx.strokeStyle='rgba(0,0,0,.25)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(fx-.5,gy-56);ctx.lineTo(fx-.5,gy-12);ctx.stroke();
-  ctx.strokeStyle=OUT;ctx.lineWidth=1.3;rr(fx-4.5,gy-65,9,4.5,1.5);fs('#3a3152');
-  ctx.strokeStyle='#2a2238';ctx.lineWidth=2.4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(fx+1,gy-60);ctx.quadraticCurveTo(fx+9,gy-66,hx,hy-3.5);ctx.stroke();
+  // 待辦 AA1（2026-12-08.0）：存檔燈＝封面那盞燈——細燈柱、頂端彎鉤、掛著有頂蓋和骨架的燈；比場景燈大、亮；沒點時燈芯還留著一點溫溫的火光，一眼看得出「這盞可以點」
+  const fx=L.x+L.w/2,gy=L.y+L.h,ch=chapterOf(level.id),sw=Math.sin(clock*1.6+(L.c||0))*.07,S=1.4,hx=fx+12,hy=gy-66,ly=hy+16*S,top=gy-79,pul=Math.sin(clock*3);
+  lights.push({x:hx,y:ly,r:L.lit?(L.goal?230:185):60,s:L.lit?1:.5,c:L.lit?'255,200,120':'255,190,120',g:L.lit?.22:.12});
+  glowAt(hx,ly,L.lit?(L.goal?56:46):28,L.lit?.58+.08*pul:.2+.05*pul);
+  ctx.save();ctx.strokeStyle=OUT;ctx.lineWidth=1.3;ctx.lineJoin='round';ctx.lineCap='round';
+  rr(fx-10,gy-6,20,6,2);fs(ch===9||ch===5||ch===10?'#5a6a7a':ch===8?'#5a4232':'#3e3452');
+  const pole=new Path2D();pole.moveTo(fx,gy-5);pole.lineTo(fx,top+8);pole.quadraticCurveTo(fx,top,fx+7,top);pole.lineTo(hx,top);
+  ctx.strokeStyle='#14101c';ctx.lineWidth=3.4;ctx.stroke(pole);
+  ctx.strokeStyle=ch===9||ch===10?'#56667a':ch===8?'#6a4a30':ch===7?'#7a3a2e':ch===6?'#6a5a3a':'#4a3f63';ctx.lineWidth=1.3;ctx.stroke(pole);
+  ctx.strokeStyle='#14101c';ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(hx,top);ctx.lineTo(hx+Math.sin(sw)*2,hy-4.6);ctx.stroke();
+  // 每章底座的小裝飾（燈本身不變）
+  ctx.strokeStyle=OUT;ctx.lineWidth=1;
+  if(ch===5||ch===9||ch===10){ctx.beginPath();ctx.moveTo(fx-11,gy-5.5);ctx.quadraticCurveTo(fx-4,gy-10,fx+1,gy-7);ctx.quadraticCurveTo(fx+6,gy-10,fx+11,gy-5.5);ctx.closePath();ctx.fillStyle='#eef4fa';ctx.fill();}
+  else if(ch===4){ctx.beginPath();ctx.moveTo(fx+5,gy-6);ctx.lineTo(fx+8,gy-13);ctx.lineTo(fx+11,gy-6);ctx.closePath();fs('#e8a84a');}
+  else if(ch===6){gearPath(ctx,fx-6,gy-9,3.6,7,0);ctx.fillStyle='#8a6a3a';ctx.fill('evenodd');ctx.stroke();}
+  else if(ch===8){rr(fx+3,gy-12,7,6,1);fs('#6a3a2e');}
+  else if(ch===2){ctx.strokeStyle='rgba(150,200,230,.7)';ctx.beginPath();ctx.ellipse(fx,gy-1,14,2.4,0,0,6.283);ctx.stroke();}
   ctx.restore();
-  drawLampFig(hx,hy,sw,1.25,L.lit?(ch===7?'#ffb48a':'#ffd88c'):'#5e5375',!!L.lit);
-  if(L.goal){ctx.fillStyle='rgba(236,232,244,.6)';ctx.font=FONT;ctx.fillText('終點',fx-11,L.y-10);}
+  ctx.save();ctx.translate(hx,hy);ctx.scale(S,S);drawLampFig(0,0,sw,.95,L.lit?(ch===7?'#ffb48a':'#ffd88c'):'#5e5375',!!L.lit);
+  if(!L.lit){ctx.rotate(sw);ctx.fillStyle=`rgba(255,170,90,${.55+.25*pul})`;ctx.beginPath();ctx.ellipse(0,19,1.6,2.2,0,0,6.283);ctx.fill();}
+  if(ch===7){ctx.rotate(L.lit?0:0);ctx.strokeStyle='#7a3a2e';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(0,27.6);ctx.lineTo(0,31);ctx.stroke();ctx.fillStyle='#c0503a';ctx.beginPath();ctx.moveTo(-1.6,31);ctx.lineTo(1.6,31);ctx.lineTo(1,36);ctx.lineTo(-1,36);ctx.closePath();ctx.fill();}
+  ctx.restore();
+  if(L.goal){ctx.fillStyle='rgba(236,232,244,.6)';ctx.font=FONT;ctx.fillText('終點',fx-11,top-10);}
 }
 // 第九章回血點「搜救隊留下的炭火堆」（2026-11-25.1）：雪地上一圈石頭圍著還在發紅的炭，旁邊插著一支燒短的火把。站在旁邊會回血，也是取暖的地方
 function drawEmbers(q,x,gy){const w=(q.w||2)*TILE,cx=x+w/2,heal=springQ===q;ctx.save();ctx.strokeStyle=OUT;ctx.lineWidth=1.3;ctx.lineJoin='round';
@@ -5986,16 +6053,19 @@ function drawTwinShrine(q,x,gy){const w=(q.w||2)*TILE,cx=x+w/2,heal=springQ===q,
   if(heal&&Math.random()<.25)parts.push({x:cx+(Math.random()-.5)*30,y:gy-26,vx:(Math.random()-.5)*14,vy:-36-Math.random()*20,life:.8,t:0,c:'#ffe3ad'});}
 // 待辦 W2（2026-12-06.2）：拿掉的存檔燈籠改成「場景燈」——牆邊一支矮燈架，掛著一盞快燒完的小燈，只照亮一小圈，不能存檔、不回血、不取暖
 function drawSceneLamp(q,x,gy){const fx=x+16,ch=chapterOf(level.id),fl=.75+.12*Math.sin(clock*2.3+q.c)+.05*Math.sin(clock*7.1+q.c*3),sw=Math.sin(clock*1.3+q.c)*.06,hx=fx+8,hy=gy-38;
-  lights.push({x:hx,y:hy+12,r:70*fl,s:.6,c:'255,190,120',g:.12});glowAt(hx,hy+12,20,.32*fl);
+  // 待辦 AA1（2026-12-08.0）：場景燈＝矮燈架的彎鉤上掛一盞圓圓的小紙燈，光很暗；沒有頂蓋、沒有骨架，一看就和存檔燈（封面燈）不同
+  const col=ch===7?'240,160,120':ch===9||ch===10||ch===5?'200,190,170':'230,180,120';
+  lights.push({x:hx,y:hy+9,r:56*fl,s:.5,c:'255,190,120',g:.1});glowAt(hx,hy+9,15,.22*fl);
   ctx.save();ctx.strokeStyle=OUT;ctx.lineWidth=1.2;ctx.lineJoin='round';
-  rr(fx-6,gy-4,12,4,1.5);fs(ch===9||ch===5?'#56657a':'#3e3452');
+  rr(fx-6,gy-4,12,4,1.5);fs(ch===9||ch===5||ch===10?'#56657a':'#3e3452');
   rr(fx-1.8,gy-40,3.6,37,1.2);fs(ch===8?'#5a4030':ch===7?'#6a3428':ch===6?'#5e5236':'#463c5e');
   ctx.strokeStyle='#2a2238';ctx.lineWidth=1.8;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(fx,gy-39);ctx.quadraticCurveTo(fx+5,gy-44,hx,hy-2);ctx.stroke();
   ctx.translate(hx,hy);ctx.rotate(sw);ctx.strokeStyle=OUT;ctx.lineWidth=1.1;
-  ctx.beginPath();ctx.moveTo(0,-2);ctx.lineTo(0,2);ctx.stroke();
-  rr(-4.5,2,9,12,2);ctx.fillStyle=`rgba(${ch===7?'240,160,120':'230,180,120'},${.55*fl})`;ctx.fill();ctx.stroke();
-  ctx.fillStyle='#3a3152';ctx.fillRect(-5.5,1,11,2);ctx.fillRect(-5.5,13,11,2);
-  ctx.fillStyle=`rgba(255,240,200,${.8*fl})`;ctx.beginPath();ctx.ellipse(0,8.5,1.3,2.4*fl,0,0,6.283);ctx.fill();
+  ctx.beginPath();ctx.moveTo(0,-2);ctx.lineTo(0,2.5);ctx.stroke();
+  ctx.beginPath();ctx.ellipse(0,8.5,5,6,0,0,6.283);ctx.fillStyle=`rgba(${col},${.42*fl})`;ctx.fill();ctx.stroke();
+  ctx.strokeStyle='rgba(42,34,56,.45)';ctx.lineWidth=.7;ctx.beginPath();ctx.ellipse(0,8.5,2.2,6,0,0,6.283);ctx.stroke();
+  ctx.fillStyle='#3a3152';ctx.fillRect(-2.6,2,5.2,1.6);ctx.fillRect(-2.6,13.6,5.2,1.6);
+  ctx.fillStyle=`rgba(255,230,180,${.5*fl})`;ctx.beginPath();ctx.ellipse(0,9,1.1,2*fl,0,0,6.283);ctx.fill();
   ctx.restore();}
 function drawProp(q){
   const x=q.c*TILE,gy=q.g*TILE;
@@ -6732,7 +6802,7 @@ function render(dt){
   for(const k in actors){const a=actors[k];if(a.a<=0)continue;ctx.save();ctx.globalAlpha=a.a;if(a.flip){ctx.translate(0,2*a.by);ctx.scale(1,-1);}if(a.kind==='real')drawRealMaster(a.x,a.by,a.face,true);else drawGuide(a.x,a.by,a.face,!a.flip);ctx.restore();}
   for(const b of boats)drawBoat(b);
   drawSkillUnder();
-  for(const e of enemies)if(!e.dead)drawEnemy(e);
+  for(const e of enemies)if(!e.dead){if(e.jit>0){ctx.save();ctx.translate(Math.sin(e.jit*90)*2.4*(e.jit/.14),0);drawEnemy(e);ctx.restore();}else drawEnemy(e);}
   if(boss){
     if(boss.form===2&&!boss.dead)drawShades();
     else if(boss.scale){ctx.save();ctx.translate(boss.x,boss.y);ctx.scale(boss.scale,boss.scale);drawSnuffer({...boss,x:0,y:0},dt,true);ctx.restore();}
@@ -7653,8 +7723,11 @@ function drawPaperMap(){
     if(k>=3){t.font='italic 12px "Noto Serif TC","Songti TC",serif';t.fillStyle='#4a3a30';t.fillText(r.name,X(ox)+3,Y(oy)-4);}
     for(const l of r.lant){
       const x=X(ox+l.c+.5),y=Y(oy+l.g-1.3),on=lit.has(id+':'+l.c),sel=tpSel&&tpSel.room===id&&tpSel.c===l.c;
-      t.strokeStyle='#3b2f2a';t.lineWidth=1.3;t.fillStyle=on?'#e0912f':'rgba(255,251,238,.9)';
-      t.beginPath();t.moveTo(x,y-7);t.lineTo(x,y-4);t.stroke();rr2(t,x-3.5,y-4,7,9,2);t.fill();t.stroke();
+      // 待辦 AA1（2026-12-08.0）：地圖上的存檔燈也畫成封面燈的小樣子（彎鉤燈柱＋頂蓋＋十字骨架）
+      t.strokeStyle='#3b2f2a';t.lineWidth=1.2;t.beginPath();t.moveTo(x-5.5,y+8);t.lineTo(x-5.5,y-9);t.quadraticCurveTo(x-5.5,y-12,x-2.5,y-12);t.lineTo(x,y-12);t.lineTo(x,y-9);t.stroke();
+      t.beginPath();t.moveTo(x-4.2,y-5.5);t.lineTo(x,y-9);t.lineTo(x+4.2,y-5.5);t.closePath();t.fillStyle='#3a3152';t.fill();t.stroke();
+      t.fillStyle=on?'#e0912f':'rgba(255,251,238,.9)';rr2(t,x-3.3,y-5.5,6.6,9,1.5);t.fill();t.stroke();
+      t.lineWidth=.7;t.beginPath();t.moveTo(x,y-5);t.lineTo(x,y+3);t.moveTo(x-3,y-1);t.lineTo(x+3,y-1);t.stroke();t.fillStyle='#3a3152';t.fillRect(x-4,y+3.3,8,1.6);
       if(sel){t.strokeStyle='#b0382f';t.lineWidth=2;t.beginPath();t.arc(x,y,10,0,6.283);t.stroke();}
       mapHits.push({x,y,room:id,c:l.c,lit:on});
     }
@@ -9253,7 +9326,8 @@ function drawLibProp(q,x,gy){
     const a=Math.PI*fl,px=Math.cos(a)*29;ctx.strokeStyle=OUT;ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(0,2);ctx.quadraticCurveTo(px*.5,-8-Math.sin(a)*14,px,-4-Math.sin(a)*12);ctx.lineTo(px,11-Math.sin(a)*12);ctx.quadraticCurveTo(px*.5,7-Math.sin(a)*14,0,16);ctx.closePath();ctx.fillStyle='#fbf4e3';ctx.fill();ctx.stroke();
     ctx.restore();for(let k=0;k<3;k++){const t=(clock*.5+k/3)%1;ctx.fillStyle=`rgba(255,226,170,${.6*(1-t)})`;ctx.beginPath();ctx.arc(cx+Math.sin(k*2.1+clock)*30,cy-10-t*50,1.6,0,6.283);ctx.fill();}
     return true;}
-  if(q.t==='candle'){// 待辦 J 第二部分（2026-11-22.0）：書庫的蠟燭放在銅燭台上（圓底座、燭柱、接蠟的小盤、側邊提環），不再只是一根方塊
+  if(q.t==='candle'){drawSceneLamp(q,x,gy);return true;}// 待辦 AA1（2026-12-08.0）：書庫的燭台改成場景燈（彎鉤暗燈）；下面舊的燭台畫法不再用到
+  if(q.t==='candle_old'){// 待辦 J 第二部分（2026-11-22.0）：書庫的蠟燭放在銅燭台上（圓底座、燭柱、接蠟的小盤、側邊提環），不再只是一根方塊
     const cx=x+16,top=gy-46,fl=top-6+Math.sin(clock*9+x)*.6,wob=Math.sin(clock*7+x*.3)*1.2;ctx.save();ctx.strokeStyle=OUT;ctx.lineWidth=1.2;ctx.lineJoin='round';
     ctx.beginPath();ctx.ellipse(cx,gy-2.5,10,3.2,0,0,6.283);fs('#8a6a3a');ctx.beginPath();ctx.moveTo(cx-6,gy-3.5);ctx.quadraticCurveTo(cx-2,gy-9,cx-1.8,gy-16);ctx.lineTo(cx+1.8,gy-16);ctx.quadraticCurveTo(cx+2,gy-9,cx+6,gy-3.5);ctx.closePath();fs('#a5824a');
     rr(cx-2.2,gy-26,4.4,11,1.5);fs('#a5824a');ctx.beginPath();ctx.ellipse(cx,gy-17,3.4,1.6,0,0,6.283);fs('#c9a45a');
