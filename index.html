@@ -701,7 +701,7 @@ body:not(.pc) #restartBtn{display:none}
           <button id="xRealmBtn" class="devOnly"><b>衝刺密境</b><span>測試：直接進入</span></button>
           <button id="yRealmBtn" class="devOnly"><b>二段跳密境</b><span>測試：直接進入</span></button>
           <button id="ch10TestBtn" class="devOnly"><b>最終章（製作中）</b><span>湖心</span></button>
-          <button id="ch10MirBtn" class="devOnly"><b>現實／那一天（試作 ED）</b><span>最終章新設計</span></button>
+          <button id="ch10MirBtn" class="devOnly"><b>最終章新設計（岸邊）</b><span>現實／那一天・1～4 房</span></button>
         </div>
         <div class="actions"><button class="primary" id="closeJump">返回</button></div>
       </div>
@@ -892,11 +892,22 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-08.2';
+const GAME_VERSION='2026-12-09.0';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-09.0','第十章新設計第②部分：岸邊 1～4 房（冰湖岸、裂開的冰面、霧裡的腳印、湖上的燈台）＋連段每一下的擊中聲不一樣（待辦 Z1、Z3）',[
+    '新增（待辦 Z1 第②部分）：第十章新房間「冰湖岸」——現實的碼頭斷在一半，那一天的木棧道還完整、上面有兩行小小的腳印；第一次要「切換」到那一天才走得過去；現實裡有一隻回聲（回聲只在現實，切到那一天就不見）；章名卡與開場文字照舊（「湖的正中央，亮著一點很小的光。」）',
+    '新增（待辦 Z1 第②部分）：「裂開的冰面」——現實的冰裂成好幾段、跳不過去；那一天的冰是完整的，可是風一陣一陣從湖心吹過來、把人往回推（風只在那一天）；最後一段兩邊都斷了，只有燈照到才浮出來的「燈路」接得上（「燈照到的地方⋯⋯才有路。」）',
+    '新增（待辦 Z1 第②部分）：「霧裡的腳印」——現實起了濃霧，只看得見燈光圈裡的東西，還有兩隻回聲；那一天沒有霧，看得見兩行腳印往高處走，可是那一天的冰很薄，站著不動超過約半秒就會裂開掉下去（過一會兒會長回來）；第一位「說法不一樣的人」：現實裡說「我在等人。」，那一天說「兩個人，一前一後，往湖心去了。」；那一天的路被雪牆擋住，要在高處切回現實才過得去；腳印在現實的燈光圈裡也看得到一點，照著走就不會在霧裡走錯',
+    '新增（待辦 Z1 第②部分）：「湖上的燈台」——裂縫在兩邊都跳不過去；現實裂縫邊斜靠著一根舊燈柱，普攻打三下它就倒進裂縫，那一天同一個地方就多了一座橋（第一次「兩邊互相影響」）；過了橋是第十章第一盞存檔燈（照 AA：封面燈樣式、要按點燈）；燈柱倒了會記在存檔裡',
+    '新增：第十章的「薄冰」——只在那一天出現，站在同一格上太久會裂開（有裂紋慢慢變多的預告），約 2.6 秒後長回來；薄冰和燈路上不會記成「掉下去後回來的安全點」',
+    '新增：敵人和風可以設定「只在現實／只在那一天」（之後第十章的房間都用這個：回聲只在現實、風雪只在那一天）；各房間也可以分別調兩邊的亮度和霧',
+    '修改：封面捷徑「現實／那一天（試作 ED）」改成「最終章新設計（岸邊）」，直接從新的第一房「冰湖岸」開始（試作房 ED、EA～EC 先留在程式裡，第十章做完時刪掉）；公開網址照舊看不到這個捷徑；正式流程仍停在第九章終點',
+    '新增（待辦 Z3 收尾）：連段每一下打中的聲音不一樣——橫砍照舊、突刺比較清脆、長槍掃比較沉、下劈最重（低沉的一聲），空中迴旋斬和長槍掃同一種、衝刺突刺和突刺同一種',
+    '說明：這次完成的是第十章新設計 9 個部分中的第 2 部分（岸邊 1～4 房）；下一部分是中庭＋地圖變化（第二盞存檔燈、兩盞燈的神龕）'
+  ]],
   ['2026-12-08.2','第十章「切換」正式化第一步：兩個世界各有自己的地形畫法＋地圖頁可以切換「現實／那一天」（待辦 Z1 製作第①部分）',[
     '新增（待辦 Z1 第①部分正式化）：第十章的「現實」改用自己的地形畫法——結冰的湖：冷藍的冰塊、表面一層霜和小霜點、冰裡有一道道裂縫',
     '新增（待辦 Z1 第①部分正式化）：「那一天」改用自己的地形畫法——那天傍晚的湖邊：一條一條木板鋪成的木棧道、底下的木樁、上面積著小雪堆，底下是踩實的暖褐雪土',
@@ -2954,6 +2965,54 @@ const ROOMS={
       {c:'title',n:'試作 3／3',t:'紙的背面',sub:'同一張紙，背面畫著那一天。'},
       {c:'cap',t:'紙背透過來的淡墨，是另一頁的路。'}]}],
     exits:[{s:'R',a:7,b:9,to:'ED',c:1.2,g:10,f:1}]},
+  // ── 最終章新設計（待辦 Z1）部分②（2026-12-09.0）：岸邊 1～4 房（E1～E4）——現實／那一天，用 'mix' 表現 ──
+  // 只能從封面捷徑「最終章新設計（岸邊）」進入（devOnly）；正式流程仍停在第九章終點
+  // wd＝只在哪一邊（0 現實、1 那一天）：敵人 spawns、風 winds 都可以加；格子 15＝那一天的薄冰（站久會裂、過一會兒長回來）
+  E1:{mpos:[3740,-176],name:'冰湖岸',W:44,H:12,
+    dual:{style:'mix',alt:(r)=>{r(0,10,14,2);r(14,10,22,1);r(36,10,8,2);},hint:'碼頭斷了。那一天，它還連著。按「切換」。'},
+    build:(r)=>{r(0,10,14,2);r(14,10,8,1);r(36,10,8,2);},
+    spawns:[{t:'echo',c:8,r:6,wd:0}],lant:[],
+    props:[{t:'slamp',c:3,g:10},{t:'fprint',c:14,g:10,n:21,w:1},{t:'sign',c:40,g:10,text:'湖心',w:0}],
+    events:[{id:'e1in',enter:true,steps:[
+      {c:'title',n:'最終章',t:'湖心',sub:'湖的正中央，亮著一點很小的光。'},
+      {c:'cam',x:22*TILE,d:1.1},
+      {c:'cap',t:'山下的湖結了一整面冰。風停了，安靜得聽得見燈芯在燒。'},
+      {c:'cap',t:'冰面底下，一片一片亮著很淡的光——像是有人把記憶凍在了裡面。'},
+      {c:'say',t:'那天傍晚⋯⋯就是在這裡。'},
+      {c:'cam',x:null,d:.6}]},
+      {id:'e1dock',x:20*TILE,steps:[{c:'cap',t:'碼頭只剩一半。淡淡的鉛筆線，替它把路畫完了。'}]},
+      {id:'e1day',x:26*TILE,steps:[{c:'cap',t:'木板上有兩行小小的腳印，一前一後，往湖心去。'}]}],
+    exits:[{s:'R',a:7,b:9,to:'E2',c:1.2,g:10,f:1}]},
+  E2:{mpos:[3784,-176],name:'裂開的冰面',W:48,H:12,
+    dual:{style:'mix',alt:(r)=>{r(0,10,32,2);r(32,10,6,1,14);r(38,10,10,2);},hint:'裂開的地方，那一天還是完整的冰。'},
+    build:(r)=>{r(0,10,10,2);r(18,10,6,2);r(32,10,6,1,14);r(38,10,10,2);},
+    winds:[{x0:3,x1:32,y0:0,y1:12,vx:-300,gust:[1.4,1.3],wd:1}],
+    spawns:[],lant:[],props:[{t:'slamp',c:5,g:10},{t:'slamp',c:42,g:10}],
+    events:[{id:'e2in',enter:true,steps:[{c:'wait',d:.3},{c:'cam',x:16*TILE,d:.9},{c:'cap',t:'前面的冰裂開了，底下是黑得看不見底的湖水。'},{c:'cam',x:null,d:.5}]},
+      {id:'e2wind',x:11*TILE,steps:[{c:'cap',t:'那一天的冰是完整的。只是風，一直從湖心吹過來。'}]},
+      {id:'e2lamp',x:29*TILE,steps:[{c:'cap',t:'兩邊的冰都斷了。可是燈一靠近，裂縫上就浮出一層薄薄的冰。'},{c:'say',t:'燈照到的地方⋯⋯才有路。'}]}],
+    exits:[{s:'L',a:7,b:9,to:'E1',c:42,g:10,f:-1},{s:'R',a:7,b:9,to:'E3',c:1.2,g:10,f:1}]},
+  E3:{mpos:[3832,-176],name:'霧裡的腳印',W:46,H:12,
+    dual:{style:'mix',th:[{dark:.9,fogMul:3.2},{}],
+      alt:(r)=>{r(0,10,8,2);r(8,10,14,1,15);r(22,10,5,2);r(27,9,2,3);r(29,8,2,4);r(31,7,7,5);r(38,0,2,12);r(40,10,6,2);},
+      hint:'霧太濃了。那一天，沒有起霧。'},
+    build:(r)=>{r(0,10,8,2);r(10,10,4,2);r(16,10,4,2);r(22,10,5,2);r(29,10,3,2);r(34,10,3,2);r(28,8,2,1);r(31,7,9,1);r(38,8,2,4);r(40,10,6,2);},
+    spawns:[{t:'echo',c:12,r:6,wd:0},{t:'echo',c:35,r:5,wd:0}],lant:[],
+    props:[{t:'slamp',c:3,g:10},{t:'fprint',c:8,g:10,n:14,w:1},{t:'fprint',c:22,g:10,n:5,w:1},{t:'fprint',c:27,g:9,n:2,w:1},{t:'fprint',c:29,g:8,n:2,w:1},{t:'fprint',c:31,g:7,n:7,w:1},{t:'slamp',c:42,g:10},
+      {t:'dtalk',c:24,g:10,
+       real:['？？？：「我在等人。」','？？？：「霧這麼大。誰也走不出去的。」'],
+       ill:['？？？：「兩個人，一前一後，往湖心去了。」','？？？：「腳印往高的地方走。他們想站得高一點，照得遠一點。」']}],
+    events:[{id:'e3in',enter:true,steps:[{c:'wait',d:.3},{c:'cap',t:'霧從冰縫裡冒上來。燈光照不到的地方，什麼也看不見。'}]},
+      {id:'e3ice',x:9*TILE,steps:[{c:'cap',t:'那一天的冰很薄。站著不動，它就會裂開。'}]}],
+    exits:[{s:'L',a:7,b:9,to:'E2',c:46,g:10,f:-1},{s:'R',a:7,b:9,to:'E4',c:1.2,g:10,f:1}]},
+  E4:{mpos:[3878,-176],name:'湖上的燈台',W:44,H:12,
+    dual:{style:'mix',alt:(r)=>{r(0,10,14,2);r(32,10,12,2);},bridge:{flag:'e4post',r:[14,10,18,1]},hint:'這道裂縫，兩邊都跳不過去。'},
+    build:(r)=>{r(0,10,18,2);r(28,10,16,2);},
+    spawns:[],lant:[{c:35,g:10}],
+    props:[{t:'slamp',c:4,g:10},{t:'lpost',c:16,g:10,id:'e4post',w:0},{t:'sign',c:41,g:10,text:'製作中'}],
+    events:[{id:'e4in',enter:true,steps:[{c:'wait',d:.3},{c:'cam',x:20*TILE,d:.9},{c:'cap',t:'湖上立著一根舊燈柱，斜斜地靠在裂縫邊。'},{c:'cam',x:null,d:.5}]},
+      {id:'e4far',x:38*TILE,steps:[{c:'cam',x:44*TILE,d:1},{c:'cap',t:'湖的那一頭，隱約有一圈光。'},{c:'say',t:'⋯⋯那裡，就是湖的中間嗎？'},{c:'cam',x:null,d:.6}]}],
+    exits:[{s:'L',a:7,b:9,to:'E3',c:44,g:10,f:-1}]},
 };
 // 最終章部分④（2026-12-05.0）：H15 倒影揭曉時——帶著郵差的信（已交給倒影）／沒有帶
 const H15_LETTER=[
@@ -3739,7 +3798,7 @@ function loadRoom(id){
   lanterns=level.lant.filter(l=>(!l.needBoss||F.bossDone)&&(!l.needFlag||F[l.needFlag])).map(l=>({...l,lit:lit.has(id+':'+l.c),x:l.c*TILE+6,y:l.g*TILE-56,w:20,h:56}));
   props=level.props.map(q=>({...q}));initThaw();
   npcs=(level.npcs||[]).filter(n=>story.npc[n.id]!=='seal'&&!(n.id==='fox'&&F.companion)).map(n=>({...n,x:n.c*TILE+2,y:n.g*TILE-34,w:28,h:34,a:1,fade:false,face:-1}));actors={};
-  TT=THEMES[id]||THEMES.R3;buildTerrain();setMusic(roomTrack(id));
+  TT=level.dual?dualTheme(0):(THEMES[id]||THEMES.R3);buildTerrain();setMusic(roomTrack(id));
   spawnEnemies();parts.length=0;hitMarks.length=0;if(coins.length&&mode==='play'){wallet+=coins.length;updateCoin();}coins=[];pshots=[];skCast=0;skFx=[];skWalls=[];skZones=[];skDelay=[];frostClear();scarf=[];shots=[];boss=null;ib=null;tb=null;kb=null;sb=null;yb=null;bossSealed=false;document.body.classList.remove('boss');
   refreshPortals();mirror=null;hist=[];gb=null;grav=1;SH=[];hook=null;dr=null;document.body.classList.remove('nearHook');bubbles=[];document.body.classList.toggle('uw',level.waterTop!=null);lastOxyF=-1;
   waters=(level.water||[]).map(w=>({x0:w.a*TILE,x1:w.b*TILE,y:w.g*TILE+8,ink:!!w.ink}));initBoats();p.wet=false;kindleT=0;kindleTarget=null;nearSconceOn=false;document.body.classList.remove('nearSconce');
@@ -3757,7 +3816,7 @@ function spawnEnemies(){
     if(s.seal){const q=quests.seals;if(!q||q.status!=='active'||(q.got||[]).includes(s.seal))continue;}
     const inv=s.t==='hanger',tt=inv?'walker':s.t;
     const [w,h,ehp]=DIM[tt];
-    enemies.push({t:tt,inv,x:s.c*TILE+(TILE-w)/2,y:(tt==='kite'||tt==='flypage')?s.r*TILE+(TILE-h)/2:(inv||tt==='flyer'||tt==='jelly'||tt==='angler'||tt==='mimic'||tt==='echo')?s.r*TILE:s.r*TILE-h,w,h,hp:Math.max(1,Math.round(ehp*TUNE.enemyHp)),vx:0,vy:0,dir:-1,
+    enemies.push({t:tt,inv,wd:s.wd,x:s.c*TILE+(TILE-w)/2,y:(tt==='kite'||tt==='flypage')?s.r*TILE+(TILE-h)/2:(inv||tt==='flyer'||tt==='jelly'||tt==='angler'||tt==='mimic'||tt==='echo')?s.r*TILE:s.r*TILE-h,w,h,hp:Math.max(1,Math.round(ehp*TUNE.enemyHp)),vx:0,vy:0,dir:-1,
       grounded:false,stun:0,flash:0,aggro:false,bob:Math.random()*6,dead:false});
     if(tt==='icefish')initIcefish(enemies[enemies.length-1],s);
     if(tt==='kite')initKite(enemies[enemies.length-1],s);
@@ -3901,8 +3960,8 @@ function startMirTest(){
   trig.lantern=true;trig.bossIntro=true;trig.c5end=true;trig.mirrorIntro=true;trig.gbIntro=true;trig.drillIntro=true;trig.ibIntro=true;trig.tbIntro=true;trig.kbIntro=true;trig.kb2Intro=true;trig.kbLand=true;trig.sbHalf=true;trig.ybHalf=true;trig.ybIntro=true;
   for(const id of ['smith','clock','teller','post','cart','scribe'])trig['sil:'+id]=1;
   testSkill(10);wallet=420;oil=2;updateCoin();updateOilUI();
-  loadRoom('ED');const pos={x:2*TILE,y:10*TILE-26};placePlayer(pos);placeComp();
-  checkpoint={room:'ED',...pos};hp=maxHp;updateHP();csFade=0;csFadeT=0;
+  loadRoom('E1');const pos={x:2*TILE,y:10*TILE-26};placePlayer(pos);placeComp();
+  checkpoint={room:'E1',...pos};hp=maxHp;updateHP();csFade=0;csFadeT=0;
   setMode('play');pendingName=null;onEnterRoom();
 }
 // ── 鏡湖（Z1 部分①）──────────────────────────────────────────────
@@ -3920,7 +3979,8 @@ function initMir(){
   // 沒有牆的房間：左右兩端沒有出口的地方放看不見的邊界（格子 7，不畫出來）
   for(const lay of [A,B])for(let j=0;j<L;j++)for(const [sd,i] of [['L',0],['R',W-1]])
     if(!lay[j][i]&&!level.exits.some(e=>e.s===sd&&j>=e.a-1&&j<=e.b+1))lay[j][i]=7;
-  mirLay=[A,B];mirCompose();if(level.dual)TT=DUAL_T(0);
+  if(level.dual&&level.dual.bridge&&trig[level.dual.bridge.flag])dualBridgeTo(B);
+  mirLay=[A,B];mirCompose();if(level.dual)TT=dualTheme(0);crackT=new Map();crackBroken=[];
 }
 function mirCompose(){const L=level.mir?level.mir.L:H,A=mirLay[mirW];for(let j=0;j<H;j++)for(let i=0;i<W;i++)grid[j][i]=j<L?A[j][i]:0;}
 function mirBlocked(w){
@@ -3929,7 +3989,7 @@ function mirBlocked(w){
   for(let j=Math.max(0,j0);j<=Math.min(L-1,j1);j++)for(let i=Math.max(0,i0);i<=Math.min(W-1,i1);i++)if(lay[j][i])return true;
   return false;
 }
-function setMirWorld(w,fx){if(!mirLay||w===mirW)return;mirW=w;mirCompose();if(level.dual)TT=DUAL_T(w);buildTerrain();}
+function setMirWorld(w,fx){if(!mirLay||w===mirW)return;mirW=w;mirCompose();if(level.dual)TT=dualTheme(w);buildTerrain();}
 function mirTryFlip(){
   if(!mirLay||mirCd>0||hook||p.boat)return;
   if(mirBlocked(1-mirW)){
@@ -3949,7 +4009,7 @@ function updateMir(dt){
   if(mirFx){mirFx.t+=dt;if(mirFx.t>.6)mirFx=null;}
   if(dualFx){dualFx.t+=dt;if(dualFx.t>DUAL_FX_T)dualFx=null;}
   if(!(level.mir||level.dual)||!mirLay)return;
-  if(level.dual)updateDTalk();
+  if(level.dual){updateDTalk();updateCrack(dt);updateLPost(dt);}
   if(level.dual){const hk='dualHint:'+level.id;if(!trig[hk]&&!cs&&mode==='play'){trig[hk]=true;flashHint(level.dual.hint,['bI'],7);}}
   else if(!trig.mirHint&&!cs&&mode==='play'){trig.mirHint=true;flashHint('湖面下的你，正看著你。按「翻面」，換到那一側。',['bI'],7);}
   for(const q of props){
@@ -3990,6 +4050,12 @@ function dualPaint(lay,w){
   const c=document.createElement('canvas');c.width=WORLD_W;c.height=WORLD_H;const t=c.getContext('2d');
   const S=(i,j)=>i>=0&&i<W&&j>=0&&j<H&&(lay[j][i]===1||lay[j][i]===4||lay[j][i]===5);
   const hs=(i,j,k)=>(((i*92821)^(j*68917)^(k*1013))>>>0),lerp=(a,b,u)=>Math.round(a+(b-a)*u);
+  // Z1 部分②：格子 15＝薄冰（淡淡的、透著底下的黑水；站久會裂）
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++){if(lay[j][i]!==15)continue;const x=i*TILE,y=j*TILE,h=hs(i,j,3),L=!(i>0&&lay[j][i-1]===15),R=!(i<W-1&&lay[j][i+1]===15);
+    const g=t.createLinearGradient(0,y,0,y+TILE);g.addColorStop(0,'rgba(214,230,244,.92)');g.addColorStop(.35,'rgba(150,176,204,.7)');g.addColorStop(1,'rgba(40,56,84,.35)');t.fillStyle=g;t.fillRect(x,y,TILE+.6,TILE*.62);
+    t.strokeStyle='rgba(20,28,48,.8)';t.lineWidth=1.5;t.beginPath();t.moveTo(x,y+.5);t.lineTo(x+TILE,y+.5);t.moveTo(x,y+TILE*.62);t.lineTo(x+TILE,y+TILE*.62);if(L){t.moveTo(x,y);t.lineTo(x,y+TILE*.62);}if(R){t.moveTo(x+TILE,y);t.lineTo(x+TILE,y+TILE*.62);}t.stroke();
+    t.strokeStyle='rgba(255,255,255,.55)';t.lineWidth=1;t.beginPath();t.moveTo(x+4+(h%10),y+3);t.lineTo(x+12+(h%10),y+3);t.stroke();
+    if(h%2){t.strokeStyle='rgba(30,44,70,.45)';t.beginPath();t.moveTo(x+8+(h>>4)%14,y+2);t.lineTo(x+12+(h>>4)%14,y+10);t.lineTo(x+9+(h>>4)%14,y+17);t.stroke();}}
   const P=w?{top:[176,132,96],deep:[70,46,36],ink:'rgba(34,20,14,.92)',rim:'255,236,206'}:{top:[150,186,214],deep:[30,46,78],ink:'rgba(8,12,26,.92)',rim:'226,240,255'};
   t.lineCap='round';t.lineJoin='round';
   for(let j=0;j<H;j++)for(let i=0;i<W;i++){
@@ -4147,6 +4213,7 @@ function drawDualMix(){
   // 另一邊的道具：光圈外很淡，光圈裡清楚一點
   for(const q of props){if(q.w==null||q.w===mirW)continue;const d=Math.hypot(q.c*TILE+16-cx,q.g*TILE-16-cy);ctx.save();ctx.globalAlpha*=d<R?.6:.18;drawProp(q);ctx.restore();}
   for(const q of props)if(q.t==='dtalk')drawDTalk(q);
+  drawCrack();
 }
 // 兩邊說法不同的人（試作）：現實裡是冷冷的灰影，那一天裡提著燈、帶著暖光
 let nearDT=null;
@@ -4166,6 +4233,68 @@ function updateDTalk(){
     const L=mirW?(got?q.ill2:q.ill):(got?q.real2:q.real);
     if(got&&mirW===0)trig['dt:'+level.id]=1;
     playCS(L.map(t=>({c:'cap',t})),()=>{calmT=.4;});}
+}
+
+// ── Z1 部分②（2026-12-09.0）：岸邊四房用到的小機關 ──────────────────────────
+// 薄冰（格子 15，只放在「那一天」）：站在同一格上超過 0.6 秒就裂開掉下去；約 2.6 秒後長回來（人不在那格時）
+const CRACK_T=.6,CRACK_BACK=2.6;let crackT=new Map(),crackBroken=[];
+function updateCrack(dt){
+  if(!mirLay)return;let need=false;const touched=new Set();
+  if(p.grounded&&!cs){const j=Math.floor((p.y+p.h+1)/TILE),i0=Math.floor((p.x+2)/TILE),i1=Math.floor((p.x+p.w-2)/TILE);
+    if(j>=0&&j<H)for(let i=Math.max(0,i0);i<=Math.min(W-1,i1);i++)if(grid[j][i]===15){const k=j*W+i;touched.add(k);const v=(crackT.get(k)||0)+dt;crackT.set(k,v);
+      if(!trig.crackHint){trig.crackHint=true;flashHint('薄冰。別停下來。',[],4);}
+      if(v>=CRACK_T){crackT.delete(k);mirLay[mirW][j][i]=0;grid[j][i]=0;crackBroken.push({i,j,w:mirW,t:CRACK_BACK});need=true;sfx('icebreak');
+        if(!LOW)for(let m=0;m<8;m++)parts.push({x:i*TILE+Math.random()*TILE,y:j*TILE+4,vx:(Math.random()-.5)*120,vy:-40-Math.random()*90,life:.5,t:0,c:m%2?'#dfeaf6':'#9fb6d0'});}}}
+  for(const [k,v] of crackT)if(!touched.has(k)){const nv=v-dt*.6;if(nv<=0)crackT.delete(k);else crackT.set(k,nv);}
+  for(let n=crackBroken.length-1;n>=0;n--){const b=crackBroken[n];b.t-=dt;if(b.t>0)continue;
+    const bx=b.i*TILE,by=b.j*TILE,over=b.w===mirW&&p.x+p.w>bx&&p.x<bx+TILE&&p.y+p.h>by&&p.y<by+TILE;if(over)continue;
+    mirLay[b.w][b.j][b.i]=15;if(b.w===mirW)grid[b.j][b.i]=15;crackBroken.splice(n,1);need=true;}
+  if(need)buildTerrain();
+}
+function drawCrack(){
+  if(!crackT.size)return;ctx.save();ctx.strokeStyle='rgba(12,18,34,.85)';ctx.lineWidth=1.3;ctx.lineCap='round';
+  for(const [k,v] of crackT){const i=k%W,j=(k/W)|0;if(grid[j][i]!==15)continue;const u=clamp(v/CRACK_T,0,1),x=i*TILE,y=j*TILE,n=1+Math.floor(u*4);
+    ctx.beginPath();for(let m=0;m<n;m++){const a=m*1.7+i,cx=x+16,len=6+u*14;ctx.moveTo(cx,y+2);ctx.lineTo(cx+Math.cos(a)*len,y+2+Math.abs(Math.sin(a))*len*.6);}ctx.stroke();
+    if(u>.5){ctx.fillStyle=`rgba(20,30,50,${(u-.5)*.5})`;ctx.fillRect(x,y,TILE,TILE*.62);}}
+  ctx.restore();
+}
+// 腳印（只畫在「那一天」）：兩行小小的腳印，一前一後
+function drawFPrint(q,x,gy){
+  ctx.save();ctx.fillStyle='rgba(70,46,34,.55)';
+  for(let k=0;k<q.n*2;k++){const fx=x+6+k*16,row=k%2,yy=gy-1.5-(row?0:0);if(fx>x+q.n*TILE)break;
+    ctx.beginPath();ctx.ellipse(fx+(row?4:0),yy-(row?0:2.5),3.2,1.5,0,0,6.283);ctx.fill();
+    ctx.beginPath();ctx.ellipse(fx+(row?4:0)+3.5,yy-(row?0:2.5),1.3,1.1,0,0,6.283);ctx.fill();}
+  ctx.restore();
+}
+// 斜靠在裂縫邊的舊燈柱（只在現實）：普攻打三下就倒進裂縫——那一天同一個地方，多了一座橋（dual.bridge）
+function dualBridgeTo(B){const r=level.dual.bridge.r;for(let j=r[1];j<r[1]+r[3];j++)for(let i=r[0];i<r[0]+r[2];i++)if(i>=0&&i<W&&j>=0&&j<B.length&&!B[j][i])B[j][i]=1;}
+const lpostBox=q=>({x:q.c*TILE-6,y:q.g*TILE-84,w:44,h:84});
+function hitDualProps(hb){
+  for(const q of props){if(q.t!=='lpost'||trig[q.id]||q.fall!=null||(q.w!=null&&q.w!==mirW)||hitSet.has(q)||!hit(hb,lpostBox(q)))continue;
+    hitSet.add(q);q.hits=(q.hits||0)+1;q.wob=.3;sfx('land');shake=Math.max(shake,2);freeze=Math.max(freeze,.05);
+    burst(q.c*TILE+16,q.g*TILE-40,5,'#e8dcc4');
+    if(q.hits>=3){q.fall=0;trig[q.id]=1;sfx('icebreak');}}
+}
+function updateLPost(dt){
+  for(const q of props){if(q.t!=='lpost')continue;if(q.wob>0)q.wob-=dt;
+    if(q.fall==null){if(!trig[q.id]&&!trig.lpostHint&&mirW===0&&Math.abs(q.c*TILE+16-(p.x+p.w/2))<120&&!cs){trig.lpostHint=true;flashHint('燈柱斜斜地靠在裂縫邊。推它一把吧。',['bA'],6);}continue;}
+    if(q.done)continue;q.fall+=dt;
+    if(q.fall>.75){q.done=1;shake=Math.max(shake,4);sfx('splash');
+      for(let k=0;k<(LOW?8:16);k++)parts.push({x:(q.c+1.5+Math.random()*3)*TILE,y:q.g*TILE,vx:(Math.random()-.5)*160,vy:-80-Math.random()*140,life:.6,t:0,c:k%2?'#dfeaf6':'#9fb6d0'});
+      dualBridgeTo(mirLay[1]);if(mirW===1)mirCompose();buildTerrain();
+      playCS([{c:'cap',t:'燈柱倒進了裂縫。冰面「喀」地響了一聲。'},{c:'cap',t:'淡淡的鉛筆線，在裂縫上畫出了一座橋——那一天的橋。'}],()=>{calmT=.4;});}}
+}
+function drawLPost(q,x,gy){
+  const bx=x+16,fallen=trig[q.id]&&q.fall==null,u=q.fall==null?(fallen?1:0):clamp(q.fall/.75,0,1),a=.38+(1.5-.38)*u*u+(q.wob>0?Math.sin(q.wob*40)*.05:0);
+  ctx.save();if(fallen||q.done)ctx.globalAlpha*=.55;ctx.translate(bx,gy);ctx.rotate(a);
+  ctx.strokeStyle=OUT;ctx.lineWidth=1.3;ctx.lineJoin='round';
+  ctx.beginPath();ctx.rect(-3,-78,6,78);ctx.fillStyle='#4a4038';ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.moveTo(0,-76);ctx.quadraticCurveTo(10,-84,16,-74);ctx.stroke();
+  ctx.beginPath();ctx.ellipse(16,-64,7,9,0,0,6.283);ctx.fillStyle='#6a5a6e';ctx.fill();ctx.stroke();
+  ctx.strokeStyle='rgba(30,22,18,.6)';ctx.beginPath();ctx.moveTo(10,-67);ctx.lineTo(22,-67);ctx.moveTo(10,-61);ctx.lineTo(22,-61);ctx.stroke();
+  ctx.restore();
+  if(!fallen&&!q.done){ctx.save();ctx.strokeStyle='rgba(20,28,48,.7)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(bx-8,gy);ctx.lineTo(bx-2,gy+6);ctx.lineTo(bx+5,gy+3);ctx.stroke();ctx.restore();
+    for(let k=0;k<(q.hits||0);k++){ctx.save();ctx.strokeStyle='rgba(240,230,210,.7)';ctx.beginPath();ctx.moveTo(bx-4+k*3,gy-30-k*10);ctx.lineTo(bx+4+k*3,gy-36-k*10);ctx.stroke();ctx.restore();}}
 }
 
 // 「記憶裡的燈」：只在其中一側的小燈（試作房用來教翻面）
@@ -4804,6 +4933,9 @@ function sfx(name){
     case 'sconce':noise(.3,{vol:.1,type:'bandpass',freq:800,slideTo:2000,rev:.2});[0,5,9].forEach((st,i)=>bell(659*Math.pow(2,st/12),1.2,.06,sfxBus,.1+i*.06));break;
     case 'orb':tone(140,.35,{type:'sawtooth',vol:.06,slide:.5,rev:.3});break;
     case 'wave':noise(.5,{vol:.16,freq:250,slideTo:80,rev:.2});tone(70,.5,{vol:.18,slide:.6,rev:0});break;
+    case 'hitT':noise(.06,{vol:.18,type:'highpass',freq:1600,slideTo:600});tone(r(300,340),.09,{type:'square',vol:.05,slide:.7,rev:.04});bell(r(1320,1480),.3,.045);break;
+    case 'hitS':noise(.14,{vol:.18,type:'bandpass',freq:500,slideTo:1600,q:1});tone(r(180,210),.14,{type:'triangle',vol:.07,slide:.6,rev:.06});bell(r(740,820),.45,.05);break;
+    case 'hitD':noise(.16,{vol:.24,freq:300,slideTo:80});tone(r(110,130),.22,{type:'sine',vol:.12,slide:.5,rev:.12});bell(r(520,580),.6,.05);break;
     case 'bosshit':noise(.1,{vol:.22,freq:500,slideTo:150});tone(110,.25,{type:'sawtooth',vol:.07,slide:.7,rev:.3});break;
     case 'roar':[0,1,2].forEach(k=>tone(55+k*3,1.6,{type:'sawtooth',vol:.09,slide:.7,rev:.6,detune:k*20}));noise(1.4,{vol:.1,freq:300,slideTo:90,rev:.5});break;
     case 'shatter':for(let i=0;i<10;i++)bell(r(400,1800),1,.035,sfxBus,i*.04);noise(.6,{vol:.13,type:'highpass',freq:1500,rev:.6});break;
@@ -4865,7 +4997,7 @@ const TRACKS={
   swamp:{root:47,sc:[0,3,5,6,7,10],bpm:50,pad:[[0,6,15],[-1,6,12]],mel:.14,oct:0,filt:600,sub:true,drip:true},
   heart:{root:55,sc:[0,2,4,7,9],bpm:56,pad:[[0,4,7,14],[-3,4,9,12],[5,9,12,16]],mel:.4,oct:1,filt:1300}
 };
-const ROOM_TRACK={E0:'ch10',ED:'ch10',EA:'ch10',EB:'ch10',EC:'ch10',H1:'ch10',H2:'ch10',H3:'ch10',H4:'ch10',H5:'ch10',H6:'ch10',H7:'ch10',H8:'ch10',H9:'ch10',H10:'ch10',H11:'ch10',H12:'ch10',H13:'ch10',H14:'ch10',H15:'ch10',H16:'ch10',Y1:'ch1',Y2:'ch1',Y3:'ch1',Y4:'ch1',X1:'ch1',X2:'ch1',X3:'ch1',X4:'ch1',WB:'ch9',W1:'ch9',W2:'ch9',W3:'ch9',W4:'ch9',W5:'ch9',W6:'ch9',W7:'ch9',W8:'ch9',W9:'ch9',W10:'ch9',W11:'ch9',W12:'ch9',W13:'ch9',W14:'ch9',W15:'ch9',W16:'ch9',W17:'ch9',L1:'ch8',L2:'ch8',L3:'ch8',L4:'ch8',L5:'ch8',L6:'ch8',L7:'ch8',L8:'ch8',L9:'ch8',L10:'ch8',L11:'ch8',L12:'ch8',L13:'ch8',LB:'hush',K1:'ch7',K2:'ch7',K3:'ch7',K4:'ch7',K5:'ch7',K6:'ch7',K7:'ch7',K8:'ch7',K9:'ch7',K10:'ch7',K11:'ch7',KB:'hush',KB2:'ch7',G1:'ch6',G2:'ch6',G3:'ch6',G4:'ch6',G5:'ch6',G6:'ch6',G7:'ch6',G8:'ch6',G9:'ch6',GB:'ch6',I1:'ch5',I2:'ch5',I3:'ch5',I4:'ch5',I5:'ch5',I6:'ch5',I7:'ch5',I8:'ch5',I9:'ch5',I7U:'hush',IB:'hush',M1:'ch4',M2:'ch4',M3:'ch4',M4:'ch4',M5:'ch4',M6:'ch4',T1:'ch3',T2:'ch3',T3:'ch3',T4:'ch3',D1:'ch2',D2:'ch2',D3:'ch2',old:'ch1',R1:'ch1',R2:'ch1',R3:'ch1',S1:'ch1',R4:'ch1',S2:'ch1',R5:'ch1',N1:'ch1',N2:'ch1',R6:'ch1',C1:'ch2',C2:'ch2',C3:'ch2',C4:'ch2',C5:'ch2'};
+const ROOM_TRACK={E1:'ch10',E2:'ch10',E3:'ch10',E4:'ch10',E0:'ch10',ED:'ch10',EA:'ch10',EB:'ch10',EC:'ch10',H1:'ch10',H2:'ch10',H3:'ch10',H4:'ch10',H5:'ch10',H6:'ch10',H7:'ch10',H8:'ch10',H9:'ch10',H10:'ch10',H11:'ch10',H12:'ch10',H13:'ch10',H14:'ch10',H15:'ch10',H16:'ch10',Y1:'ch1',Y2:'ch1',Y3:'ch1',Y4:'ch1',X1:'ch1',X2:'ch1',X3:'ch1',X4:'ch1',WB:'ch9',W1:'ch9',W2:'ch9',W3:'ch9',W4:'ch9',W5:'ch9',W6:'ch9',W7:'ch9',W8:'ch9',W9:'ch9',W10:'ch9',W11:'ch9',W12:'ch9',W13:'ch9',W14:'ch9',W15:'ch9',W16:'ch9',W17:'ch9',L1:'ch8',L2:'ch8',L3:'ch8',L4:'ch8',L5:'ch8',L6:'ch8',L7:'ch8',L8:'ch8',L9:'ch8',L10:'ch8',L11:'ch8',L12:'ch8',L13:'ch8',LB:'hush',K1:'ch7',K2:'ch7',K3:'ch7',K4:'ch7',K5:'ch7',K6:'ch7',K7:'ch7',K8:'ch7',K9:'ch7',K10:'ch7',K11:'ch7',KB:'hush',KB2:'ch7',G1:'ch6',G2:'ch6',G3:'ch6',G4:'ch6',G5:'ch6',G6:'ch6',G7:'ch6',G8:'ch6',G9:'ch6',GB:'ch6',I1:'ch5',I2:'ch5',I3:'ch5',I4:'ch5',I5:'ch5',I6:'ch5',I7:'ch5',I8:'ch5',I9:'ch5',I7U:'hush',IB:'hush',M1:'ch4',M2:'ch4',M3:'ch4',M4:'ch4',M5:'ch4',M6:'ch4',T1:'ch3',T2:'ch3',T3:'ch3',T4:'ch3',D1:'ch2',D2:'ch2',D3:'ch2',old:'ch1',R1:'ch1',R2:'ch1',R3:'ch1',S1:'ch1',R4:'ch1',S2:'ch1',R5:'ch1',N1:'ch1',N2:'ch1',R6:'ch1',C1:'ch2',C2:'ch2',C3:'ch2',C4:'ch2',C5:'ch2'};
 function roomTrack(id){if(id==='WB')return yb&&yb.active?'snowboss':'ch9';if(id==='LB')return sb&&sb.active?'swordboss':F.inkDone?'ch8':'hush';if(id==='KB2')return (kb&&kb.active)?'festboss':'ch7';if(id==='KB')return (kb&&kb.active)?'festboss':F.festDone?'ch7':'hush';if(id==='GB')return (tb&&!tb.dead&&!F.towerDone)?'clockboss':'ch6';if(id==='IB')return (ib&&!ib.dead&&!F.iceDone)?'boss2':'hush';if(id==='M7')return (dr&&!dr.dead&&!F.drillDone)?'boss':'ch4';if(id==='T5')return (gb&&!gb.dead&&!F.guideDone)?'boss':'ch3';if(id==='D4')return (mirror&&!mirror.dead&&!F.mirrorDone)?'boss':'ch2';if(id==='B1')return (!F.bossDone&&boss&&!boss.dead)?(boss.form===2?'boss2':'boss'):'ch1';return ROOM_TRACK[id]||'ch1';}
 function setMusic(key,force){
   pendingMusic=key;if(!AC)return;if(key===curKey&&!force)return;curKey=key;
@@ -5088,6 +5220,8 @@ function hurt(fromX){
   if(hp<=0)die();
 }
 function addDmgNum(x,y,n,c){if(S.dmgNum===0)return;if(dmgNums.length>=(LOW?6:14))dmgNums.shift();dmgNums.push({x:x+(Math.random()-.5)*10,y,n,c,t:0,vx:(Math.random()-.5)*30});}
+// 待辦 Z3 收尾（2026-12-09.0）：連段每一下的擊中聲不一樣——突刺清脆、長槍掃沉一點、下劈最重
+const HIT_SFX={h:'hit',t:'hitT',s:'hitS',d:'hitD',a1:'hit',a2:'hitS',dt:'hitT'};
 function hitEnemy(e,dmg=1,kind){
   if(e.t==='yeti'&&e.frozen){if(e.flash<=0){e.flash=.06;sfx('crystal');for(let k=0;k<6;k++)parts.push({x:e.x+e.w/2,y:e.y+e.h/2,vx:(Math.random()-.5)*200,vy:-80-Math.random()*120,life:.3,t:0,c:'#dff4ff'});}hitSet.add(e);
     if(!trig.yetiArmor){trig.yetiArmor=true;toast('凍住的雪怪打不動！敲亮附近的搜救燈，讓牠解凍');}return;}
@@ -5095,7 +5229,7 @@ function hitEnemy(e,dmg=1,kind){
     if(!trig.cogArmor){trig.cogArmor=true;toast('滾動中的齒輪蟲打不動！跳過去，等牠發條鬆掉再打');}return;}
   const fin=kind==='d'||kind==='a2'||kind==='dt';
   // 待辦 Z3（2026-12-08.0）：打中停頓更明顯（約 70 毫秒，最後一下約 95 毫秒）、敵人閃白更亮並抖一下、手寫傷害數字、依連段不同的斬痕
-  e.hp-=dmg;e.flash=.16;e.jit=.14;hitSet.add(e);sfx('hit');if(fin)sfx('bosshit');freeze=Math.max(freeze,fin?.095:.07);shake=Math.max(shake,fin?5:3);
+  e.hp-=dmg;e.flash=.16;e.jit=.14;hitSet.add(e);sfx(HIT_SFX[kind]||'hit');if(fin)sfx('bosshit');freeze=Math.max(freeze,fin?.095:.07);shake=Math.max(shake,fin?5:3);
   if(hitMarks.length<8)hitMarks.push({x:e.x+e.w/2-p.face*4,y:e.y+e.h/2,t:0,r:Math.random()*6.28,f:p.face,k:kind||'h'});
   addDmgNum(e.x+e.w/2,e.y-4,dmg,fin?'fin':'n');
   if(e.grounded&&!LOW)for(let k=0;k<3;k++)parts.push({x:e.x+e.w/2+(Math.random()-.5)*e.w,y:e.y+e.h,vx:p.face*(30+Math.random()*50),vy:-30-Math.random()*40,life:.3,t:0,c:'rgba(200,190,170,.7)'});
@@ -5180,7 +5314,8 @@ function physP(dt){
   if(p.grounded){
     airDash=true;airJump=true;
     const j=grav>0?Math.floor((p.y+p.h+1)/TILE):Math.floor((p.y-1)/TILE);
-    if(solid(Math.floor(p.x/TILE),j)&&solid(Math.floor((p.x+p.w-0.01)/TILE),j))p.safe={x:p.x,y:p.y,g:grav,mw:mirW};
+    const i0=Math.floor(p.x/TILE),i1=Math.floor((p.x+p.w-0.01)/TILE),thin=k=>j>=0&&j<H&&k>=0&&k<W&&(grid[j][k]===15||grid[j][k]===14);// 薄冰、燈路上不記安全點（會裂、燈移開就不見）
+    if(solid(i0,j)&&solid(i1,j)&&!thin(i0)&&!thin(i1))p.safe={x:p.x,y:p.y,g:grav,mw:mirW};
   }
   p.sq+=(0-p.sq)*Math.min(1,dt*14);
 }
@@ -5447,6 +5582,7 @@ function update(dt){
     for(const sh of SH)if(sh.kind==='bird'&&!sh.dead&&sh.t>sh.warn&&hit(hb,shadowBox(sh))){sh.dead=true;for(let k=0;k<6;k++)spawnFly(sh.x,sh.y0,90);sfx('poof');}
     if(mechs.length)hitSwitches(hb);
     if(tlamps.length)hitTLamps(hb);
+    if(level.dual)hitDualProps(hb);
     if(level.id==='R1'&&!F.dummy&&!hitSet.has('gate')&&hit(hb,{x:GATE*TILE,y:TILE,w:TILE,h:11*TILE})&&!enemies.some(e=>e.t==='dummy'&&!e.dead&&hitSet.has(e))){hitSet.add('gate');gateClank(p.face>0?GATE*TILE:GATE*TILE+TILE,p.y+p.h/2);}
     if(quests.watches)hitWatches(hb);
     if(quests.masks)hitMasks(hb);
@@ -5513,6 +5649,7 @@ function update(dt){
   // 敵人
   for(const e of enemies){
     if(e.dead)continue;
+    if(e.wd!=null&&level.dual&&e.wd!==mirW){e.ghost=true;e.harmless=true;e.lt=0;e.lit=false;continue;}// Z1：只在另一邊的敵人（回聲只在現實）
     if(e.flash>0)e.flash-=dt;
     if(e.frz>0)e.frz-=dt;
     if(e.t==='dummy')continue;
@@ -6155,6 +6292,8 @@ function drawProp(q){
   const x=q.c*TILE,gy=q.g*TILE;
   if(q.t==='slamp'){drawSceneLamp(q,x,gy);return;}
   if(q.t==='mlamp'){drawMLamp(q,x,gy);return;}
+  if(q.t==='fprint'){drawFPrint(q,x,gy);return;}
+  if(q.t==='lpost'){drawLPost(q,x,gy);return;}
   if((q.t==='bookshelf'||q.t==='candle'||q.t==='desk'||q.t==='scroll'||q.t==='inkfall'||q.t==='inkstone'||q.t==='inkchar'||q.t==='bookmark'||q.t==='floatbook')&&drawLibProp(q,x,gy))return;
   if((q.t==='skylamp'||q.t==='bunting'||q.t==='drum'||q.t==='warmstall'||q.t==='wishlamp'||q.t==='mask')&&drawFestProp(q,x,gy))return;
   if(q.t==='embers'){drawEmbers(q,x,gy);return;}
@@ -6886,7 +7025,7 @@ function render(dt){
   for(const k in actors){const a=actors[k];if(a.a<=0)continue;ctx.save();ctx.globalAlpha=a.a;if(a.flip){ctx.translate(0,2*a.by);ctx.scale(1,-1);}if(a.kind==='real')drawRealMaster(a.x,a.by,a.face,true);else drawGuide(a.x,a.by,a.face,!a.flip);ctx.restore();}
   for(const b of boats)drawBoat(b);
   drawSkillUnder();
-  for(const e of enemies)if(!e.dead){if(e.jit>0){ctx.save();ctx.translate(Math.sin(e.jit*90)*2.4*(e.jit/.14),0);drawEnemy(e);ctx.restore();}else drawEnemy(e);}
+  for(const e of enemies)if(!e.dead&&!(e.wd!=null&&level.dual&&e.wd!==mirW)){if(e.jit>0){ctx.save();ctx.translate(Math.sin(e.jit*90)*2.4*(e.jit/.14),0);drawEnemy(e);ctx.restore();}else drawEnemy(e);}
   const bwob=bossWob>0&&!LOW;if(bwob){ctx.save();ctx.translate(Math.sin(bossWob*80)*2.2*(bossWob/.16),0);}// 待辦 Z3：Boss 被打中晃一下（不打斷出招）
   if(boss){
     if(boss.form===2&&!boss.dead)drawShades();
@@ -7248,6 +7387,8 @@ let mistLayers=[],fogs=[],TT=null;
 // AB1：現實（冷、墨藍、比較暗）／那一天（暖、褐色水彩、比較亮）
 function DUAL_T(w){return w?LAKE_T({bg:['#5a4434','#34262a','#120c10'],glow:'255,196,130',lay:['rgba(170,120,86,.34)','rgba(84,56,44,.84)'],fog:'255,222,186',top:[222,196,160],deep:[72,48,40],rim:'255,238,206',bulb:'255,210,150',spore:'255,214,160',dark:.46,frozen:false})
   :LAKE_T({bg:['#141a30','#0c1022','#03040a'],fog:'186,200,236',top:[150,166,196],deep:[24,28,48],dark:.62,frozen:false});}
+// Z1 部分②（2026-12-09.0）：房間可以各自調兩邊的亮度與霧（dual.th＝[現實, 那一天]）
+function dualTheme(w){const T=DUAL_T(w),o=level&&level.dual&&level.dual.th&&level.dual.th[w];return o?Object.assign(T,o):T;}
 function LAKE_T(o){return ICE_T(Object.assign({bg:['#1c2040','#11142c','#04050c'],glow:'255,214,150',lay:['rgba(90,110,160,.36)','rgba(36,44,80,.86)'],fog:'200,212,244',top:[188,206,230],deep:[28,34,56],rim:'240,244,255',bulb:'255,226,170',spore:'255,226,170',dark:.74,snow:false},o||{}));}
 function SNOW_T(o){return ICE_T(Object.assign({bg:['#2a3048','#1a1f33','#080a12'],glow:'255,205,150',lay:['rgba(120,135,170,.38)','rgba(50,58,86,.86)'],fog:'215,225,245',top:[196,208,224],deep:[34,40,56],rim:'240,246,255',dark:.66,blizzard:true},o||{}));}
 function ICE_T(o){return Object.assign({bg:['#22385a','#152640','#060c18'],glow:'190,225,255',lay:['rgba(120,160,200,.38)','rgba(52,80,116,.84)'],fog:'215,232,252',top:[205,222,238],deep:[40,54,76],rim:'240,248,255',moss:'240,248,255',mush:null,bulb:'200,235,255',dark:.6,spore:'240,248,255',ruins:false,frozen:true,snow:true},o||{});}
@@ -7305,7 +7446,7 @@ const THEMES={
   K7:FEST_T({glow:'255,170,100',dark:.58}),K8:FEST_T({glow:'255,200,130',dark:.54}),K9:FEST_T({dark:.62}),K10:FEST_T({bg:['#141846','#0c1034','#030414'],dark:.6}),K11:FEST_T({dark:.56}),KB:FEST_T({bg:['#2a1830','#1a1024','#06040c'],glow:'255,150,100',dark:.6}),KB2:FEST_T({bg:['#1c1c52','#141646','#06061c'],glow:'255,170,110',dark:.5}),
   L1:LIB_T(),L2:LIB_T({dark:.6}),L3:LIB_T({dark:.68}),L4:LIB_T({dark:.62}),L5:LIB_T({bg:['#1e1a26','#13101a','#050408'],dark:.62}),L6:LIB_T({glow:'255,210,150',dark:.56}),L7:LIB_T({dark:.64}),
   L8:LIB_T({dark:.7}),L9:LIB_T({dark:.64}),L10:LIB_T({bg:['#1c1a28','#12101c','#040408'],dark:.62}),L11:LIB_T({glow:'255,210,150',dark:.56}),L12:LIB_T({dark:.6}),L13:LIB_T({dark:.62}),LB:LIB_T({bg:['#20162a','#140e1c','#05030a'],dark:.66}),
-  H1:LAKE_T({dark:.68}),H2:LAKE_T(),H3:LAKE_T({bg:['#161a34','#0d1024','#03040a'],fog:'180,196,236',dark:.8}),H4:LAKE_T({glow:'255,206,140',dark:.64}),H5:LAKE_T({dark:.82}),H6:LAKE_T({bg:['#161a34','#0d1024','#03040a'],dark:.8}),H7:LAKE_T({glow:'255,206,140',dark:.62}),H8:LAKE_T({bg:['#121630','#0a0d20','#020308'],fog:'170,186,230',dark:.84}),H9:LAKE_T({bg:['#2a2a4a','#1a1c36','#0a0b18'],glow:'255,206,150',dark:.66}),H10:LAKE_T({bg:['#24264a','#16183a','#070814'],dark:.8}),H11:LAKE_T({bg:['#2c2c50','#1c1e3a','#0b0c1a'],glow:'255,206,150',dark:.6}),H12:LAKE_T({bg:['#2e2e52','#1e203c','#0c0d1c'],glow:'255,214,170',dark:.66}),H13:LAKE_T({bg:['#30325a','#202444','#0d0f20'],fog:'190,200,236',dark:.74}),H14:LAKE_T({bg:['#2a2c52','#1a1c3c','#0a0b18'],fog:'190,200,236',dark:.8}),H15:LAKE_T({bg:['#34365e','#232648','#0e1022'],glow:'255,220,170',dark:.58}),H16:LAKE_T({bg:['#383a62','#26294c','#0f1124'],glow:'255,214,160',dark:.56}),E0:LAKE_T({bg:['#07080f','#151730','#2a3156'],glow:'255,220,170',dark:.5}),EA:DUAL_T(0),ED:DUAL_T(0),EB:DUAL_T(0),EC:DUAL_T(0),
+  H1:LAKE_T({dark:.68}),H2:LAKE_T(),H3:LAKE_T({bg:['#161a34','#0d1024','#03040a'],fog:'180,196,236',dark:.8}),H4:LAKE_T({glow:'255,206,140',dark:.64}),H5:LAKE_T({dark:.82}),H6:LAKE_T({bg:['#161a34','#0d1024','#03040a'],dark:.8}),H7:LAKE_T({glow:'255,206,140',dark:.62}),H8:LAKE_T({bg:['#121630','#0a0d20','#020308'],fog:'170,186,230',dark:.84}),H9:LAKE_T({bg:['#2a2a4a','#1a1c36','#0a0b18'],glow:'255,206,150',dark:.66}),H10:LAKE_T({bg:['#24264a','#16183a','#070814'],dark:.8}),H11:LAKE_T({bg:['#2c2c50','#1c1e3a','#0b0c1a'],glow:'255,206,150',dark:.6}),H12:LAKE_T({bg:['#2e2e52','#1e203c','#0c0d1c'],glow:'255,214,170',dark:.66}),H13:LAKE_T({bg:['#30325a','#202444','#0d0f20'],fog:'190,200,236',dark:.74}),H14:LAKE_T({bg:['#2a2c52','#1a1c3c','#0a0b18'],fog:'190,200,236',dark:.8}),H15:LAKE_T({bg:['#34365e','#232648','#0e1022'],glow:'255,220,170',dark:.58}),H16:LAKE_T({bg:['#383a62','#26294c','#0f1124'],glow:'255,214,160',dark:.56}),E0:LAKE_T({bg:['#07080f','#151730','#2a3156'],glow:'255,220,170',dark:.5}),EA:DUAL_T(0),ED:DUAL_T(0),E1:DUAL_T(0),E2:DUAL_T(0),E3:DUAL_T(0),E4:DUAL_T(0),EB:DUAL_T(0),EC:DUAL_T(0),
   W1:SNOW_T(),W2:SNOW_T({dark:.7}),W3:SNOW_T({dark:.68}),W4:SNOW_T({glow:'255,200,140',dark:.56}),W5:SNOW_T({dark:.72}),W6:SNOW_T({bg:['#262a40','#171a2c','#06070e'],dark:.7}),W7:SNOW_T({dark:.7}),W8:SNOW_T({bg:['#262a40','#171a2c','#06070e'],dark:.7}),W9:SNOW_T({dark:.74}),W10:SNOW_T({glow:'255,200,140',dark:.62}),W11:SNOW_T({bg:['#1f2336','#13162a','#05060c'],dark:.76}),W12:SNOW_T({dark:.66}),W13:SNOW_T({glow:'255,190,130',dark:.6}),W14:SNOW_T({bg:['#1f2336','#13162a','#05060c'],dark:.72}),W15:SNOW_T({dark:.74}),W16:SNOW_T({dark:.7}),W17:SNOW_T({glow:'255,190,130',dark:.62}),WB:SNOW_T({bg:['#2c3046','#1a1d30','#07080f'],dark:.64}),
   I7U:ICE_T({bg:['#0e2038','#081628','#02060e'],lay:['rgba(40,80,130,.45)','rgba(16,36,64,.88)'],fog:'130,180,230',glow:'200,230,255',dark:.74,snow:false}),
   R6:{bg:['#3a3020','#231c18','#0c0a08'],glow:'255,210,140',lay:['rgba(120,100,66,.45)','rgba(66,54,38,.84)'],fog:'230,200,150',top:[98,84,66],deep:[30,24,20],rim:'240,205,145',moss:'165,150,95',mush:'255,220,140',bulb:'255,232,175',dark:.6,spore:'255,230,180',ruins:true}
@@ -9758,7 +9899,8 @@ function drawYeti(e,f){
 const GLIDE_VY=70,WIND_UP_MAX=300;
 let windHintT=0,windT=0;
 const windOn=z=>!z.gust||((windT+(z.ph||0))%(z.gust[0]+z.gust[1]))<z.gust[0];
-function windAt(x,y){const out=[];for(const z of (level.winds||[]))if(windOn(z)&&x>z.x0*TILE&&x<z.x1*TILE&&y>z.y0*TILE&&y<z.y1*TILE)out.push(z);return out;}
+const windHere=z=>z.wd==null||!level.dual||z.wd===mirW;
+function windAt(x,y){const out=[];for(const z of (level.winds||[]))if(windHere(z)&&windOn(z)&&x>z.x0*TILE&&x<z.x1*TILE&&y>z.y0*TILE&&y<z.y1*TILE)out.push(z);return out;}
 function updateWind(dt){
   windT+=dt;
   const cx=p.x+p.w/2,cy=p.y+p.h/2,zs=windAt(cx,cy);
@@ -9774,7 +9916,7 @@ function updateWind(dt){
 }
 function drawWinds(){
   ctx.save();
-  for(const z of level.winds){const x0=z.x0*TILE,x1=z.x1*TILE,y0=z.y0*TILE,y1=z.y1*TILE,w=x1-x0,h=y1-y0;
+  for(const z of level.winds){if(!windHere(z))continue;const x0=z.x0*TILE,x1=z.x1*TILE,y0=z.y0*TILE,y1=z.y1*TILE,w=x1-x0,h=y1-y0;
     if(z.up){const g=ctx.createLinearGradient(0,y1,0,y0);g.addColorStop(0,'rgba(255,190,120,.16)');g.addColorStop(1,'rgba(255,190,120,0)');ctx.fillStyle=g;ctx.fillRect(x0,y0,w,h);
       ctx.strokeStyle='rgba(255,226,180,.4)';ctx.lineWidth=1.4;ctx.beginPath();
       for(let k=0;k<7;k++){const xx=x0+(k+.5)*w/7+Math.sin(clock*2+k)*4,ph=((clock*.9+k*.37)%1),yy=y1-ph*h;ctx.moveTo(xx,yy);ctx.lineTo(xx+Math.sin(clock*3+k)*3,yy-18);}ctx.stroke();
