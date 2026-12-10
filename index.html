@@ -892,11 +892,16 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-11.0';
+const GAME_VERSION='2026-12-11.1';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-11.1','映照者新造型照 啊一 回饋調整：改小、改成飄浮（待辦 AE2，只在測試版）',[
+    '調整（啊一 回饋）：映照者改小成主角的兩倍左右（全身約 55 像素）；打得到牠的範圍、牠揮鏡子的範圍也縮回接近原本的大小',
+    '調整（啊一 回饋：「在地上跳來跳去沒神聖感」）：新造型不再跟著你跳，改成離地一點點、緩緩飄移（左右跟著你鏡像移動，但會慢慢滑過去），腳下有一圈淡淡的光',
+    '畫質：新造型改用四倍解析度畫，縮小後細節不會糊；只在測試版出現，公開網址照舊'
+  ]],
   ['2026-12-11.0','第二章 Boss「映照者」新造型試作（待辦 AE2，只在測試版）',[
     '新增（待辦 AE2 試作）：映照者改用「畫好的圖」——先用 AI 畫概念圖，再拆成兜帽頭、身體、五條布條、拿鏡子的手、漣漪光環，做成會動的剪紙偶：身體輕輕浮動呼吸、布條隨風擺、頭微微晃、光環慢慢轉，牠比主角大十倍左右',
     '新造型的狀態：準備撲過來時光環轉快、變紅、眼睛變紅；撲空退回時全身亮金光（這時打傷害加倍，規則不變）；被打中會閃白；鏡廳地板上有一層淡淡的倒影',
@@ -8833,7 +8838,8 @@ function updateMirror(dt){
   hist.push({x:p.x,y:p.y,face:p.face,atk:slashT>0,vx:p.vx,vy:p.vy,g:p.grounded,walk:walkPh});if(hist.length>120)hist.shift();
   const delay=m.phase===3?.24:.38,h=hist[Math.max(0,hist.length-1-Math.round(delay/STEP))];
   if(m.st==='mimic'){
-    m.x=WORLD_W-(h.x+p.w);m.y=h.y;m.face=-h.face;m.vx=-h.vx;m.vy=h.vy;m.g=h.g;m.walk=h.walk;
+    if(mirrorArtReady()){const tx=WORLD_W-(h.x+p.w),k=Math.min(1,dt*5);m.vx=(tx-m.x)*5;m.x+=(tx-m.x)*k;m.y+=(h.y-m.y)*Math.min(1,dt*2.2);m.face=-h.face;m.vy=0;m.g=true;m.walk=0;} // 新造型：不跟著跳，緩緩飄移
+    else{m.x=WORLD_W-(h.x+p.w);m.y=h.y;m.face=-h.face;m.vx=-h.vx;m.vy=h.vy;m.g=h.g;m.walk=h.walk;}
     if(h.atk&&!m.prevAtk){m.swT=.16;sfx('swing');}
     m.prevAtk=h.atk;
     if(m.phase>=2){m.cool-=dt;if(m.cool<=0){m.st='wind';m.t=0;}}
@@ -8855,20 +8861,20 @@ const MIRROR_ART_SRC={"head":"data:image/webp;base64,UklGRqIVAABXRUJQVlA4WAoAAAA
 const MIRROR_ART_ON=!PUBLIC_SITE;
 const MIRROR_ART={};let mirrorArtBuf=null;
 if(MIRROR_ART_ON)for(const k in MIRROR_ART_SRC){const im=new Image();im.src=MIRROR_ART_SRC[k];MIRROR_ART[k]=im;}
-const MIRROR_ART_K=.55; // 圖片（已縮成原圖 0.6 倍）畫到遊戲裡的倍率 → 全身高約 210 像素（主角的八倍）
+const MIRROR_ART_K=.15; // 圖片（已縮成原圖 0.6 倍）畫到遊戲裡的倍率 → 全身高約 55 像素（主角的兩倍左右；12-11 啊一：Boss 只比主角大一點）
 function mirrorArtReady(){if(!MIRROR_ART_ON)return false;for(const k in MIRROR_ART)if(!MIRROR_ART[k].complete||!MIRROR_ART[k].naturalWidth)return false;return true;}
 // 打得到映照者的範圍：新造型是巨大的身體，範圍跟著變大
-function mirrorBox(m){if(!mirrorArtReady())return {x:m.x,y:m.y,w:p.w,h:p.h};const cx=m.x+p.w/2,gy=m.y+p.h;return {x:cx-46,y:gy-170,w:92,h:164};}
-function mirrorSwingBox(m){if(!mirrorArtReady())return m.face>0?{x:m.x+p.w-2,y:m.y-6,w:36,h:36}:{x:m.x-34,y:m.y-6,w:36,h:36};const cx=m.x+p.w/2,gy=m.y+p.h;return m.face>0?{x:cx+26,y:gy-100,w:64,h:96}:{x:cx-90,y:gy-100,w:64,h:96};}
+function mirrorBox(m){if(!mirrorArtReady())return {x:m.x,y:m.y,w:p.w,h:p.h};const cx=m.x+p.w/2,gy=m.y+p.h;return {x:cx-16,y:gy-50,w:32,h:46};}
+function mirrorSwingBox(m){if(!mirrorArtReady())return m.face>0?{x:m.x+p.w-2,y:m.y-6,w:36,h:36}:{x:m.x-34,y:m.y-6,w:36,h:36};const cx=m.x+p.w/2,gy=m.y+p.h;return m.face>0?{x:cx+8,y:gy-38,w:38,h:38}:{x:cx-46,y:gy-38,w:38,h:38};}
 function drawMirrorArt(m,a,dt){
   const A=MIRROR_ART,K=MIRROR_ART_K,t=clock;
   const BW=A.body.width*K,BH=A.body.height*K,HW=A.head.width*K,HH=A.head.height*K;
-  const PADX=180,PADT=200,PADB=150,CW=Math.ceil(BW+PADX*2),CH=Math.ceil(BH+PADT+PADB);
-  const R=2; // 緩衝畫布用兩倍解析度，放大的畫面才不會糊
+  const PADX=50,PADT=55,PADB=40,CW=Math.ceil(BW+PADX*2),CH=Math.ceil(BH+PADT+PADB);
+  const R=4; // 緩衝畫布用四倍解析度，放大的畫面才不會糊
   if(!mirrorArtBuf||mirrorArtBuf.width!==CW*R||mirrorArtBuf.height!==CH*R){mirrorArtBuf=document.createElement('canvas');mirrorArtBuf.width=CW*R;mirrorArtBuf.height=CH*R;}
   const b=mirrorArtBuf.getContext('2d');b.setTransform(1,0,0,1,0,0);b.clearRect(0,0,CW*R,CH*R);b.setTransform(R,0,0,R,0,0);b.globalCompositeOperation='source-over';b.globalAlpha=1;
   const st=m.st,lean=st==='lunge'?.16:st==='wind'?-.1:0,speed=clamp(Math.abs(m.vx)/340,0,1);
-  const bob=Math.sin(t*1.7)*4,breath=1+Math.sin(t*2.1)*.015;
+  const bob=Math.sin(t*1.7)*1.6,breath=1+Math.sin(t*2.1)*.015;
   // 身體座標：(0,0)=身體圖上緣中央（脖子）
   const ox=CW/2,oy=PADT+bob;
   b.save();b.translate(ox,oy+BH);b.rotate(lean);b.scale(1,breath);b.translate(0,-BH);
@@ -8895,16 +8901,18 @@ function drawMirrorArt(m,a,dt){
   if(m.flash>0){b.globalCompositeOperation='source-atop';b.fillStyle=`rgba(255,255,255,${clamp(m.flash/.12,0,1)*.7})`;b.fillRect(0,0,CW,CH);b.globalCompositeOperation='source-over';}
   // 畫到世界：腳底（身體下緣）對齊 m 的腳底，面向依 m.face 翻轉
   const cx=m.x+p.w/2,gy=m.y+p.h;
-  ctx.save();ctx.globalAlpha=a;ctx.translate(cx,gy-PADT-BH+6);ctx.scale(m.face<0?-1:1,1);
+  ctx.save();ctx.globalAlpha=a;ctx.translate(cx,gy-PADT-BH-6);ctx.scale(m.face<0?-1:1,1);
   // 鏡廳地板上的倒影（淡淡的、上下顛倒）
-  ctx.save();ctx.globalAlpha=a*.18;ctx.translate(0,(PADT+BH)*2-12);ctx.scale(1,-1);ctx.drawImage(mirrorArtBuf,-CW/2,0,CW,CH);ctx.restore();
+  ctx.save();ctx.globalAlpha=a*.18;ctx.translate(0,(PADT+BH)*2+12);ctx.scale(1,-1);ctx.drawImage(mirrorArtBuf,-CW/2,0,CW,CH);ctx.restore();
   ctx.drawImage(mirrorArtBuf,-CW/2,0,CW,CH);ctx.restore();
   // 發光的眼（狀態不同顏色）
-  const ey=gy-PADT-BH+6+oy+HH*.12-HH*.9+HH*.64,eyeRgb=st==='wind'?'255,120,140':(m.weakT>0?'255,214,140':'235,245,255');
-  for(const fx of [.43,.70]){const ex=cx+(m.face<0?-1:1)*(-HW/2+fx*HW);glowAt(ex,ey,18,.55*a,eyeRgb);}
-  if(m.weakT>0&&!m.dead)glowAt(cx,gy-100,100,(.22+.12*Math.sin(clock*14))*a,'255,214,140');
-  if(m.swT>0){const al=m.swT/.16,base=m.face>0?0:Math.PI;ctx.save();ctx.strokeStyle=`rgba(230,245,255,${al*.85})`;ctx.lineWidth=7;ctx.lineCap='round';ctx.beginPath();ctx.arc(cx,gy-60,78,base-1,base+1);ctx.stroke();ctx.restore();}
-  lights.push({x:cx,y:gy-150,r:200,s:.6,c:'220,240,255',g:.16});
+  const ey=gy-PADT-BH-6+oy+HH*.12-HH*.9+HH*.64,eyeRgb=st==='wind'?'255,120,140':(m.weakT>0?'255,214,140':'235,245,255');
+  for(const fx of [.43,.70]){const ex=cx+(m.face<0?-1:1)*(-HW/2+fx*HW);glowAt(ex,ey,6,.6*a,eyeRgb);}
+  if(m.weakT>0&&!m.dead)glowAt(cx,gy-30,40,(.22+.12*Math.sin(clock*14))*a,'255,214,140');
+  if(m.swT>0){const al=m.swT/.16,base=m.face>0?0:Math.PI;ctx.save();ctx.strokeStyle=`rgba(230,245,255,${al*.85})`;ctx.lineWidth=7;ctx.lineCap='round';ctx.beginPath();ctx.arc(cx,gy-24,28,base-1,base+1);ctx.stroke();ctx.restore();}
+  lights.push({x:cx,y:gy-30,r:90,s:.55,c:'220,240,255',g:.14});
+  // 腳下一圈淡淡的光，讓牠像是浮在地上（神聖感）
+  ctx.save();ctx.globalAlpha=a*.5;const gg=ctx.createRadialGradient(cx,gy,1,cx,gy,26);gg.addColorStop(0,'rgba(220,240,255,.55)');gg.addColorStop(1,'rgba(220,240,255,0)');ctx.fillStyle=gg;ctx.beginPath();ctx.ellipse(cx,gy,26,5,0,0,6.283);ctx.fill();ctx.restore();
 }
 function drawMirror(dt){
   const m=mirror;if(!m.active&&!m.dead)m.alpha=Math.min(1,(m.alpha||0)+dt*.8);
