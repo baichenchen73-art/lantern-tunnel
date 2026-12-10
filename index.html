@@ -892,11 +892,20 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-11.1';
+const GAME_VERSION='2026-12-11.2';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-11.2','映照者新造型：改成自己的招式、鏡廳畫面升級、新的進場動畫（待辦 AE2／AF，只在測試版）',[
+    '調整（啊一 回饋：「改掉學主角動作」）：新造型的映照者不再模仿你，改成自己的招式——平常飄在高處施法，輪流使用三招：',
+    '　① 鏡光射線：舉起鏡子（光環變紅、地上出現一條虛線預告），一道光從鏡子照到湖面，往你那一側掃過去；第三階段會來回掃兩次',
+    '　② 鏡片雨：湖面先出現一個個粉紅色的落點，再從上面掉下碎鏡片（第一顆一定落在你腳下）；階段越後面掉越多',
+    '　③ 漣漪波＋閃現：牠落到湖面，光環化成貼地的漣漪往兩邊推（要跳過）；之後在湖面上喘一口氣、全身金光（這時打傷害加倍），再碎成光點閃現到你另一邊的高處',
+    '鏡廳畫面升級（只在新造型時）：房間整體壓暗，映照者的光環成為主要光源；地板改成會倒映你和映照者的湖水，走過會起漣漪；畫面最前面有從天花板垂下的深色布條（移動得比場景快，有景深）；原本中間那條虛線（模仿的對稱軸）拿掉',
+    '新的進場：湖面靜下來 → 映照者從水面的倒影裡慢慢浮出來，水面一圈圈漣漪 → 大字標題「湖底的鏡廳／映照者」；對話頭像也換成新造型；開場提示改成新打法；重打時也是從水面浮出',
+    '還沒做：畫好的整幅背景（圖已經畫好，等下載下來再放進去）'
+  ]],
   ['2026-12-11.1','映照者新造型照 啊一 回饋調整：改小、改成飄浮（待辦 AE2，只在測試版）',[
     '調整（啊一 回饋）：映照者改小成主角的兩倍左右（全身約 55 像素）；打得到牠的範圍、牠揮鏡子的範圍也縮回接近原本的大小',
     '調整（啊一 回饋：「在地上跳來跳去沒神聖感」）：新造型不再跟著你跳，改成離地一點點、緩緩飄移（左右跟著你鏡像移動，但會慢慢滑過去），腳下有一圈淡淡的光',
@@ -5801,7 +5810,7 @@ function onEnterRoom(){
   }
   if(level.id==='D4'&&!F.mirrorDone){
     const intro=!trig.mirrorIntro;trig.mirrorIntro=true;
-    playCS(intro?MIRROR_INTRO:MIRROR_AGAIN,()=>{startMirror();},()=>{if(!mirror)spawnMirror();},false);return;
+    playCS(mirrorArtReady()?(intro?MIRROR_INTRO_ART:MIRROR_AGAIN_ART):intro?MIRROR_INTRO:MIRROR_AGAIN,()=>{startMirror();},()=>{if(!mirror)spawnMirror();},false);return;
   }
   if(level.id==='B1'&&!F.bossDone){
     const intro=!trig.bossIntro;trig.bossIntro=true;
@@ -7377,6 +7386,7 @@ function render(dt){
   }
   }
   ctx.setTransform(dpr*sc,0,0,dpr*sc,-sx*dpr*sc,-sy*dpr*sc);
+  if(mirrorRoomArt())drawMirrorRoomBG(sx,sy);
   if(tb&&tb.tilt){const tcx=sx+viewW/2,tcy=sy+viewH/2;ctx.translate(tcx,tcy);ctx.rotate(tb.tilt);ctx.translate(-tcx,-tcy);}
   if(level.id==='old')glowAt(28*TILE,11*TILE+10,90,.32+.1*Math.sin(clock*2),'140,235,220');
   if(level.dual&&mirLay&&level.dual.style==='mix')drawDualGhost();
@@ -7504,7 +7514,8 @@ function render(dt){
   }
   for(const b of boats)drawBoat(b,true);
   drawUnderwater(dt);
-  if(level.id==='D4'){ctx.save();ctx.strokeStyle='rgba(225,240,255,.35)';ctx.setLineDash([6,8]);ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(WORLD_W/2,TILE);ctx.lineTo(WORLD_W/2,12*TILE);ctx.stroke();ctx.restore();
+  if(mirrorRoomArt()){drawMirrorRoomFG(sx,sy,dt);if(mirror)drawMirrorArtFX(mirror);TT.dark=.68;}
+  else if(level.id==='D4'){ctx.save();ctx.strokeStyle='rgba(225,240,255,.35)';ctx.setLineDash([6,8]);ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(WORLD_W/2,TILE);ctx.lineTo(WORLD_W/2,12*TILE);ctx.stroke();ctx.restore();
     ctx.fillStyle='rgba(220,235,255,.08)';ctx.fillRect(TILE,12*TILE,WORLD_W-2*TILE,6);}
   if(level.id==='B1'){const lc=sconces.filter(q=>q.lit).length;TT.dark=F.bossDone?.42:clamp(.9-lc*.09,.5,.92);}
   if(mist){drawFog();applyLighting(sx,sy);ctx.setTransform(dpr*sc,0,0,dpr*sc,-sx*dpr*sc,-sy*dpr*sc);}
@@ -7772,6 +7783,7 @@ function drawChar(who,cx,by){
   if(who==='me')drawCreature(cx,by,20,26,1,false);
   else if(who==='guide')drawGuide(cx,by,1);
   else if(who==='realmaster'){drawRealMaster(cx,by,-1,false);glowAtWorldPending.length=0;}
+  else if(who==='mirror'&&mirrorArtReady()){const im=MIRROR_ART.head,h=34,w=im.width/im.height*h;ctx.drawImage(im,cx-w/2,by-h-2,w,h);}
   else if(who==='mirror'){drawTraveler({x:cx,y:by,face:-1,k:.3,col:MIRROR_COL,eyes:'open',lamp:true});glowAtWorldPending.length=0;}
   else if(who==='snuffer'){ctx.save();ctx.scale(.45,.45);drawSnuffer({x:0,y:-50,face:-1,arm:0,st:'float',t:0,alpha:1,flash:0},0,true);ctx.restore();}
   else drawNPCShape(who,cx,by,-1);
@@ -8792,6 +8804,25 @@ const MIRROR_INTRO=[
   {c:'cap',t:'兩側的石台上映著月光的水面。站上去，漣漪會慢慢治好你的傷。'},
   {c:'cam',x:null,d:.5}
 ];
+// 待辦 AE2（2026-12-11.2）：新造型的進場——湖面靜下來 → 牠從倒影裡慢慢浮出、光環一圈圈亮起 → 海報式標題
+const MIRROR_INTRO_ART=[
+  {c:'walk',x:7*TILE},
+  {c:'cam',x:16.5*TILE,d:1.2},
+  {c:'cap',t:'湖底的水面，忽然靜了下來。'},
+  {c:'fn',fn:()=>{spawnMirror();sfx('portal');shake=2;return null;}},
+  {c:'wait',d:2.7},
+  {c:'title',n:'湖底的鏡廳',t:'映照者',sub:'你看著牠的時候，牠也在看著你。'},
+  {c:'talk',who:'mirror',t:'⋯⋯你也是來找，自己的樣子的嗎？'},
+  {c:'cap',t:'牠在高處施法。等牠落到湖面、發著金光喘氣的時候，就是機會。'},
+  {c:'cam',x:6.5*TILE,d:.8},
+  {c:'cap',t:'兩側的石台上映著月光的水面。站上去，漣漪會慢慢治好你的傷。'},
+  {c:'cam',x:null,d:.5}
+];
+const MIRROR_AGAIN_ART=[
+  {c:'fn',fn:()=>{spawnMirror();sfx('portal');return null;}},
+  {c:'wait',d:2.5},
+  {c:'talk',who:'mirror',t:'⋯⋯又回來了。水面還記得你。'}
+];
 const MIRROR_AGAIN=[
   {c:'fn',fn:()=>{spawnMirror();return null;}},
   {c:'wait',d:.8},
@@ -8816,11 +8847,12 @@ const MIRROR_END=[
   {c:'cap',t:'碎裂的鏡片之間，浮現一扇門。門裡的景色⋯⋯是上下顛倒的。'},
   {c:'cam',x:null,d:.7}
 ];
-function spawnMirror(){mirror={hp:TUNE.mirrorHp,max:TUNE.mirrorHp,x:WORLD_W-(p.x+p.w),y:p.y,face:-p.face,flash:0,active:false,dead:false,deathT:0,swT:0,st:'mimic',t:0,cool:4,vx:0,vy:0,g:true,walk:0,alpha:0,prevAtk:false,phase:1};hist=[];}
+function spawnMirror(){mirror={hp:TUNE.mirrorHp,max:TUNE.mirrorHp,x:WORLD_W-(p.x+p.w),y:p.y,face:-p.face,flash:0,active:false,dead:false,deathT:0,swT:0,st:'mimic',t:0,cool:4,vx:0,vy:0,g:true,walk:0,alpha:0,prevAtk:false,phase:1};hist=[];
+  if(mirrorArtReady()){mirror.x=18*TILE-p.w/2;mirror.y=12*TILE-96-p.h;mirror.face=-1;mirror.rise=0;mirror.alpha=1;}}
 function startMirror(){
   if(!mirror)spawnMirror();mirror.active=true;mirror.alpha=1;bossSealed=true;
   $('bossName').textContent='映照者';document.body.classList.add('boss');updateBossBar();setMusic('boss');calmT=.8;
-  if(!trig.mirrorHint){trig.mirrorHint=true;flashHint('牠會慢半拍模仿你；撲空退回時打，傷害加倍',[],7);}
+  if(!trig.mirrorHint){trig.mirrorHint=true;flashHint(mirrorArtReady()?'牠在高處施法；落到湖面喘氣、發著金光時打，傷害加倍':'牠會慢半拍模仿你；撲空退回時打，傷害加倍',[],7);}
 }
 function hitMirror(){
   const m=mirror,weak=(m.weakT||0)>0;hitSet.add(m);m.hp-=weak?2:1;
@@ -8835,6 +8867,7 @@ function updateMirror(dt){
     if(m.deathT>1.4&&!trig.mirrorEnd){trig.mirrorEnd=true;playCS(MIRROR_END,()=>{calmT=.6;},null,true);}return;}
   if(!m.active)return;
   m.phase=m.hp>m.max*.6?1:m.hp>m.max*.3?2:3;
+  if(mirrorArtReady()){updateMirrorArt(m,dt);return;}
   hist.push({x:p.x,y:p.y,face:p.face,atk:slashT>0,vx:p.vx,vy:p.vy,g:p.grounded,walk:walkPh});if(hist.length>120)hist.shift();
   const delay=m.phase===3?.24:.38,h=hist[Math.max(0,hist.length-1-Math.round(delay/STEP))];
   if(m.st==='mimic'){
@@ -8866,7 +8899,8 @@ function mirrorArtReady(){if(!MIRROR_ART_ON)return false;for(const k in MIRROR_A
 // 打得到映照者的範圍：新造型是巨大的身體，範圍跟著變大
 function mirrorBox(m){if(!mirrorArtReady())return {x:m.x,y:m.y,w:p.w,h:p.h};const cx=m.x+p.w/2,gy=m.y+p.h;return {x:cx-16,y:gy-50,w:32,h:46};}
 function mirrorSwingBox(m){if(!mirrorArtReady())return m.face>0?{x:m.x+p.w-2,y:m.y-6,w:36,h:36}:{x:m.x-34,y:m.y-6,w:36,h:36};const cx=m.x+p.w/2,gy=m.y+p.h;return m.face>0?{x:cx+8,y:gy-38,w:38,h:38}:{x:cx-46,y:gy-38,w:38,h:38};}
-function drawMirrorArt(m,a,dt){
+function drawMirrorArt(m,a,dt){ // a 會依浮出、閃現改變
+  if(m.rise!=null&&m.rise<1)m.rise=Math.min(1,m.rise+(dt||0)/2.4);
   const A=MIRROR_ART,K=MIRROR_ART_K,t=clock;
   const BW=A.body.width*K,BH=A.body.height*K,HW=A.head.width*K,HH=A.head.height*K;
   const PADX=50,PADT=55,PADB=40,CW=Math.ceil(BW+PADX*2),CH=Math.ceil(BH+PADT+PADB);
@@ -8891,7 +8925,7 @@ function drawMirrorArt(m,a,dt){
   // 身體
   b.drawImage(A.body,-BW/2,0,BW,BH);
   // 拿鏡子的手（出招時往前舉）
-  const atk=m.swT>0?m.swT/.16:0;
+  const atk=Math.max(m.swT>0?m.swT/.16:0,m.cast||0);
   b.save();b.translate(BW*.2,BH*.22);b.rotate(Math.sin(t*1.4)*.06-(st==='wind'?.35:0)-atk*.9);
   const AW=A.arm.width*K,AH=A.arm.height*K;b.drawImage(A.arm,-AW*.5,-AH*.3,AW,AH);b.restore();
   // 頭（兜帽），微微晃動、看著主角
@@ -8900,19 +8934,142 @@ function drawMirrorArt(m,a,dt){
   // 受擊閃白
   if(m.flash>0){b.globalCompositeOperation='source-atop';b.fillStyle=`rgba(255,255,255,${clamp(m.flash/.12,0,1)*.7})`;b.fillRect(0,0,CW,CH);b.globalCompositeOperation='source-over';}
   // 畫到世界：腳底（身體下緣）對齊 m 的腳底，面向依 m.face 翻轉
-  const cx=m.x+p.w/2,gy=m.y+p.h;
-  ctx.save();ctx.globalAlpha=a;ctx.translate(cx,gy-PADT-BH-6);ctx.scale(m.face<0?-1:1,1);
-  // 鏡廳地板上的倒影（淡淡的、上下顛倒）
-  ctx.save();ctx.globalAlpha=a*.18;ctx.translate(0,(PADT+BH)*2+12);ctx.scale(1,-1);ctx.drawImage(mirrorArtBuf,-CW/2,0,CW,CH);ctx.restore();
+  const rise=m.rise==null?1:m.rise,re=1-Math.pow(1-rise,3);a*=Math.min(1,rise*1.6)*(m.blinkA==null?1:m.blinkA);
+  const cx=m.x+p.w/2,gy=m.y+p.h+(1-re)*140,topY=gy-PADT-BH-6,FLY=12*TILE;
+  ctx.save();ctx.globalAlpha=a;ctx.translate(cx,topY);ctx.scale(m.face<0?-1:1,1);
+  // 湖面上的倒影（以水面為軸上下顛倒，只畫在水裡）
+  ctx.save();ctx.beginPath();ctx.rect(-CW,FLY-topY,CW*2,CH*2);ctx.clip();ctx.globalAlpha=a*.3;ctx.translate(0,2*(FLY-topY));ctx.scale(1,-1);ctx.drawImage(mirrorArtBuf,-CW/2,0,CW,CH);ctx.restore();
+  // 從湖面浮出來時，水面以下的部分先不畫
+  if(rise<1){ctx.beginPath();ctx.rect(-CW,-CH,CW*2,FLY-topY+CH);ctx.clip();}
   ctx.drawImage(mirrorArtBuf,-CW/2,0,CW,CH);ctx.restore();
+  if(rise<1&&Math.random()<.3)rings.push({x:cx,y:FLY-2,t:.5,c:'220,240,255'});
   // 發光的眼（狀態不同顏色）
   const ey=gy-PADT-BH-6+oy+HH*.12-HH*.9+HH*.64,eyeRgb=st==='wind'?'255,120,140':(m.weakT>0?'255,214,140':'235,245,255');
   for(const fx of [.43,.70]){const ex=cx+(m.face<0?-1:1)*(-HW/2+fx*HW);glowAt(ex,ey,6,.6*a,eyeRgb);}
   if(m.weakT>0&&!m.dead)glowAt(cx,gy-30,40,(.22+.12*Math.sin(clock*14))*a,'255,214,140');
   if(m.swT>0){const al=m.swT/.16,base=m.face>0?0:Math.PI;ctx.save();ctx.strokeStyle=`rgba(230,245,255,${al*.85})`;ctx.lineWidth=7;ctx.lineCap='round';ctx.beginPath();ctx.arc(cx,gy-24,28,base-1,base+1);ctx.stroke();ctx.restore();}
-  lights.push({x:cx,y:gy-30,r:90,s:.55,c:'220,240,255',g:.14});
+  lights.push({x:cx,y:gy-30,r:190,s:.85*a,c:'220,240,255',g:.18});
   // 腳下一圈淡淡的光，讓牠像是浮在地上（神聖感）
-  ctx.save();ctx.globalAlpha=a*.5;const gg=ctx.createRadialGradient(cx,gy,1,cx,gy,26);gg.addColorStop(0,'rgba(220,240,255,.55)');gg.addColorStop(1,'rgba(220,240,255,0)');ctx.fillStyle=gg;ctx.beginPath();ctx.ellipse(cx,gy,26,5,0,0,6.283);ctx.fill();ctx.restore();
+  ctx.save();ctx.globalAlpha=a*.5;const gg=ctx.createRadialGradient(cx,FLY,1,cx,FLY,30);gg.addColorStop(0,'rgba(220,240,255,.55)');gg.addColorStop(1,'rgba(220,240,255,0)');ctx.fillStyle=gg;ctx.beginPath();ctx.ellipse(cx,FLY,30,5,0,0,6.283);ctx.fill();ctx.restore();
+}
+
+// ── 映照者新造型的招式（2026-12-11.2，啊一 選：鏡光射線、鏡片雨、漣漪波＋閃現；高處施法、放完大招降下來喘氣）──
+// 取代「慢半拍模仿主角」：牠平常飄在高處，輪流施法；漣漪波之後會落到湖面上喘一口氣（金光，這時打傷害加倍）
+const MIR_FL=12*TILE,MIR_HOVER=96;
+function mirFeet(m){return m.y+p.h;}
+function mirSetFeet(m,fy){m.y=fy-p.h;}
+function mirHurtRect(r,src){if(invuln<=0&&calmT<=0&&hit({x:p.x+3,y:p.y+3,w:p.w-6,h:p.h-6},r)){hurt(src);return true;}return false;}
+function mirSegDist(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy||1;let t=((px-ax)*dx+(py-ay)*dy)/l;t=clamp(t,0,1);return Math.hypot(px-(ax+dx*t),py-(ay+dy*t));}
+function mirMirrorPt(m){const cx=m.x+p.w/2,fy=mirFeet(m);return {x:cx+(m.face||1)*16,y:fy-34};}
+function updateMirrorArt(m,dt){
+  const ph=m.phase,pcx=p.x+p.w/2,cx=m.x+p.w/2;
+  if(!m.fx)m.fx={shards:[],waves:[],beam:null};
+  const fx=m.fx;
+  m.st='mimic';m.cast=Math.max(0,(m.cast||0)-dt*3);
+  const hoverY=MIR_FL-MIR_HOVER+Math.sin(clock*1.6)*5;
+  const goFeet=(ty,k)=>{const fy=mirFeet(m);mirSetFeet(m,fy+(ty-fy)*Math.min(1,dt*k));};
+  if(!m.ast){m.ast='float';m.t=0;m.cool=1.2;m.seq=0;}
+  m.t+=dt;
+  if(m.ast==='float'){
+    m.face=Math.sign(pcx-cx)||1;
+    // 跟主角保持 4～6 格的距離，在高處慢慢飄
+    const side=cx<pcx?-1:1;let tx=pcx+side*5*TILE-p.w/2;tx=clamp(tx,2*TILE,WORLD_W-3*TILE);
+    m.x+=(tx-m.x)*Math.min(1,dt*1.1);goFeet(hoverY,2.5);
+    m.cool-=dt;
+    if(m.cool<=0){const order=['beam','rain','ripple'];m.ast=order[m.seq%3];if(ph>=3&&m.seq%3===0&&Math.random()<.5)m.ast='rain';m.seq++;m.t=0;}
+  }else if(m.ast==='beam'){
+    // 舉起鏡子（預告）→ 一道光從鏡子照到湖面，往主角那一側掃過去
+    const wind=ph>=3?.55:ph>=2?.7:.85;
+    if(m.t<wind){m.st='wind';m.cast=1;m.face=Math.sign(pcx-cx)||1;goFeet(hoverY,2.5);if(!m.beamDir){m.beamDir=m.face;m.beamX0=cx+m.face*20;}}
+    else{
+      if(!fx.beam){fx.beam={t:0,dir:m.beamDir,x0:m.beamX0,dur:ph>=3?1.1:1.3,twice:ph>=3};sfx('crystal');}
+      m.cast=1;const b=fx.beam;b.t+=dt;
+      const span=WORLD_W*.62,k=clamp(b.t/b.dur,0,1),ex=b.x0+b.dir*span*k;const mp=mirMirrorPt(m);
+      b.ax=mp.x;b.ay=mp.y;b.ex=clamp(ex,TILE,WORLD_W-TILE);b.ey=MIR_FL;
+      if(mirSegDist(pcx,p.y+p.h/2,b.ax,b.ay,b.ex,b.ey)<9)mirHurtRect({x:p.x,y:p.y,w:p.w,h:p.h},b.ex);
+      if(b.t>=b.dur){if(b.twice){b.twice=false;b.t=0;b.dir=-b.dir;b.x0=b.ex;}else{fx.beam=null;m.beamDir=0;m.ast='float';m.t=0;m.cool=ph>=3?.7:ph>=2?1.0:1.4;}}
+    }
+  }else if(m.ast==='rain'){
+    // 鏡片雨：地上先出現落點的影子，再從上面掉下來
+    m.st=m.t<.5?'wind':'mimic';m.cast=m.t<.5?1:m.cast;goFeet(hoverY-10,2.5);
+    if(!m.rainDone){m.rainDone=true;const n=ph>=3?10:ph>=2?8:6;const xs=[];
+      xs.push(pcx);for(let i=1;i<n;i++)xs.push(clamp(pcx+(Math.random()-.5)*WORLD_W*.8,TILE*1.5,WORLD_W-TILE*1.5));
+      xs.forEach((x,i)=>fx.shards.push({x,y:TILE,vy:0,delay:.55+i*(ph>=3?.11:.15),t:0,rot:Math.random()*6.28,hit:false,land:0}));sfx('crystal');}
+    if(m.t>(ph>=3?2.2:2.4)){m.rainDone=false;m.ast='float';m.t=0;m.cool=ph>=3?.7:ph>=2?1.0:1.4;}
+  }else if(m.ast==='ripple'){
+    // 落到湖面 → 光環化成兩道貼地的漣漪往兩邊推（要跳過）→ 閃現到另一邊
+    if(m.t<.55){m.st='wind';m.cast=1;goFeet(MIR_FL-6,5);}
+    else if(!m.rippled){m.rippled=true;const n=ph>=3?2:1;for(let k=0;k<n;k++)for(const d of[-1,1])fx.waves.push({x:cx,dir:d,t:-k*.45,sp:ph>=2?270:230});shake=Math.max(shake,4);sfx('rumble');rings.push({x:cx,y:MIR_FL-4,t:0,c:'220,240,255'});}
+    else if(m.t>1.15){m.ast='rest';m.t=0;m.rippled=false;m.weakT=ph>=3?1.3:1.7;}
+  }else if(m.ast==='rest'){
+    // 喘一口氣：停在湖面上、全身金光（打牠傷害加倍）
+    goFeet(MIR_FL-4,4);m.face=Math.sign(pcx-cx)||1;
+    if(m.t>(ph>=3?1.3:1.7)){m.ast='blink';m.t=0;}
+  }else if(m.ast==='blink'){
+    // 閃現：碎成光點，在主角另一邊的高處出現
+    if(m.t<.3)m.blinkA=1-m.t/.3;
+    else{if(!m.blinked){m.blinked=true;const side=pcx<WORLD_W/2?1:-1;m.x=clamp(pcx+side*5*TILE-p.w/2,2*TILE,WORLD_W-3*TILE);mirSetFeet(m,hoverY);for(let k=0;k<12;k++)spawnFly(m.x+p.w/2,hoverY-30,120);sfx('portal');}
+      m.blinkA=Math.min(1,(m.t-.3)/.3);if(m.t>.6){m.blinkA=1;m.blinked=false;m.ast='float';m.t=0;m.cool=ph>=3?.8:1.2;}}
+  }
+  // 鏡片
+  for(let i=fx.shards.length-1;i>=0;i--){const s=fx.shards[i];s.t+=dt;if(s.t<s.delay)continue;
+    if(!s.land){s.vy+=1400*dt;s.y+=s.vy*dt;s.rot+=dt*6;
+      if(!s.hit&&hit({x:p.x+3,y:p.y+3,w:p.w-6,h:p.h-6},{x:s.x-5,y:s.y-9,w:10,h:18})){s.hit=true;mirHurtRect({x:s.x-5,y:s.y-9,w:10,h:18},s.x);}
+      if(s.y>=MIR_FL-6){s.land=.35;burst(s.x,MIR_FL-4,6,'#e8f4fa');}}
+    else{s.land-=dt;if(s.land<=0)fx.shards.splice(i,1);}}
+  // 漣漪
+  for(let i=fx.waves.length-1;i>=0;i--){const w=fx.waves[i];w.t+=dt;if(w.t<0)continue;w.x+=w.dir*w.sp*dt;
+    if(!w.hit&&hit({x:p.x+3,y:p.y+3,w:p.w-6,h:p.h-6},{x:w.x-8,y:MIR_FL-16,w:16,h:16})){w.hit=true;mirHurtRect({x:w.x-8,y:MIR_FL-16,w:16,h:16},w.x);}
+    if(w.x<TILE||w.x>WORLD_W-TILE)fx.waves.splice(i,1);}
+}
+function drawMirrorArtFX(m){
+  const fx=m.fx;if(!fx)return;const t=clock;
+  // 射線預告：細細的虛線
+  if(m.ast==='beam'&&!fx.beam&&m.beamDir){const mp=mirMirrorPt(m);ctx.save();ctx.strokeStyle=`rgba(255,150,170,${.35+.3*Math.sin(t*20)})`;ctx.setLineDash([5,6]);ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(mp.x,mp.y);ctx.lineTo(clamp(m.beamX0,TILE,WORLD_W-TILE),MIR_FL);ctx.stroke();ctx.restore();}
+  if(fx.beam&&fx.beam.ax!=null){const b=fx.beam;ctx.save();ctx.lineCap='round';
+    ctx.strokeStyle='rgba(200,230,255,.25)';ctx.lineWidth=16;ctx.beginPath();ctx.moveTo(b.ax,b.ay);ctx.lineTo(b.ex,b.ey);ctx.stroke();
+    ctx.strokeStyle='rgba(240,250,255,.95)';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(b.ax,b.ay);ctx.lineTo(b.ex,b.ey);ctx.stroke();ctx.restore();
+    glowAt(b.ex,b.ey-4,26,.6,'220,240,255');lights.push({x:b.ex,y:b.ey-10,r:80,s:.6,c:'220,240,255',g:.12});}
+  for(const s of fx.shards){
+    if(s.t<s.delay||!s.land){// 落點的影子
+      const a=clamp(s.t/s.delay,0,1);ctx.save();ctx.fillStyle=`rgba(255,160,180,${.15+.3*a})`;ctx.beginPath();ctx.ellipse(s.x,MIR_FL-1,4+6*a,2,0,0,6.283);ctx.fill();ctx.restore();}
+    if(s.t<s.delay)continue;
+    ctx.save();ctx.translate(s.x,s.land?MIR_FL-6:s.y);ctx.rotate(s.land?0:s.rot);ctx.globalAlpha=s.land?Math.max(0,s.land/.35):1;
+    ctx.fillStyle='rgba(215,235,250,.95)';ctx.strokeStyle='#1b2638';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,-9);ctx.lineTo(4,-1);ctx.lineTo(1,9);ctx.lineTo(-4,2);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.strokeStyle='rgba(255,255,255,.9)';ctx.beginPath();ctx.moveTo(-1,-5);ctx.lineTo(1,3);ctx.stroke();ctx.restore();}
+  for(const w of fx.waves){if(w.t<0)continue;ctx.save();ctx.strokeStyle='rgba(225,242,255,.9)';ctx.lineWidth=2;ctx.beginPath();
+    for(let k=0;k<3;k++){ctx.moveTo(w.x-w.dir*k*7,MIR_FL-2);ctx.quadraticCurveTo(w.x-w.dir*k*7+w.dir*4,MIR_FL-16+k*4,w.x-w.dir*k*7+w.dir*8,MIR_FL-2);}ctx.stroke();ctx.restore();
+    glowAt(w.x,MIR_FL-8,18,.5,'220,240,255');}
+}
+// ── 鏡廳房間（新造型時）：畫好的背景、會倒映的湖水地板、前景垂布、專屬打光 ──
+const MIRROR_BG_SRC=null;let MIRROR_BG=null,mirFgCv=null,mirRips=[],mirRipT=0;
+if(MIRROR_ART_ON&&MIRROR_BG_SRC){MIRROR_BG=new Image();MIRROR_BG.src=MIRROR_BG_SRC;}
+function mirrorRoomArt(){return level&&level.id==='D4'&&mirrorArtReady();}
+function drawMirrorRoomBG(sx,sy){
+  if(!MIRROR_BG||!MIRROR_BG.complete||!MIRROR_BG.naturalWidth)return;
+  const w=.7*Math.max(0,WORLD_W-viewW)+viewW+40,x=sx*.3-20,h=WORLD_H+40;
+  ctx.drawImage(MIRROR_BG,x,-20,w,h);
+  ctx.fillStyle='rgba(6,10,20,.18)';ctx.fillRect(x,-20,w,h);
+}
+function drawMirrorRoomFG(sx,sy,dt){
+  const x0=TILE,x1=WORLD_W-TILE,y=MIR_FL;
+  // 湖水地板：倒映主角、Boss（Boss 的倒影在 drawMirrorArt 裡）、走過會起漣漪
+  ctx.save();ctx.beginPath();ctx.rect(x0,y,x1-x0,2*TILE);ctx.clip();
+  if(dying<=0){ctx.save();ctx.translate(0,2*y);ctx.scale(1,-1);ctx.globalAlpha=.28;drawCreature(p.x+p.w/2,p.y+p.h,p.w,p.h,p.face,false);ctx.restore();glowAtWorldPending.length=0;}
+  const g=ctx.createLinearGradient(0,y,0,y+2*TILE);g.addColorStop(0,'rgba(60,90,130,.42)');g.addColorStop(1,'rgba(6,10,22,.92)');ctx.fillStyle=g;ctx.fillRect(x0,y,x1-x0,2*TILE);
+  ctx.strokeStyle='rgba(210,235,255,.22)';ctx.lineWidth=1;ctx.beginPath();
+  for(let k=0;k<16;k++){const xx=x0+((k*113+clock*14)%(x1-x0)),yy=y+8+(k*29%44);ctx.moveTo(xx,yy);ctx.lineTo(xx+8+(k%3)*7,yy);}ctx.stroke();
+  ctx.restore();
+  mirRipT-=dt;if(p.grounded&&Math.abs(p.vx)>40&&mirRipT<=0){mirRipT=.28;mirRips.push({x:p.x+p.w/2,t:0});}
+  for(let i=mirRips.length-1;i>=0;i--){const r=mirRips[i];r.t+=dt;if(r.t>1){mirRips.splice(i,1);continue;}
+    ctx.save();ctx.strokeStyle=`rgba(220,240,255,${.45*(1-r.t)})`;ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(r.x,y+2,6+r.t*26,1.5+r.t*3,0,0,6.283);ctx.stroke();ctx.restore();}
+  ctx.strokeStyle='rgba(220,240,255,.6)';ctx.lineWidth=1.3;ctx.beginPath();
+  for(let x=x0;x<=x1;x+=6){const yy=y+Math.sin(x*.05+clock*1.6)*1.1;if(x===x0)ctx.moveTo(x,yy);else ctx.lineTo(x,yy);}ctx.stroke();
+  // 前景：從天花板垂下的深色布條（比場景移動得快，有景深）
+  if(!mirFgCv&&MIRROR_ART.strip1){mirFgCv=['strip1','strip2','strip3','strip4'].map(n=>{const im=MIRROR_ART[n],c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g2=c.getContext('2d');g2.drawImage(im,0,0);g2.globalCompositeOperation='source-atop';g2.fillStyle='#060912';g2.fillRect(0,0,c.width,c.height);return c;});}
+  if(mirFgCv){const spots=[[.03,'0',1.0],[.2,'3',.5],[.8,'2',.55],[.97,'1',.95]];
+    for(const [fxp,n,sc2] of spots){const c=mirFgCv[+n],par=(sx)*(-.35),x=fxp*WORLD_W+par,hh=c.height*sc2*1.15,ww=c.width*sc2*1.15;
+      ctx.save();ctx.globalAlpha=.92;ctx.translate(x,TILE-14);ctx.rotate(Math.sin(clock*.7+fxp*9)*.03);ctx.drawImage(c,-ww/2,0,ww,hh);ctx.restore();}}
 }
 function drawMirror(dt){
   const m=mirror;if(!m.active&&!m.dead)m.alpha=Math.min(1,(m.alpha||0)+dt*.8);
