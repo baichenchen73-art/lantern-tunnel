@@ -892,11 +892,17 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-11.4';
+const GAME_VERSION='2026-12-11.5';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-11.5','主角新造型：游泳站立與轉身、攻擊綁定移動、衝刺殘影換新（待辦 AG4，只在測試版）',[
+    '調整（啊一：「游泳停在地上時應要站立，從站立到游泳做一個間隔動作」）：在水裡碰到地面時主角站起來；離開地面開始游時，身體約 0.3 秒慢慢轉成橫的、腿從站姿變成踢水（反過來也一樣）',
+    '新增（啊一：「每個攻擊可以綁定角色移動」）：② 突刺會往前衝一段（比原本衝得遠）、身體往前壓、燈杖往前刺；④ 重擊改成先跳起來在空中轉一圈，再往下砸（落下那一刻才打得到、地面起震波）；空中第二下迴旋斬也會真的轉一圈；① 橫砍、③ 長槍掃、④ 下劈的燈杖揮動角度各不同',
+    '修正（啊一：「衝刺技能的殘影還是舊的模型」）：衝刺殘影、水面倒影、對話時的主角頭像都換成新造型',
+    '以上只在測試版；公開網址的主角、攻擊照舊'
+  ]],
   ['2026-12-11.4','主角新造型第一版（繪圖剪紙偶，只在測試版）（待辦 AG4）',[
     '新增（待辦 AG4，啊一：「先做主角的建模優化」）：主角改用畫好的圖——淡紫兜帽、黑臉兩顆發光圓眼、破邊短斗篷、長圍巾、小靴子；拆成兜帽頭、身體、圍巾尾巴、兩條腿、拿燈杖的手，做成會動的剪紙偶：走路時兩腿前後擺、身體上下、圍巾跑越快飄越高、兜帽輕輕點頭；在空中腿會縮起；游泳時身體轉橫、兩腿踢水；點燈時舉起燈杖；攻擊時燈杖往前揮；受傷時抖一下',
     '燈的光、光暈照舊跟著手上的燈走；眼睛的光色照舊依第一章選的能力（衝刺＝青、二段跳＝紫）',
@@ -3806,7 +3812,7 @@ let maxHp=5;
 const p={x:0,y:0,w:20,h:26,vx:0,vy:0,grounded:false,coyote:0,buffer:0,cut:false,face:1,sq:0,safe:{x:0,y:0},sleep:false};
 let quietInv=0;// 待辦 M2（2026-11-22.1）：上下船的短暫保護，不閃爍、不算受傷
 let hitMarks=[];// 待辦 Z2／Z3（2026-12-08.0）：普攻連段與擊中反饋
-let cmbN=0,cmbWin=0,atkBuf=0,cmbK='h',cmbDmg=1,cmbAir=0,dashEndT=9,dmgNums=[],bossWob=0,finB=0;
+let heavyT=0;const HEAVY_T=.3;let cmbN=0,cmbWin=0,atkBuf=0,cmbK='h',cmbDmg=1,cmbAir=0,dashEndT=9,dmgNums=[],bossWob=0,finB=0;
 const CMB={h:{t:.12,cd:.24,w:36,h:36,dy:0,sl:.16},t:{t:.12,cd:.24,w:54,h:22,dy:3,sl:.15},s:{t:.14,cd:.28,w:58,h:46,dy:-2,sl:.2},d:{t:.15,cd:.46,w:46,h:52,dy:-10,sl:.22},a1:{t:.12,cd:.24,w:38,h:38,dy:0,sl:.16},a2:{t:.14,cd:.34,w:46,h:52,dy:-6,sl:.22,ring:1},dt:{t:.14,cd:.32,w:74,h:22,dy:3,sl:.18}};// 待辦 U-①：普通攻擊打中時的手繪「打擊印」
 let hp=maxHp,invuln=0,stunP=0,atkT=0,atkCd=0,slashT=0,hitSet=new Set(),freeze=0,shake=0,dying=0,fadeIn=0,calmT=0;
 let dashT=0,dashCd=0,airDash=true,airJump=true,ghosts=[],ghostT=0;
@@ -3969,7 +3975,7 @@ function initIcefish(e,s){
 }
 function placePlayer(pos){oxyMax=F&&F.amulet?TUNE.oxyAmulet:TUNE.oxy;oxy=oxyMax;drownT=0;
   grav=1;Object.assign(p,{boat:null,glide:false,fly:!!(level&&level.flight),ghostT:0,x:pos.x,y:pos.y,vx:0,vy:0,grounded:false,coyote:0,buffer:0,sq:0,face:1,safe:{x:pos.x,y:pos.y,g:1},sleep:false});
-  invuln=0;quietInv=0;stunP=0;atkT=0;atkCd=0;slashT=0;atkBuf=0;cmbN=0;cmbWin=0;cmbK='h';cmbDmg=1;dmgNums.length=0;bossWob=0;dashT=0;dashCd=0;snapCam=true;slam=0;slamHang=0;fallT=0;fallLock=false;
+  invuln=0;quietInv=0;stunP=0;heavyT=0;atkT=0;atkCd=0;slashT=0;atkBuf=0;cmbN=0;cmbWin=0;cmbK='h';cmbDmg=1;dmgNums.length=0;bossWob=0;dashT=0;dashCd=0;snapCam=true;slam=0;slamHang=0;fallT=0;fallLock=false;
   if(p.fly)p.vx=flySpeed();
 }
 function resetState(){
@@ -5998,10 +6004,13 @@ function update(dt){
     else{cmbN=chain?(cmbN+1)%4:0;cmbK='htsd'[cmbN];cmbAir=0;}
     const C=CMB[cmbK];cmbDmg=cmbK==='d'?2:1;atkT=C.t;atkCd=C.cd*(F.drumBeat?.8:1);slashT=C.sl;hitSet=new Set();
     cmbWin=cmbK==='d'||cmbK==='a2'?0:atkCd+.3;
-    if(cmbK==='t'&&p.grounded)p.vx+=p.face*150;if(cmbK==='dt')p.vx=p.face*Math.max(Math.abs(p.vx),260);
+    if(cmbK==='t'&&p.grounded)p.vx=p.face*Math.max(Math.abs(p.vx),PLAYER_ART_ON?300:150); // 12-11 啊一：突刺時往前衝
+    if(cmbK==='d'&&p.grounded&&PLAYER_ART_ON){heavyT=HEAVY_T;atkT=0;slashT=0;p.vy=-270;p.grounded=false;p.vx*=.4;} // 12-11 啊一：重擊先跳起來在空中轉一圈，再往下砸if(cmbK==='dt')p.vx=p.face*Math.max(Math.abs(p.vx),260);
     if(cmbK==='a2'&&p.vy>0)p.vy*=.3;
     sfx('swing');if(cmbK==='d'||cmbK==='s'||cmbK==='dt')sfx('dash');
-    if(cmbK==='d'&&p.grounded&&!LOW){rings.push({x:p.x+p.w/2+p.face*26,y:p.y+p.h,t:0,c:'230,210,170'});for(let k=0;k<6;k++)parts.push({x:p.x+p.w/2+p.face*(16+Math.random()*24),y:p.y+p.h,vx:(Math.random()-.5)*90,vy:-40-Math.random()*60,life:.35,t:0,c:'rgba(200,190,170,.7)'});}}}
+    if(cmbK==='d'&&p.grounded&&!LOW&&heavyT<=0){rings.push({x:p.x+p.w/2+p.face*26,y:p.y+p.h,t:0,c:'230,210,170'});for(let k=0;k<6;k++)parts.push({x:p.x+p.w/2+p.face*(16+Math.random()*24),y:p.y+p.h,vx:(Math.random()-.5)*90,vy:-40-Math.random()*60,life:.35,t:0,c:'rgba(200,190,170,.7)'});}}}
+  if(heavyT>0){heavyT-=dt;if(dashT>0){heavyT=0;}else if(heavyT<=0){const C=CMB.d;atkT=C.t;slashT=C.sl;hitSet=new Set();p.vy=Math.max(p.vy,460);shake=Math.max(shake,4);sfx('dash');
+    if(!LOW){rings.push({x:p.x+p.w/2+p.face*20,y:p.y+p.h,t:0,c:'230,210,170'});for(let k=0;k<6;k++)parts.push({x:p.x+p.w/2+p.face*(10+Math.random()*24),y:p.y+p.h,vx:(Math.random()-.5)*90,vy:-40-Math.random()*60,life:.35,t:0,c:'rgba(200,190,170,.7)'});}}}
   if(slashT>0)slashT-=dt;
   if(atkT>0){
     atkT-=dt;const foe0=foeHpSum();
@@ -6617,6 +6626,7 @@ function drawLightFX(dt){
   ctx.restore();
 }
 function drawCreature(cx,by,w,h,face,closed){
+  if(!closed&&playerArtReady()){drawPlayerArt({x:cx,y:by,face,noLight:true});return;} // 待辦 AG4：衝刺殘影、水面倒影、對話頭像也用新造型
   drawTraveler({x:cx,y:by,face,k:.3*(h/26),col:playerCol(),eyes:closed?'closed':'open',sleep:!!closed,lamp:!closed,lampAng:Math.sin(clock*1.8)*.08});
 }
 function updateScarf(){}
@@ -6631,46 +6641,59 @@ const P_ART={};if(PLAYER_ART_ON)for(const k in P_ART_SRC){const im=new Image();i
 function playerArtReady(){if(!PLAYER_ART_ON)return false;for(const k in P_ART)if(!P_ART[k].complete||!P_ART[k].naturalWidth)return false;return true;}
 const P_ART_K=.17,P_FOOT=[120,337];
 function pPart(n,px,py,rot,sx,sy){const im=P_ART[n],m=P_ART_M[n];ctx.save();ctx.translate(px,py);if(rot)ctx.rotate(rot);if(sx!=null)ctx.scale(sx,sy==null?sx:sy);ctx.drawImage(im,m[0]-px,m[1]-py,m[2],m[3]);ctx.restore();}
+let pSwimB=0,pArtClk=0;
+function pStaffAng(o){
+  // 依攻擊的種類算燈杖角度（0＝原本提著燈的角度；負＝往上舉、正＝往前壓）
+  if(o.heavy>=0)return -1.5;
+  if(o.atkP>0){const e=1-Math.pow(1-o.atkP,2),k=o.atkK;
+    if(k==='t'||k==='dt')return .55;
+    if(k==='s')return -1.5+2.5*e;
+    if(k==='d')return -1.6+2.6*e;
+    if(k==='a2')return .4;
+    return -1.0+1.6*e;}
+  if(o.kindle)return -.55;
+  return clamp(o.lampAng||0,-1.3,1)*.55;
+}
 function drawPlayerArt(o){
-  // o：x,y（腳底）、face、walk、moving、air（-1 上升～1 下落）、wind、lean、atk、lampAng、hurt、kindle、swim、sq
-  const t=clock,face=o.face||1,air=p.grounded?0:clamp(o.air||0,-1,1),sw=!!o.swim;
-  const wph=o.walk||0,mv=o.moving?1:0;
+  // o：x,y（腳底）、face、walk、moving、air、wind、lean、atkK（連段種類）、atkP（0～1 揮擊進度）、heavy（重擊轉圈進度，-1＝沒有）、lampAng、hurt、kindle、swim、sq、noLight（殘影、倒影用）
+  const t=clock,face=o.face||1,grounded=o.noLight?true:p.grounded,air=grounded?0:clamp(o.air||0,-1,1);
+  if(!o.noLight){const dt=clamp(clock-pArtClk,0,.1);pArtClk=clock;pSwimB+=(((o.swim&&!p.grounded)?1:0)-pSwimB)*Math.min(1,dt*7);} // 游泳：在水裡碰到地面就站起來；站↔游之間轉身約 0.3 秒
+  const sb=o.noLight?0:pSwimB,wph=o.walk||0,mv=o.moving?1:0,heavy=o.heavy==null?-1:o.heavy,ar=pStaffAng(o);
   ctx.save();ctx.translate(o.x,o.y);
-  if(sw)ctx.rotate(face*(.95+Math.sin(t*3)*.05));
-  ctx.rotate((o.lean||0)*face);
+  let rot=face*(.95+Math.sin(t*3)*.05)*sb+(o.lean||0)*face;
+  if(heavy>=0)rot+=face*heavy*6.283;                       // 重擊：跳起來在空中轉一圈
+  if(o.atkK==='a2'&&o.atkP>0)rot+=face*o.atkP*6.283;       // 迴旋斬：空中轉一圈
+  if((o.atkK==='t'||o.atkK==='dt')&&o.atkP>0)rot+=face*.25; // 突刺：身體往前壓
+  if(heavy>=0||(o.atkK==='a2'&&o.atkP>0)){ctx.translate(0,-P_ART_K*120);ctx.rotate(rot);ctx.translate(0,P_ART_K*120);}else ctx.rotate(rot);
   const sq=o.sq||0;ctx.scale(face*P_ART_K*(1+sq*.25),P_ART_K*(1-sq*.35));
   if(o.hurt)ctx.translate(Math.sin(t*90)*6,0);
   ctx.translate(-P_FOOT[0],-P_FOOT[1]);
   ctx.imageSmoothingQuality='high';
-  // 腿：走路前後擺、空中縮起、游泳踢水
   let aL,aR;
-  if(sw){aL=Math.sin(t*9)*.55;aR=-aL;}
-  else if(!p.grounded){aL=-.45-air*.15;aR=.3+air*.2;}
+  const kick=Math.sin(t*9)*.55;
+  if(!grounded||sb>.01){const gL=-.45-air*.15,gR=.3+air*.2;aL=gL+(kick-gL)*sb;aR=gR+(-kick-gR)*sb;}
   else{aL=Math.sin(wph)*.55*mv;aR=-Math.sin(wph)*.55*mv;}
+  if(heavy>=0){aL=-.8;aR=.6;}
   pPart('legR',140,306,aR);
   pPart('legL',105,306,aL);
-  // 身體：呼吸、走路上下
-  const bob=mv?Math.abs(Math.sin(wph))*6:0,br=1+Math.sin(t*2.1)*.012;
+  const bob=mv&&grounded?Math.abs(Math.sin(wph))*6:0,br=1+Math.sin(t*2.1)*.012;
   ctx.save();ctx.translate(0,-bob);
   pPart('body',120,330,0,1,br);
-  // 圍巾尾巴：跑越快飄越高
   const w=clamp(o.wind||0,0,1);
-  pPart('scarf',72,224,(w*.5+(sw?.4:0)+air*.25)+Math.sin(t*3.2)*.07*(1+w));
-  // 頭（兜帽）：輕輕點頭
-  pPart('head',122,212,Math.sin(t*1.3)*.03+(air<0?-.05:air*.06)+(o.atk?.06:0));
-  // 拿燈杖的手：跟著燈晃；攻擊往前揮；點燈舉高
-  let ar=clamp(o.lampAng||0,-1.3,1)*.55;if(o.kindle)ar=-.55;if(o.atk)ar=-.9*o.atk;
+  pPart('scarf',72,224,(w*.5+sb*.4+air*.25+(heavy>=0?.6:0))+Math.sin(t*3.2)*.07*(1+w));
+  pPart('head',122,212,Math.sin(t*1.3)*.03+(air<0?-.05:air*.06)+(o.atkP>0?.06:0));
   pPart('staff',166,240,ar);
   ctx.restore();ctx.restore();
-  // 燈的位置（給光源與光暈用）：手腕 (166,240)＋燈心 (190,272) 旋轉後換算回世界座標
-  const ar2=(o.kindle?-.55:o.atk?-.9*o.atk:clamp(o.lampAng||0,-1.3,1)*.55),dx=24,dy=32,rx=dx*Math.cos(ar2)-dy*Math.sin(ar2),ry=dx*Math.sin(ar2)+dy*Math.cos(ar2);
-  const lx=o.x+face*P_ART_K*(166-P_FOOT[0]+rx),ly=o.y+P_ART_K*(240-P_FOOT[1]+ry-(mv?Math.abs(Math.sin(wph))*6:0));
-  lights.push({x:lx,y:ly,r:(o.atk?210:150)*(1-.62*lightStolen),c:'255,200,120',g:(o.atk?.26:.16)*(1-.6*lightStolen)});
+  if(o.noLight)return;
+  // 燈的位置（光源與光暈）：手腕 (166,240) 加上燈心偏移，照燈杖角度轉
+  const dx=24,dy=32,rx=dx*Math.cos(ar)-dy*Math.sin(ar),ry=dx*Math.sin(ar)+dy*Math.cos(ar);
+  let lx=o.x+face*P_ART_K*(166-P_FOOT[0]+rx),ly=o.y+P_ART_K*(240-P_FOOT[1]+ry)-bob*P_ART_K;
+  if(sb>.5||heavy>=0||(o.atkK==='a2'&&o.atkP>0)){lx=o.x;ly=o.y-P_ART_K*120;} // 轉圈、游泳時光源放在身體中間，不亂跳
+  lights.push({x:lx,y:ly,r:(o.atkP>0||heavy>=0?210:150)*(1-.62*lightStolen),c:'255,200,120',g:(o.atkP>0?.26:.16)*(1-.6*lightStolen)});
   glowAtWorldPending.push([lx,ly]);
-  // 眼睛的光色跟著選的能力（衝刺＝青、二段跳＝紫）
-  const ec=ability==='dash'?'159,240,226':ability==='djump'?'214,196,255':'255,207,122';
-  const hy=o.y+P_ART_K*(183-P_FOOT[1])-(mv?Math.abs(Math.sin(wph))*6*P_ART_K:0);
-  for(const ex of [149,166.5])glowAt(o.x+face*P_ART_K*(ex-P_FOOT[0]),hy,3.2,.55,ec);
+  if(sb<.5&&heavy<0&&!(o.atkK==='a2'&&o.atkP>0)){const ec=ability==='dash'?'159,240,226':ability==='djump'?'214,196,255':'255,207,122';
+    const hy=o.y+P_ART_K*(183-P_FOOT[1])-bob*P_ART_K;
+    for(const ex of [149,166.5])glowAt(o.x+face*P_ART_K*(ex-P_FOOT[0]),hy,3.2,.55,ec);}
 }
 function drawPlayer(dt){
   const moving=p.grounded&&Math.abs(p.vx)>20;
@@ -6682,7 +6705,7 @@ function drawPlayer(dt){
   const wind=dashT>0?1:clamp(Math.abs(p.vx)/300,0,1)*(p.grounded?.8:1);
   const bob=moving?Math.abs(Math.sin(walkPh))*1.3:0;
   const shiv=cold>.75&&!coldWarm&&coldOn()?Math.sin(clock*70)*1.2:0;
-  if(playerArtReady())drawPlayerArt({x:cx+shiv,y:gy+(p.sq>0?p.sq*2:0),face:p.face,walk:walkPh,moving,air:p.grounded?0:clamp(p.vy/500,-1,1),wind,lean:(dashT>0?.2:clamp(Math.abs(p.vx)/220,0,1)*.07)+(stunP>0?-.22:0)+(slashT>0?.12:0),atk:slashT>0?Math.min(1,slashT/.16):0,lampAng:kindleT>0?0:lampAng,hurt:stunP>0,kindle:kindleT>0,swim:!!p.swim,sq:p.sq>0?p.sq:0});
+  if(playerArtReady())drawPlayerArt({x:cx+shiv,y:gy+(p.sq>0?p.sq*2:0),face:p.face,walk:walkPh,moving,air:p.grounded?0:clamp(p.vy/500,-1,1),wind,lean:(dashT>0?.2:clamp(Math.abs(p.vx)/220,0,1)*.07)+(stunP>0?-.22:0),atkK:cmbK,atkP:slashT>0?clamp(1-slashT/((CMB[cmbK]||CMB.h).sl),0,1):0,heavy:heavyT>0?1-heavyT/HEAVY_T:-1,lampAng:kindleT>0?0:lampAng,hurt:stunP>0,kindle:kindleT>0,swim:!!p.swim,sq:p.sq>0?p.sq:0});
   else drawTraveler({x:cx+shiv,y:gy-bob+(p.sq>0?p.sq*2:0),face:p.face,k:.3*(1-p.sq*.4),col:playerCol(),wind,air:p.grounded?0:clamp(p.vy/500,-1,1),
     walk:walkPh,moving,lean:(dashT>0?.2:clamp(Math.abs(p.vx)/220,0,1)*.07)+(stunP>0?-.22:0)+(slashT>0?.12:0),
     atk:slashT>0?Math.min(1,slashT/.16):0,eyes:stunP>0?'hurt':'open',lamp:true,lampAng:kindleT>0?0:lampAng,light:true,player:true,frontHand:kindleT>0?[30,-62]:undefined});
