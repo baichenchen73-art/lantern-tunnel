@@ -897,11 +897,20 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-11.16';
+const GAME_VERSION='2026-12-11.17';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-11.17','排程：映照者（新造型，只在測試版）照待辦 AE1 的強度標準第一次調整',[
+    '新增（待辦 AE1）：做了一個「不開無敵」的映照者測試機器人（反應約 0.12～0.2 秒、會跳過漣漪、躲鏡片落點、用衝刺穿過射線、趁喘氣時打），每次打 10 場量通過率',
+    '量到的結果：調整前 2 場全贏、每場約 21 秒、只被打中 1～2 下（太簡單）',
+    '修改（待辦 AE1）：新造型的映照者血量是原本的 1.8 倍（24 → 43，只在測試版；公開版的舊映照者不變）',
+    '新增（待辦 AE1）：每一階段有傷害上限——血量打到 60%、30% 時會停在那裡，映照者碎成光點閃到另一邊（約 1.2 秒打不到），接著馬上出招；不能一口氣把兩個階段打掉',
+    '修改（待辦 AE1）：第二階段起，映照者在高處飄移時跟得更緊（比較難一直跳起來打牠），鏡光射線放完會接著下鏡片雨（招式組合），每招之間的空檔變短',
+    '新增（待辦 AE1）：第三階段落到湖面喘氣時，左右兩邊各掉下一片鏡片——要看準位置再上去打',
+    '量到的結果：10 場贏 3 場（通過率 30%，在 25～50% 的目標裡）；贏的平均約 44 秒、最快約 39 秒——離「最快也要 60 秒」還差一些，之後再調（不能只加血）'
+  ]],
   ['2026-12-11.16','排程：傷害放大到百位數、小怪變硬（每種不同、至少 4～5 下）、傷害數字改成預設關的「詳細數值」（待辦 AD1、AD2）',[
     '修改（待辦 AD1）：普攻的傷害改成約 100，每一下會有一點浮動（±10%），數字看起來不呆板',
     '修改（待辦 AD1）：普攻連段每一段的倍率不一樣——①橫砍 ×1、②突刺 ×1.1、③長槍掃 ×1.25、④下劈 ×2；空中斬 ×1、迴旋斬 ×1.6、衝刺突刺 ×1.3（以前只有下劈比較痛）',
@@ -9442,14 +9451,16 @@ const MIRROR_END=[
   {c:'cam',x:null,d:.7}
 ];
 function spawnMirror(){mirror={hp:TUNE.mirrorHp,max:TUNE.mirrorHp,x:WORLD_W-(p.x+p.w),y:p.y,face:-p.face,flash:0,active:false,dead:false,deathT:0,swT:0,st:'mimic',t:0,cool:4,vx:0,vy:0,g:true,walk:0,alpha:0,prevAtk:false,phase:1};hist=[];
-  if(mirrorArtReady()){mirror.x=18*TILE-p.w/2;mirror.y=12*TILE-96-p.h;mirror.face=-1;mirror.rise=0;mirror.alpha=1;}}
+  if(mirrorArtReady()){mirror.hp=mirror.max=Math.round(TUNE.mirrorHp*1.8);mirror.x=18*TILE-p.w/2;mirror.y=12*TILE-96-p.h;mirror.face=-1;mirror.rise=0;mirror.alpha=1;}}
 function startMirror(){
   if(!mirror)spawnMirror();mirror.active=true;mirror.alpha=1;bossSealed=true;
   $('bossName').textContent='映照者';document.body.classList.add('boss');updateBossBar();setMusic('boss');calmT=.8;
   if(!trig.mirrorHint){trig.mirrorHint=true;flashHint(mirrorArtReady()?'牠在高處施法；落到湖面喘氣、發著金光時打，傷害加倍':'牠會慢半拍模仿你；撲空退回時打，傷害加倍',[],7);}
 }
 function hitMirror(){
-  const m=mirror,weak=(m.weakT||0)>0;hitSet.add(m);m.hp-=weak?2:1;
+  const m=mirror,weak=(m.weakT||0)>0;hitSet.add(m);if(m.gate>0)return;const hp0=m.hp;m.hp-=weak?2:1;
+  // 待辦 AE1（2026-12-11.16，新造型）：每一階段有傷害上限——血量打到 60%、30% 時停在那裡，映照者碎成光點閃到另一邊（約 1.2 秒打不到），接著馬上出招
+  if(mirrorArtReady())for(const [k,f] of [['g1',.6],['g2',.3]]){const th=Math.round(m.max*f);if(!m[k]&&hp0>th&&m.hp<=th){m[k]=1;m.hp=th;m.gate=1.2;m.weakT=0;m.ast='blink';m.t=0;m.blinked=false;m.chain=0;break;}}
   if(weak){burst(m.x+p.w/2,m.y+p.h/2,8,'#ffd88c');if(!trig.mirrorWeakHint){trig.mirrorWeakHint=true;toast('趁映照者撲空、退回去的時候打，傷害加倍！');}}m.flash=.12;freeze=.05;shake=Math.max(shake,3);sfx('crystal');
   burst(m.x+p.w/2,m.y+p.h/2,10,'#e8f4fa');for(let k=0;k<5;k++)spawnFly(m.x+p.w/2,m.y+p.h/2,120);updateBossBar();
   if(m.hp<=0){m.dead=true;m.active=false;m.deathT=0;slowT=.6;sfx('shatter');rings.push({x:m.x+p.w/2,y:m.y+p.h/2,t:0,c:'220,240,255'});shake=8;}
@@ -9559,7 +9570,7 @@ function updateMirrorArt(m,dt){
   const ph=m.phase,pcx=p.x+p.w/2,cx=m.x+p.w/2;
   if(!m.fx)m.fx={shards:[],waves:[],beam:null};
   const fx=m.fx;
-  m.st='mimic';m.cast=Math.max(0,(m.cast||0)-dt*3);
+  m.st='mimic';m.cast=Math.max(0,(m.cast||0)-dt*3);if(m.gate>0)m.gate-=dt;
   const hoverY=MIR_FL-MIR_HOVER+Math.sin(clock*1.6)*5;
   const goFeet=(ty,k)=>{const fy=mirFeet(m);mirSetFeet(m,fy+(ty-fy)*Math.min(1,dt*k));};
   if(!m.ast){m.ast='float';m.t=0;m.cool=1.2;m.seq=0;}
@@ -9568,7 +9579,7 @@ function updateMirrorArt(m,dt){
     m.face=Math.sign(pcx-cx)||1;
     // 跟主角保持 4～6 格的距離，在高處慢慢飄
     const side=cx<pcx?-1:1;let tx=pcx+side*5*TILE-p.w/2;tx=clamp(tx,2*TILE,WORLD_W-3*TILE);
-    m.x+=(tx-m.x)*Math.min(1,dt*1.1);goFeet(hoverY,2.5);
+    m.x+=(tx-m.x)*Math.min(1,dt*(ph>=2?2.2:1.6));goFeet(hoverY,2.5);
     m.cool-=dt;
     if(m.cool<=0){const order=['beam','rain','ripple'];m.ast=order[m.seq%3];if(ph>=3&&m.seq%3===0&&Math.random()<.5)m.ast='rain';m.seq++;m.t=0;}
   }else if(m.ast==='beam'){
@@ -9581,7 +9592,7 @@ function updateMirrorArt(m,dt){
       const span=WORLD_W*.62,k=clamp(b.t/b.dur,0,1),ex=b.x0+b.dir*span*k;const mp=mirMirrorPt(m);
       b.ax=mp.x;b.ay=mp.y;b.ex=clamp(ex,TILE,WORLD_W-TILE);b.ey=MIR_FL;
       if(mirSegDist(pcx,p.y+p.h/2,b.ax,b.ay,b.ex,b.ey)<9)mirHurtRect({x:p.x,y:p.y,w:p.w,h:p.h},b.ex);
-      if(b.t>=b.dur){if(b.twice){b.twice=false;b.t=0;b.dir=-b.dir;b.x0=b.ex;}else{fx.beam=null;m.beamDir=0;m.ast='float';m.t=0;m.cool=ph>=3?.7:ph>=2?1.0:1.4;}}
+      if(b.t>=b.dur){if(b.twice){b.twice=false;b.t=0;b.dir=-b.dir;b.x0=b.ex;}else{fx.beam=null;m.beamDir=0;if(ph>=2&&!m.chain){m.chain=1;m.ast='rain';m.t=0;}else{m.chain=0;m.ast='float';m.t=0;m.cool=ph>=3?.55:ph>=2?.8:1.4;}}}
     }
   }else if(m.ast==='rain'){
     // 鏡片雨：地上先出現落點的影子，再從上面掉下來
@@ -9589,12 +9600,14 @@ function updateMirrorArt(m,dt){
     if(!m.rainDone){m.rainDone=true;const n=ph>=3?10:ph>=2?8:6;const xs=[];
       xs.push(pcx);for(let i=1;i<n;i++)xs.push(clamp(pcx+(Math.random()-.5)*WORLD_W*.8,TILE*1.5,WORLD_W-TILE*1.5));
       xs.forEach((x,i)=>fx.shards.push({x,y:TILE,vy:0,delay:.55+i*(ph>=3?.11:.15),t:0,rot:Math.random()*6.28,hit:false,land:0}));sfx('crystal');}
-    if(m.t>(ph>=3?2.2:2.4)){m.rainDone=false;m.ast='float';m.t=0;m.cool=ph>=3?.7:ph>=2?1.0:1.4;}
+    if(m.t>(ph>=3?2.2:2.4)){m.rainDone=false;m.chain=0;m.ast='float';m.t=0;m.cool=ph>=3?.7:ph>=2?1.0:1.4;}
   }else if(m.ast==='ripple'){
     // 落到湖面 → 光環化成兩道貼地的漣漪往兩邊推（要跳過）→ 閃現到另一邊
     if(m.t<.55){m.st='wind';m.cast=1;goFeet(MIR_FL-6,5);}
     else if(!m.rippled){m.rippled=true;const n=ph>=3?2:1;for(let k=0;k<n;k++)for(const d of[-1,1])fx.waves.push({x:cx,dir:d,t:-k*.45,sp:ph>=2?270:230});shake=Math.max(shake,4);sfx('rumble');rings.push({x:cx,y:MIR_FL-4,t:0,c:'220,240,255'});}
-    else if(m.t>1.15){m.ast='rest';m.t=0;m.rippled=false;m.weakT=ph>=3?1.3:1.7;}
+    else if(m.t>1.15){m.ast='rest';m.t=0;m.rippled=false;m.weakT=ph>=3?1.3:1.7;
+      // 待辦 AE1：第三階段喘氣時，左右兩邊各掉下一片鏡片（要看準位置再打）
+      if(ph>=3)for(let i=0;i<2;i++)fx.shards.push({x:clamp(cx+(i?1:-1)*44+(Math.random()-.5)*10,TILE*1.5,WORLD_W-TILE*1.5),y:TILE,vy:0,delay:.5+i*.18,t:0,rot:Math.random()*6.28,hit:false,land:0});}
   }else if(m.ast==='rest'){
     // 喘一口氣：停在湖面上、全身金光（打牠傷害加倍）
     goFeet(MIR_FL-4,4);m.face=Math.sign(pcx-cx)||1;
