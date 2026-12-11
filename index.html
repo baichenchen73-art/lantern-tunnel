@@ -897,11 +897,17 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-11.29';
+const GAME_VERSION='2026-12-11.30';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-11.30','提燈的倒影走路不再抽搐，燈罩頭改成慢慢長出來',[
+    '修正（啊一 回報）：提燈的倒影走路會抽搐。原因是牠跟著你移動時速度忽快忽慢，畫面就在起步和停步之間一直跳，腳步也換得太快',
+    '改成：速度先抹平再判斷走或停，一旦走起來至少走一小段、停下來至少站一下；腳步照實際走的距離換格（一圈走 70 點），走得慢腳步也慢',
+    '改成：第二階段的燈罩頭不再一停就冒出來，要站定一下才慢慢從尖帽長成燈罩頭；要走路或放光波前先倒著縮回尖帽；燈光閃動也放慢了',
+    '沒改：招式時間、傷害、血量、判定都沒動；公開網站沒有推',
+  ]],
   ['2026-12-11.29','提燈的倒影動起來了：換上 啊一 畫的過渡動畫',[
     '新增（啊一 12-11 傳的「Boss 的行走與技能過渡動畫」）：提燈的倒影走路會一步一步走（七格一圈），開始走和停下來各有起步、煞住、回到站好的動作',
     '新增：閃到你身邊的招式改成先碎成墨點散掉，再從一盞小提燈的光裡長回來，接著壓低身子、拉開勾杖、揮出去、收招；被打三下逃走時也是碎成墨再長回來',
@@ -9852,21 +9858,24 @@ function ch3DrawGB(g,cx,dt){
   // 記下這一格和上一格的變化：位置跳很遠＝瞬移到了；只換邊＝天地翻轉；從受擊回到站著＝要站起來
   // 遊戲暫停（這一格沒有經過時間）就照上一格的樣子畫，不更新動作
   g._wk=g._wk||'idle';
-  if(dt>0){const dx=g._px!=null?g.x-g._px:0,v=Math.abs(dx)/dt;
-    if(g._px!=null&&Math.abs(dx)>30){g._arrT=0;}else if(g._side!=null&&g._side!==g.side){g._flT=0;}
+  if(dt>0){let dx=g._px!=null?g.x-g._px:0;const tele=Math.abs(dx)>30;if(tele)dx=0;const v=Math.abs(dx)/dt;
+    if(tele){g._arrT=0;}else if(g._side!=null&&g._side!==g.side){g._flT=0;}
     if(g._pst==='stagger'&&g.st==='stand'&&g._arrT!==0)g._upT=0;
     g._px=g.x;g._side=g.side;g._pst=g.st;
     for(const n of ['_arrT','_flT','_upT'])if(g[n]!=null)g[n]+=dt;
-    g._mvg=v>18&&!g.dead;
-    // 走路：起步 → 一圈七格 → 停步
+    // 速度先抹平再判斷走或停，而且走起來至少走 .35 秒、停下來至少停 .25 秒，免得一下走一下停在原地抽搐
+    g._vs=(g._vs||0)+(v-(g._vs||0))*Math.min(1,dt/.12);g._mvT=(g._mvT||0)+dt;
+    if(g._mvg){if(g.dead||(g._vs<10&&g._mvT>.35)){g._mvg=false;g._mvT=0;}}
+    else if(!g.dead&&g._vs>28&&g._mvT>.25){g._mvg=true;g._mvT=0;}
+    // 走路：起步 → 一圈七格 → 停步；腳步跟著實際走的距離換格（一圈走 70 點），走慢就換得慢
     g._wkT=(g._wkT||0)+dt;
-    if(g._mvg){if(g._wk==='idle'||g._wk==='stop'){g._wk='start';g._wkT=0;}else if(g._wk==='start'&&g._wkT>.2){g._wk='walk';g._wkT=0;}g._wph=((g._wph||0)+dt*Math.max(.6,v/60)/.1)%7;}
-    else if(g._wk==='start'||g._wk==='walk'){g._wk='stop';g._wkT=0;}else if(g._wk==='stop'&&g._wkT>.27)g._wk='idle';}
+    if(g._mvg){if(g._wk==='idle'){g._wk='start';g._wkT=0;}else if(g._wk==='stop'){g._wk='walk';g._wkT=0;}else if(g._wk==='start'&&g._wkT>.25){g._wk='walk';g._wkT=0;}g._wph=((g._wph||0)+Math.abs(dx)/70*7)%7;}
+    else if(g._wk==='start'||g._wk==='walk'){g._wk='stop';g._wkT=0;}else if(g._wk==='stop'&&g._wkT>.33)g._wk='idle';}
   const moving=!!g._mvg;
-  const t=g.t,B=g.mode==='B',fl=g.flash>0?.6:1;let k=null,old=null,hang=false,fx=null;
+  const t=g.t,B=g.mode==='B',fl=g.flash>0?.6:1;let k=null,old=null,hang=false,fx=null,idleB=false;
   if(g.toB&&!B){g._tfT=(g._tfT||0)+dt;}
   if(g.dead){const d=g.deathT||0;k=d<.15?'7.0':d<.4?'7.1':'7.2';}
-  else if(g.toB&&!B){const s=g._tfT;k=s<1.5?ch3TrPick(CH3TR_TF,s,1.5):(Math.sin(clock*9)>0?'6.7':'6.6');}
+  else if(g.toB&&!B){const s=g._tfT;g._ls=1;g._idT=1;k=s<1.5?ch3TrPick(CH3TR_TF,s,1.5):(Math.floor(clock/.6)%2?'6.7':'6.6');}
   else if(g.st==='stagger'){k=g.hits>=3?(t<.15?'7.0':t<.27?'5.1':'5.2'):(t<.18?'7.0':'7.1');}
   else if(g.st==='blinkAway')k=t<.1?'5.2':'5.3';
   else if(g.st==='blink'){k=t<.35?ch3TrPick(['5.1','5.2','5.3'],t,.35):t<.45?'5.4':t<.53?'5.5':t<.61?'2.1':t<.68?'2.2':'2.3';}
@@ -9882,10 +9891,16 @@ function ch3DrawGB(g,cx,dt){
   else if(g.side<0&&B){hang=true;const f=g._flT;k=f!=null&&f<.4?(f<.12?'4.2':f<.25?'4.3':'4.4'):worldFlipT<.3?'4.4':(Math.floor(clock/.45)%2?'4.6':'4.5');}
   else if(B&&g._flT!=null&&g._flT<.3)k=g._flT<.15?'4.7':'4.8';
   else if(B&&worldFlipT<.35&&!moving)k='4.1';
-  else if(g._wk==='start')k=ch3TrPick(CH3TR_START,g._wkT,.2);
+  else if(g._wk==='start')k=ch3TrPick(CH3TR_START,g._wkT,.25);
   else if(g._wk==='walk')k=CH3TR_WALK[Math.floor(g._wph)%7];
-  else if(g._wk==='stop')k=ch3TrPick(CH3TR_STOP,g._wkT,.27);
-  else k=B?(Math.sin(clock*7)+Math.sin(clock*2.3)>0?'6.7':'6.6'):'0.0';
+  else if(g._wk==='stop')k=ch3TrPick(CH3TR_STOP,g._wkT,.33);
+  else{k='0.0';idleB=B;}
+  // 燈罩頭（第二階段站著時）：站定 .6 秒後才慢慢長成燈罩頭（1 秒），要走、要放光波時先倒著縮回尖帽（.28 秒）；
+  // 瞬移、受擊、翻轉這些本來就有大動作的，直接換回尖帽
+  const soft=g._wk!=='idle'||g.st==='wave'||g.st==='orbs'||g.st==='cast'||g.st==='rec'||(B&&worldFlipT<.35);
+  if(dt>0&&!(g.toB&&!B)){if(idleB){g._idT=(g._idT||0)+dt;if(g._idT>.6)g._ls=Math.min(1,(g._ls||0)+dt/1);}
+    else{g._idT=0;g._ls=soft&&!g.dead&&!hang?Math.max(0,(g._ls||0)-dt/.28):0;}}
+  if(B&&g._ls>0&&(idleB||soft)&&!g.dead&&!hang&&!fx){old=null;k=g._ls>=1?(Math.floor(clock/.6)%2?'6.7':'6.6'):ch3TrPick(CH3TR_TF,g._ls,1);}
   const draw=(add)=>{
     if(old){ctx.save();if(add)ctx.globalCompositeOperation='lighter';ch3GbFrame(old,cx,g.y+26,g.face,add?null:fl);ctx.restore();return;}
     if(hang){ctx.save();ctx.translate(0,2*(g.y+13));ctx.scale(1,-1);ch3TrFrame(k,cx,g.y,g.face,add?null:fl,add);ctx.restore();}
