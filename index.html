@@ -897,11 +897,16 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-11.23';
+const GAME_VERSION='2026-12-11.24';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-11.24','第一章：還沒換畫風的地板、晶石、石門也換掉，近景改成地面花叢剪影（只在測試版）',[
+    '修正（啊一：「沒套用到的地板」）：第一章有晶石或石門的房間（落點、深井）之前整間地形都還是舊的藍綠色畫法，現在和其他房間一樣是深色石頭＋畫好的地面平台',
+    '調整：第一章的晶石（打得碎的那種）改成深色石塊上長出淡藍白晶片、墨線描邊，石門改成深色石板＋淡藍白的封印紋；玩法、碰撞都沒變',
+    '修正（啊一：「這裡還有幾個沒清乾淨」）：畫面最前面那塊平頂的黑色岩堆（像一個方塊、邊緣有白線）換成地面花叢的黑色剪影',
+  ]],
   ['2026-12-11.23','第一章素材去掉白邊、柱子延伸到天花板（只在測試版）',[
     '修正（啊一：「第一章目前有白邊」）：花園那組素材（涼亭、柱子、燈柱、壁燈、吊燈、欄杆、兩排發光小球花草、地面花叢、灌木、拱廊）改用 啊一 新給的綠底圖重新去背——邊緣的混色會先扣掉背景色再還原，不再留下白邊、紅邊、黃邊；涼亭、柱子、燈也比之前清楚（解析度較高）',
     '修正：掛燈的垂藤（只有紅底那張有）用新方法重新去背，並去掉被紅底染到的紅色',
@@ -7670,6 +7675,24 @@ function render(dt){
   for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){
     const v=grid[j][i];if(!v)continue;
     const x=i*TILE,y=j*TILE,h=speck(i,j);
+    if(v===2&&ch1Room()){// 第一章石門（新畫風：深色石板、墨線框、淡藍白封印紋）
+      ctx.fillStyle='#1a2231';ctx.fillRect(x,y,TILE+.5,TILE+.5);
+      ctx.fillStyle='#253045';ctx.fillRect(x+3,y+2,TILE-6,TILE-4);
+      ctx.strokeStyle='#05070b';ctx.lineWidth=1.6;ctx.strokeRect(x+3.5,y+2.5,TILE-7,TILE-5);
+      ctx.strokeStyle='rgba(150,172,200,.28)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+6,y+5);ctx.lineTo(x+TILE-6,y+5);ctx.stroke();
+      if(j===6){ctx.strokeStyle=`rgba(220,238,250,${.45+.2*Math.sin(clock*2)})`;ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(x+16,y+16,8,0,6.283);ctx.moveTo(x+16,y+8);ctx.lineTo(x+16,y+24);ctx.moveTo(x+8,y+16);ctx.lineTo(x+24,y+16);ctx.stroke();}
+      continue;
+    }
+    if(v===3&&ch1Room()){// 第一章晶石（新畫風：深色石塊上長出淡藍白的晶片，墨線描邊）
+      ctx.fillStyle='#141b27';ctx.fillRect(x,y,TILE+.5,TILE+.5);
+      ctx.strokeStyle='rgba(120,140,170,.2)';ctx.lineWidth=1;ctx.strokeRect(x+.5,y+.5,TILE-1,TILE-1);
+      const ca=.6+.18*Math.sin(clock*2.5+i+j);
+      for(const [bx,w,hh,ln] of [[x+9,5,19,-3],[x+21,6,24,3],[x+28,3,11,2]]){
+        ctx.beginPath();ctx.moveTo(bx-w,y+30);ctx.lineTo(bx+ln-w*.4,y+30-hh);ctx.lineTo(bx+ln,y+26-hh);ctx.lineTo(bx+w,y+30);ctx.closePath();
+        ctx.fillStyle=`rgba(196,232,242,${ca})`;ctx.fill();ctx.strokeStyle='#05070b';ctx.lineWidth=1.3;ctx.stroke();
+        ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(bx-w*.3,y+28);ctx.lineTo(bx+ln-w*.3,y+32-hh);ctx.stroke();}
+      continue;
+    }
     if(v===2){// 第一章石門（2026-11-20.4：不再畫裂紋，改成光滑的整塊石門＋和石殼相連的封印紋；要先打碎前面的石殼）
       ctx.fillStyle='#2e2640';ctx.fillRect(x,y,TILE+.5,TILE+.5);
       ctx.fillStyle='#3a3150';ctx.fillRect(x+3,y+2,TILE-6,TILE-4);
@@ -9444,7 +9467,7 @@ function drawCh4FG(sx,sy){drawCh4Front(sx,sy);}
 // 由遠到近：① 最亮的天光 ② 遠處的拱廊剪影 ③ 中遠景（拱門／涼亭、灌木）④ 中景（大葉片、球花）⑤ 近背景（深色葉片、石柱）⑥ 遊戲層 ⑦ 全黑的近景（垂藤、草葉、大葉片）
 const CH1_ROOMS={R1:'garden',R2:'hall',R3:'garden',R4:'hall',R5:'garden',R6:'hall',S1:'garden',S2:'hall',N1:'garden',N2:'hall'};
 function ch1Room(){return !!(LK_ART_ON&&level&&CH1_ROOMS[level.id]);}
-function ch1Odd(){for(const row of grid)for(const v of row)if(v!==0&&v!==1)return true;return false;} // 有冰、晶石等特殊格子的房間，地形先照舊畫
+function ch1Odd(){for(const row of grid)for(const v of row)if(v>3)return true;return false;} // 有冰等特殊格子的房間，地形先照舊畫（石門 2、晶石 3 是每格另外畫的，不影響）
 const CH1_COL={sky0:'#eef2f6',sky1:'#c9d4e0',far:'#cdd7e3',farL:'#dfe6ee',mid:'#9db0c6',midL:'#b9c8d8',mid2:'#6a83a1',mid2L:'#86a0bc',near:'#2c4459',nearL:'#3f5d76',teal:'#1f3b4a',ink:'#05070b',bulb:'#f2f5fa'};
 function ch1Rand(seed){let s=seed||7;return ()=>(s=(s*16807)%2147483647)/2147483647;}
 // 一個尖拱＋兩根柱子
@@ -9553,7 +9576,7 @@ function drawCh1FrontArt(sx,sy){
   for(const it of ch1Lay.front){const x=it.x+ox;if(x<sx-500||x>sx+viewW+300)continue;
     if(it.k==='vine'){const im=CH1_IMG.fgVines,h=im.height*it.s*1.1,w=im.width*it.s*1.1;ctx.save();if(it.flip){ctx.translate(x+w,0);ctx.scale(-1,1);ctx.drawImage(im,0,pY(0)-14,w,h);}else ctx.drawImage(im,x,pY(0)-14,w,h);ctx.restore();}
     else if(it.k==='grass'){const im=CH1_IMG.fgGrass,h=im.height*it.s*1.1,w=im.width*it.s*1.1;ctx.drawImage(im,x,pY(WORLD_H-28)-h+10,w,h);}
-    else{const im=ch1T('fgRubble',.6,'8,11,18'),h=im.height*it.s,w=im.width*it.s;ctx.drawImage(im,x,pY(WORLD_H-28)-h+14,w,h);}}
+    else{const im=ch1T((it.x|0)%2?'b_fgG2':'b_fgG1',.82,'8,11,18'),h=im.height*it.s*.8,w=im.width*it.s*.8;ctx.drawImage(im,x,pY(WORLD_H-28)-h+14,w,h);}}
 }
 // 地形上緣：素材的地面平台（欄杆線＋小植物）
 function ch1TopArt(t,x0,x1,y){const im=CH1_IMG.ground,h=58,w=im.width*h/im.height,rail=.5*h;t.save();t.beginPath();t.rect(x0,y-rail-2,x1-x0,h);t.clip();
