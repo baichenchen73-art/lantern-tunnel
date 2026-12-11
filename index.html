@@ -892,11 +892,16 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-11.14';
+const GAME_VERSION='2026-12-11.15';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-11.15','守燈人的對話改成配合新造型（燈鍊設計，只在測試版）',[
+    '修改（啊一：「對話也改」）：開場主角看到他時說「翅膀⋯⋯？他被鍊在這裡多久了？」',
+    '修改：打倒後主角說「他不是壞人。他只是⋯⋯守得太久，忘了怎麼停下來。」接著「鐵樁上的鎖，喀的一聲開了。」（取代掘燈者那句「它不是壞東西⋯⋯」）',
+    '開場旁白「⋯⋯拖著鐵鍊飛了過來」、打倒時「翅膀垂了下來⋯⋯慢慢落到地上」照 12-11.14'
+  ]],
   ['2026-12-11.14','守燈人換成新造型：手化成羽翼、雙腳合起、一直飄在空中；招式重新設計（燈鍊設計第二版，只在測試版）',[
     '調整（啊一：「boss太沒有立體感了，boss改上圖。招式等你自己設計」）：守燈人換成 啊一 畫的新造型——頭戴尖冠、手化成兩片大羽翼、雙腳合起、胸前纏著鎖鍊垂著燈',
     '立體感：翅膀和身體分開畫，會拍動，身體跟著起伏、往飛的方向傾斜；地上的影子會隨他飛多高變大變小；燈鍊用程式畫、會甩動；顏色上亮下暗',
@@ -9259,14 +9264,15 @@ const LK_INTRO=[
   {c:'fn',fn:()=>{spawnLK();return null;}},
   {c:'wait',d:2},
   {c:'title',n:'燈芯礦坑・最深處',t:'守燈人',sub:'他守著的燈，名字都被刮掉了。'},
-  {c:'say',t:'他被鍊在這裡⋯⋯？'},
+  {c:'say',t:'翅膀⋯⋯？他被鍊在這裡多久了？'},
   {c:'cap',t:'他甩鍊子前，地上會先冒出火星，落點會先亮起光圈。被鍊子纏住時，按衝刺，或連按跳躍、攻擊就能掙脫。他喘氣的時候打，傷害加倍。'},
   {c:'cam',x:null,d:.5}
 ];
 const LK_AGAIN=[{c:'fn',fn:()=>{spawnLK();dr.alpha=1;dr.x=20*TILE;dr.st='hover';return null;}},{c:'shake',a:3,d:.6},{c:'say',t:'又來了⋯⋯！'}];
 const LK_END=[
   {c:'cap',t:'守燈人的翅膀垂了下來，鍊上的燈一盞一盞熄了。鍊子鬆開，他慢慢落到地上。'},
-  {c:'say',t:'它不是壞東西。它只是⋯⋯太累了，停不下來。'},
+  {c:'say',t:'他不是壞人。他只是⋯⋯守得太久，忘了怎麼停下來。'},
+  {c:'cap',t:'鐵樁上的鎖，喀的一聲開了。'},
   {c:'fn',fn:()=>{F.drillDone=true;grantChapterPick();dr=null;bossSealed=false;document.body.classList.remove('boss');
     for(const l of ROOMS.M7.lant)lanterns.push({...l,lit:false,x:l.c*TILE+6,y:l.g*TILE-56,w:20,h:56});portals=(level.portals||[]).filter(q=>portalShown(q)&&q.to!=='I1').map(q=>({...q,x:q.c*TILE}));refreshMini();setMusic('ch4');saveGame();return null;}},
   {c:'cam',x:24*TILE,d:1.4},
