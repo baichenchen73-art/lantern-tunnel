@@ -897,11 +897,17 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-11.18';
+const GAME_VERSION='2026-12-11.19';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-11.19','第四章和守燈人的 Boss 房分成多層，增加景深（只在測試版）',[
+    '調整（啊一：「用類似第一張圖片的感覺，把場景分成至少5層增加景深」）：第四章（M1～M6）由遠到近分成 7 層——① 最遠的礦坑深處（漸層、遠處的礦井架、斜斜的光柱）② 遠景剪影（石柱、木桁架、滑輪）③ 霧帶 ④ 中景（壓暗的石柱、木柱、木桁架、垂下的鐵鉤）⑤ 遊戲層 ⑥ 飄浮的煤灰 ⑦ 近景黑色剪影（畫面上緣垂下的鍊子、斷樑、燈芯；下緣的岩石和斷木）',
+    '越遠的層越淡、越偏霧色、移得越慢；越近的越黑、移得越快，走動時看得出前後距離',
+    '守燈人的 Boss 房也分層：畫好的洞窟背景 → 中景木桁架和滑輪（比遊戲層慢）→ 霧帶 → 遊戲層 → 兩邊的木樑岩石 → 上下緣的黑色剪影和飄浮的煤灰',
+    '中景、遠景都只是背景，地形和站得到的地方沒改'
+  ]],
   ['2026-12-11.18','第四章「燈芯礦坑」地圖換成 啊一 畫的礦坑素材（只在測試版）',[
     '調整（啊一：「把第四章地圖用這些取代掉。這些也可以加進boss房」）：礦坑入口到崩塌前哨（M1～M6）的岩壁改成手繪石塊紋理，地面頂端是沙土面，斷崖兩端接上畫好的崖邊；一格厚的懸空平台換成懸空木台',
     '背景（壓暗，不能站）：從地面撐到天花板的礦坑石柱、支撐木柱、殘破木桁架；坑洞裡看得到斷壁和斷掉的鐵軌；天花板有木樑和滑輪',
@@ -7626,6 +7632,7 @@ function render(dt){
   }
   ctx.setTransform(dpr*sc,0,0,dpr*sc,-sx*dpr*sc,-sy*dpr*sc);
   if(mirrorRoomArt())drawMirrorRoomBG(sx,sy);
+  if(ch4Room())drawCh4Back(sx,sy);
   if(tb&&tb.tilt){const tcx=sx+viewW/2,tcy=sy+viewH/2;ctx.translate(tcx,tcy);ctx.rotate(tb.tilt);ctx.translate(-tcx,-tcy);}
   if(level.id==='old')glowAt(28*TILE,11*TILE+10,90,.32+.1*Math.sin(clock*2),'140,235,220');
   if(level.dual&&mirLay&&level.dual.style==='mix')drawDualGhost();
@@ -9305,14 +9312,6 @@ function buildCh4Terrain(){
   // ① 背景：坑洞裡的斷壁斷軌
   {const j=H-2;let i=1;while(i<W-1){if(!sol(i,j)&&!sol(i,j+1)&&sol(i-1,j)){let k=i;while(k<W-1&&!sol(k,j))k++;
       const x0=i*TILE-18,w=(k-i)*TILE+36,y0=j*TILE-10;t.drawImage(ch4Dark('pit',.35),x0,y0,w,WORLD_H-y0+4);i=k;}else i++;}}
-  // ② 背景：殘破木桁架（最遠、最暗）
-  for(let i=6;i<W-4;i+=9){const j=topY(i);if(j>=H-1||nearDoor(i))continue;let ok=true;for(let q=j-5;q<j;q++)if(sol(i,q)||sol(i+1,q))ok=false;if(!ok)continue;
-    const im=ch4Dark('trestle',.55),h=Math.min(5*TILE,(j-ceilB)*TILE-10),w=im.width*h/im.height;t.save();t.globalAlpha=.75;t.drawImage(im,i*TILE+16-w/2,j*TILE-h+4,w,h);t.restore();}
-  // ③ 背景：從地面撐到天花板的礦坑石柱／支撐木柱
-  let alt=0;for(let i=3+(hs(W,H)%4);i<W-3;i+=12){let j=topY(i),ok=j<H;for(let q=ceilB;q<j;q++)if(sol(i,q))ok=false;if(!ok||nearHook(i)||nearDoor(i))continue;
-    const k=alt++%2?'pTimber':'pStone',im=ch4Dark(k,.42),h=(j-ceilB)*TILE+6,w=im.width*h/im.height*.8;t.save();t.globalAlpha=.92;t.drawImage(im,i*TILE+16-w/2,ceilB*TILE-2,w,h);t.restore();}
-  // ④ 天花板的滑輪（背景）
-  for(let i=9;i<W-3;i+=15){if(nearHook(i)||nearDoor(i))continue;const im=ch4Dark('pulley',.35),h=im.height*1.1,w=im.width*1.1;t.drawImage(im,i*TILE-w/2,ceilB*TILE-8,w,h);}
   // ⑤ 岩壁（石塊紋理）
   t.save();t.beginPath();for(let j=0;j<H;j++)for(let i=0;i<W;i++)if(grid[j][i]===1&&!plank.has(i+','+j))t.rect(i*TILE,j*TILE,TILE+.6,TILE+.6);t.clip();
   t.fillStyle=t.createPattern(ch4Rock(),'repeat');t.fillRect(0,0,WORLD_W,WORLD_H);
@@ -9347,12 +9346,64 @@ function buildCh4Terrain(){
     t.drawImage(im,x-im.width/2,y-im.height+2);glowBits.push({x,y:y-im.height*.6,r:70,c:'255,190,110',g:.18});}
   terrainCv=c;
 }
-// 前景：垂鍊木樑、岩石雜物堆（深色、往鏡頭這邊，跟著鏡頭移得比較快）
-function drawCh4FG(sx,sy){
-  const b=ch4Dark('fgBeam',.5),r=ch4Dark('fgRocks',.55),par=sx*.3;
-  for(let x=380;x<WORLD_W+400;x+=820){const bx=x-par;ctx.drawImage(b,bx,2*TILE-14,b.width*1.1,b.height*1.1);}
-  for(let x=760;x<WORLD_W+400;x+=900){const rx=x-par;ctx.drawImage(r,rx,WORLD_H-r.height*1.1+8,r.width*1.1,r.height*1.1);}
+// ── 景深分層（2026-12-11 19:25 啊一：「用類似第一張圖片的感覺，把場景分成至少5層增加景深」；只在測試版）──
+// 第四章（M1～M6）由遠到近：① 最遠的礦坑深處（漸層＋遠處礦井架剪影＋光柱）② 遠景剪影（石柱、木桁架、吊籠）③ 霧帶 ④ 中景（壓暗的石柱、木柱、木桁架、滑輪、垂鍊）⑤ 遊戲層 ⑥ 飄浮的煤灰 ⑦ 近景黑色剪影（上面垂下的鍊子、斷樑、樹根似的燈芯；下面的岩石、斷木）
+// 越遠越淡、越偏霧色、移得越慢；越近越黑、移得越快
+const CH4_TINT={};
+function ch4Tint(k,col){const key=k+'|'+col;if(CH4_TINT[key])return CH4_TINT[key];const im=CH4_IMG[k];const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');
+  g.drawImage(im,0,0);g.globalCompositeOperation='source-atop';g.fillStyle=col;g.fillRect(0,0,c.width,c.height);return CH4_TINT[key]=c;}
+let ch4Lay=null;
+function ch4BuildLayers(){
+  const rid=level.id;let seed=0;for(const ch of rid)seed=(seed*31+ch.charCodeAt(0))%2147483647;seed=seed||7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const fl=12*TILE,ceil=2*TILE,mk=(f,draw)=>{const c=document.createElement('canvas');c.width=Math.ceil(WORLD_W*f+1500);c.height=WORLD_H;draw(c.getContext('2d'),c.width,c.height);return {cv:c,f};};
+  const L=[];
+  // ① 最遠：漸層＋遠處礦井架＋光柱
+  L.push(mk(.12,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#16100f');gr.addColorStop(.55,'#4a3a31');gr.addColorStop(1,'#2a201b');g.fillStyle=gr;g.fillRect(0,0,w,h);
+    for(let x=60+R()*120;x<w;x+=200+R()*160){const g2=g.createLinearGradient(x,0,x+60,h*.8);g2.addColorStop(0,'rgba(255,210,150,.10)');g2.addColorStop(1,'rgba(255,210,150,0)');g.fillStyle=g2;g.beginPath();g.moveTo(x,0);g.lineTo(x+40,0);g.lineTo(x+110,h*.85);g.lineTo(x+40,h*.85);g.closePath();g.fill();}
+    for(let x=R()*200;x<w;x+=150+R()*140){const k=R()<.5?'trestle':'pTimber',im=ch4Tint(k,'#5e4b40'),hh=(.45+R()*.25)*h,ww=im.width*hh/im.height;g.drawImage(im,x,fl-hh+20,ww,hh);}
+    const hz=g.createLinearGradient(0,fl-120,0,h);hz.addColorStop(0,'rgba(110,86,70,0)');hz.addColorStop(1,'rgba(110,86,70,.5)');g.fillStyle=hz;g.fillRect(0,fl-120,w,h);}));
+  // ② 遠景剪影
+  L.push(mk(.32,(g,w,h)=>{
+    for(let x=R()*160;x<w;x+=170+R()*170){const r=R(),k=r<.35?'pStone':r<.7?'trestle':'pTimber',im=ch4Tint(k,'#3a2d27'),hh=k==='trestle'?(.5+R()*.2)*h:fl-ceil+20,ww=im.width*hh/im.height*(k==='trestle'?1:.85);g.drawImage(im,x,fl-hh+24,ww,hh);}
+    for(let x=80+R()*200;x<w;x+=260+R()*200){const im=ch4Tint('pulley','#352a25'),s=1.2;g.drawImage(im,x,ceil-6,im.width*s,im.height*s);}
+    const hz=g.createLinearGradient(0,fl-90,0,h);hz.addColorStop(0,'rgba(60,46,40,0)');hz.addColorStop(1,'rgba(60,46,40,.5)');g.fillStyle=hz;g.fillRect(0,fl-90,w,h);}));
+  // ③ 霧帶（畫的時候疊上）
+  // ④ 中景：照原色壓暗
+  L.push(mk(.6,(g,w,h)=>{
+    for(let x=40+R()*120;x<w;x+=230+R()*160){const r=R(),k=r<.4?'pStone':r<.75?'pTimber':'trestle',im=ch4Dark(k,.5),hh=k==='trestle'?4.6*TILE:fl-ceil+8,ww=im.width*hh/im.height*(k==='trestle'?1:.82);g.save();g.globalAlpha=.95;g.drawImage(im,x,fl-hh+6,ww,hh);g.restore();}
+    for(let x=150+R()*160;x<w;x+=200+R()*220){const len=40+R()*120,cx=x;g.strokeStyle='rgba(30,22,18,.9)';g.lineWidth=2.4;g.setLineDash([5,3]);g.beginPath();g.moveTo(cx,ceil);g.lineTo(cx,ceil+len);g.stroke();g.setLineDash([]);
+      const hk=ch4Dark('hookC',.5);g.drawImage(hk,0,hk.height*.6,hk.width,hk.height*.4,cx-hk.width/2,ceil+len-4,hk.width,hk.height*.4);}}));
+  // ⑦ 近景剪影的位置（每一格畫）
+  const front=[];
+  for(let x=R()*200;x<WORLD_W*1.4+900;x+=150+R()*190){const r=R();front.push({top:true,x,k:r<.45?'chain':r<.75?'beam':'wick',len:30+R()*60,s:.8+R()*.5});}
+  for(let x=R()*260;x<WORLD_W*1.4+900;x+=200+R()*240){front.push({top:false,x,k:R()<.6?'rocks':'planks',s:.9+R()*.6});}
+  ch4Lay={id:rid,L,front,dust:Array.from({length:40},()=>({x:R(),y:R(),z:.3+R()*.9,s:R()*6.283}))};
 }
+function drawCh4Back(sx,sy){
+  if(!ch4Lay||ch4Lay.id!==level.id)ch4BuildLayers();
+  const L=ch4Lay.L;
+  for(let i=0;i<L.length;i++){const l=L[i];ctx.drawImage(l.cv,sx*(1-l.f),0);
+    if(i===1){const y=12*TILE-70,g=ctx.createLinearGradient(0,y-60,0,y+80);g.addColorStop(0,'rgba(80,62,52,0)');g.addColorStop(.5,'rgba(110,86,70,.32)');g.addColorStop(1,'rgba(80,62,52,0)');ctx.fillStyle=g;ctx.fillRect(sx-20,y-60,viewW+40,140);}}
+}
+function drawCh4Front(sx,sy){
+  if(!ch4Lay)return;
+  // ⑥ 飄浮的煤灰（不同深度）
+  for(const d of ch4Lay.dust){const x=sx+((d.x*viewW*1.3+clock*8*d.z-sx*(d.z-1)*.3)%(viewW+40)+viewW+40)%(viewW+40)-20,y=sy+((d.y*viewH+Math.sin(clock*.7+d.s)*10+clock*4*d.z)%viewH);
+    ctx.fillStyle=`rgba(230,200,160,${.08+.14*d.z})`;ctx.beginPath();ctx.arc(x,y,.6+d.z*1.1,0,6.283);ctx.fill();}
+  // ⑦ 近景黑色剪影（f=1.38）
+  const f=1.38,ox=sx*(1-f),BL='#0a0706';
+  const fb=ch4Tint('fgBeam',BL),fr=ch4Tint('fgRocks',BL),pl=ch4Tint('plat',BL),hk=ch4Tint('hookC',BL);
+  for(const it of ch4Lay.front){const x=it.x+ox;if(x<sx-260||x>sx+viewW+260)continue;
+    if(it.top){const y0=sy-8;
+      if(it.k==='chain'){ctx.save();ctx.strokeStyle=BL;ctx.lineWidth=4*it.s;ctx.setLineDash([7*it.s,4*it.s]);ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x+Math.sin(clock*.6+it.x)*3,y0+it.len*it.s);ctx.stroke();ctx.restore();
+        ctx.drawImage(hk,0,hk.height*.55,hk.width,hk.height*.45,x-hk.width*it.s*.5,y0+it.len*it.s-4,hk.width*it.s,hk.height*.45*it.s);}
+      else if(it.k==='beam'){const w=fb.width*it.s*1.3,h=fb.height*it.s*1.3;ctx.drawImage(fb,x-w/2,y0-h*.25,w,h);}
+      else{ctx.fillStyle=BL;ctx.beginPath();ctx.moveTo(x-30*it.s,y0);for(let k=0;k<=6;k++){const xx=x-30*it.s+k*10*it.s,yy=y0+(k%2?it.len*it.s*.9:it.len*it.s*.35)+Math.sin(it.x+k)*6;ctx.lineTo(xx,yy);}ctx.lineTo(x+30*it.s,y0);ctx.closePath();ctx.fill();}}
+    else{const yb=sy+viewH+6;
+      if(it.k==='rocks'){const w=fr.width*it.s*1.4,h=fr.height*it.s*1.4;ctx.drawImage(fr,x-w/2,yb-h*.8,w,h);}
+      else{const w=pl.width*it.s,h=pl.height*it.s;ctx.save();ctx.translate(x,yb-h*.3);ctx.rotate(-.12+((it.x|0)%3)*.08);ctx.drawImage(pl,-w/2,-h/2,w,h);ctx.restore();}}}
+}
+function drawCh4FG(sx,sy){drawCh4Front(sx,sy);}
 let lkFloorCv=null;
 function drawLKRoomBG(sx,sy){
   const im=lkImg('bg');if(!im)return;
@@ -9360,6 +9411,10 @@ function drawLKRoomBG(sx,sy){
   ctx.drawImage(im,x,Math.min(0,WORLD_H-h),w,h);
   ctx.fillStyle='rgba(8,6,10,.18)';ctx.fillRect(x,0,w,WORLD_H);
   const sc2=w/1344;for(const [lx,ly,r] of [[430,40,160],[860,40,200],[960,220,140]])lights.push({x:x+lx*sc2,y:ly*sc2,r,c:'255,220,160',g:.14});
+  if(ch4Ready()){const f=.78,o=sx*(1-f),dk=ch4Dark; // 中景（比遊戲層慢）
+    for(const [x,k] of [[TILE*6.5,'trestle'],[TILE*15,'trestle'],[WORLD_W-TILE*6.5,'trestle']]){const im=dk(k,.55),hh=4.2*TILE,w=im.width*hh/im.height;ctx.save();ctx.globalAlpha=.75;ctx.drawImage(im,x+o-w/2,LK_FL-hh+4,w,hh);ctx.restore();}
+    for(const x of [TILE*9,TILE*21]){const im=dk('pulley',.25),w=im.width*1.15,hh=im.height*1.15;ctx.drawImage(im,x+o-w/2,LK_CEIL-12,w,hh);}
+    const y=LK_FL-60,gz=ctx.createLinearGradient(0,y-50,0,y+60);gz.addColorStop(0,'rgba(80,62,52,0)');gz.addColorStop(.5,'rgba(80,62,52,.22)');gz.addColorStop(1,'rgba(80,62,52,0)');ctx.fillStyle=gz;ctx.fillRect(sx-20,y-50,viewW+40,110);}
   if(!lkFloorCv||(!lkFloorCv.full&&ch4Ready()))lkFloorCv=lkBuildFrame();
   ctx.drawImage(lkFloorCv,0,0);
 }
@@ -9393,9 +9448,7 @@ function lkBuildFrame(){
   for(let k=0;k<30;k++){const x=R()*WORLD_W,r=2+R()*4;g.fillStyle='#3a2e24';g.beginPath();g.ellipse(x,LK_FL-r*.4,r*1.5,r,0,Math.PI,0);g.fill();g.strokeStyle='#160f0a';g.lineWidth=1;g.stroke();}
   // 第四章素材（啊一 12-11 18:41：「這些也可以加進boss房」）：兩邊的礦坑石柱／支撐木柱、木樑上的鐵鉤和滑輪、地上的小礦燈、背景木桁架
   if(ch4Ready()){c.full=true;const I=CH4_IMG,dk=ch4Dark;
-    for(const [x,k] of [[TILE*6.5,'trestle'],[WORLD_W-TILE*7.5,'trestle']]){const im=dk(k,.55),h=4.2*TILE,w=im.width*h/im.height;g.save();g.globalAlpha=.7;g.drawImage(im,x-w/2,LK_FL-h+4,w,h);g.restore();}
     for(const [x,k] of [[TILE*1.3,'pStone'],[WORLD_W-TILE*1.3,'pTimber']]){const im=dk(k,.2),h=LK_FL-by+6,w=im.width*h/im.height*.85;g.drawImage(im,x-w/2,by,w,h);}
-    for(const x of [TILE*9,TILE*21]){const im=dk('pulley',.25),w=im.width*1.15,h=im.height*1.15;g.drawImage(im,x-w/2,by+6,w,h);}
     for(const x of [TILE*6,TILE*13,TILE*17,TILE*25]){const im=I.hookC,w=im.width*.9,h=im.height*.9;g.drawImage(im,x-w/2,by+8,w,h);}
     for(const x of [TILE*3,TILE*27]){const im=I.lGround;g.drawImage(im,x-im.width/2,LK_FL-im.height+2);}
     {const im=dk('stake',.1);g.drawImage(im,TILE*11-im.width*.4,LK_FL-im.height+10,im.width*.8,im.height*.8);}
@@ -9404,6 +9457,7 @@ function lkBuildFrame(){
 }
 function drawLKRoomFG(sx,sy){
   if(!lkFgCv){const L=lkImg('fgL'),R=lkImg('fgR');if(!L||!R)return;lkFgCv=[L,R].map(im=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='source-atop';g.fillStyle='rgba(10,8,12,.55)';g.fillRect(0,0,c.width,c.height);return c;});}
+  if(ch4Ready()){if(!ch4Lay||ch4Lay.id!==level.id)ch4BuildLayers();drawCh4Front(sx,sy);}
   const [L,R]=lkFgCv,h=viewH*1.02,wl=L.width*h/L.height,wr=R.width*h/R.height,par=sx*.3;
   ctx.drawImage(L,-wl*.35-par,sy-4,wl,h);ctx.drawImage(R,WORLD_W-wr*.65-par+(WORLD_W-viewW)*.3,sy-4,wr,h);
   TT.dark=.52;
