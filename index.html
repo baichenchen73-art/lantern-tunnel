@@ -256,6 +256,9 @@ body.nearAct #bE{display:flex}
 @media (prefers-reduced-motion:reduce){.rotPhone .ph{animation:none}}
 #bossBar{position:absolute;left:50%;transform:translateX(-50%);top:12px;width:min(44%,340px);display:none;flex-direction:column;align-items:center;gap:4px;pointer-events:none}
 body.boss[data-state="play"]:not(.cs) #bossBar{display:flex}
+#statsBox{margin:6px 0 4px;max-height:38vh;overflow:auto;font-size:12px}
+.statsT{width:100%;border-collapse:collapse}.statsT td{padding:3px 4px;border-bottom:1px dashed rgba(90,70,50,.35);vertical-align:top}.statsT td:first-child{white-space:nowrap;opacity:.75;padding-right:10px}
+#bossNum{font:italic 600 11px "Noto Serif TC",serif;color:#efe3c8;text-shadow:0 1px 4px #000;letter-spacing:.08em;min-height:0}
 #bossBar span{font-size:14px;letter-spacing:.3em;color:#e8dcff;text-shadow:0 2px 8px #000}
 #bossBar .bb{width:100%;height:10px;border:1.5px solid rgba(240,225,195,.55);border-radius:6px;background:rgba(16,13,24,.75);overflow:hidden}
 #bossBar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#4a3a7a,#8f7cc9);transition:width .2s}
@@ -727,7 +730,7 @@ body:not(.pc) #restartBtn{display:none}
         <button class="hudbtn ui" id="setBtn" aria-label="手感設定"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1"/></svg></button>
       </div>
     </div>
-    <div id="bossBar"><span class="serif" id="bossName">熄燈者</span><div class="bb"><i id="bossFill"></i></div></div>
+    <div id="bossBar"><span class="serif" id="bossName">熄燈者</span><div class="bb"><i id="bossFill"></i></div><b id="bossNum"></b></div>
     <div id="tut" class="banner"></div>
     <div id="toast" class="banner"></div>
     <div id="caption" class="serif"></div>
@@ -871,6 +874,8 @@ body:not(.pc) #restartBtn{display:none}
         <div id="sliders"></div>
         <button class="edOpen" id="openKeys" style="display:none"><svg class="lnIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.2"/><path d="M6 9.6h.01M9.3 9.6h.01M12.6 9.6h.01M15.9 9.6h.01M18.2 9.6h.01M6 12.6h.01M9.3 12.6h.01M12.6 12.6h.01M15.9 12.6h.01M18.2 12.6h.01M8 15.3h8"/></svg>按鍵設定（電腦版）</button>
         <button class="edOpen" id="openEditor"><svg class="lnIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.4-3.4a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.4 3.4z"/></svg>開啟編輯器（修改對話、數值、程式碼）</button>
+        <button class="edOpen" id="openStats" style="display:none">數值面板（詳細數值）</button>
+        <div id="statsBox" style="display:none"></div>
         <div class="actions">
           <button id="setHome" style="display:none">存檔並回到封面</button>
           <button id="resetSet">恢復預設</button>
@@ -892,11 +897,23 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-11.15';
+const GAME_VERSION='2026-12-11.16';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-11.16','排程：傷害放大到百位數、小怪變硬（每種不同、至少 4～5 下）、傷害數字改成預設關的「詳細數值」（待辦 AD1、AD2）',[
+    '修改（待辦 AD1）：普攻的傷害改成約 100，每一下會有一點浮動（±10%），數字看起來不呆板',
+    '修改（待辦 AD1）：普攻連段每一段的倍率不一樣——①橫砍 ×1、②突刺 ×1.1、③長槍掃 ×1.25、④下劈 ×2；空中斬 ×1、迴旋斬 ×1.6、衝刺突刺 ×1.3（以前只有下劈比較痛）',
+    '修改（待辦 AD1）：技能、衝刺撞到、二段跳踩到、砸地、小燈精的火球都照原本的威力換算成百位數（例如威力 3 的技能約 300）；多段威力的技能現在一次打出整個數字，不再一下一下跳',
+    '修改（待辦 AD1）：小怪血量改成百位數、每種都不一樣：輕盈的（會偷光的小傢伙、會飛的、紙頁、風箏、滑行的）420～460；一般的（吐東西的、水母、爬行的、回聲、燈芯、墨水魚、冰鑿魚、齒輪蟲、燈籠魚）480～620；厚重的（會衝撞的、擬態的、雪怪）660～760——只用普攻要 4～9 下，打完整連段要 4～7 下（以前大多 2～3 下就倒）',
+    '修改（待辦 AD1）：第八章封條紙頁的血量最少 450；第一章練習用的稻草人 300（三下就倒，教學照舊）',
+    '修改（待辦 AD2，推翻舊的「預設開」）：設定裡的「傷害數字」改名「詳細數值」，預設關；舊存檔原本開著的也會自動改成關一次（之後自己打開會記住）。關的時候畫面上完全沒有數字，打擊感（停頓、閃白、斬痕、音效、震動）照舊',
+    '新增（待辦 AD2）：詳細數值打開時，打中小怪會在數字上方用小字寫出算式，例如「普攻 104 × 連段③ 1.25 ＝ 130」；短時間連打時只留最新一條算式，不會洗版',
+    '新增（待辦 AD2）：詳細數值打開時，被打過的小怪腳下顯示「目前／上限」血量（例如 312／560）；Boss 血條下面顯示 Boss 的「目前／上限」（照新尺度，例如 2300／2400），打中 Boss 跳出的數字也是百位數',
+    '新增（待辦 AD2）：詳細數值打開時，設定頁多一顆「數值面板」：普攻基礎、連段倍率、衝刺與二段跳、目前技能的威力與冷卻、打 Boss 弱點的倍率、生命（不寫 Boss 的招式與階段）',
+    '注意：Boss 這一版只換了顯示的尺度（內部血量、出招沒變）；Boss 強度照待辦 AE1 之後一起調。玩家這邊的生命仍是一盞一盞的燈，被打中熄一盞'
+  ]],
   ['2026-12-11.15','守燈人的對話改成配合新造型（燈鍊設計，只在測試版）',[
     '修改（啊一：「對話也改」）：開場主角看到他時說「翅膀⋯⋯？他被鍊在這裡多久了？」',
     '修改：打倒後主角說「他不是壞人。他只是⋯⋯守得太久，忘了怎麼停下來。」接著「鐵樁上的鎖，喀的一聲開了。」（取代掘燈者那句「它不是壞東西⋯⋯」）',
@@ -2023,7 +2040,7 @@ const TX=t=>(TXO[t]!=null&&TXO[t]!=='')?TXO[t]:t;
 const $=id=>document.getElementById(id);
 
 // ---------- 設定 ----------
-const DEFAULTS={perf:0,speed:220,jump:3.3,gravity:1500,bs:60,padA:.55,musicVol:.6,sfxVol:.8,shake:1,dmgNum:1};
+const DEFAULTS={perf:0,speed:220,jump:3.3,gravity:1500,bs:60,padA:.55,musicVol:.6,sfxVol:.8,shake:1,dmgNum:0};
 const SPECS=[
   {k:'speed',label:'移動速度',min:120,max:360,step:10,fmt:v=>String(v)},
   {k:'jump',label:'跳躍高度（格）',min:2,max:5,step:0.1,fmt:v=>(+v).toFixed(1)},
@@ -2034,12 +2051,14 @@ const SPECS=[
   {k:'perf',label:'畫面效能（舊手機選「流暢」）',min:0,max:2,step:1,fmt:v=>['自動','高畫質','流暢'][v]},
   {k:'sfxVol',label:'音效音量',min:0,max:1,step:.05,fmt:v=>Math.round(v*100)+'%'},
   {k:'shake',label:'畫面震動（打中時畫面晃一下）',min:0,max:1,step:1,fmt:v=>['關','開'][v]},
-  {k:'dmgNum',label:'傷害數字（打中時跳出手寫數字）',min:0,max:1,step:1,fmt:v=>['關','開'][v]}
+  {k:'dmgNum',label:'詳細數值（傷害算式、怪物血量、數值面板）',min:0,max:1,step:1,fmt:v=>['關','開'][v]}
 ];
 let S={...DEFAULTS};
 try{const raw=localStorage.getItem('tunnel.s1.settings');if(raw)S={...DEFAULTS,...JSON.parse(raw)};}catch(e){}
 // 待辦 P2（2026-11-26.0）：按鍵預設縮小。舊存檔還留著以前的 76，第一次載入新版本時改成新的預設大小（之後玩家自己調的會保留）
 if(!S.lay2){S.bs=DEFAULTS.bs;S.lay2=1;try{localStorage.setItem('tunnel.s1.settings',JSON.stringify(S));}catch(e){}}
+// 待辦 AD2（2026-12-11.16）：「傷害數字」改名「詳細數值」、預設關；舊存檔存著「開」的也改成關一次（之後玩家自己打開的會保留）
+if(!S.dn2){S.dmgNum=0;S.dn2=1;try{localStorage.setItem('tunnel.s1.settings',JSON.stringify(S));}catch(e){}}
 const saveS=()=>{try{localStorage.setItem('tunnel.s1.settings',JSON.stringify(S));}catch(e){}};
 const applyBS=()=>{document.documentElement.style.setProperty('--bs',S.bs+'px');document.documentElement.style.setProperty('--padA',S.padA);};
 applyBS();
@@ -3861,7 +3880,8 @@ const OPENING=[
   {c:'cam',x:null,d:.6},
   {c:'say',t:'等等！'}
 ];
-const DIM={echo:[24,26,3],yeti:[28,36,4],inkfish:[28,16,3],flypage:[24,20,2],kite:[26,22,2],cogbug:[24,24,3],icefish:[26,16,3],wick:[18,30,3],thief:[18,12,1],mimic:[32,40,4],angler:[30,20,3],dummy:[24,30,3],walker:[28,20,3],flyer:[22,18,2],spitter:[22,22,2],charger:[34,22,4],jelly:[22,26,2],skimmer:[24,14,2]};
+// 待辦 AD1（2026-12-11.16）：小怪血量改成百位數，每種不同；沒有加成的普攻約 100，最少要 4～5 下
+const DIM={echo:[24,26,540],yeti:[28,36,760],inkfish:[28,16,560],flypage:[24,20,450],kite:[26,22,460],cogbug:[24,24,600],icefish:[26,16,580],wick:[18,30,560],thief:[18,12,420],mimic:[32,40,700],angler:[30,20,620],dummy:[24,30,300],walker:[28,20,520],flyer:[22,18,440],spitter:[22,22,480],charger:[34,22,660],jelly:[22,26,500],skimmer:[24,14,450]};
 const TH={
   deep:{bg1:'#1d1830',bg2:'#0b0a11',far:'#231e34',tile:'#2a2438',speck:'#342d46',top:'#57497a',moss:'#7b6aa8',spore:'160,230,220'},
   mist:{bg1:'#2b2552',bg2:'#0b111e',far:'#2c3256',tile:'#2a2a44',speck:'#33334f',top:'#6a6fa8',moss:'#6fb7a8',spore:'190,230,240'},
@@ -4030,13 +4050,13 @@ function spawnEnemies(){
     if(s.seal){const q=quests.seals;if(!q||q.status!=='active'||(q.got||[]).includes(s.seal))continue;}
     const inv=s.t==='hanger',tt=inv?'walker':s.t;
     const [w,h,ehp]=DIM[tt];
-    enemies.push({t:tt,inv,wd:s.wd,x:s.c*TILE+(TILE-w)/2,y:(tt==='kite'||tt==='flypage')?s.r*TILE+(TILE-h)/2:(inv||tt==='flyer'||tt==='jelly'||tt==='angler'||tt==='mimic'||tt==='echo')?s.r*TILE:s.r*TILE-h,w,h,hp:Math.max(1,Math.round(ehp*TUNE.enemyHp)),vx:0,vy:0,dir:-1,
+    enemies.push({t:tt,inv,wd:s.wd,x:s.c*TILE+(TILE-w)/2,y:(tt==='kite'||tt==='flypage')?s.r*TILE+(TILE-h)/2:(inv||tt==='flyer'||tt==='jelly'||tt==='angler'||tt==='mimic'||tt==='echo')?s.r*TILE:s.r*TILE-h,w,h,hp:Math.max(1,Math.round(ehp*TUNE.enemyHp)),max:Math.max(1,Math.round(ehp*TUNE.enemyHp)),vx:0,vy:0,dir:-1,
       grounded:false,stun:0,flash:0,aggro:false,bob:Math.random()*6,dead:false});
     if(tt==='icefish')initIcefish(enemies[enemies.length-1],s);
     if(tt==='kite')initKite(enemies[enemies.length-1],s);
     if(tt==='inkfish')initInkfish(enemies[enemies.length-1],s);
     if(tt==='yeti'){const e=enemies[enemies.length-1];e.frozen=true;e.st='frozen';e.tm=0;}
-    if(tt==='flypage'){const e=enemies[enemies.length-1];e.ax=e.x;e.ay=e.y;e.ph=Math.random()*6.28;e.st='float';e.tm=1+Math.random();if(s.seal){e.seal=s.seal;e.hp=Math.max(e.hp,3);}}
+    if(tt==='flypage'){const e=enemies[enemies.length-1];e.ax=e.x;e.ay=e.y;e.ph=Math.random()*6.28;e.st='float';e.tm=1+Math.random();if(s.seal){e.seal=s.seal;e.hp=Math.max(e.hp,450);}}
   }
 }
 // 第五章特色怪「冰鑿魚」：冰面房間躲在冰層下、從腳下破冰撲出來；水中房間會蓄力突刺
@@ -5018,7 +5038,7 @@ function dashFx(x,y){burst(x,y,12,'#9ff0e2');rings.push({x,y,t:0,c:'159,240,226'
 function djumpBurst(){
   if(invuln<=0)quietInv=DJUMP_INV;invuln=Math.max(invuln,DJUMP_INV);
   const cx=p.x+p.w/2,fy=grav>0?p.y+p.h:p.y,bx={x:cx-DJ_W/2,y:grav>0?fy-8:fy-(DJ_H-8),w:DJ_W,h:DJ_H};let any=false;
-  for(const e of enemies)if(!e.dead&&!e.ghost&&e.t!=='dummy'&&hit(bx,e)){hitEnemy(e);any=true;}
+  for(const e of enemies)if(!e.dead&&!e.ghost&&e.t!=='dummy'&&hit(bx,e)){hitEnemy(e,1,'dj');any=true;}
   if(skillHitBoss(bx,1))any=true;
   if(traceLamps.length&&traceHit(bx))any=true;
   rings.push({x:cx,y:fy,t:0,c:'214,196,255'});
@@ -5728,9 +5748,14 @@ function hurt(fromX){
   burst(p.x+p.w/2,p.y+p.h/2,10,'#ff9d6e');
   if(hp<=0)die();
 }
-function addDmgNum(x,y,n,c){if(S.dmgNum===0)return;if(dmgNums.length>=(LOW?6:14))dmgNums.shift();dmgNums.push({x:x+(Math.random()-.5)*10,y,n,c,t:0,vx:(Math.random()-.5)*30});}
+function addDmgNum(x,y,n,c,f){if(!S.dmgNum)return;if(dmgNums.length>=(LOW?5:10))dmgNums.shift();if(f)for(const q of dmgNums)if(q.f&&q.t<.25)q.f=null;dmgNums.push({x:x+(Math.random()-.5)*10,y,n,c,f,t:0,vx:(Math.random()-.5)*30});}
 // 待辦 Z3 收尾（2026-12-09.0）：連段每一下的擊中聲不一樣——突刺清脆、長槍掃沉一點、下劈最重
 const HIT_SFX={h:'hit',t:'hitT',s:'hitS',d:'hitD',a1:'hit',a2:'hitS',dt:'hitT'};
+// 待辦 AD1（2026-12-11.16）：傷害放大到百位數——普攻基礎約 100（每下 ±10%），連段每一段倍率不同、最後一下最重；技能、衝刺、二段跳、夥伴照原本的威力換算
+const ATK_BASE=100,CMB_MUL={h:1,t:1.1,s:1.25,d:2,a1:1,a2:1.6,dt:1.3},CMB_NO={h:'①',t:'②',s:'③',d:'④'};
+const DMG_SRC={h:'橫砍',t:'突刺',s:'長槍掃',d:'下劈',a1:'空中斬',a2:'迴旋斬',dt:'衝刺突刺',dash:'衝刺',dj:'二段跳',slam:'砸地',sk:'技能',fox:'小燈精'};
+function rollDmg(units,kind){const b=Math.round(ATK_BASE*(.9+Math.random()*.2)),m=CMB_MUL[kind]||1,v=Math.max(1,Math.round(b*m*units));
+  let f=(kind in CMB_MUL?'普攻':DMG_SRC[kind]||'普攻')+' '+b;if(m!==1)f+=' × '+(CMB_NO[kind]?'連段'+CMB_NO[kind]:DMG_SRC[kind])+' '+m;if(units!==1)f+=' × 威力 '+units;return {v,f:f+' ＝ '+v};}
 function hitEnemy(e,dmg=1,kind){
   if(e.t==='yeti'&&e.frozen){if(e.flash<=0){e.flash=.06;sfx('crystal');for(let k=0;k<6;k++)parts.push({x:e.x+e.w/2,y:e.y+e.h/2,vx:(Math.random()-.5)*200,vy:-80-Math.random()*120,life:.3,t:0,c:'#dff4ff'});}hitSet.add(e);
     if(!trig.yetiArmor){trig.yetiArmor=true;toast('凍住的雪怪打不動！敲亮附近的搜救燈，讓牠解凍');}return;}
@@ -5738,9 +5763,9 @@ function hitEnemy(e,dmg=1,kind){
     if(!trig.cogArmor){trig.cogArmor=true;toast('滾動中的齒輪蟲打不動！跳過去，等牠發條鬆掉再打');}return;}
   const fin=kind==='d'||kind==='a2'||kind==='dt';
   // 待辦 Z3（2026-12-08.0）：打中停頓更明顯（約 70 毫秒，最後一下約 95 毫秒）、敵人閃白更亮並抖一下、手寫傷害數字、依連段不同的斬痕
-  e.hp-=dmg;e.flash=.16;e.jit=.14;hitSet.add(e);sfx(HIT_SFX[kind]||'hit');if(fin)sfx('bosshit');freeze=Math.max(freeze,fin?.095:.07);shake=Math.max(shake,fin?5:3);
+  const R=rollDmg(dmg,kind);e.hp-=R.v;e.flash=.16;e.jit=.14;hitSet.add(e);sfx(HIT_SFX[kind]||'hit');if(fin)sfx('bosshit');freeze=Math.max(freeze,fin?.095:.07);shake=Math.max(shake,fin?5:3);
   if(hitMarks.length<8)hitMarks.push({x:e.x+e.w/2-p.face*4,y:e.y+e.h/2,t:0,r:Math.random()*6.28,f:p.face,k:kind||'h'});
-  addDmgNum(e.x+e.w/2,e.y-4,dmg,fin?'fin':'n');
+  addDmgNum(e.x+e.w/2,e.y-4,R.v,fin?'fin':'n',R.f);
   if(e.grounded&&!LOW)for(let k=0;k<3;k++)parts.push({x:e.x+e.w/2+(Math.random()-.5)*e.w,y:e.y+e.h,vx:p.face*(30+Math.random()*50),vy:-30-Math.random()*40,life:.3,t:0,c:'rgba(200,190,170,.7)'});
   burst(e.x+e.w/2,e.y+e.h/2,4,'#fff3c4');for(let i=0;i<9;i++)spawnFly(e.x+e.w/2,e.y+e.h/2,150);
   if(e.t==='spitter'){e.stun=0;}
@@ -5809,7 +5834,7 @@ function slamLand(){slam=0;const j=Math.floor((p.y+p.h+1)/TILE),a=Math.floor((p.
   for(const e of enemies)if(!e.dead&&e.t==='icefish'&&!e.water&&(e.st==='under'||e.st==='warn')&&Math.abs((e.x+e.w/2)-(p.x+p.w/2))<84&&Math.abs(e.fy-(p.y+p.h))<10){
     e.st='flop';e.tm=1.6;e.ghost=false;e.harmless=true;e.y=e.fy-e.h;e.vx=0;sfx('icebreak');for(let k=0;k<12;k++)parts.push({x:e.x+e.w/2,y:e.fy,vx:(Math.random()-.5)*180,vy:-120-Math.random()*160,life:.6,t:0,c:'#eaf6ff'});
     if(!trig.flopHint){trig.flopHint=true;toast('冰鑿魚被震出冰面了！趁牠在冰上打滾時攻擊');}}
-  for(const e of enemies)if(!e.dead&&!e.ghost&&e.t!=='dummy'&&Math.abs((e.x+e.w/2)-(p.x+p.w/2))<52&&Math.abs((e.y+e.h)-(p.y+p.h))<40){hitEnemy(e);}}
+  for(const e of enemies)if(!e.dead&&!e.ghost&&e.t!=='dummy'&&Math.abs((e.x+e.w/2)-(p.x+p.w/2))<52&&Math.abs((e.y+e.h)-(p.y+p.h))<40){hitEnemy(e,1,'slam');}}
 function physP(dt){
   if(p.boat){moveBoat(p.boat,dt);rideBoat();return;}
   if(p.fly){flyMove(dt);return;}
@@ -6034,7 +6059,7 @@ function update(dt){
     const fi=Math.floor((p.face>0?p.x+p.w+3:p.x-3)/TILE);
     for(let j=Math.floor(p.y/TILE);j<=Math.floor((p.y+p.h-1)/TILE);j++)if(j>=0&&j<H&&fi>=0&&fi<W&&grid[j][fi]===3){breakCrystal();break;}
     {const db={x:p.x-DASH_W/2,y:p.y+2-(DASH_W-6)/2,w:p.w+DASH_W,h:p.h-4+(DASH_W-6)};
-      for(const e of enemies)if(!e.dead&&!e.ghost&&e.t!=='dummy'&&!dashHits.has(e)&&hit(db,e)){dashHits.add(e);hitEnemy(e);dashFx(e.x+e.w/2,e.y+e.h/2);profGain(2);}
+      for(const e of enemies)if(!e.dead&&!e.ghost&&e.t!=='dummy'&&!dashHits.has(e)&&hit(db,e)){dashHits.add(e);hitEnemy(e,1,'dash');dashFx(e.x+e.w/2,e.y+e.h/2);profGain(2);}
       if(!dashHits.has('boss')&&skillHitBoss(db,1)){dashHits.add('boss');dashFx(p.x+p.w/2+p.face*16,p.y+p.h/2);}}
     if(dashT<=0&&inGate())dashT=.016;// 衝刺結束時還卡在光門裡 → 再往前衝一點，直到穿出去
     if(dashT<=0)p.vx=p.face*S.speed;
@@ -6075,7 +6100,7 @@ function update(dt){
     if(!p.grounded){cmbK=chain&&cmbAir===1?'a2':'a1';cmbAir=cmbK==='a1'?1:0;cmbN=0;}
     else if(dashT>0||dashEndT<.16){cmbK='dt';cmbN=0;cmbAir=0;}
     else{cmbN=chain?(cmbN+1)%4:0;cmbK='htsd'[cmbN];cmbAir=0;}
-    const C=CMB[cmbK];cmbDmg=cmbK==='d'?2:1;atkT=C.t;atkCd=C.cd*(F.drumBeat?.8:1);slashT=C.sl;hitSet=new Set();
+    const C=CMB[cmbK];cmbDmg=1;atkT=C.t;atkCd=C.cd*(F.drumBeat?.8:1);slashT=C.sl;hitSet=new Set();
     cmbWin=cmbK==='d'||cmbK==='a2'?0:atkCd+.3;
     if(cmbK==='t'&&p.grounded)p.vx=p.face*Math.max(Math.abs(p.vx),PLAYER_ART_ON?300:150); // 12-11 啊一：突刺時往前衝
     if(cmbK==='d'&&p.grounded&&PLAYER_ART_ON){heavyT=HEAVY_T;atkT=0;slashT=0;p.vy=-270;p.grounded=false;p.vx*=.4;} // 12-11 啊一：重擊先跳起來在空中轉一圈，再往下砸if(cmbK==='dt')p.vx=p.face*Math.max(Math.abs(p.vx),260);
@@ -6643,7 +6668,13 @@ function spawnFly(x,y,sp){
 function drawDmgNums(){
   for(const q of dmgNums){const u=q.t/.75,al=u<.7?1:1-(u-.7)/.3,yy=q.y-30*(1-Math.pow(1-Math.min(1,u*1.6),2)),big=q.c==='fin',bc=q.c==='b';
     ctx.save();ctx.translate(q.x,yy);ctx.rotate(-.08);ctx.font=`italic 700 ${big?19:14}px "Noto Serif TC","Songti TC",serif`;ctx.textAlign='center';ctx.lineJoin='round';
-    ctx.strokeStyle=`rgba(30,22,20,${.85*al})`;ctx.lineWidth=3.2;ctx.strokeText(String(q.n),0,0);ctx.fillStyle=big?`rgba(255,170,90,${al})`:bc?`rgba(220,208,255,${al})`:`rgba(255,243,196,${al})`;ctx.fillText(String(q.n),0,0);ctx.restore();}
+    ctx.strokeStyle=`rgba(30,22,20,${.85*al})`;ctx.lineWidth=3.2;ctx.strokeText(String(q.n),0,0);ctx.fillStyle=big?`rgba(255,170,90,${al})`:bc?`rgba(220,208,255,${al})`:`rgba(255,243,196,${al})`;ctx.fillText(String(q.n),0,0);
+    if(q.f){ctx.rotate(.08);ctx.font=`500 9px "Noto Serif TC","Songti TC",serif`;ctx.lineWidth=2.4;ctx.strokeStyle=`rgba(30,22,20,${.7*al})`;ctx.strokeText(q.f,0,-16);ctx.fillStyle=`rgba(240,230,205,${.9*al})`;ctx.fillText(q.f,0,-16);}
+    ctx.restore();}
+  // 待辦 AD2：詳細數值打開時，被打過的小怪頭上顯示「目前／上限」血量
+  if(S.dmgNum){ctx.save();ctx.font=`500 9px "Noto Serif TC","Songti TC",serif`;ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=2.4;
+    for(const e of enemies){if(e.dead||e.ghost||!e.max||e.hp>=e.max||e.t==='dummy')continue;const t=Math.max(0,Math.round(e.hp))+'／'+e.max;
+      const ty=e.y+e.h+11;ctx.strokeStyle='rgba(30,22,20,.75)';ctx.strokeText(t,e.x+e.w/2,ty);ctx.fillStyle='rgba(235,225,200,.92)';ctx.fillText(t,e.x+e.w/2,ty);}ctx.restore();}
 }
 function drawLightFX(dt){
   ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';ctx.lineJoin='round';
@@ -8651,7 +8682,7 @@ function startBoss(){
   document.body.classList.add('boss');updateBossBar();calmT=.8;
   if(!trig.bossHint){trig.bossHint=true;flashHint('熄燈者隨時打得到；點亮兩座以上燈台，傷害加倍',[],7);}
 }
-function updateBossBar(){const b=boss||mirror||gb||dr||ib||tb||kb||sb||yb;if(b){$('bossFill').style.width=Math.max(0,b.hp/b.max*100)+'%';bossDmgFx(b);}}
+function updateBossBar(){const b=boss||mirror||gb||dr||ib||tb||kb||sb||yb;if(b){$('bossFill').style.width=Math.max(0,b.hp/b.max*100)+'%';bossDmgFx(b);const bn=$('bossNum');if(bn){const t=S.dmgNum?Math.max(0,Math.round(b.hp*ATK_BASE))+'／'+Math.round(b.max*ATK_BASE):'';if(bn.textContent!==t)bn.textContent=t;}}}
 // 待辦 Z3 第二部分（2026-12-08.1）：Boss 被打中也跳傷害數字（弱點／加倍＝橘色大字），身體晃一下；只是畫面反應，不會打斷 Boss 的出招
 function bossPos(b){try{
   if(b===kb)return (({x,y,w})=>({x:x+w/2,y}))(kbFace());if(b===sb)return {x:sb.x,y:sb.y-44};if(b===yb){const q=ybBox();return {x:q.x+q.w/2,y:q.y};}
@@ -8660,7 +8691,7 @@ function bossPos(b){try{
 function bossDmgFx(b){
   if(typeof b.hp!=='number')return;const last=b._lh;b._lh=b.hp;
   if(last===undefined||!(b.hp<last))return;const n=Math.round((last-Math.max(0,b.hp))*10)/10;if(!(n>0))return;
-  bossWob=.16;const q=bossPos(b);if(q&&isFinite(q.x)&&isFinite(q.y))addDmgNum(q.x,q.y,n,n>=2?'fin':'b');}
+  bossWob=.16;const q=bossPos(b);if(q&&isFinite(q.x)&&isFinite(q.y))addDmgNum(q.x,q.y,Math.round(n*ATK_BASE),n>=2?'fin':'b');}
 const portalShown=q=>(!q.needBoss||F.bossDone)&&(!q.needTrig||trig[q.needTrig])&&(!q.needFlag||F[q.needFlag]);
 const portalDone=q=>q.doneFlag?!!F[q.doneFlag]:(q.boss?!!F.bossDone:true);
 function refreshPortals(){portals=(level.portals||[]).filter(portalShown).map(q=>({...q,x:q.c*TILE}));}
@@ -12587,7 +12618,7 @@ function castSkill(slot){
   if(skTut)finishSkTut();
 }
 function skHitArea(box,dmg,push){let any=false;const mx=box.x+box.w/2;
-  for(const e of enemies){if(e.dead||e.ghost||!hit(box,e))continue;for(let k=0;k<dmg&&!e.dead;k++)hitEnemy(e);
+  for(const e of enemies){if(e.dead||e.ghost||!hit(box,e))continue;hitEnemy(e,dmg,'sk');
     if(push&&!e.dead&&e.t!=='dummy'){e.vx=(Math.sign(e.x+e.w/2-mx)||1)*260;e.stun=Math.max(e.stun||0,.4);}any=true;}
   if(skillHitBoss(box,dmg))any=true;if(mechs.length&&hitSwitches(box))any=true;if(tlamps.length&&hitTLamps(box))any=true;if(quests.watches&&hitWatches(box))any=true;if(quests.masks&&hitMasks(box))any=true;return any;}
 function skillHitBoss(box,dmg){
@@ -12630,7 +12661,7 @@ function updateSkills(dt){
     if(q.t>q.life||solid(Math.floor(q.x/TILE),Math.floor(q.y/TILE))){if(q.k==='ice')frostHit(q.x,q.y,Math.min(1,q.st||0),null);else if(!q.fox)fireHit(q.x,q.y,Math.min(1,q.st||0),null);else burst(q.x,q.y,6,'#ffb35a');pshots.splice(i,1);continue;}
     const box={x:q.x-q.r,y:q.y-q.r,w:q.r*2,h:q.r*2};let hitT=false;
     for(const e of enemies){if(e.dead||e.ghost||!hit(box,e))continue;if(q.hit&&q.hit.has(e))continue;
-      for(let k=0;k<q.dmg&&!e.dead;k++)hitEnemy(e);
+      hitEnemy(e,q.dmg,q.fox?'fox':'sk');
       if(q.k==='ice'&&!e.dead){const fz=q.frz||1.2;e.stun=Math.max(e.stun||0,fz);e.frz=fz;e.vx=0;}
       if(q.k==='ice'){frostHit(q.x,q.y,q.st||0,e);q.fxDone=true;}
       if(q.k==='fire'&&!q.fox&&q.hit){fireHit(q.x,q.y,q.st||0,e);}
@@ -13420,11 +13451,24 @@ function buildSliders(){
     const row=document.createElement('div');row.className='row';
     row.innerHTML=`<label>${s.label}<span>${s.fmt(S[s.k])}</span></label><input type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${S[s.k]}">`;
     const inp=row.querySelector('input'),out=row.querySelector('span');
-    inp.addEventListener('input',()=>{S[s.k]=+inp.value;out.textContent=s.fmt(S[s.k]);if(s.k==='bs'||s.k==='padA')applyBS();if(s.k==='musicVol'||s.k==='sfxVol')applyVol();if(s.k==='perf'){autoLow=false;}saveS();});
+    inp.addEventListener('input',()=>{S[s.k]=+inp.value;out.textContent=s.fmt(S[s.k]);if(s.k==='bs'||s.k==='padA')applyBS();if(s.k==='musicVol'||s.k==='sfxVol')applyVol();if(s.k==='perf'){autoLow=false;}if(s.k==='dmgNum')syncStatsBtn();saveS();});
     sl.appendChild(row);
   }
 }
 buildSliders();
+// 待辦 AD2（2026-12-11.16）：詳細數值打開時，設定頁多一個「數值面板」：普攻、連段倍率、技能威力與冷卻、受到的傷害（不寫 Boss 招式與階段）
+function syncStatsBtn(){const b=$('openStats');if(b)b.style.display=S.dmgNum?'':'none';if(!S.dmgNum&&$('statsBox'))$('statsBox').style.display='none';}
+function statsHTML(){const L=[],row=(a,b)=>L.push(`<tr><td>${a}</td><td>${b}</td></tr>`);
+  row('普攻基礎',ATK_BASE+'（每下 ±10%）');
+  row('地面連段','①橫砍 ×1 → ②突刺 ×1.1 → ③長槍掃 ×1.25 → ④下劈 ×2');
+  row('空中與衝刺','空中斬 ×1、迴旋斬 ×1.6、衝刺突刺 ×1.3');
+  row('衝刺、二段跳撞到','各 '+ATK_BASE+' 上下');
+  try{for(const id of skSlots()){const t=skillType(id);if(!t)continue;const d=skDmg(t);row('技能：'+t.name,(d?'威力 '+d+'（約 '+d*ATK_BASE+'）':'不造成傷害')+'、冷卻 '+skillCdOf(t)+' 秒');}}catch(e){}
+  row('打 Boss 的弱點','×2；連段最後一下 +'+ATK_BASE);
+  row('生命','燈 '+Math.max(0,hp)+'／'+maxHp+'（被打中熄一盞）');
+  return '<table class="statsT">'+L.join('')+'</table>';}
+$('openStats').onclick=()=>{const b=$('statsBox');const on=b.style.display==='none';b.style.display=on?'':'none';if(on)b.innerHTML=statsHTML();};
+syncStatsBtn();
 (function buildPad(){
   function ring(seed,r){
     const n=16,pts=[];
@@ -13475,7 +13519,7 @@ const openSet=()=>{$('openKeys').style.display=platform==='mobile'?'none':'';$('
 $('setBtn').onclick=openSet;$('coverSet').onclick=openSet;
 $('closeSet').onclick=()=>{$('settings').classList.remove('show');checkRotate();};
 $('setHome').onclick=()=>{$('settings').classList.remove('show');$('restartBtn').onclick();};
-$('resetSet').onclick=()=>{S={...DEFAULTS};applyBS();saveS();buildSliders();};
+$('resetSet').onclick=()=>{S={...DEFAULTS,lay2:1,dn2:1};applyBS();saveS();buildSliders();syncStatsBtn();};
 
 loadRoom('R1');placePlayer(level.start);updateHP();resize();setMode('cover');
 requestAnimationFrame(frame);
