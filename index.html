@@ -897,11 +897,17 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-11.24';
+const GAME_VERSION='2026-12-11.25';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-11.25','第二章「湖」的一般房間換上花園／迴廊的分層素材（只在測試版）',[
+    '新增（啊一：「這組素材可放第二章」）：湖岸、浮橋、沉鐘塔、霧沼、湖心、沉沒的廣場、湖神的祠、沉船走廊，背景改成和第一章一樣的多層景深——涼亭、尖拱迴廊、細柱子、燈柱和壁燈、發光小球花草、灌木、垂藤',
+    '和第一章不同：整體換成湖的顏色——深湖藍的天、偏藍綠的霧，越遠越藍，燈的暖光更明顯；第一章維持白霧',
+    '湖岸、霧沼、湖心、湖神的祠用「花園」，浮橋、沉鐘塔、沉沒的廣場、沉船走廊用「迴廊」；地形換成深色石頭＋畫好的地面平台，水面、水下的畫法照舊',
+    '地形和站得到的地方沒改；鏡廳（Boss 房）沒動'
+  ]],
   ['2026-12-11.24','第一章：還沒換畫風的地板、晶石、石門也換掉，近景改成地面花叢剪影（只在測試版）',[
     '修正（啊一：「沒套用到的地板」）：第一章有晶石或石門的房間（落點、深井）之前整間地形都還是舊的藍綠色畫法，現在和其他房間一樣是深色石頭＋畫好的地面平台',
     '調整：第一章的晶石（打得碎的那種）改成深色石塊上長出淡藍白晶片、墨線描邊，石門改成深色石板＋淡藍白的封印紋；玩法、碰撞都沒變',
@@ -9466,7 +9472,13 @@ function drawCh4FG(sx,sy){drawCh4Front(sx,sy);}
 // 風格 A「花園」：哥德式涼亭拱門、大葉片植物、會發光的白色小球花；風格 B「迴廊」：一排尖拱石柱、垂下來的藤蔓、拱門後面一叢叢灌木
 // 由遠到近：① 最亮的天光 ② 遠處的拱廊剪影 ③ 中遠景（拱門／涼亭、灌木）④ 中景（大葉片、球花）⑤ 近背景（深色葉片、石柱）⑥ 遊戲層 ⑦ 全黑的近景（垂藤、草葉、大葉片）
 const CH1_ROOMS={R1:'garden',R2:'hall',R3:'garden',R4:'hall',R5:'garden',R6:'hall',S1:'garden',S2:'hall',N1:'garden',N2:'hall'};
-function ch1Room(){return !!(LK_ART_ON&&level&&CH1_ROOMS[level.id]);}
+// 第二章（湖）也用同一組花園／迴廊素材，換成湖的顏色（2026-12-11 啊一：「這組素材可放第二章」；只在測試版）
+const CH2_ROOMS={C1:'garden',C2:'hall',C3:'hall',C4:'garden',C5:'garden',D1:'hall',D2:'garden',D3:'hall'};
+function ch1StyleOf(id){return CH1_ROOMS[id]||CH2_ROOMS[id];}
+const CH1_PAL={sky:['#eef2f6','#c9d4e0','#b3c0cf'],atm:.85,f2:'#c7d1dc',f3:'#8a9bb1',f4:'#5f7088',hz:'225,232,240',dark:.3};
+const CH2_PAL={sky:['#16243a','#2c4560','#4a6a80'],atm:.22,f2:'#304a63',f3:'#253d55',f4:'#1b2f44',hz:'58,92,118',dark:.38};
+function ch1Pal(){return level&&CH2_ROOMS[level.id]?CH2_PAL:CH1_PAL;}
+function ch1Room(){return !!(LK_ART_ON&&level&&ch1StyleOf(level.id));}
 function ch1Odd(){for(const row of grid)for(const v of row)if(v>3)return true;return false;} // 有冰等特殊格子的房間，地形先照舊畫（石門 2、晶石 3 是每格另外畫的，不影響）
 const CH1_COL={sky0:'#eef2f6',sky1:'#c9d4e0',far:'#cdd7e3',farL:'#dfe6ee',mid:'#9db0c6',midL:'#b9c8d8',mid2:'#6a83a1',mid2L:'#86a0bc',near:'#2c4459',nearL:'#3f5d76',teal:'#1f3b4a',ink:'#05070b',bulb:'#f2f5fa'};
 function ch1Rand(seed){let s=seed||7;return ()=>(s=(s*16807)%2147483647)/2147483647;}
@@ -9487,7 +9499,7 @@ function ch1Vine(g,x,y0,len,col,s,R){g.strokeStyle=col;g.lineWidth=1.6*s;g.begin
 function ch1Grass(g,x,y,h,col,R){g.fillStyle=col;const n=3+Math.floor(R()*4);for(let k=0;k<n;k++){const bx=x+k*5-n*2.5,hh=h*(.6+R()*.5),bend=(R()-.5)*14;g.beginPath();g.moveTo(bx-2.5,y);g.quadraticCurveTo(bx+bend*.4,y-hh*.6,bx+bend,y-hh);g.quadraticCurveTo(bx+bend*.4+1,y-hh*.55,bx+2.5,y);g.fill();}}
 let ch1Lay=null;
 function ch1Build(){
-  const id=level.id,style=CH1_ROOMS[id],C=CH1_COL;let sd=0;for(const ch of id)sd=(sd*31+ch.charCodeAt(0))%2147483647;const R=ch1Rand(sd||9);
+  const id=level.id,style=ch1StyleOf(id),C=CH1_COL;let sd=0;for(const ch of id)sd=(sd*31+ch.charCodeAt(0))%2147483647;const R=ch1Rand(sd||9);
   const gy=WORLD_H-2*TILE+4,mk=(f,fn)=>{const c=document.createElement('canvas');c.width=Math.ceil(WORLD_W*f+1500);c.height=WORLD_H;fn(c.getContext('2d'),c.width,c.height);return {cv:c,f};};
   const L=[],haze=(g,w,h,a)=>{const gr=g.createLinearGradient(0,h*.35,0,h);gr.addColorStop(0,`rgba(225,232,240,0)`);gr.addColorStop(1,`rgba(225,232,240,${a})`);g.fillStyle=gr;g.fillRect(0,0,w,h);};
   // ① 天光
@@ -9516,7 +9528,7 @@ function ch1Build(){
   const front=[];for(let x=R()*120;x<WORLD_W*1.4+900;x+=60+R()*110){const r=R();front.push({x,top:r<.42,k:r<.42?'vine':r<.75?'grass':'plant',len:40+R()*90,s:.9+R()*.8});}
   ch1Lay={id,L,front,motes:Array.from({length:70},()=>({x:R(),y:R(),z:.3+R()*.9,s:R()*6.283}))};
 }
-function drawCh1Back(sx,sy){if(!ch1Lay||ch1Lay.id!==level.id||(!ch1Lay.art&&ch1Ready())){if(ch1Ready())ch1BuildArt();else ch1Build();}for(const l of ch1Lay.L)ctx.drawImage(l.cv,sx*(1-l.f),0);TT.dark=.3;}
+function drawCh1Back(sx,sy){if(!ch1Lay||ch1Lay.id!==level.id||(!ch1Lay.art&&ch1Ready())){if(ch1Ready())ch1BuildArt();else ch1Build();}for(const l of ch1Lay.L)ctx.drawImage(l.cv,sx*(1-l.f),0);TT.dark=ch1Pal().dark;}
 function drawCh1Front(sx,sy){if(!ch1Lay)return;const C=CH1_COL;
   drawMotes(ch1Lay.motes,sx,sy,'245,250,255');
   if(ch1Lay.art){drawMotes(ch1Lay.motes,sx,sy,'245,250,255');drawCh1FrontArt(sx,sy);return;}
@@ -9539,20 +9551,20 @@ function ch1Put(g,k,x,yb,h,a=0,col='225,232,240',flip=false){const im=ch1T(k,a,c
 // 柱子往上延伸到天花板：柱身用一小段重複接上去（2026-12-11 啊一：「柱子延伸」）
 function ch1Pillar(g,k,x,yb,h,a,col){const w=ch1Put(g,k,x,yb,h,a,col),t=ch1T(k+'t',a,col),th=t.height*w/t.width;for(let y=yb-h-th+.5;y>-th;y-=th-.5)g.drawImage(t,x,y,w,th);return w;}
 function ch1BuildArt(){
-  const id=level.id,style=CH1_ROOMS[id],C=CH1_COL;let sd=0;for(const ch of id)sd=(sd*31+ch.charCodeAt(0))%2147483647;const R=ch1Rand(sd||9);
+  const id=level.id,style=ch1StyleOf(id),C=CH1_COL,PL=ch1Pal();let sd=0;for(const ch of id)sd=(sd*31+ch.charCodeAt(0))%2147483647;const R=ch1Rand(sd||9);
   const gy=WORLD_H-2*TILE+4,mk=(f,fn)=>{const c=document.createElement('canvas');c.width=Math.ceil(WORLD_W*f+1500);c.height=WORLD_H;fn(c.getContext('2d'),c.width,c.height);return {cv:c,f};};
-  const L=[],HZ='225,232,240',hall=style==='hall';
+  const L=[],HZ=PL.hz,hall=style==='hall';
   // ① 天光
-  L.push(mk(.06,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,C.sky0);gr.addColorStop(.7,C.sky1);gr.addColorStop(1,'#b3c0cf');g.fillStyle=gr;g.fillRect(0,0,w,h);
-    g.save();g.globalAlpha=.85;let k=0;for(let x=0;x<w;k++)x+=ch1Put(g,'atmos',x,gy-20,h*.55,0,HZ,k%2===1);g.restore();}));
+  L.push(mk(.06,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,PL.sky[0]);gr.addColorStop(.7,PL.sky[1]);gr.addColorStop(1,PL.sky[2]);g.fillStyle=gr;g.fillRect(0,0,w,h);
+    g.save();g.globalAlpha=PL.atm;let k=0;for(let x=0;x<w;k++)x+=ch1Put(g,'atmos',x,gy-20,h*.55,0,HZ,k%2===1);g.restore();}));
   // ② 遠景灌木＋上面垂下的葉幕
-  L.push(mk(.18,(g,w,h)=>{const g2=gy-56;g.fillStyle='#c7d1dc';g.fillRect(0,g2-8,w,h);let k=0;for(let x=-40;x<w;k++)x+=ch1Put(g,'bgMounds',x,g2+6,96,.3,HZ,k%2===1)-30;
+  L.push(mk(.18,(g,w,h)=>{const g2=gy-56;g.fillStyle=PL.f2;g.fillRect(0,g2-8,w,h);let k=0;for(let x=-40;x<w;k++)x+=ch1Put(g,'bgMounds',x,g2+6,96,.3,HZ,k%2===1)-30;
     for(let x=R()*200;x<w;x+=380+R()*260)ch1Put(g,'canopy',x,120,120,.35,HZ,R()<.5);}));
   // ③ 建築：一整排拱門（迴廊）或尖窗＋拱門（花園）
   L.push(mk(.34,(g,w,h)=>{const g3=gy-26;
     if(hall){let k=0;for(let x=-20;x<w;k++)x+=ch1Put(g,'arches',x,g3,240,.42,HZ)-6;}
     else{for(let x=R()*120;x<w;x+=330+R()*220){const r=R();if(r<.45)ch1Put(g,'b_gazebo',x,g3+4,250,.45,HZ);else if(r<.75)ch1Put(g,'windows',x,g3-30,160,.45,HZ);else ch1Put(g,'arches',x,g3,200,.48,HZ);}}
-    g.fillStyle='#8a9bb1';g.fillRect(0,g3-2,w,h);}));
+    g.fillStyle=PL.f3;g.fillRect(0,g3-2,w,h);}));
   // ④ 中景：柱子、石甕、蕨葉、灌木；迴廊上面垂藤，花園上面葉幕
   const glow=(g,x,y,r,a)=>{const rg=g.createRadialGradient(x,y,0,x,y,r);rg.addColorStop(0,`rgba(255,206,130,${a})`);rg.addColorStop(1,'rgba(255,206,130,0)');g.fillStyle=rg;g.fillRect(x-r,y-r,r*2,r*2);};
   L.push(mk(.55,(g,w,h)=>{const g4=gy-6,P=['pillarB','pillarC','pillarD'];
@@ -9563,7 +9575,7 @@ function ch1BuildArt(){
       for(let x=60+R()*120;x<w;x+=280+R()*200){if(R()<.55){const ww=ch1Put(g,'b_lamppost',x,g4,124,.08,HZ);glow(g,x+ww*.67,g4-66,70,.45);}else ch1Pillar(g,R()<.5?'b_pil1':'b_pil2',x,g4,200,.22,HZ);}
       for(let x=R()*200;x<w;x+=360+R()*260)ch1Put(g,'b_balus',x,g4+4,50,.18,HZ);
       for(let x=R()*200;x<w;x+=420+R()*260)ch1Put(g,'ceilFol',x,140,140,.15,HZ,R()<.5);}
-    g.fillStyle='#5f7088';g.fillRect(0,g4,w,h);}));
+    g.fillStyle=PL.f4;g.fillRect(0,g4,w,h);}));
   // ⑤ 近背景：花園＝深色的地面花叢；迴廊＝深色柱子；兩邊都有深色灌木和蕨葉
   L.push(mk(.8,(g,w,h)=>{if(hall)for(let x=120+R()*100;x<w;x+=300+R()*160)ch1Put(g,'pillarD',x,gy+12,170,.35,'14,20,30');
     else{let k=0;for(let x=-30;x<w;k++)x+=ch1Put(g,k%2?'b_fgG2':'b_fgG1',x,gy+20,62,.28,'14,20,30',R()<.5)+60+R()*160;}
