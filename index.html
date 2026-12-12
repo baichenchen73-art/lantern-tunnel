@@ -928,11 +928,15 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-12.11';
+const GAME_VERSION='2026-12-12.12';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-12.12','主角走路改成只用 24 格裡的 8 張試試',[
+    '照 啊一 12-12 說的：從 24 格裡每隔兩張挑一張（第 1、4、7、10、13、16、19、22 張），一圈還是大約 3 秒',
+    '另外 16 張還留在檔案裡，要換回 24 張很快；判定、走路速度都沒動；公開網站沒有推',
+  ]],
   ['2026-12-12.11','主角走路一圈改成大約 3 秒',[
     '照 啊一 12-12 說的：全速走一圈 24 格大約 3 秒（每秒約 8 張），走慢時跟著放慢',
     '沒改：圖、走路速度、判定都沒動；公開網站沒有推',
@@ -7013,7 +7017,7 @@ function pickPose(o,grounded,heavy,sb){
   const dj=clock-djFlipClk;if(!grounded&&dj<.42)return ['flip2',dj/.42*6.283];
   if(!grounded)return [(o.air||0)<0?'jump1':'fall3',0];
   if(o.cold&&!o.moving)return ['cold',0];
-  if(o.moving)return ['walk'+(1+Math.floor(((o.walk||0)%36.3+36.3)%36.3/36.3*24)%24),0]; // 走路一圈 24 格照順序播，左右兩個方向都用同一圈（12-12 啊一：全速一圈約 3 秒、每秒約 8 張）
+  if(o.moving)return ['walk'+(1+3*(Math.floor(((o.walk||0)%36.3+36.3)%36.3/36.3*8)%8)),0]; // 走路一圈只用 24 格裡每隔兩張的 8 張（第 1、4、7…22 張），左右兩個方向都用同一圈（12-12 啊一：試試 8 張；全速一圈約 3 秒）
   return null;
 }
 let pSwimB=0,pArtClk=0;
