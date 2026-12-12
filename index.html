@@ -928,11 +928,15 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-12.8';
+const GAME_VERSION='2026-12-12.9';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-12.9','主角走路 24 格放慢一半',[
+    '修好（啊一 12-12 回報）：24 格閃太快；現在全速走一圈大約 2 秒，每秒約換 12 張，走慢時跟著放慢',
+    '沒改：圖、走路速度、判定都沒動；公開網站沒有推',
+  ]],
   ['2026-12-12.8','主角走路換成 啊一 畫的 24 格完整一圈，兩腳交替中間的轉換都補齊了',[
     '換圖（啊一 12-12 給的 24 格走路表）：照素材表順序整圈播，左右腳交替中間的過渡格都在，不再只有大步和交錯兩種',
     '素材表本身是透明底，邊緣一圈白邊已經去掉；大小跟原本一樣，以眼睛和腳底對齊，燈光跟著燈籠走',
@@ -7001,7 +7005,7 @@ function pickPose(o,grounded,heavy,sb){
   const dj=clock-djFlipClk;if(!grounded&&dj<.42)return ['flip2',dj/.42*6.283];
   if(!grounded)return [(o.air||0)<0?'jump1':'fall3',0];
   if(o.cold&&!o.moving)return ['cold',0];
-  if(o.moving)return ['walk'+(1+Math.floor(((o.walk||0)%12.566+12.566)%12.566/12.566*24)%24),0]; // 走路一圈 24 格照順序播，左右兩個方向都用同一圈（12-12 啊一，全速一圈約 1 秒）
+  if(o.moving)return ['walk'+(1+Math.floor(((o.walk||0)%25.133+25.133)%25.133/25.133*24)%24),0]; // 走路一圈 24 格照順序播，左右兩個方向都用同一圈（12-12 啊一：閃太快，放慢一半，全速一圈約 2 秒、每秒約 12 張）
   return null;
 }
 let pSwimB=0,pArtClk=0;
