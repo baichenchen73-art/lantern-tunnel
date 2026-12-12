@@ -928,11 +928,16 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-12.5';
+const GAME_VERSION='2026-12-12.6';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-12.6','主角走路放慢一半，不再像抽搐',[
+    '修好（啊一 12-12 回報）：走路八張換得太快看起來像抽搐；現在全速走大約每秒換 8 張，走慢時跟著放慢',
+    '八張照素材表的順序接成一圈，往左走和往右走都是同一圈，往左時整張圖左右翻過來',
+    '沒改：走路速度、判定都沒動；公開網站沒有推',
+  ]],
   ['2026-12-12.5','主角走路換成 啊一 畫的八格，中間格都補上了',[
     '換圖（啊一 12-12 給的走路表）：主角在地上走的時候，從原本三張輪流換成八張一圈：左腳踏出、身體下壓、兩腳交替、右腳踏出、反向撐住，左右腳一來一回剛好一圈，圍巾、衣擺和燈杖也跟著擺',
     '大小跟原本的跑步圖一樣，以臉的位置和腳底對齊，燈光跟著燈籠走',
@@ -6986,7 +6991,7 @@ function pickPose(o,grounded,heavy,sb){
   const dj=clock-djFlipClk;if(!grounded&&dj<.42)return ['flip2',dj/.42*6.283];
   if(!grounded)return [(o.air||0)<0?'jump1':'fall3',0];
   if(o.cold&&!o.moving)return ['cold',0];
-  if(o.moving)return ['walk'+(1+Math.floor(((o.walk||0)%6.283+6.283)%6.283/6.283*8)%8),0]; // 走路八格（12-12 啊一）
+  if(o.moving)return ['walk'+(1+Math.floor(((o.walk||0)%12.566+12.566)%12.566/12.566*8)%8),0]; // 走路八格照順序接成一圈，左右兩個方向都用同一圈（12-12 啊一：換太快像抽搐，放慢一半，全速約每秒 8 張）
   return null;
 }
 let pSwimB=0,pArtClk=0;
