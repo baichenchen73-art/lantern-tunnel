@@ -928,11 +928,24 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-15.2';
+const GAME_VERSION='2026-12-15.3';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-15.3','第四章掘燈者照 Boss 強度標準變難了（待辦 AJ1 第二隻）；映照者的樣子更有角色感（待辦 AJ2 第一隻）',[
+    '掘燈者血量 38 → 68，分成三個階段：打到剩 2/3、1/3 時會停在那裡「換檔」約 1.6 秒（往後倒退、冒蒸汽、這段打不動，打下去只會「鏗」一聲），接著進下一階段——不能一口氣打完',
+    '新規則「鐵甲」：鑽頭每刺一次算一輪，一輪裡最多只能打掉 5 點（第三階段 4 點）；打滿了，車頭會拉下一塊鉚釘鐵甲，打下去「鏗」一聲沒有傷害，等它鑽完下一下（鑽頭刺出去）鐵甲才打開。第一次碰到時有一句提示',
+    '第二階段新招「甩礦車」：地上先出現橘色虛線框和往下的箭頭（落點，約 0.9 秒），礦車掉下來後會往鑽機滾回來，要跳過去；撞到障礙物或鑽機就碎掉',
+    '第三階段拚命招「崩落」：天花板一整段（鑽機前面約 400 像素）先變暗紅、一排紅色箭頭往下指，只有一塊亮著的金色虛線框是安全的；約 1.15 秒後石頭整片砸下來，躲進亮著的那塊就沒事。崩落預告時鑽頭不會刺、礦車和落石也會讓開',
+    '第三階段新招「連刺」：鑽頭刺完、收回後很快再刺一次（預告比較短，一樣會變紅、寫「跳起來！」；第二刺不會讓鐵甲打開）',
+    '落石、鑽頭刺擊照舊；第一階段一次只掉一顆落石（以前打壞第一個散熱孔就變兩顆，改成第二階段才兩顆）；第二階段起落石的間隔拉長約 0.5 秒、預告從 0.9 秒變 1 秒，避免和礦車、崩落擠在一起',
+    '鑽頭刺擊的判定高度從 30 降到 24 像素（鑽頭是前端尖細的三角形，原本跳過鑽尖時常常被看起來沒碰到的地方擦到），跳起來躲比較公平',
+    '修正：以前鑽頭刺出來的那一刻剛好打壞散熱孔，鑽頭會卡在外面整整 3.6 秒（過熱停機時一直會傷人、躲不掉）；現在停機時鑽頭一律收回',
+    '測試：機器人（不開無敵、二段跳、一半場次會放技能、看到預告約 0.2 秒後才反應）打 20 場，贏 5 場（25%）、贏的平均約 63 秒、最快約 58 秒；調整前 3 場都是 6～7 秒打完、完全沒被打中；三個階段都打到、打倒後的劇情與通往第五章的門正常、沒有錯誤；主要倒下原因：落石、鑽頭刺擊、礦車、被夾在障礙物前',
+    '映照者（第二章，原本的小映照者）增強建模，一樣用程式畫，大小、被打到的範圍、攻擊範圍都沒變：背後多一圈碎鏡片排成的「鏡框光環」（慢慢轉；第二階段出現裂痕、第三階段變成淡粉紅）；身後三條會飄的倒影布條（跑起來飄得更長）；三片小鏡片繞著身體轉',
+    '映照者出招前（身上亮紅光那一下）：光環收緊、三片小鏡片全部轉向你、腳下一圈紅色波紋；被打中時身上閃過白色裂痕；眼睛會發一點光；倒下時碎成十片小鏡子往外飛散',
+  ]],
   ['2026-12-15.2','第二章映照者（原本的小映照者）照 Boss 強度標準變難了（待辦 AJ1 第一隻）',[
     '併入 啊一 在電腦上（主對話）的修改：12-12.1～12-15.1（第三章倒影修正、小怪與主角走路的測試圖、取消美術替換、打擊感加強）這次一起推上公開網址',
     '映照者血量變成原本的 1.8 倍；打到剩 60%、30% 時會停在那裡，碎成光點約 1.2 秒（這段打不到），接著在你對面重新出現、馬上撲過來——每一階段都不能一口氣打完',
@@ -9263,18 +9276,33 @@ const DRILL_END=[
   {c:'say',t:'倒映湖⋯⋯結冰了？他又先走一步了。'},
   {c:'cam',x:null,d:.8}
 ];
-function spawnDrill(){if(level&&level.lkArt){spawnLK();return;}dr={x:-60,w:220,hp:38,max:38,vents:[{oy:150,hp:3},{oy:205,hp:3},{oy:262,hp:3}],crushT:0,st:'chase',stallT:0,thrT:3,thrW:0,thrX:0,rockT:2.5,coreHp:6,flash:0,active:false,dead:false,deathT:0,tread:0};}
+function spawnDrill(){if(level&&level.lkArt){spawnLK();return;}dr={x:-60,w:220,hp:DR_HP,max:DR_HP,vents:[{oy:150,hp:3},{oy:205,hp:3},{oy:262,hp:3}],crushT:0,st:'chase',stallT:0,thrT:3,thrW:0,thrX:0,rockT:2.5,coreHp:6,flash:0,active:false,dead:false,deathT:0,tread:0,
+    ph:1,gate:0,mDmg:0,armT:0,carts:[],falls:[],cartT:3,fallT:4,thr2:0};}
+// 待辦 AJ1（2026-12-15 21:13 排程）：掘燈者照 AE1 強度標準——血量提高、三個階段（2/3、1/3 換檔轉場）、每一「鑽」能打掉的血有上限（打滿了前面的鐵甲關上，等它鑽完下一下才打得動）；
+// 第二階段起甩礦車（落點先標出來，落地後往鑽機滾回來，要跳過）；第三階段拚命招「崩落」（整段天花板塌下來，只有亮著的一小塊是安全的）＋連刺
+const DR_HP=68,DR_CAP=[0,5,5,4];
+function drGateAt(d){return d.ph===1?Math.ceil(d.max*2/3):d.ph===2?Math.ceil(d.max/3):0;}
+function drCapped(d){return d.gate>0||d.mDmg>=DR_CAP[d.ph||1];}
 function startDrill(){if(level&&level.lkArt){startLK();return;}if(!dr)spawnDrill();dr.active=true;bossSealed=true;$('bossName').textContent='掘燈者';document.body.classList.add('boss');updateBossBar();setMusic('boss');calmT=.8;}
 function drillFront(){return dr.art?dr.x+20:dr.x+dr.w;}
 function hitDrill(hb){
   if(dr.art){hitLK(hb);return;}
   // 待辦 Q2（2026-12-01.0）：車身正面隨時打得到（扣 1）；發燙的散熱孔、打開後的燈芯核心是弱點（扣 2）
   const d=dr,fx=drillFront(),y0=2*TILE+8;
-  const dmg=(n,x,y,c)=>{hitSet.add(d);d.hp-=n+finB;d.flash=.1;freeze=.05;shake=Math.max(shake,n>1?4:2);sfx('bosshit');burst(x,y,n>1?10:5,c);updateBossBar();
-    if(d.hp<=0){d.hp=0;d.dead=true;d.active=false;d.deathT=0;slowT=.6;shots=[];sfx('bossdie');shake=10;rings.push({x:fx-12,y:y0+178,t:0,c:'255,170,90'});return true;}return false;};
+  // 待辦 AJ1：換檔轉場時、或這一鑽已經打滿上限（鐵甲關上）——打下去只會「鏗」一聲
+  if(drCapped(d)){if(hit(hb,{x:fx-30,y:y0,w:40,h:12*TILE-y0})){hitSet.add(d);sfx('clink');shake=Math.max(shake,2);freeze=Math.max(freeze,.03);
+      const cy=clamp(hb.y+hb.h/2,y0+10,12*TILE-10);for(let k=0;k<(LOW?3:7);k++)parts.push({x:fx+2,y:cy+(Math.random()-.5)*10,vx:40+Math.random()*150,vy:-40-Math.random()*140,life:.2+Math.random()*.15,t:0,c:Math.random()<.6?'#ffffff':'#ffd68c'});
+      if(d.gate<=0&&!trig.drArmHint){trig.drArmHint=true;toast('鐵甲關上了——等它鑽完下一下，再打');}}
+    return;}
+  const dmg=(n,x,y,c)=>{hitSet.add(d);let v=Math.min(n+finB,DR_CAP[d.ph]-d.mDmg);const g=drGateAt(d);
+    if(g>0&&d.hp-v<=g){v=Math.max(0,d.hp-g);}
+    d.hp-=v;d.mDmg+=v;d.flash=.1;freeze=.05;shake=Math.max(shake,n>1?4:2);sfx('bosshit');burst(x,y,n>1?10:5,c);updateBossBar();
+    if(g>0&&d.hp<=g){d.hp=g;d.gate=1.6;d.thrW=0;d.thrX=0;d.thr2=0;d.carts=[];d.falls=[];shots=shots.filter(q=>q.kind!=='rock');d.st=d.st==='core'?'core':'chase';sfx('boom');shake=8;
+      rings.push({x:fx-20,y:y0+180,t:0,c:'255,170,90'});updateBossBar();return true;}
+    if(d.hp<=0){d.hp=0;d.dead=true;d.active=false;d.deathT=0;slowT=.6;shots=[];d.carts=[];d.falls=[];sfx('bossdie');shake=10;rings.push({x:fx-12,y:y0+178,t:0,c:'255,170,90'});return true;}return false;};
   if(d.st==='core'&&hit(hb,{x:fx-34,y:y0+214,w:50,h:96})){d.coreHp--;for(let k=0;k<8;k++)spawnFly(fx-12,y0+178,140);dmg(2,fx-12,y0+252,'#ffcf7a');return;}
   if(d.st!=='core')for(const v of d.vents){if(v.hp<=0)continue;if(hit(hb,{x:fx-14,y:y0+v.oy,w:34,h:36})){v.hp--;if(dmg(2,fx,y0+v.oy+18,'#ffb35a'))return;
-    if(v.hp<=0){d.st='stall';d.stallT=3.6;sfx('boom');shake=7;burst(fx,y0+v.oy+18,24,'#cccccc');if(!trig.ventHint){trig.ventHint=true;toast('散熱孔壞了！掘燈者過熱停下來了');}
+    if(v.hp<=0){d.st='stall';d.stallT=3.6;d.thrW=0;d.thrX=0;d.thr2=0;sfx('boom');shake=7;burst(fx,y0+v.oy+18,24,'#cccccc');if(!trig.ventHint){trig.ventHint=true;toast('散熱孔壞了！掘燈者過熱停下來了');}
       if(d.vents.every(z=>z.hp<=0)){d.st='core';toast('外殼打開了！打它的燈芯核心（傷害加倍）');}}
     return;}}
   if(hit(hb,{x:fx-24,y:y0,w:28,h:12*TILE-y0})){dmg(1,fx-4,clamp(hb.y+hb.h/2,y0+10,12*TILE-10),'#c8b8a8');
@@ -9286,27 +9314,60 @@ function updateDrill(dt){
   if(d.dead){d.deathT+=dt;if(Math.random()<dt*30)burst(drillFront()-Math.random()*d.w,2*TILE+Math.random()*300,3,'#888');
     if(d.deathT>1.6&&!trig.drillEnd){trig.drillEnd=true;playCS(DRILL_END,()=>{calmT=.6;},null,true);}return;}
   if(!d.active)return;
-  const endX=(W-14)*TILE,fx=drillFront();
+  const endX=(W-14)*TILE,fx=drillFront(),pc=p.x+p.w/2,FL=12*TILE;
+  // 待辦 AJ1：換檔轉場——往後倒退一段、冒蒸汽，打不動；結束時進入下一階段
+  if(d.gate>0){d.gate-=dt;if(d.x>-60)d.x=Math.max(-60,d.x-120*dt);d.tread-=120*dt;
+    if(Math.random()<dt*40)parts.push({x:fx-20-Math.random()*60,y:2*TILE+20+Math.random()*80,vx:-30+Math.random()*60,vy:-60-Math.random()*40,life:.9,t:0,c:'rgba(220,220,220,.6)'});
+    if(d.gate<=0){d.gate=0;d.ph=Math.min(3,d.ph+1);d.mDmg=0;d.thrT=1.6;d.rockT=1.4;d.cartT=1.2;d.fallT=2.5;shake=6;sfx('boom');
+      toast(d.ph===2?'掘燈者換檔了——它開始把礦車甩出來！':'巨燈燒得通紅⋯⋯整條礦道都在晃！');}
+    if(p.x<drillFront()+2)p.x=drillFront()+2;return;}
   const pinned=p.x-fx<6&&(solid(Math.floor((p.x+p.w+2)/TILE),Math.floor((p.y+p.h-4)/TILE))||solid(Math.floor((p.x+p.w+2)/TILE),Math.floor((p.y+4)/TILE)));
   if(d.st==='chase'&&!pinned){let sp=78;if(p.x-fx>460)sp=170;if(fx<endX){d.x+=sp*dt;d.tread+=sp*dt;}}
   if(d.crushT>0)d.crushT-=dt;
   if(pinned&&d.st==='chase'&&d.crushT<=0&&invuln<=0&&calmT<=0){d.crushT=1.8;hurt(fx+40);if(dying>0)return;}
   else if(d.st==='stall'){d.stallT-=dt;if(Math.random()<dt*20)parts.push({x:fx-10,y:2*TILE+40+Math.random()*260,vx:-20,vy:-40,life:.8,t:0,c:'rgba(200,200,200,.6)'});if(d.stallT<=0)d.st='chase';}
+  const falling=d.falls.length>0;
+  // 待辦 AJ1：以前散熱孔在鑽頭刺出來時被打壞，鑽頭會卡在外面整整 3.6 秒（一直會傷人）——停機時一律收回
+  if(d.st==='stall'){d.thrW=0;d.thrX=0;d.thr2=0;}
   if(d.st!=='stall'){
-    d.thrT-=dt;
-    if(d.thrT<=0&&d.thrW<=0){d.thrW=.7;}
+    d.thrT-=dt;if(falling)d.thrT=Math.max(d.thrT,.9);
+    if(d.thrT<=0&&d.thrW<=0&&d.thrX<=0){d.thrW=.7;}
     const brk=d.vents.filter(v=>v.hp<=0).length;
-    if(d.thrW>0){d.thrW-=dt;if(d.thrW<=0){d.thrX=.35;d.thrT=d.st==='core'?2:3.2-brk*.5;sfx('dash');}}
-    if(d.thrX>0)d.thrX-=dt;
-    d.rockT-=dt;if(d.rockT<=0){d.rockT=d.st==='core'?1.6:2.4-brk*.3;const rx=p.x+p.w/2+(Math.random()-.5)*40;
-      shots.push({kind:'rock',x:rx,y:2*TILE+10,vx:0,vy:0,r:10,t:0,warn:.9,life:4});
-      if(brk>=1||d.st==='core'){const ax=clamp(rx+clamp(p.vx*.9,-120,120)+(Math.abs(p.vx)<40?(Math.random()<.5?-1:1)*64:0),drillFront()+30,WORLD_W-2*TILE);
+    if(d.thrW>0){d.thrW-=dt;if(d.thrW<=0){d.thrX=.35;if(d.thr2>=0)d.mDmg=0;d.thrT=(d.st==='core'?2.4:3.4-brk*.4)-(d.ph-1)*.25;sfx('dash');
+      if(d.ph>=3&&!d.thr2&&Math.random()<.6)d.thr2=.4;}}
+    if(d.thrX>0){d.thrX-=dt;if(d.thrX<=0&&d.thr2>0){d.thrX=0;}}
+    // 第三階段「連刺」：收回來之後很快再刺一次（預告比較短，但一樣會變紅、寫「跳起來！」）
+    if(d.thr2>0&&d.thrX<=0&&d.thrW<=0){d.thr2-=dt;if(d.thr2<=0){d.thr2=-1;d.thrW=.55;}}
+    if(d.thrW<=0&&d.thrX<=0&&d.thr2<0)d.thr2=0;
+    d.rockT-=dt;if(d.rockT<=0&&!falling){d.rockT=d.st==='core'?1.9:2.4-brk*.3+(d.ph>=2?.5:0);const rx=pc+(Math.random()-.5)*40;
+      shots.push({kind:'rock',x:rx,y:2*TILE+10,vx:0,vy:0,r:10,t:0,warn:d.ph>=2?1:.9,life:4});
+      if((brk>=1&&d.ph>=2)||d.st==='core'){const ax=clamp(rx+clamp(p.vx*.9,-120,120)+(Math.abs(p.vx)<40?(Math.random()<.5?-1:1)*64:0),drillFront()+30,WORLD_W-2*TILE);
         if(Math.abs(ax-rx)>30)shots.push({kind:'rock',x:ax,y:2*TILE+10,vx:0,vy:0,r:10,t:0,warn:.9,life:4});}}
+    // 第二階段起：甩礦車——先在地上標出落點，落地後往鑽機滾回來
+    if(d.ph>=2){d.cartT-=dt;if(d.cartT<=0&&!falling&&d.carts.length<2){d.cartT=d.ph===2?4.6:6.2;
+      let cx=clamp(pc+120+Math.random()*90,fx+140,WORLD_W-3*TILE);
+      for(let k=0;k<6;k++){const c0=Math.floor((cx-20)/TILE),c1=Math.floor((cx+20)/TILE);if(!solid(c0,11)&&!solid(c1,11))break;cx+=TILE;}
+      d.carts.push({x:cx,t:0,warn:.9,st:'warn',vx:0,hit:false});sfx('dash');}}
+    // 第三階段拚命招「崩落」：天花板一整段塌下來，只有亮著的那一小塊是安全的
+    if(d.ph>=3){d.fallT-=dt;if(d.fallT<=0&&!falling&&d.thrW<=0&&d.thrX<=0){d.fallT=7.2;const a=fx+16,b=Math.min(WORLD_W-TILE,fx+16+400);
+      const gx=clamp(pc+(Math.random()<.5?-1:1)*(50+Math.random()*80),a+40,b-40);
+      d.falls.push({a,b,gx,gw:64,t:0,warn:1.15,d:.4,hit:false});d.cartT=Math.max(d.cartT,2.6);shake=4;sfx('boom');
+      if(!trig.drFallHint){trig.drFallHint=true;toast('天花板要塌了！躲到亮著的那一塊');}}}
   }
+  for(let i=d.carts.length-1;i>=0;i--){const q=d.carts[i];q.t+=dt;
+    if(q.st==='warn'){if(q.t>=q.warn){q.st='roll';q.vx=-175;shake=Math.max(shake,3);sfx('boom');burst(q.x,FL-6,8,'#8a7a70');}continue;}
+    q.x+=q.vx*dt;const fc=Math.floor((q.x-18)/TILE);
+    if(solid(fc,11)||q.x-18<=drillFront()){burst(q.x,FL-12,14,'#7a6050');sfx('poof');d.carts.splice(i,1);continue;}
+    if(!q.hit&&invuln<=0&&calmT<=0&&hit({x:p.x+3,y:p.y+3,w:p.w-6,h:p.h-6},{x:q.x-17,y:FL-24,w:34,h:22})){q.hit=true;hurt(q.x);if(dying>0)return;}}
+  for(let i=d.falls.length-1;i>=0;i--){const q=d.falls[i];q.t+=dt;
+    if(q.t<q.warn){if(Math.random()<dt*30)parts.push({x:q.a+Math.random()*(q.b-q.a),y:2*TILE+4,vx:0,vy:40,life:.6,t:0,c:'rgba(150,130,110,.8)'});continue;}
+    if(!q.boom){q.boom=1;shake=Math.max(shake,7);sfx('boom');for(let k=0;k<(LOW?8:18);k++){const x=q.a+Math.random()*(q.b-q.a);if(Math.abs(x-q.gx)>q.gw/2)parts.push({x,y:2*TILE+10,vx:(Math.random()-.5)*40,vy:200+Math.random()*200,life:.7,t:0,c:'#6a5a50'});}}
+    if(!q.hit&&invuln<=0&&calmT<=0&&pc>q.a&&pc<q.b&&Math.abs(pc-q.gx)>q.gw/2-6){q.hit=true;hurt(pc+(pc<q.gx?-1:1)*20);if(dying>0)return;}
+    if(q.t>q.warn+q.d)d.falls.splice(i,1);}
   const ext=d.thrX>0?90:0;
   if(invuln<=0&&calmT<=0){
     const pb={x:p.x+3,y:p.y+3,w:p.w-6,h:p.h-6};
-    if(ext&&hit(pb,{x:fx,y:12*TILE-30,w:ext+40,h:30})){hurt(fx);if(dying>0)return;}
+    if(ext&&hit(pb,{x:fx,y:12*TILE-24,w:ext+40,h:24})){hurt(fx);if(dying>0)return;}
   }
   if(p.x<fx+2)p.x=fx+2;
 }
@@ -9337,8 +9398,39 @@ function drawDrill(dt){
   if(d.st==='core'){const ky=y0+252;ctx.strokeStyle=OUT;ctx.lineWidth=2;ctx.beginPath();ctx.arc(fx-12,ky,28,0,6.283);fs(d.flash>0?'#fff':'#ffcf7a');
     glowAt(fx-12,ky,70,.8,'255,200,120');ctx.fillStyle='#fff3c4';ctx.beginPath();ctx.arc(fx-12,ky,10+Math.sin(clock*8)*2,0,6.283);ctx.fill();lights.push({x:fx-12,y:ky,r:180,c:'255,200,120',g:.3});}
   if(d.st==='stall'){ctx.font='bold 14px "Noto Serif TC",serif';ctx.textAlign='center';ctx.fillStyle=`rgba(255,226,170,${.6+.4*Math.sin(clock*8)})`;ctx.fillText('過熱停機！',fx-d.w/2,y0+20);ctx.textAlign='left';}
+  // 待辦 AJ1：鐵甲（這一鑽打滿了）／換檔轉場
+  if(!d.dead&&drCapped(d)){const ax=fx-28,al2=d.gate>0?.95:.9;ctx.save();ctx.globalAlpha*=al2;ctx.strokeStyle=OUT;ctx.lineWidth=2;
+    rr(ax,y0+30,30,h-60,6);fs('#5c5660');ctx.strokeStyle='#3a3540';ctx.lineWidth=1.4;
+    for(let k=0;k<7;k++){const yy=y0+52+k*(h-100)/6;ctx.beginPath();ctx.moveTo(ax+4,yy);ctx.lineTo(ax+26,yy);ctx.stroke();ctx.fillStyle='#9a929c';ctx.beginPath();ctx.arc(ax+8,yy-6,2,0,6.283);ctx.arc(ax+22,yy-6,2,0,6.283);ctx.fill();}
+    ctx.restore();
+    if(d.gate>0){ctx.save();ctx.font='bold 15px "Noto Serif TC",serif';ctx.textAlign='center';ctx.fillStyle=`rgba(255,210,150,${.6+.4*Math.sin(clock*10)})`;ctx.fillText('換檔⋯⋯',fx-d.w/2,y0+20);ctx.restore();}}
+  // 礦車：先標落點，落地後往鑽機滾
+  for(const q of d.carts){const FL=12*TILE;
+    if(q.st==='warn'){const k=q.t/q.warn;ctx.save();ctx.strokeStyle=`rgba(255,200,120,${.55+.45*Math.sin(clock*16)})`;ctx.lineWidth=2;ctx.setLineDash([5,4]);
+      ctx.strokeRect(q.x-19,FL-26,38,24);ctx.setLineDash([]);ctx.fillStyle='rgba(255,190,110,.18)';ctx.fillRect(q.x-19,FL-26,38,24);
+      ctx.beginPath();ctx.moveTo(q.x-8,FL-40);ctx.lineTo(q.x,FL-31);ctx.lineTo(q.x+8,FL-40);ctx.stroke();
+      const cy=2*TILE+20+(FL-50-2*TILE)*k*k;ctx.globalAlpha=.85;drawMineCart(q.x,cy+22,k*6);ctx.restore();}
+    else drawMineCart(q.x,FL,clock*-12);}
+  // 崩落：天花板裂開，整段變暗紅，只有安全的那一塊亮著
+  for(const q of d.falls){const FL=12*TILE,top=2*TILE;ctx.save();
+    if(q.t<q.warn){const bl=.5+.5*Math.sin(clock*18);
+      ctx.fillStyle=`rgba(120,30,20,${.26+.12*bl})`;ctx.fillRect(q.a,top,q.gx-q.gw/2-q.a,FL-top);ctx.fillRect(q.gx+q.gw/2,top,q.b-q.gx-q.gw/2,FL-top);
+      ctx.strokeStyle=`rgba(255,120,90,${.55+.4*bl})`;ctx.lineWidth=2.2;for(let x=q.a+16;x<q.b-8;x+=34){if(Math.abs(x-q.gx)<q.gw/2+8)continue;const ay=FL-46+((q.t*60+x)%10);ctx.beginPath();ctx.moveTo(x-6,ay);ctx.lineTo(x,ay+8);ctx.lineTo(x+6,ay);ctx.moveTo(x,ay-12);ctx.lineTo(x,ay+8);ctx.stroke();}
+      ctx.strokeStyle='rgba(40,20,16,.9)';ctx.lineWidth=2;ctx.beginPath();let x=q.a;ctx.moveTo(x,top+3);while(x<q.b){x+=14;ctx.lineTo(x,top+3+((x*7)%9));}ctx.stroke();
+      ctx.fillStyle='rgba(255,236,170,.3)';ctx.fillRect(q.gx-q.gw/2,top,q.gw,FL-top);
+      ctx.strokeStyle=`rgba(255,226,150,${.6+.4*bl})`;ctx.lineWidth=2;ctx.setLineDash([6,5]);ctx.strokeRect(q.gx-q.gw/2,FL-34,q.gw,32);ctx.setLineDash([]);
+      glowAt(q.gx,FL-16,40,.4,'255,220,150');}
+    else{const k=(q.t-q.warn)/q.d;ctx.fillStyle='#5a4a42';ctx.strokeStyle=OUT;ctx.lineWidth=1.5;
+      for(let x=q.a+10;x<q.b;x+=26){if(Math.abs(x-q.gx)<q.gw/2)continue;const yy=top+(FL-top)*Math.min(1,k*1.3+((x*13)%7)/30);ctx.beginPath();ctx.moveTo(x-9,yy-6);ctx.lineTo(x+2,yy-11);ctx.lineTo(x+10,yy-2);ctx.lineTo(x+4,yy+8);ctx.lineTo(x-8,yy+6);ctx.closePath();ctx.fill();ctx.stroke();}}
+    ctx.restore();}
   ctx.restore();
 }
+function drawMineCart(x,fl,rot){ctx.save();ctx.strokeStyle=OUT;ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(x-17,fl-24);ctx.lineTo(x+17,fl-24);ctx.lineTo(x+13,fl-7);ctx.lineTo(x-13,fl-7);ctx.closePath();ctx.fillStyle='#6a4a32';ctx.fill();ctx.stroke();
+  ctx.fillStyle='#2a2428';ctx.beginPath();ctx.arc(x-6,fl-25,5,Math.PI,0);ctx.arc(x+5,fl-26,6,Math.PI,0);ctx.fill();
+  ctx.strokeStyle='#3a2a20';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(x-15,fl-17);ctx.lineTo(x+15,fl-17);ctx.stroke();
+  for(const wx of [-9,9]){ctx.save();ctx.translate(x+wx,fl-5);ctx.rotate(rot);ctx.strokeStyle=OUT;ctx.lineWidth=1.6;ctx.fillStyle='#3a3438';ctx.beginPath();ctx.arc(0,0,5,0,6.283);ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(-4,0);ctx.lineTo(4,0);ctx.stroke();ctx.restore();}
+  ctx.restore();}
 // ── 燈鍊設計 第二版（2026-12-11 10:26 啊一：「boss太沒有立體感了，boss改上圖。招式等你自己設計」）──
 // 守燈人＝手化成羽翼、雙腳合起的鍊之守燈人：一直飄在空中（不會在地上跳），胸前纏著鎖鍊、垂著燈；背後一條粗鍊鍊在左邊的鐵樁上
 // 立體感：翅膀和身體分開畫，會拍動；身體跟著拍翅上下起伏、往移動方向傾斜；地上影子隨高度變大變小；燈鍊用程式畫、會甩動
@@ -10678,13 +10770,53 @@ function drawMirror(dt){
   if(m.st==='gate'){glowAt(cx,gy-14,26,.3+.3*Math.sin(clock*30),'220,240,255');return;}
   if(m.st==='wind')glowAt(cx,gy-14,32,.55,m.echoN>0?'255,90,120':'255,120,140');
   if(m.weakT>0&&!m.dead)glowAt(cx,gy-14,30,.35+.25*Math.sin(clock*14),'255,214,140');
+  drawMirrorPlus(m,cx,gy,a,0);
   drawTraveler({x:cx,y:gy,face:m.face,k:.3,col:MIRROR_COL,wind:clamp(Math.abs(m.vx)/300,0,1),air:m.g?0:clamp(m.vy/500,-1,1),walk:m.walk,
     moving:m.g&&Math.abs(m.vx)>20,lean:m.st==='lunge'?.2:0,atk:m.swT>0?m.swT/.16:0,eyes:'open',lamp:true,lampAng:0,alpha:a,seed:9});
   glowAtWorldPending.length=0;
   ctx.save();ctx.globalAlpha=a;ctx.strokeStyle=m.phase>=2?`rgba(255,140,160,${.55+.3*Math.sin(clock*6)})`:'rgba(255,255,255,.75)';ctx.lineWidth=.9;ctx.beginPath();
   ctx.moveTo(cx-4,gy-30);ctx.lineTo(cx+1,gy-22);ctx.lineTo(cx-2,gy-14);ctx.moveTo(cx+5,gy-26);ctx.lineTo(cx+2,gy-19);ctx.moveTo(cx-6,gy-12);ctx.lineTo(cx-1,gy-8);ctx.stroke();ctx.restore();
   if(m.swT>0){const al=m.swT/.16,base=m.face>0?0:Math.PI;ctx.save();ctx.strokeStyle=`rgba(230,245,255,${al*.85})`;ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();ctx.arc(cx,m.y+p.h/2,26,base-1,base+1);ctx.stroke();ctx.restore();}
+  drawMirrorPlus(m,cx,gy,a,1);
   lights.push({x:cx,y:gy-16,r:70,s:.5,c:'220,240,255',g:.12});
+}
+// 待辦 AJ2 第一隻（2026-12-15 21:13 排程）：映照者「增強建模」——一樣用程式畫，大小、受擊與攻擊範圍都不變
+// 後層：背後一圈「鏡框光環」（碎鏡片排成的圈，慢慢轉；第二階段出現裂痕、第三階段帶一點粉紅）、身後三條會飄的倒影布條
+// 前層：繞著身體轉的三片小鏡片、發光的眼、出招前（wind）鏡片全部轉向你＋腳下一圈波紋、被打中時身上閃過白色裂痕、倒下時碎成一片片鏡子
+function drawMirrorPlus(m,cx,gy,a,layer){
+  const lowk=LOW?.6:1,ph=m.phase||1,f=m.face||1,cy=gy-15,hit=(m.flash||0)>0,wind=m.st==='wind'||m.st==='lunge',tint=ph>=3?'255,200,215':'225,242,255';
+  ctx.save();ctx.globalAlpha=a;ctx.lineJoin='round';ctx.lineCap='round';
+  if(m.dead){if(layer===1){const k=Math.min(1,m.deathT/1.2);for(let i=0;i<10;i++){const an=i*2.39+.4,r=6+k*(40+i*3),x=cx+Math.cos(an)*r,y=cy+Math.sin(an)*r*.8+k*k*30;
+        ctx.save();ctx.translate(x,y);ctx.rotate(an+k*6);ctx.globalAlpha=a*(1-k*.6);ctx.beginPath();ctx.moveTo(0,-5);ctx.lineTo(3.5,2);ctx.lineTo(-3,3);ctx.closePath();
+        ctx.fillStyle='rgba(230,245,255,.85)';ctx.fill();ctx.strokeStyle='rgba(60,80,100,.8)';ctx.lineWidth=.8;ctx.stroke();ctx.restore();}}
+    ctx.restore();return;}
+  if(layer===0){
+    // 鏡框光環
+    const hr=wind?14:17,hy=gy-27,rot=clock*(wind?2.2:.6);
+    ctx.strokeStyle=`rgba(${tint},${.45+.15*Math.sin(clock*3)})`;ctx.lineWidth=1.4;ctx.beginPath();ctx.ellipse(cx-f*2,hy,hr,hr*1.08,0,0,6.283);ctx.stroke();
+    const n=LOW?6:9;for(let i=0;i<n;i++){const an=rot+i*6.283/n,x=cx-f*2+Math.cos(an)*hr,y=hy+Math.sin(an)*hr*1.08;
+      ctx.save();ctx.translate(x,y);ctx.rotate(an);ctx.beginPath();ctx.moveTo(-1.6,0);ctx.lineTo(0,-3.4);ctx.lineTo(1.6,0);ctx.lineTo(0,1.6);ctx.closePath();
+      ctx.fillStyle=`rgba(${tint},.85)`;ctx.fill();ctx.strokeStyle='rgba(60,80,100,.5)';ctx.lineWidth=.5;ctx.stroke();ctx.restore();}
+    if(ph>=2){ctx.strokeStyle='rgba(40,60,80,.55)';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(cx-f*2+hr*.7,hy-hr*.7);ctx.lineTo(cx-f*2+hr*.35,hy-hr*.2);ctx.lineTo(cx-f*2+hr*.55,hy+hr*.1);ctx.stroke();}
+    // 身後會飄的倒影布條
+    const sway=clamp(Math.abs(m.vx||0)/300,0,1);
+    for(let i=0;i<3;i++){const ox=cx-f*4,oy=gy-17+i*3,len=(11+i*3)*(1+sway*.5),w=Math.sin(clock*3.4+i*1.7)*3;
+      ctx.beginPath();ctx.moveTo(ox,oy);ctx.quadraticCurveTo(ox-f*len*.5,oy-2+w,ox-f*len,oy+3+w*1.4);ctx.lineTo(ox-f*len*.9,oy+5+w);ctx.quadraticCurveTo(ox-f*len*.45,oy+3+w*.6,ox,oy+2.5);ctx.closePath();
+      ctx.fillStyle=`rgba(${tint},${.22-i*.04})`;ctx.fill();ctx.strokeStyle=`rgba(255,255,255,${.35-i*.08})`;ctx.lineWidth=.7;ctx.stroke();}
+    if(wind){ctx.strokeStyle=`rgba(255,140,160,${.5+.4*Math.sin(clock*20)})`;ctx.lineWidth=1.2;ctx.beginPath();ctx.ellipse(cx,gy,10+Math.sin(clock*12)*2,2.6,0,0,6.283);ctx.stroke();}
+  }else{
+    // 繞身體的三片小鏡片（出招前全部轉向你）
+    const n=LOW?2:3;for(let i=0;i<n;i++){let an=clock*1.8+i*6.283/n,x=cx+Math.cos(an)*14,y=cy-3+Math.sin(an)*5,r=an;
+      if(wind){x=cx+f*(8+i*4);y=cy-8+i*6;r=f>0?0:Math.PI;}
+      const back=!wind&&Math.sin(an)<0;ctx.save();ctx.globalAlpha=a*(back?.45:1)*lowk;ctx.translate(x,y);ctx.rotate(r);
+      ctx.beginPath();ctx.moveTo(4,0);ctx.lineTo(-1.5,-2.6);ctx.lineTo(-3,0);ctx.lineTo(-1.5,2.6);ctx.closePath();ctx.fillStyle=wind?'rgba(255,190,205,.9)':'rgba(235,248,255,.9)';ctx.fill();
+      ctx.strokeStyle='rgba(60,80,100,.8)';ctx.lineWidth=.7;ctx.stroke();ctx.restore();}
+    // 發光的眼
+    if(!LOW)glowAt(cx+f*2,gy-21,7,.35+.15*Math.sin(clock*5),ph>=3?'255,170,190':'230,245,255');
+    // 被打中：身上閃過白色裂痕
+    if(hit){ctx.strokeStyle='rgba(255,255,255,.95)';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(cx-5,gy-26);ctx.lineTo(cx,gy-18);ctx.lineTo(cx-3,gy-12);ctx.lineTo(cx+2,gy-6);ctx.moveTo(cx,gy-18);ctx.lineTo(cx+6,gy-20);ctx.stroke();}
+  }
+  ctx.restore();
 }
 function drawPostmanFig(x,y,face,k){
   const lw=1.25/k,bob=Math.abs(Math.sin(clock*2.4))*1.5;
