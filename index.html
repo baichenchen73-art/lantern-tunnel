@@ -928,11 +928,18 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-15.0';
+const GAME_VERSION='2026-12-15.1';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-15.1','打擊感加強：打中噴白光、震動更大；打到牆壁「鏘」一聲往後退；空中打中會往上彈',[
+    '新增（啊一 12-15）：打中敵人和 Boss 時，打中的地方會噴出一團白光（中間最亮、往外放射幾道白線，還有白色火星飛散），畫面震動比原本大（一般一下約大一倍，連段最後一下更大）；技能打中小怪也有',
+    '新增（啊一 12-15）：普攻沒打到敵人、而是砍到牆壁或石頭時，會「鏘」一聲（高高的金屬聲），刀口冒出白色和金色的火星，畫面輕輕一震、停頓一下，主角往後退一小步（在空中退得少一點）；每一下揮擊最多鏘一次，迴旋斬不算',
+    '新增（啊一 12-15）：在空中普攻打中怪物或 Boss 時，主角會往上彈一段（每一下揮擊彈一次），可以在空中連續打；倒立的時候往反方向彈；坐船、飛行、游泳時不會彈',
+    '「流暢」模式下火星數量自動減少；設定裡關掉「畫面震動」時，震動照樣不會出現',
+    '沒改：傷害、判定範圍、Boss 血量都沒動',
+  ]],
   ['2026-12-15.0','取消美術替換：畫面回到公開版的樣子，第十章進度不變',[
     '照 啊一 12-15 說的：「美術替換」整個取消，主角、小怪、Boss、Boss 房、第一／二／四章的分層場景、生命值小紙燈，全部改回公開版原本的畫法（測試版和公開網址現在看起來一樣）',
     '因此跟著新造型做的手感也回到公開版：主角突刺不再往前衝、重擊不再先跳起來轉一圈；第二章映照者回到原本的小映照者（新造型專用的三道射線拚命招一起收掉）；第四章 Boss 回到掘燈者的長礦道',
@@ -4134,7 +4141,7 @@ const speck=(i,j)=>((i*73856093)^(j*19349663))>>>0;
 let maxHp=5;
 const p={x:0,y:0,w:20,h:26,vx:0,vy:0,grounded:false,coyote:0,buffer:0,cut:false,face:1,sq:0,safe:{x:0,y:0},sleep:false};
 let quietInv=0;// 待辦 M2（2026-11-22.1）：上下船的短暫保護，不閃爍、不算受傷
-let hitMarks=[];// 待辦 Z2／Z3（2026-12-08.0）：普攻連段與擊中反饋
+let hitMarks=[],hitGlows=[];const AIR_POGO=250;// 2026-12-15 啊一：打中噴白光// 待辦 Z2／Z3（2026-12-08.0）：普攻連段與擊中反饋
 let heavyT=0;const HEAVY_T=.3;let cmbN=0,cmbWin=0,atkBuf=0,cmbK='h',cmbDmg=1,cmbAir=0,dashEndT=9,dmgNums=[],bossWob=0,finB=0;
 const CMB={h:{t:.12,cd:.24,w:36,h:36,dy:0,sl:.16},t:{t:.12,cd:.24,w:54,h:22,dy:3,sl:.15},s:{t:.14,cd:.28,w:58,h:46,dy:-2,sl:.2},d:{t:.15,cd:.46,w:46,h:52,dy:-10,sl:.22},a1:{t:.12,cd:.24,w:38,h:38,dy:0,sl:.16},a2:{t:.14,cd:.34,w:46,h:52,dy:-6,sl:.22,ring:1},dt:{t:.14,cd:.32,w:74,h:22,dy:3,sl:.18}};// 待辦 U-①：普通攻擊打中時的手繪「打擊印」
 let hp=maxHp,invuln=0,stunP=0,atkT=0,atkCd=0,slashT=0,hitSet=new Set(),freeze=0,shake=0,dying=0,fadeIn=0,calmT=0;
@@ -4283,7 +4290,7 @@ function loadRoom(id){
   props=level.props.map(q=>({...q}));initThaw();
   npcs=(level.npcs||[]).filter(n=>story.npc[n.id]!=='seal'&&!(n.id==='fox'&&F.companion)).map(n=>({...n,x:n.c*TILE+2,y:n.g*TILE-34,w:28,h:34,a:1,fade:false,face:-1}));actors={};
   TT=level.dual?dualTheme(0):(THEMES[id]||THEMES.R3);buildTerrain();setMusic(roomTrack(id));
-  spawnEnemies();parts.length=0;hitMarks.length=0;if(coins.length&&mode==='play'){wallet+=coins.length;updateCoin();}coins=[];pshots=[];skCast=0;skFx=[];skWalls=[];skZones=[];skDelay=[];frostClear();scarf=[];shots=[];boss=null;ib=null;tb=null;kb=null;sb=null;yb=null;bossSealed=false;document.body.classList.remove('boss');
+  spawnEnemies();parts.length=0;hitMarks.length=0;hitGlows.length=0;if(coins.length&&mode==='play'){wallet+=coins.length;updateCoin();}coins=[];pshots=[];skCast=0;skFx=[];skWalls=[];skZones=[];skDelay=[];frostClear();scarf=[];shots=[];boss=null;ib=null;tb=null;kb=null;sb=null;yb=null;bossSealed=false;document.body.classList.remove('boss');
   refreshPortals();mirror=null;hist=[];gb=null;grav=1;SH=[];hook=null;dr=null;document.body.classList.remove('nearHook');bubbles=[];document.body.classList.toggle('uw',level.waterTop!=null);lastOxyF=-1;
   waters=(level.water||[]).map(w=>({x0:w.a*TILE,x1:w.b*TILE,y:w.g*TILE+8,ink:!!w.ink}));initBoats();p.wet=false;kindleT=0;kindleTarget=null;nearSconceOn=false;document.body.classList.remove('nearSconce');
   realm=initRealm();
@@ -5705,6 +5712,7 @@ function sfx(name){
     case 'buy':bell(880,.4,.07);bell(1320,.5,.05,sfxBus,.07);break;
     case 'portal':tone(220,1.1,{type:'triangle',vol:.1,slide:3,rev:.6});noise(.9,{vol:.07,type:'bandpass',freq:300,slideTo:2500,rev:.5});break;
     case 'splash':noise(.35,{vol:.18,type:'bandpass',freq:1200,slideTo:300,q:.7,rev:.2});break;
+    case 'clink':bell(r(2300,2700),.35,.07);bell(r(3400,3900),.25,.04,sfxBus,.01);noise(.06,{vol:.16,type:'highpass',freq:3500});tone(r(900,1000),.05,{type:'square',vol:.03,rev:.05});break;
     case 'crystal':for(let i=0;i<6;i++)bell(r(1500,3000),.6,.045,sfxBus,i*.03);noise(.25,{vol:.13,type:'highpass',freq:2500});break;
     case 'blip':tone(r(560,620),.05,{type:'triangle',vol:.03,rev:0});break;
     case 'click':tone(700,.06,{type:'triangle',vol:.05,rev:.05});break;
@@ -6006,6 +6014,17 @@ const ATK_BASE=100,CMB_MUL={h:1,t:1.1,s:1.25,d:2,a1:1,a2:1.6,dt:1.3},CMB_NO={h:'
 const DMG_SRC={h:'橫砍',t:'突刺',s:'長槍掃',d:'下劈',a1:'空中斬',a2:'迴旋斬',dt:'衝刺突刺',dash:'衝刺',dj:'二段跳',slam:'砸地',sk:'技能',fox:'小燈精'};
 function rollDmg(units,kind){const b=Math.round(ATK_BASE*(.9+Math.random()*.2)),m=CMB_MUL[kind]||1,v=Math.max(1,Math.round(b*m*units));
   let f=(kind in CMB_MUL?'普攻':DMG_SRC[kind]||'普攻')+' '+b;if(m!==1)f+=' × '+(CMB_NO[kind]?'連段'+CMB_NO[kind]:DMG_SRC[kind])+' '+m;if(units!==1)f+=' × 威力 '+units;return {v,f:f+' ＝ '+v};}
+// 2026-12-15 啊一：打中敵人畫面震動、噴出白光
+function hitGlow(x,y,big){if(hitGlows.length<10)hitGlows.push({x,y,t:0,d:big?.22:.16,big:!!big,r:Math.random()*6.28});
+  const n=LOW?3:(big?9:6);for(let k=0;k<n;k++){const a=Math.random()*6.283,v=120+Math.random()*(big?260:180);parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-30,life:.18+Math.random()*.16,t:0,c:Math.random()<.7?'#ffffff':'#fff3c4'});}}
+// 2026-12-15 啊一：普攻打到牆壁、地面「鏘」一聲、冒火花、主角微微後退
+function wallClink(hb){if(!grid||!grid.length)return false;const fx=p.face>0?hb.x+hb.w-3:hb.x+3,cy=hb.y+hb.h/2;
+  for(const dy of [0,-hb.h*.3,hb.h*.3]){const i=Math.floor(fx/TILE),j=Math.floor((cy+dy)/TILE);if(j<0||j>=grid.length||i<0||i>=grid[0].length)continue;if(grid[j][i]!==1)continue;
+    const x=p.face>0?i*TILE:i*TILE+TILE,y=cy+dy;sfx('clink');shake=Math.max(shake,2.5);freeze=Math.max(freeze,.035);
+    p.vx-=p.face*(p.grounded?150:90);
+    const n=LOW?4:9;for(let k=0;k<n;k++)parts.push({x,y:y+(Math.random()-.5)*8,vx:-p.face*(60+Math.random()*170),vy:-50-Math.random()*150,life:.22+Math.random()*.15,t:0,c:Math.random()<.55?'#ffffff':'#ffd68c'});
+    if(hitGlows.length<10)hitGlows.push({x,y,t:0,d:.12,big:false,r:Math.random()*6.28,small:true});return true;}
+  return false;}
 function hitEnemy(e,dmg=1,kind){
   if(e.t==='yeti'&&e.frozen){if(e.flash<=0){e.flash=.06;sfx('crystal');for(let k=0;k<6;k++)parts.push({x:e.x+e.w/2,y:e.y+e.h/2,vx:(Math.random()-.5)*200,vy:-80-Math.random()*120,life:.3,t:0,c:'#dff4ff'});}hitSet.add(e);
     if(!trig.yetiArmor){trig.yetiArmor=true;toast('凍住的雪怪打不動！敲亮附近的搜救燈，讓牠解凍');}return;}
@@ -6013,7 +6032,7 @@ function hitEnemy(e,dmg=1,kind){
     if(!trig.cogArmor){trig.cogArmor=true;toast('滾動中的齒輪蟲打不動！跳過去，等牠發條鬆掉再打');}return;}
   const fin=kind==='d'||kind==='a2'||kind==='dt';
   // 待辦 Z3（2026-12-08.0）：打中停頓更明顯（約 70 毫秒，最後一下約 95 毫秒）、敵人閃白更亮並抖一下、手寫傷害數字、依連段不同的斬痕
-  const R=rollDmg(dmg,kind);e.hp-=R.v;e.flash=.16;e.jit=.14;hitSet.add(e);sfx(HIT_SFX[kind]||'hit');if(fin)sfx('bosshit');freeze=Math.max(freeze,fin?.095:.07);shake=Math.max(shake,fin?5:3);
+  const R=rollDmg(dmg,kind);e.hp-=R.v;e.flash=.16;e.jit=.14;hitSet.add(e);sfx(HIT_SFX[kind]||'hit');if(fin)sfx('bosshit');freeze=Math.max(freeze,fin?.095:.07);shake=Math.max(shake,fin?8:5);hitGlow(e.x+e.w/2-p.face*4,e.y+e.h/2,fin);
   if(hitMarks.length<8)hitMarks.push({x:e.x+e.w/2-p.face*4,y:e.y+e.h/2,t:0,r:Math.random()*6.28,f:p.face,k:kind||'h'});
   addDmgNum(e.x+e.w/2,e.y-4,R.v,fin?'fin':'n',R.f);
   if(e.grounded&&!LOW)for(let k=0;k<3;k++)parts.push({x:e.x+e.w/2+(Math.random()-.5)*e.w,y:e.y+e.h,vx:p.face*(30+Math.random()*50),vy:-30-Math.random()*40,life:.3,t:0,c:'rgba(200,190,170,.7)'});
@@ -6192,6 +6211,7 @@ function update(dt){
   // 待辦 U-①（2026-12-04.0）：光污染上限——同時存在的粒子、光點有上限（流暢模式更少），太多時先丟掉最舊的
   {const PM=LOW?150:300,FM=LOW?50:110;if(parts.length>PM)parts.splice(0,parts.length-PM);if(flies.length>FM)flies.splice(0,flies.length-FM);}
   for(let i=hitMarks.length-1;i>=0;i--){hitMarks[i].t+=dt;if(hitMarks[i].t>.24)hitMarks.splice(i,1);}
+  for(let i=hitGlows.length-1;i>=0;i--){hitGlows[i].t+=dt;if(hitGlows[i].t>hitGlows[i].d)hitGlows.splice(i,1);}
   if(bossWob>0)bossWob-=dt;
   for(let i=dmgNums.length-1;i>=0;i--){const q=dmgNums[i];q.t+=dt;q.x+=q.vx*dt;if(q.t>.75)dmgNums.splice(i,1);}
   for(const e of enemies)if(e.jit>0)e.jit-=dt;
@@ -6392,6 +6412,11 @@ function update(dt){
     if(boss&&boss.active&&!boss.dead&&boss.form===2)for(const sh of shades)if(!sh.gone&&!hitSet.has(sh)&&hit(hb,{x:sh.x-14,y:sh.y-26,w:28,h:52}))hitShade(sh);
     for(let i=shots.length-1;i>=0;i--){const q=shots[i];if(q.kind!=='wave'&&q.kind!=='lwave'&&hit(hb,{x:q.x-q.r,y:q.y-q.r,w:q.r*2,h:q.r*2})){for(let k=0;k<5;k++)spawnFly(q.x,q.y,90);burst(q.x,q.y,6,q.kind==='orb'?'#8f7cc9':'#d9ff9a');shots.splice(i,1);}}
     if(!hitSet.has('skRefund')&&foeHpSum()<foe0){hitSet.add('skRefund');skMeleeRefund();}
+    // 2026-12-15 啊一：打中 Boss 也噴白光；在空中打中怪物或 Boss 往上彈一段；沒打到東西、打到牆壁時「鏘」一聲後退
+    const hitAny=foeHpSum()<foe0||[...hitSet].some(x=>typeof x!=='string');
+    if(foeHpSum()<foe0&&!hitSet.has('bglow')&&![...hitSet].some(x=>enemies.includes(x))){hitSet.add('bglow');hitGlow(p.face>0?hb.x+hb.w*.6:hb.x+hb.w*.4,hb.y+hb.h/2,cmbK==='d'||cmbK==='a2'||cmbK==='dt');shake=Math.max(shake,5);}
+    if(hitAny&&!p.grounded&&!p.fly&&!p.boat&&!p.swim&&!hitSet.has('pogo')){hitSet.add('pogo');p.vy=grav>0?Math.min(p.vy,-AIR_POGO):Math.max(p.vy,AIR_POGO);p.coyote=0;}
+    if(!hitAny&&!hitSet.has('wall')&&!C.ring&&wallClink(hb))hitSet.add('wall');
   }
   // 點燈
   let ns=null;
@@ -6961,6 +6986,14 @@ function drawLightFX(dt){
     ctx.restore();
     lights.push({x:cx+f*R*.8,y:cy,r:95,s:a*.7});}
   }
+  if(hitGlows.length){ctx.save();ctx.globalCompositeOperation='lighter';
+    for(const g of hitGlows){const k=g.t/g.d,al=1-k,R0=(g.small?10:g.big?30:22)*(.5+k*.9);
+      const gr=ctx.createRadialGradient(g.x,g.y,0,g.x,g.y,R0);gr.addColorStop(0,`rgba(255,255,255,${.95*al})`);gr.addColorStop(.35,`rgba(255,250,232,${.55*al})`);gr.addColorStop(1,'rgba(255,240,210,0)');
+      ctx.fillStyle=gr;ctx.beginPath();ctx.arc(g.x,g.y,R0,0,6.283);ctx.fill();
+      if(!g.small){ctx.strokeStyle=`rgba(255,255,255,${.9*al})`;ctx.lineWidth=g.big?2.4:1.8;ctx.lineCap='round';const L=(g.big?30:22)*(.6+k*.8);
+        for(let q=0;q<(g.big?6:4);q++){const a=g.r+q*Math.PI*2/(g.big?6:4);ctx.beginPath();ctx.moveTo(g.x+Math.cos(a)*L*.35,g.y+Math.sin(a)*L*.35);ctx.lineTo(g.x+Math.cos(a)*L,g.y+Math.sin(a)*L);ctx.stroke();}}
+      lights.push({x:g.x,y:g.y,r:g.big?90:60,s:.6*al});}
+    ctx.restore();}
   for(const m of hitMarks){const k=m.t/.24,al=1-k,sz=10+10*Math.min(1,k*3);ctx.save();ctx.translate(m.x,m.y);ctx.rotate(m.r);
     ctx.beginPath();for(let i=0;i<12;i++){const rr2=i%2?sz*.38:sz*(i%4?.8:1.15),g=i*Math.PI/6;i?ctx.lineTo(Math.cos(g)*rr2,Math.sin(g)*rr2):ctx.moveTo(Math.cos(g)*rr2,Math.sin(g)*rr2);}ctx.closePath();
     ctx.fillStyle=`rgba(255,248,225,${.85*al})`;ctx.fill();ctx.strokeStyle=`rgba(40,30,28,${.7*al})`;ctx.lineWidth=1.4;ctx.stroke();
