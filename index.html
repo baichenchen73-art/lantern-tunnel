@@ -928,11 +928,22 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-15.3';
+const GAME_VERSION='2026-12-16.0';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-16.0','第一章多了可以打壞的東西（待辦 AJ3 第一部分）；第四章掘燈者的樣子更有角色感（待辦 AJ2 第二隻）',[
+    '新增「可以打壞的場景」（待辦 AJ3 第一部分：第一章）：第一章 10 個房間（落點、迴廊、雙光之間、高處小室、深井、晶石後的小室、底層、孢子迴廊、甲蟲坑道、燈之廳）放了 5 種可以打壞的東西，共 42 個',
+    '五種：陶罐（打 1 下碎，掉 1～2 顆光屑）、晶簇（打 2 下，碎成會發光的光點，掉 2～3 顆光屑）、發光菇（打 1 下，噴出一團孢子光）、舊木箱（打 2 下，有時掉 1～2 顆光屑）、石燈籠（打 3 下才倒，掉 1 顆光屑）；孢子迴廊比較多發光菇、甲蟲坑道比較多木箱',
+    '打中時：閃一下白光、晃一下、噴碎片、畫面輕輕一震、短暫停頓（和打怪一樣的打擊感）；還沒碎時會出現裂痕；碎掉時是悶悶的「碎裂聲」（不是打牆的「鏘」），地上留下一小堆碎片',
+    '在空中打中它們也會往上彈一段（和打中怪物一樣），可以拿來當跳板',
+    '它們都只是裝飾、沒有碰撞：不會擋路，打壞後也不會留下看不見的牆；離開房間再回來就恢復原狀；流暢模式下碎片和光點減半',
+    '新增兩種音效：打中還沒碎的東西「叩」一聲、碎掉時悶悶的碎裂聲（之後的密室牆壁也會用）',
+    '第四章掘燈者增強建模（待辦 AJ2 第二隻，只改畫法，大小、受擊和攻擊範圍都不變）：車頂多了煙囪（會冒煙，第三階段煙變紅）和兩條會飄的破布；側面一個跟著履帶轉的大齒輪和推著車頭的連桿',
+    '掘燈者車頭多了一對發光的圓眼睛（不畫嘴）：平常是暖黃色、偶爾眨眼；鐵甲關上時眼睛變成冷冷的灰藍色（看眼睛就知道現在打不動）；鑽頭要刺之前會瞇眼、皺眉，整台往後縮一點蓄力；第三階段眼睛和車身燒成紅色',
+    '掘燈者被打中時整台抖一下、眼睛眨一下；倒下時往前傾、慢慢沉下去，眼睛變成「×」，車身的鐵板一片一片飛出去掉在地上'
+  ]],
   ['2026-12-15.3','第四章掘燈者照 Boss 強度標準變難了（待辦 AJ1 第二隻）；映照者的樣子更有角色感（待辦 AJ2 第一隻）',[
     '掘燈者血量 38 → 68，分成三個階段：打到剩 2/3、1/3 時會停在那裡「換檔」約 1.6 秒（往後倒退、冒蒸汽、這段打不動，打下去只會「鏗」一聲），接著進下一階段——不能一口氣打完',
     '新規則「鐵甲」：鑽頭每刺一次算一輪，一輪裡最多只能打掉 5 點（第三階段 4 點）；打滿了，車頭會拉下一塊鉚釘鐵甲，打下去「鏗」一聲沒有傷害，等它鑽完下一下（鑽頭刺出去）鐵甲才打開。第一次碰到時有一句提示',
@@ -4311,7 +4322,7 @@ function loadRoom(id){
   level.build((x,y,w,h,v=1)=>{for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)if(i>=0&&i<W&&j>=0&&j<H)grid[j][i]=v;},W,H);
   initMir();initMechs();initTraces();
   lanterns=level.lant.filter(l=>(!l.needBoss||F.bossDone)&&(!l.needFlag||F[l.needFlag])).map(l=>({...l,lit:lit.has(id+':'+l.c),x:l.c*TILE+6,y:l.g*TILE-56,w:20,h:56}));
-  props=level.props.map(q=>({...q}));initThaw();
+  props=level.props.map(q=>({...q}));addBrk(id);initThaw();
   npcs=(level.npcs||[]).filter(n=>story.npc[n.id]!=='seal'&&!(n.id==='fox'&&F.companion)).map(n=>({...n,x:n.c*TILE+2,y:n.g*TILE-34,w:28,h:34,a:1,fade:false,face:-1}));actors={};
   TT=level.dual?dualTheme(0):(THEMES[id]||THEMES.R3);buildTerrain();setMusic(roomTrack(id));
   spawnEnemies();parts.length=0;hitMarks.length=0;hitGlows.length=0;if(coins.length&&mode==='play'){wallet+=coins.length;updateCoin();}coins=[];pshots=[];skCast=0;skFx=[];skWalls=[];skZones=[];skDelay=[];frostClear();scarf=[];shots=[];boss=null;ib=null;tb=null;kb=null;sb=null;yb=null;bossSealed=false;document.body.classList.remove('boss');
@@ -5764,6 +5775,8 @@ function sfx(name){
     case 'toll':bell(196,3.2,.16);bell(392,2.2,.06);noise(.2,{vol:.08,freq:800});break;
     case 'herb':bell(r(1300,1600),.5,.05);tone(700,.2,{vol:.03,slide:1.5,rev:.3});break;
     case 'spit':tone(300,.12,{type:'square',vol:.035,slide:.6,rev:.05});noise(.08,{vol:.05,freq:1500});break;
+    case 'knock':noise(.07,{vol:.1,freq:520,slideTo:200,rev:.05});tone(r(160,190),.08,{vol:.05,slide:.7,rev:0});break;
+    case 'crumble':noise(.26,{vol:.15,freq:320,slideTo:100,rev:.15});tone(r(105,130),.2,{vol:.08,slide:.6,rev:.05});noise(.1,{vol:.06,type:'bandpass',freq:900,q:.8,when:.04});break;
     case 'poof':noise(.18,{vol:.1,type:'bandpass',freq:1400,slideTo:500,q:.9,rev:.2});tone(r(700,800),.12,{vol:.03,slide:.5,rev:.2});break;
     case 'rumble':noise(.35,{vol:.1,freq:260,slideTo:90,rev:.2});tone(90,.3,{vol:.06,slide:.7,rev:0});break;
     case 'boom':noise(.3,{vol:.2,freq:500,slideTo:80});tone(60,.35,{vol:.16,slide:.5,rev:.1});break;
@@ -6415,6 +6428,7 @@ function update(dt){
     if(mechs.length)hitSwitches(hb);
     if(tlamps.length)hitTLamps(hb);
     if(level.dual)hitDualProps(hb);
+    hitBrk(hb);
     if(level.id==='R1'&&!F.dummy&&!hitSet.has('gate')&&hit(hb,{x:GATE*TILE,y:TILE,w:TILE,h:11*TILE})&&!enemies.some(e=>e.t==='dummy'&&!e.dead&&hitSet.has(e))){hitSet.add('gate');gateClank(p.face>0?GATE*TILE:GATE*TILE+TILE,p.y+p.h/2);}
     if(quests.watches)hitWatches(hb);
     if(quests.masks)hitMasks(hb);
@@ -7239,8 +7253,86 @@ function drawSceneLamp(q,x,gy){const fx=x+16,ch=chapterOf(level.id),fl=.75+.12*M
   ctx.fillStyle='#3a3152';ctx.fillRect(-2.6,2,5.2,1.6);ctx.fillRect(-2.6,13.6,5.2,1.6);
   ctx.fillStyle=`rgba(255,230,180,${.5*fl})`;ctx.beginPath();ctx.ellipse(0,9,1.1,2*fl,0,0,6.283);ctx.fill();
   ctx.restore();}
+// 待辦 AJ3（2026-12-16 12:13 排程）：可以打壞的場景——第一章 5 種（陶罐、晶簇、發光菇、舊木箱、石燈籠）
+// 都是裝飾、沒有碰撞（不會擋路、打壞後也不會留下看不見的牆）；普攻打中會閃白、晃一下、掉碎片，打滿次數就碎掉，有的掉少量光屑；離開房間再回來就恢復
+const BRK_KIND={
+  jar:{n:1,w:20,h:26,coin:[1,2],snd:'crumble',c:['#b08a6c','#7a5a48','#d8b894']},
+  crys:{n:2,w:26,h:34,coin:[2,3],snd:'icebreak',c:['#a898f0','#6a5ab8','#efe8ff']},
+  mush:{n:1,w:24,h:28,coin:[0,0],snd:'poof',c:['#5fc8b4','#2f7a70','#c8fff4']},
+  crate:{n:2,w:28,h:26,coin:[0,2],snd:'crumble',c:['#8a6a48','#5a4030','#b08a62']},
+  slant:{n:3,w:24,h:46,coin:[1,1],snd:'crumble',c:['#8c8a98','#5a5866','#b8b4c4']}
+};
+const BRK_ROOMS={
+  R1:[[5,'mush'],[12,'jar'],[13,'jar'],[19,'crys'],[30,'mush']],
+  R2:[[9,'crate'],[10,'jar'],[20,'slant'],[29,'mush'],[37,'crys']],
+  R3:[[2,'mush',13],[24,'jar'],[35,'crys'],[41,'slant']],
+  S1:[[13,'jar'],[15,'crys']],
+  R4:[[8,'crate'],[18,'slant'],[22,'mush'],[28,'jar']],
+  S2:[[3,'jar'],[5,'jar'],[11,'crys']],
+  R5:[[3,'crate'],[11,'jar'],[15,'mush'],[27,'slant'],[33,'crys']],
+  N1:[[3,'mush'],[7,'mush'],[15,'jar'],[19,'mush'],[26,'crys'],[30,'mush']],
+  N2:[[3,'crate'],[8,'jar'],[19,'slant'],[26,'crate'],[27,'jar']],
+  R6:[[4,'slant'],[12,'slant'],[15,'jar']]
+};
+function addBrk(id){const L=BRK_ROOMS[id];if(!L)return;
+  for(const [c,k,g0] of L){let g=g0;
+    if(g==null){for(let j=H-1;j>=2;j--)if(solid(c,j)&&!solid(c,j-1)&&!solid(c,j-2)){g=j;break;}}
+    if(g==null)continue;props.push({t:'brk',k,c,g,hits:0,broke:0,ht:-9,seed:(c*37+g*11)%97});}}
+function brkBox(q){const K=BRK_KIND[q.k];return {x:q.c*TILE+16-K.w/2-2,y:q.g*TILE-K.h-2,w:K.w+4,h:K.h+2};}
+function hitBrk(hb){
+  for(const q of props){if(q.t!=='brk'||q.broke||hitSet.has(q)||!hit(hb,brkBox(q)))continue;
+    const K=BRK_KIND[q.k],cx=q.c*TILE+16,cy=q.g*TILE-K.h/2;hitSet.add(q);q.hits++;q.ht=clock;
+    hitGlow(cx,cy,false);freeze=Math.max(freeze,.035);shake=Math.max(shake,2);
+    const n=LOW?3:7;for(let i=0;i<n;i++)parts.push({x:cx+(Math.random()-.5)*K.w*.6,y:cy+(Math.random()-.5)*K.h*.5,vx:(Math.random()-.5)*170+p.face*40,vy:-60-Math.random()*150,life:.3+Math.random()*.3,t:0,c:i%3?K.c[0]:K.c[2]});
+    if(q.hits<K.n){sfx('knock');continue;}
+    q.broke=1;q.bt=clock;sfx(K.snd);shake=Math.max(shake,3);freeze=Math.max(freeze,.05);
+    const m=LOW?7:16;for(let i=0;i<m;i++)parts.push({x:cx+(Math.random()-.5)*K.w,y:cy+(Math.random()-.5)*K.h*.7,vx:(Math.random()-.5)*260,vy:-90-Math.random()*220,life:.4+Math.random()*.45,t:0,c:K.c[i%3]});
+    if(q.k==='mush'||q.k==='crys'){const s=LOW?6:14;for(let i=0;i<s;i++)spawnFly(cx,cy,q.k==='mush'?70:110);}
+    rings.push({x:cx,y:cy,t:0,c:q.k==='crys'?'200,190,255':q.k==='mush'?'150,240,220':'230,210,170'});
+    const [a,b]=K.coin,nc=a+Math.floor(Math.random()*(b-a+1));if(nc>0)dropCoins(cx,cy-6,nc);}
+}
+function drawBrk(q,x,gy){
+  const K=BRK_KIND[q.k],cx=x+16,dt0=clock-q.ht,C=K.c;
+  ctx.save();ctx.strokeStyle=OUT;ctx.lineWidth=1.5;ctx.lineJoin='round';
+  if(q.broke){// 碎掉之後：地上一小堆碎片
+    ctx.globalAlpha*=.85;const r=k=>((q.seed*13+k*29)%17)/17;
+    for(let k=0;k<5;k++){const sx=cx+(r(k)-.5)*K.w*1.3,sw=3+r(k+5)*5,sh=2+r(k+9)*3;ctx.beginPath();ctx.moveTo(sx-sw,gy);ctx.lineTo(sx-sw*.3,gy-sh-1);ctx.lineTo(sx+sw,gy-sh*.4);ctx.lineTo(sx+sw*.8,gy);ctx.closePath();ctx.fillStyle=C[k%2];ctx.fill();ctx.stroke();}
+    if(q.k==='slant'){ctx.beginPath();rr(cx-9,gy-8,18,8,2);fs(C[1]);}
+    ctx.restore();return;}
+  const wob=dt0<.3?Math.sin(dt0*48)*(1-dt0/.3)*.09:0;ctx.translate(cx,gy);ctx.rotate(wob);
+  const w=K.w,h=K.h;
+  if(q.k==='jar'){ctx.beginPath();ctx.moveTo(-5,-h);ctx.lineTo(5,-h);ctx.quadraticCurveTo(4,-h+5,9,-h+9);ctx.quadraticCurveTo(13,-h+16,9,-2);ctx.quadraticCurveTo(0,1,-9,-2);ctx.quadraticCurveTo(-13,-h+16,-9,-h+9);ctx.quadraticCurveTo(-4,-h+5,-5,-h);ctx.closePath();fs(C[0]);
+    ctx.lineWidth=1;ctx.strokeStyle=C[1];ctx.beginPath();ctx.moveTo(-10,-h+14);ctx.quadraticCurveTo(0,-h+17,10,-h+14);ctx.stroke();ctx.beginPath();ctx.moveTo(-7,-h+19);ctx.lineTo(-4,-h+21);ctx.lineTo(-1,-h+19);ctx.lineTo(2,-h+21);ctx.lineTo(5,-h+19);ctx.stroke();
+    ctx.strokeStyle=OUT;ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(0,-h,6,2,0,0,6.283);fs(C[1]);
+    if(q.hits>0){ctx.strokeStyle=OUT;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(3,-h+8);ctx.lineTo(0,-h+14);ctx.lineTo(4,-h+19);ctx.stroke();}}
+  else if(q.k==='crys'){glowAt(0,-h*.45,30,.35,'190,170,255');lights.push({x:cx,y:gy-h*.45,r:70,c:'190,170,255',g:.12});
+    const sp=[[-9,-h*.62,-.35,7],[8,-h*.7,.3,6],[0,-h,0,8]];
+    for(const [bx,ty,ang,hw] of sp){ctx.beginPath();ctx.moveTo(bx*.5-hw,0);ctx.lineTo(bx-hw*.5,ty+6);ctx.lineTo(bx,ty);ctx.lineTo(bx+hw*.5,ty+6);ctx.lineTo(bx*.5+hw,0);ctx.closePath();fs(C[0]);
+      ctx.fillStyle=C[2];ctx.globalAlpha*=.55;ctx.beginPath();ctx.moveTo(bx,ty);ctx.lineTo(bx-hw*.5+1,ty+7);ctx.lineTo(bx*.5-hw*.3,-1);ctx.closePath();ctx.fill();ctx.globalAlpha/=.55;}
+    if(q.hits>0){ctx.strokeStyle=C[2];ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(-2,-h+6);ctx.lineTo(2,-h+13);ctx.lineTo(-1,-h+19);ctx.stroke();}}
+  else if(q.k==='mush'){const pul=.5+.5*Math.sin(clock*2+q.seed);glowAt(0,-h*.7,26,.25+.15*pul,'130,240,215');lights.push({x:cx,y:gy-h*.7,r:56,c:'130,240,215',g:.1});
+    ctx.beginPath();ctx.moveTo(-4,0);ctx.quadraticCurveTo(-3,-h*.4,-4,-h*.62);ctx.lineTo(4,-h*.62);ctx.quadraticCurveTo(3,-h*.4,4,0);ctx.closePath();fs('#d8d0c0');
+    ctx.beginPath();ctx.moveTo(-12,-h*.58);ctx.quadraticCurveTo(-12,-h,0,-h);ctx.quadraticCurveTo(12,-h,12,-h*.58);ctx.quadraticCurveTo(0,-h*.66,-12,-h*.58);ctx.closePath();fs(C[0]);
+    ctx.fillStyle=C[2];for(const [sx,sy,sr] of [[-5,-h*.82,2],[4,-h*.88,1.6],[7,-h*.7,1.3]]){ctx.beginPath();ctx.arc(sx,sy,sr,0,6.283);ctx.fill();}
+    ctx.save();ctx.translate(-13,4);ctx.scale(.55,.55);ctx.beginPath();ctx.moveTo(-3,0);ctx.lineTo(-3,-14);ctx.lineTo(3,-14);ctx.lineTo(3,0);ctx.closePath();fs('#d8d0c0');ctx.beginPath();ctx.moveTo(-9,-13);ctx.quadraticCurveTo(0,-26,9,-13);ctx.closePath();fs(C[0]);ctx.restore();}
+  else if(q.k==='crate'){ctx.beginPath();ctx.rect(-w/2,-h,w,h);fs(C[0]);ctx.lineWidth=1.1;ctx.strokeStyle=C[1];
+    for(let k=1;k<3;k++){ctx.beginPath();ctx.moveTo(-w/2+2,-h+k*h/3);ctx.lineTo(w/2-2,-h+k*h/3);ctx.stroke();}
+    ctx.lineWidth=2.4;ctx.strokeStyle=C[2];ctx.beginPath();ctx.moveTo(-w/2+3,-3);ctx.lineTo(w/2-3,-h+3);ctx.stroke();
+    ctx.strokeStyle=OUT;ctx.lineWidth=1.5;ctx.strokeRect(-w/2,-h,w,h);ctx.fillStyle='#3a3038';for(const [nx,ny] of [[-w/2+3,-h+3],[w/2-3,-h+3],[-w/2+3,-3],[w/2-3,-3]]){ctx.beginPath();ctx.arc(nx,ny,1.3,0,6.283);ctx.fill();}
+    if(q.hits>0){ctx.strokeStyle=OUT;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-4,-h);ctx.lineTo(-1,-h+7);ctx.lineTo(-5,-h+12);ctx.stroke();}}
+  else if(q.k==='slant'){const lv=.55+.2*Math.sin(clock*3+q.seed);
+    ctx.beginPath();rr(-10,-7,20,7,2);fs(C[1]);ctx.beginPath();ctx.rect(-4,-22,8,15);fs(C[0]);
+    ctx.beginPath();rr(-9,-34,18,12,2);fs(C[0]);ctx.fillStyle=`rgba(255,${200+lv*30|0},130,${lv})`;ctx.fillRect(-4,-31,8,7);glowAt(0,-28,22,lv*.4);lights.push({x:cx,y:gy-28,r:60,c:'255,214,140',g:.08});
+    ctx.beginPath();ctx.moveTo(-13,-34);ctx.quadraticCurveTo(0,-40,13,-34);ctx.lineTo(9,-38);ctx.quadraticCurveTo(0,-43,-9,-38);ctx.closePath();fs(C[1]);ctx.beginPath();ctx.arc(0,-43,2.6,0,6.283);fs(C[2]);
+    ctx.fillStyle='rgba(90,170,140,.6)';ctx.beginPath();ctx.ellipse(-6,-6,5,2,0,0,6.283);ctx.fill();
+    if(q.hits>0){ctx.strokeStyle=OUT;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-2,-22);ctx.lineTo(1,-16);ctx.lineTo(-1,-10);ctx.stroke();}
+    if(q.hits>1){ctx.beginPath();ctx.moveTo(6,-34);ctx.lineTo(3,-29);ctx.lineTo(6,-25);ctx.stroke();}}
+  if(dt0<.09){ctx.globalCompositeOperation='lighter';ctx.globalAlpha*=.75*(1-dt0/.09);ctx.fillStyle='#fff';ctx.fillRect(-w/2-2,-h-3,w+4,h+3);}
+  ctx.restore();
+}
 function drawProp(q){
   const x=q.c*TILE,gy=q.g*TILE;
+  if(q.t==='brk'){drawBrk(q,x,gy);return;}
   if(q.t==='slamp'){drawSceneLamp(q,x,gy);return;}
   if(q.t==='mlamp'){drawMLamp(q,x,gy);return;}
   if(q.t==='fprint'){drawFPrint(q,x,gy);return;}
@@ -9374,12 +9466,19 @@ function updateDrill(dt){
 function drawDrill(dt){
   if(dr.art){drawLK(dt);return;}
   const d=dr,fx=drillFront(),y0=2*TILE+8,h=10*TILE-8,al=d.dead?Math.max(0,1-d.deathT/1.6):1;
-  ctx.save();ctx.globalAlpha=al;ctx.strokeStyle=OUT;ctx.lineWidth=2;
+  // 待辦 AJ2（2026-12-16 12:13 排程）：掘燈者增強建模——煙囪冒煙、車頂破布會飄、側面大齒輪、正面一對發光圓眼（出招前瞇起、受擊會眨、第三階段燒紅）、
+  // 刺擊前整台往後縮蓄力、被打中抖一下、倒下時鐵板一片片掉下來（只是畫法；大小、受擊與攻擊範圍都不變）
+  const lean=d.thrW>0?5*Math.min(1,(.7-d.thrW)/.35):0,jolt=d.flash>0?Math.sin(clock*90)*2:0;
+  ctx.save();ctx.globalAlpha=al;ctx.translate(-lean+jolt,0);
+  if(d.dead){ctx.translate(d.x+d.w,12*TILE);ctx.rotate(-Math.min(.12,d.deathT*.09));ctx.translate(-(d.x+d.w),-12*TILE+d.deathT*d.deathT*14);}
+  drawDrillPlus(d,fx,y0,h,0);
+  ctx.strokeStyle=OUT;ctx.lineWidth=2;
   rr(d.x,y0,d.w,h,14);fs(d.flash>0?'#fff':'#3a3038');
   ctx.strokeStyle='#24202a';ctx.lineWidth=1.4;for(let k=0;k<5;k++){ctx.beginPath();ctx.moveTo(d.x+10,y0+40+k*56);ctx.lineTo(fx-30,y0+40+k*56);ctx.stroke();}
   ctx.fillStyle='#8a7a70';for(let k=0;k<6;k++)for(let m=0;m<4;m++){ctx.beginPath();ctx.arc(d.x+24+k*30,y0+20+m*80,2.2,0,6.283);ctx.fill();}
   ctx.fillStyle='#1c181e';rr(d.x-6,12*TILE-30,d.w+12,30,10);ctx.fill();
   ctx.fillStyle='#4a4048';for(let k=0;k<10;k++){const tx=d.x+((k*24+d.tread)%(d.w+20))-10;ctx.fillRect(tx,12*TILE-26,10,22);}
+  drawDrillPlus(d,fx,y0,h,1);
   const ext=d.thrX>0?90:d.thrW>0?Math.sin(clock*40)*3:0,cy=12*TILE-16;
   ctx.save();ctx.translate(fx+ext,cy);ctx.strokeStyle=OUT;ctx.lineWidth=2;
   ctx.beginPath();ctx.moveTo(-10,-16);ctx.lineTo(50,0);ctx.lineTo(-10,16);ctx.closePath();ctx.fillStyle=d.thrW>0?'#a05a3a':'#7a6a60';ctx.fill();ctx.stroke();
@@ -9424,7 +9523,39 @@ function drawDrill(dt){
       for(let x=q.a+10;x<q.b;x+=26){if(Math.abs(x-q.gx)<q.gw/2)continue;const yy=top+(FL-top)*Math.min(1,k*1.3+((x*13)%7)/30);ctx.beginPath();ctx.moveTo(x-9,yy-6);ctx.lineTo(x+2,yy-11);ctx.lineTo(x+10,yy-2);ctx.lineTo(x+4,yy+8);ctx.lineTo(x-8,yy+6);ctx.closePath();ctx.fill();ctx.stroke();}}
     ctx.restore();}
   ctx.restore();
+  drawDrillDeath(d);
 }
+function drawDrillPlus(d,fx,y0,h,layer){
+  const hot=d.ph>=3&&!d.dead,FL=12*TILE;
+  if(layer===0){
+    // 車頂：煙囪＋冒煙、兩條破布
+    const sx=d.x+62;ctx.strokeStyle=OUT;ctx.lineWidth=2;ctx.beginPath();ctx.rect(sx-9,y0-26,18,30);fs('#4a4048');ctx.beginPath();ctx.rect(sx-12,y0-32,24,8);fs(hot?'#7a3a30':'#5a5058');
+    if(!d.dead&&!LOW){for(let k=0;k<3;k++){const u=((clock*.7+k/3)%1),r=6+u*16;ctx.fillStyle=`rgba(${hot?'120,90,90':'150,145,150'},${.35*(1-u)})`;ctx.beginPath();ctx.arc(sx+Math.sin(clock+k)*6+u*10,y0-36-u*60,r,0,6.283);ctx.fill();}}
+    for(const [bx,len,ph] of [[d.x+108,46,0],[d.x+150,38,1.7]]){const sw=Math.sin(clock*2.4+ph)*6+(d.st==='chase'?-4:0);
+      ctx.beginPath();ctx.moveTo(bx,y0+2);ctx.quadraticCurveTo(bx-4+sw*.4,y0+len*.5,bx-10+sw,y0+len);ctx.lineTo(bx-2+sw,y0+len-6);ctx.lineTo(bx+4+sw*.8,y0+len+2);ctx.quadraticCurveTo(bx+10+sw*.3,y0+len*.5,bx+14,y0+2);ctx.closePath();
+      ctx.fillStyle=ph?'#6a3a3a':'#5a4a3a';ctx.strokeStyle=OUT;ctx.lineWidth=1.6;ctx.fill();ctx.stroke();}
+    return;}
+  // 側面大齒輪（跟著履帶轉）
+  const gx=d.x+62,gy=y0+h*.66,gr=26;ctx.save();ctx.translate(gx,gy);ctx.rotate(d.tread/30);ctx.strokeStyle=OUT;ctx.lineWidth=1.8;ctx.fillStyle='#5a5058';
+  ctx.beginPath();for(let k=0;k<10;k++){const a0=k/10*6.283,a1=a0+.31;ctx.lineTo(Math.cos(a0)*gr,Math.sin(a0)*gr);ctx.lineTo(Math.cos(a0+.08)*(gr+6),Math.sin(a0+.08)*(gr+6));ctx.lineTo(Math.cos(a1-.08)*(gr+6),Math.sin(a1-.08)*(gr+6));ctx.lineTo(Math.cos(a1)*gr,Math.sin(a1)*gr);}ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.arc(0,0,9,0,6.283);fs('#2a2428');ctx.restore();
+  // 連桿：齒輪推著正面
+  const pa=d.tread/30;ctx.strokeStyle='#8a7a80';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(gx+Math.cos(pa)*14,gy+Math.sin(pa)*14);ctx.lineTo(fx-40,gy+44+Math.sin(pa)*6);ctx.stroke();ctx.strokeStyle=OUT;ctx.lineWidth=1;ctx.stroke();
+  // 正面的臉：一對發光圓眼（不畫嘴）
+  const ex=fx-58,ey=y0+176,blink=d.flash>0||(!d.dead&&(clock%4.2)<.12),squint=d.thrW>0,cap=drCapped(d)&&!d.dead;
+  ctx.strokeStyle=OUT;ctx.lineWidth=2;ctx.beginPath();rr(ex-30,ey-20,58,40,12);fs(d.flash>0?'#fff':'#2a2430');
+  for(const o of [-14,12]){const x=ex+o;
+    if(d.dead){ctx.strokeStyle='#8a8090';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-5,ey-5);ctx.lineTo(x+5,ey+5);ctx.moveTo(x+5,ey-5);ctx.lineTo(x-5,ey+5);ctx.stroke();continue;}
+    const c=hot?'255,110,80':cap?'170,190,220':'255,214,130',rh=blink?1.5:squint?3.5:8;
+    glowAt(x,ey,22,.5,c);ctx.fillStyle=`rgb(${c})`;ctx.beginPath();ctx.ellipse(x,ey,8,rh,0,0,6.283);ctx.fill();
+    if(!blink){ctx.fillStyle='#fff8e0';ctx.beginPath();ctx.arc(x-2.5,ey-(squint?1:3),1.8,0,6.283);ctx.fill();}
+    if(squint||hot){ctx.strokeStyle=OUT;ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(x-9,ey-(o<0?12:8));ctx.lineTo(x+9,ey-(o<0?8:12));ctx.stroke();}}
+  if(hot){ctx.fillStyle=`rgba(255,90,50,${.12+.08*Math.sin(clock*8)})`;rr(d.x+4,y0+4,d.w-8,h-8,12);ctx.fill();}
+}
+function drawDrillDeath(d){if(!d.dead||d.deathT>2.2)return;const t=d.deathT,fx=drillFront(),y0=2*TILE+8;ctx.save();ctx.strokeStyle=OUT;ctx.lineWidth=1.6;
+  for(let k=0;k<7;k++){const x0=fx-20-k*28,y=y0+40+k*38,vx=60+k*25,vy=-120+k*14,x=x0+vx*t,yy=Math.min(12*TILE-8,y+vy*t+260*t*t);
+    ctx.save();ctx.globalAlpha=Math.max(0,1-t/2.2);ctx.translate(x,yy);ctx.rotate(t*(2+k));ctx.beginPath();rr(-10,-7,20,14,3);fs(k%2?'#5a5058':'#3a3038');ctx.fillStyle='#8a7a70';ctx.beginPath();ctx.arc(-5,0,1.6,0,6.283);ctx.arc(5,0,1.6,0,6.283);ctx.fill();ctx.restore();}
+  ctx.restore();}
 function drawMineCart(x,fl,rot){ctx.save();ctx.strokeStyle=OUT;ctx.lineWidth=2;
   ctx.beginPath();ctx.moveTo(x-17,fl-24);ctx.lineTo(x+17,fl-24);ctx.lineTo(x+13,fl-7);ctx.lineTo(x-13,fl-7);ctx.closePath();ctx.fillStyle='#6a4a32';ctx.fill();ctx.stroke();
   ctx.fillStyle='#2a2428';ctx.beginPath();ctx.arc(x-6,fl-25,5,Math.PI,0);ctx.arc(x+5,fl-26,6,Math.PI,0);ctx.fill();
