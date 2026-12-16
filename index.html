@@ -928,11 +928,22 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-16.0';
+const GAME_VERSION='2026-12-16.1';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-16.1','第五章冰湖、第二章映照者照 Boss 強度標準再調（待辦 AJ1：最快也要約 60 秒）；第二章多了可以打壞的東西（待辦 AJ3 第二部分）',[
+    '第五章「冰湖下的怪物」新增第三階段拚命招「冰湖之嘯」（待辦 AJ1）：血量打到約 22%、10% 時各放一次——牠先吼一聲沉到湖中間，接著在你腳下連續衝出三次（每次冰面先裂開預告），最後整片冰面發白、一排往上的箭頭，0.7 秒後貼地的寒潮吹過整個湖面——跳起來就躲得過',
+    '冰湖之嘯不是無敵：影子和衝出來的頭照樣打得到，但這段牠潛得比較深，整段最多只能打掉 2 點（不能趁機一路打完）；這段時間用「破冰」也震不出牠',
+    '冰湖下的怪物血量 72 → 76（換階段的 2/3、1/3 門檻跟著換算）',
+    '機器人實測（不開無敵、二段跳＋技能、看到預告約 0.2 秒才反應）：40 場通過率 40%、贏的平均約 69 秒、最快約 59 秒（調整前：最快約 50 秒）',
+    '第二章「映照者」（原本的小映照者）加上每一段的傷害上限（待辦 AJ1）：牠模仿你的時候（兩次撲擊之間）最多被打 3 下、每次撲空喘氣（發金光）最多被打 4 點；打滿了身上浮出一圈白色鏡面裂紋、打下去是「叮」一聲，要等牠下一次撲擊',
+    '映照者第二階段鏡片雨變勤（6.5 → 5.2 秒一次，第三階段 6 → 4.6 秒）；第三階段「千面倒影」8.5 → 7.5 秒一次；血量倍率 1.8 → 1.7（41）',
+    '機器人實測（不開無敵、一半二段跳一半衝刺）：20 場通過率 40%、最快約 68 秒（調整前：最快約 40 秒，常常一路貼著牠打完）',
+    '新增「可以打壞的場景」第二章（待辦 AJ3 第二部分）：倒映湖與湖底 8 個房間放了 5 種、共 38 個——蘆葦叢（打 1 下，飄出一片蘆花）、大湖蚌（打 2 下，掉 1～3 顆光屑）、荷花河燈（打 1 下，飄出光點，有時掉 1 顆光屑）、立著的舊鏡框（打 2 下，先裂開再碎成光點，掉 1～2 顆光屑）、湖底長青苔的陶甕（打 1 下，掉 1～2 顆光屑）',
+    '第二章的可打壞物件一樣是純裝飾：沒有碰撞、不擋路、離開房間再回來就恢復；Boss 房（湖底的鏡廳）沒有放'
+  ]],
   ['2026-12-16.0','第一章多了可以打壞的東西（待辦 AJ3 第一部分）；第四章掘燈者的樣子更有角色感（待辦 AJ2 第二隻）',[
     '新增「可以打壞的場景」（待辦 AJ3 第一部分：第一章）：第一章 10 個房間（落點、迴廊、雙光之間、高處小室、深井、晶石後的小室、底層、孢子迴廊、甲蟲坑道、燈之廳）放了 5 種可以打壞的東西，共 42 個',
     '五種：陶罐（打 1 下碎，掉 1～2 顆光屑）、晶簇（打 2 下，碎成會發光的光點，掉 2～3 顆光屑）、發光菇（打 1 下，噴出一團孢子光）、舊木箱（打 2 下，有時掉 1～2 顆光屑）、石燈籠（打 3 下才倒，掉 1 顆光屑）；孢子迴廊比較多發光菇、甲蟲坑道比較多木箱',
@@ -7260,7 +7271,13 @@ const BRK_KIND={
   crys:{n:2,w:26,h:34,coin:[2,3],snd:'icebreak',c:['#a898f0','#6a5ab8','#efe8ff']},
   mush:{n:1,w:24,h:28,coin:[0,0],snd:'poof',c:['#5fc8b4','#2f7a70','#c8fff4']},
   crate:{n:2,w:28,h:26,coin:[0,2],snd:'crumble',c:['#8a6a48','#5a4030','#b08a62']},
-  slant:{n:3,w:24,h:46,coin:[1,1],snd:'crumble',c:['#8c8a98','#5a5866','#b8b4c4']}
+  slant:{n:3,w:24,h:46,coin:[1,1],snd:'crumble',c:['#8c8a98','#5a5866','#b8b4c4']},
+  // 第二章「倒映湖」（2026-12-16.1）：蘆葦叢、湖蚌、荷花河燈、立著的舊鏡框、湖底長青苔的陶甕
+  reed:{n:1,w:22,h:34,coin:[0,0],snd:'poof',c:['#7f9c6c','#4c6a4a','#c9ad84']},
+  shell:{n:2,w:26,h:18,coin:[1,3],snd:'crystal',c:['#cbc3da','#8a7fa2','#fff4e6']},
+  lotus:{n:1,w:22,h:20,coin:[0,1],snd:'poof',c:['#f2cad2','#c47c8c','#fff0c6']},
+  mframe:{n:2,w:20,h:40,coin:[1,2],snd:'shatter',c:['#a9c4da','#4c5a70','#eef8ff']},
+  urn:{n:1,w:22,h:26,coin:[1,2],snd:'crumble',c:['#7c8c84','#4a5a54','#a6c2a4']}
 };
 const BRK_ROOMS={
   R1:[[5,'mush'],[12,'jar'],[13,'jar'],[19,'crys'],[30,'mush']],
@@ -7272,7 +7289,15 @@ const BRK_ROOMS={
   R5:[[3,'crate'],[11,'jar'],[15,'mush'],[27,'slant'],[33,'crys']],
   N1:[[3,'mush'],[7,'mush'],[15,'jar'],[19,'mush'],[26,'crys'],[30,'mush']],
   N2:[[3,'crate'],[8,'jar'],[19,'slant'],[26,'crate'],[27,'jar']],
-  R6:[[4,'slant'],[12,'slant'],[15,'jar']]
+  R6:[[4,'slant'],[12,'slant'],[15,'jar']],
+  C1:[[5,'reed'],[11,'lotus'],[13,'reed'],[28,'mframe'],[33,'reed']],
+  C2:[[3,'reed'],[8,'lotus'],[15,'shell'],[20,'reed'],[31,'lotus'],[37,'mframe']],
+  C3:[[6,'shell'],[11,'reed'],[22,'mframe']],
+  C4:[[3,'reed'],[6,'shell'],[17,'lotus'],[25,'mframe'],[32,'reed'],[35,'shell']],
+  C5:[[3,'lotus'],[5,'reed'],[13,'shell']],
+  D1:[[7,'urn'],[11,'shell'],[18,'urn'],[26,'mframe'],[31,'shell']],
+  D2:[[2,'urn'],[8,'shell'],[13,'urn'],[21,'mframe'],[27,'shell']],
+  D3:[[4,'urn'],[15,'shell'],[22,'mframe'],[26,'urn'],[30,'shell']]
 };
 function addBrk(id){const L=BRK_ROOMS[id];if(!L)return;
   for(const [c,k,g0] of L){let g=g0;
@@ -7287,8 +7312,9 @@ function hitBrk(hb){
     if(q.hits<K.n){sfx('knock');continue;}
     q.broke=1;q.bt=clock;sfx(K.snd);shake=Math.max(shake,3);freeze=Math.max(freeze,.05);
     const m=LOW?7:16;for(let i=0;i<m;i++)parts.push({x:cx+(Math.random()-.5)*K.w,y:cy+(Math.random()-.5)*K.h*.7,vx:(Math.random()-.5)*260,vy:-90-Math.random()*220,life:.4+Math.random()*.45,t:0,c:K.c[i%3]});
-    if(q.k==='mush'||q.k==='crys'){const s=LOW?6:14;for(let i=0;i<s;i++)spawnFly(cx,cy,q.k==='mush'?70:110);}
-    rings.push({x:cx,y:cy,t:0,c:q.k==='crys'?'200,190,255':q.k==='mush'?'150,240,220':'230,210,170'});
+    if(q.k==='mush'||q.k==='crys'||q.k==='lotus'||q.k==='mframe'){const s=LOW?6:14;for(let i=0;i<s;i++)spawnFly(cx,cy,q.k==='mush'||q.k==='lotus'?70:110);}
+    if(q.k==='reed'){const s=LOW?5:12;for(let i=0;i<s;i++)parts.push({x:cx+(Math.random()-.5)*14,y:cy-8,vx:(Math.random()-.5)*60+p.face*30,vy:-30-Math.random()*50,life:.9+Math.random()*.6,t:0,c:'#efe6d2'});}
+    rings.push({x:cx,y:cy,t:0,c:q.k==='crys'?'200,190,255':q.k==='mush'?'150,240,220':q.k==='mframe'||q.k==='shell'?'220,240,255':q.k==='lotus'?'255,220,200':'230,210,170'});
     const [a,b]=K.coin,nc=a+Math.floor(Math.random()*(b-a+1));if(nc>0)dropCoins(cx,cy-6,nc);}
 }
 function drawBrk(q,x,gy){
@@ -7320,6 +7346,38 @@ function drawBrk(q,x,gy){
     ctx.lineWidth=2.4;ctx.strokeStyle=C[2];ctx.beginPath();ctx.moveTo(-w/2+3,-3);ctx.lineTo(w/2-3,-h+3);ctx.stroke();
     ctx.strokeStyle=OUT;ctx.lineWidth=1.5;ctx.strokeRect(-w/2,-h,w,h);ctx.fillStyle='#3a3038';for(const [nx,ny] of [[-w/2+3,-h+3],[w/2-3,-h+3],[-w/2+3,-3],[w/2-3,-3]]){ctx.beginPath();ctx.arc(nx,ny,1.3,0,6.283);ctx.fill();}
     if(q.hits>0){ctx.strokeStyle=OUT;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-4,-h);ctx.lineTo(-1,-h+7);ctx.lineTo(-5,-h+12);ctx.stroke();}}
+  else if(q.k==='reed'){// 蘆葦叢：五根會隨風搖的莖、兩根頂著香蒲
+    ctx.lineCap='round';for(let k=0;k<5;k++){const bx=-8+k*4,sw=Math.sin(clock*1.6+q.seed+k*.9)*3,th=h*(.65+((q.seed+k*7)%5)*.08);
+      ctx.strokeStyle=OUT;ctx.lineWidth=3.2;ctx.beginPath();ctx.moveTo(bx,0);ctx.quadraticCurveTo(bx+sw*.4,-th*.5,bx+sw,-th);ctx.stroke();
+      ctx.strokeStyle=k%2?C[0]:C[1];ctx.lineWidth=1.8;ctx.stroke();
+      if(k===1||k===3){ctx.strokeStyle=OUT;ctx.lineWidth=1.2;ctx.beginPath();ctx.ellipse(bx+sw,-th-4,2.6,5,sw*.05,0,6.283);fs(C[2]);}}
+    ctx.strokeStyle=OUT;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(-10,0);ctx.quadraticCurveTo(-16,-10,-14,-16);ctx.quadraticCurveTo(-11,-8,-6,0);ctx.closePath();fs(C[1]);
+    if(q.hits>0){ctx.strokeStyle=C[2];ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(2,-h*.5);ctx.lineTo(5,-h*.45);ctx.stroke();}}
+  else if(q.k==='shell'){// 大湖蚌：半開的殼、殼上一圈圈紋路，裡面一顆小珍珠
+    const op=2+Math.max(0,Math.sin(clock*1.2+q.seed))*2.5;
+    ctx.beginPath();ctx.moveTo(-13,-3);ctx.quadraticCurveTo(0,4,13,-3);ctx.quadraticCurveTo(12,-10,0,-9);ctx.quadraticCurveTo(-12,-10,-13,-3);ctx.closePath();fs(C[1]);
+    glowAt(0,-8-op*.5,10,.35,'255,244,230');ctx.fillStyle=C[2];ctx.beginPath();ctx.arc(2,-8-op*.4,2.4,0,6.283);ctx.fill();
+    ctx.beginPath();ctx.moveTo(-13,-6-op);ctx.quadraticCurveTo(-12,-h,0,-h-1);ctx.quadraticCurveTo(12,-h,13,-6-op);ctx.quadraticCurveTo(0,-9-op,-13,-6-op);ctx.closePath();fs(C[0]);
+    ctx.strokeStyle=C[1];ctx.lineWidth=.9;for(const k of [.35,.65]){ctx.beginPath();ctx.moveTo(-12*k-1,-6-op);ctx.quadraticCurveTo(0,-h*(.5+k*.5)-1,12*k+1,-6-op);ctx.stroke();}
+    if(q.hits>0){ctx.strokeStyle=OUT;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-3,-h);ctx.lineTo(0,-h+5);ctx.lineTo(-2,-h+9);ctx.stroke();}}
+  else if(q.k==='lotus'){// 荷花河燈：被沖上岸的紙燈，裡面還亮著一點火
+    const fl=.6+.25*Math.sin(clock*7+q.seed)*Math.sin(clock*3.1);glowAt(0,-10,24,.3*fl+.15,'255,210,170');lights.push({x:cx,y:gy-10,r:60,c:'255,210,170',g:.1});
+    ctx.beginPath();ctx.ellipse(0,-2,12,3,0,0,6.283);fs('#6f8f6a');
+    for(const [a,l] of [[-1.15,12],[-.6,14],[0,15],[.6,14],[1.15,12]]){ctx.save();ctx.translate(0,-3);ctx.rotate(a);ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(-5,-l*.55,0,-l);ctx.quadraticCurveTo(5,-l*.55,0,0);ctx.closePath();fs(Math.abs(a)>1?C[1]:C[0]);ctx.restore();}
+    ctx.fillStyle=`rgba(255,236,180,${fl})`;ctx.beginPath();ctx.ellipse(0,-9,2,3.4,0,0,6.283);ctx.fill();
+    if(q.hits>0){ctx.strokeStyle=OUT;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(4,-14);ctx.lineTo(2,-9);ctx.stroke();}}
+  else if(q.k==='mframe'){// 立著的舊鏡框：鏡子裡映著一點光，打一下就裂
+    ctx.beginPath();rr(-w/2,-h,w,h-3,4);fs(C[1]);ctx.beginPath();ctx.rect(-6,-4,3,4);ctx.rect(3,-4,3,4);fs(C[1]);
+    const gl=ctx.createLinearGradient(0,-h+4,0,-7);gl.addColorStop(0,C[2]);gl.addColorStop(1,C[0]);ctx.beginPath();rr(-w/2+3,-h+3,w-6,h-9,3);ctx.fillStyle=gl;ctx.fill();ctx.lineWidth=1;ctx.stroke();
+    const sh=(clock*.4+q.seed*.01)%1;ctx.save();ctx.beginPath();rr(-w/2+3,-h+3,w-6,h-9,3);ctx.clip();ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-w/2-6+sh*(w+12),-h);ctx.lineTo(-w/2-14+sh*(w+12),-6);ctx.stroke();ctx.restore();
+    glowAt(0,-h*.55,18,.18,'220,240,255');
+    if(q.hits>0){ctx.strokeStyle='#ffffff';ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(-2,-h*.55);ctx.lineTo(-6,-h+6);ctx.moveTo(-2,-h*.55);ctx.lineTo(5,-h*.7);ctx.moveTo(-2,-h*.55);ctx.lineTo(1,-12);ctx.moveTo(-2,-h*.55);ctx.lineTo(-7,-h*.35);ctx.stroke();}}
+  else if(q.k==='urn'){// 湖底的陶甕：長著青苔、冒著小泡泡
+    ctx.beginPath();ctx.moveTo(-5,-h);ctx.lineTo(5,-h);ctx.quadraticCurveTo(5,-h+5,10,-h+10);ctx.quadraticCurveTo(13,-h+18,8,-1);ctx.quadraticCurveTo(0,1,-8,-1);ctx.quadraticCurveTo(-13,-h+18,-10,-h+10);ctx.quadraticCurveTo(-5,-h+5,-5,-h);ctx.closePath();fs(C[0]);
+    ctx.fillStyle='rgba(110,170,110,.8)';for(const [mx,my,mr] of [[-7,-h+12,4],[-3,-h+9,3],[6,-6,3.4],[-9,-5,2.6]]){ctx.beginPath();ctx.arc(mx,my,mr,0,6.283);ctx.fill();}
+    ctx.strokeStyle=OUT;ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(0,-h,6,2,0,0,6.283);fs(C[1]);
+    const bt=(clock*.7+q.seed*.03)%1;ctx.strokeStyle=`rgba(220,240,255,${.7*(1-bt)})`;ctx.lineWidth=1;ctx.beginPath();ctx.arc(Math.sin(bt*6)*2,-h-4-bt*22,1.6+bt,0,6.283);ctx.stroke();
+    if(q.hits>0){ctx.strokeStyle=OUT;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(3,-h+9);ctx.lineTo(0,-h+15);ctx.lineTo(4,-h+20);ctx.stroke();}}
   else if(q.k==='slant'){const lv=.55+.2*Math.sin(clock*3+q.seed);
     ctx.beginPath();rr(-10,-7,20,7,2);fs(C[1]);ctx.beginPath();ctx.rect(-4,-22,8,15);fs(C[0]);
     ctx.beginPath();rr(-9,-34,18,12,2);fs(C[0]);ctx.fillStyle=`rgba(255,${200+lv*30|0},130,${lv})`;ctx.fillRect(-4,-31,8,7);glowAt(0,-28,22,lv*.4);lights.push({x:cx,y:gy-28,r:60,c:'255,214,140',g:.08});
@@ -10591,7 +10649,7 @@ const MIRROR_END=[
 ];
 function spawnMirror(){mirror={hp:TUNE.mirrorHp,max:TUNE.mirrorHp,x:WORLD_W-(p.x+p.w),y:p.y,face:-p.face,flash:0,active:false,dead:false,deathT:0,swT:0,st:'mimic',t:0,cool:4,vx:0,vy:0,g:true,walk:0,alpha:0,prevAtk:false,phase:1,shards:[],rainCd:3,echoCd:2.5,lc:0,echoN:0,gate:0};hist=[];
   // 待辦 AJ1（2026-12-15.2）：原本的小映照者照 AE1 調強——血量 ×1.5、60%／30% 傷害上限＋碎裂轉場、第二階段鏡片雨與連撲、第三階段拚命招「千面倒影」
-  mirror.hp=mirror.max=Math.round(TUNE.mirrorHp*1.8);
+  mirror.hp=mirror.max=Math.round(TUNE.mirrorHp*1.7);
   if(mirrorArtReady()){mirror.hp=mirror.max=Math.round(TUNE.mirrorHp*2.5);mirror.x=18*TILE-p.w/2;mirror.y=12*TILE-96-p.h;mirror.face=-1;mirror.rise=0;mirror.alpha=1;}}
 function startMirror(){
   if(!mirror)spawnMirror();mirror.active=true;mirror.alpha=1;bossSealed=true;
@@ -10599,7 +10657,13 @@ function startMirror(){
   if(!trig.mirrorHint){trig.mirrorHint=true;flashHint(mirrorArtReady()?'牠在高處施法；落到湖面喘氣、發著金光時打，傷害加倍':'牠會慢半拍模仿你；撲空退回時打，傷害加倍',[],7);}
 }
 function hitMirror(){
-  const m=mirror,weak=(m.weakT||0)>0;hitSet.add(m);if(m.gate>0)return;const hp0=m.hp;m.hp-=weak?2:1;
+  const m=mirror,weak=(m.weakT||0)>0;hitSet.add(m);if(m.gate>0)return;
+  // 待辦 AJ1（2026-12-16.1）：原本的小映照者每一段有傷害上限——模仿的時候（兩次撲擊之間）最多被打 3、每次撲空喘氣最多被打 4；打滿了鏡面變硬「叮」一聲，要等下一輪
+  if(!mirrorArtReady()){const k=weak?'wDmg':'mDmg',cap=weak?4:3;
+    if((m[k]||0)>=cap){if(!(m.capT>0)){m.capT=.35;sfx('rim');burst(m.x+p.w/2,m.y+p.h/2,4,'#cfe6ff');}
+      if(!trig.mirCapHint){trig.mirCapHint=true;toast(weak?'這次喘氣打夠了——再等牠撲一次':'鏡面變硬了——等牠撲空、退回去發金光時再打');}return;}
+    m[k]=(m[k]||0)+(weak?2:1);}
+  const hp0=m.hp;m.hp-=weak?2:1;
   // 待辦 AE1（2026-12-11.16，新造型）：每一階段有傷害上限——血量打到 60%、30% 時停在那裡，映照者碎成光點閃到另一邊（約 1.2 秒打不到），接著馬上出招
   for(const [k,f] of [['g1',.6],['g2',.3]]){const th=Math.round(m.max*f);if(!m[k]&&hp0>th&&m.hp<=th){m[k]=1;m.hp=th;m.gate=1.2;m.weakT=0;m.t=0;
     if(mirrorArtReady()){m.ast='blink';m.blinked=false;m.chain=0;m.triDir=0;if(m.fx){m.fx.tri=null;m.fx.beam=null;}m.beamDir=0;}
@@ -10611,7 +10675,7 @@ function hitMirror(){
 }
 function updateMirror(dt){
   const m=mirror;
-  if(m.flash>0)m.flash-=dt;if(m.weakT>0)m.weakT-=dt;
+  if(m.flash>0)m.flash-=dt;if(m.weakT>0)m.weakT-=dt;if(m.capT>0)m.capT-=dt;
   if(m.dead){m.deathT+=dt;if(Math.random()<dt*40)burst(m.x+p.w/2,m.y+p.h/2,2,'#e8f4fa');
     if(m.deathT>1.4&&!trig.mirrorEnd){trig.mirrorEnd=true;playCS(MIRROR_END,()=>{calmT=.6;},null,true);}return;}
   if(!m.active)return;
@@ -10631,15 +10695,15 @@ function updateMirror(dt){
     if(h.atk&&!m.prevAtk){m.swT=.16;sfx('swing');}
     m.prevAtk=h.atk;
     m.cool-=dt;if(m.cool<=0){m.st='wind';m.t=0;m.lc=0;}
-    if(m.phase>=2){m.rainCd-=dt;if(m.rainCd<=0&&m.st==='mimic'){mirRain(m);m.rainCd=m.phase===3?6:6.5;}}
-    if(m.phase===3&&m.st==='mimic'){m.echoCd-=dt;if(m.echoCd<=0){m.echoCd=8.5;m.echoN=3;mirEchoJump(m);}}
-  }else if(m.st==='wind'){m.t+=dt;m.vx=0;m.face=Math.sign(p.x-m.x)||1;if(m.t>(m.phase===3?.44:.5)){m.st='lunge';m.t=0;m.vx=m.face*340;sfx('dash');}}
+    if(m.phase>=2){m.rainCd-=dt;if(m.rainCd<=0&&m.st==='mimic'){mirRain(m);m.rainCd=m.phase===3?4.6:5.2;}}
+    if(m.phase===3&&m.st==='mimic'){m.echoCd-=dt;if(m.echoCd<=0){m.echoCd=7.5;m.echoN=3;mirEchoJump(m);}}
+  }else if(m.st==='wind'){m.t+=dt;m.vx=0;m.face=Math.sign(p.x-m.x)||1;if(m.t>(m.phase===3?.44:.5)){m.st='lunge';m.t=0;m.vx=m.face*340;m.mDmg=0;sfx('dash');}}
   else if(m.st==='lunge'){m.t+=dt;m.x+=m.vx*dt;
     if(m.t>.1&&!m.lungeSwing){m.lungeSwing=true;m.swT=.16;sfx('swing');}
     if(m.t>.45||m.x<TILE||m.x>WORLD_W-TILE-p.w){m.x=clamp(m.x,TILE,WORLD_W-TILE-p.w);m.lungeSwing=false;m.vx=0;m.lc++;
-      if(m.echoN>0){m.echoN--;if(m.echoN>0){mirEchoJump(m);}else{m.st='return';m.t=0;m.weakT=1.5;}}
+      if(m.echoN>0){m.echoN--;if(m.echoN>0){mirEchoJump(m);}else{m.st='return';m.t=0;m.weakT=1.5;m.wDmg=0;}}
       else if(m.phase>=2&&m.lc<2){m.st='wind';m.t=.18;} // 第二階段起：連撲兩次，第二次預告比較短
-      else{m.st='return';m.t=0;m.weakT=1;}}}
+      else{m.st='return';m.t=0;m.weakT=1;m.wDmg=0;}}}
   else if(m.st==='return'){m.t+=dt;const tx=WORLD_W-(p.x+p.w);m.x+=(tx-m.x)*Math.min(1,dt*4);m.y+=(p.y-m.y)*Math.min(1,dt*4);
     if(m.t>.6){m.st='mimic';m.cool=m.phase===3?3.4:m.phase===2?4:4.6;}}
   if(m.swT>0){m.swT-=dt;
@@ -10901,12 +10965,15 @@ function drawMirror(dt){
   if(m.st==='gate'){glowAt(cx,gy-14,26,.3+.3*Math.sin(clock*30),'220,240,255');return;}
   if(m.st==='wind')glowAt(cx,gy-14,32,.55,m.echoN>0?'255,90,120':'255,120,140');
   if(m.weakT>0&&!m.dead)glowAt(cx,gy-14,30,.35+.25*Math.sin(clock*14),'255,214,140');
+  const capped=!m.dead&&(m.weakT>0?(m.wDmg||0)>=4:(m.mDmg||0)>=3);
   drawMirrorPlus(m,cx,gy,a,0);
   drawTraveler({x:cx,y:gy,face:m.face,k:.3,col:MIRROR_COL,wind:clamp(Math.abs(m.vx)/300,0,1),air:m.g?0:clamp(m.vy/500,-1,1),walk:m.walk,
     moving:m.g&&Math.abs(m.vx)>20,lean:m.st==='lunge'?.2:0,atk:m.swT>0?m.swT/.16:0,eyes:'open',lamp:true,lampAng:0,alpha:a,seed:9});
   glowAtWorldPending.length=0;
   ctx.save();ctx.globalAlpha=a;ctx.strokeStyle=m.phase>=2?`rgba(255,140,160,${.55+.3*Math.sin(clock*6)})`:'rgba(255,255,255,.75)';ctx.lineWidth=.9;ctx.beginPath();
   ctx.moveTo(cx-4,gy-30);ctx.lineTo(cx+1,gy-22);ctx.lineTo(cx-2,gy-14);ctx.moveTo(cx+5,gy-26);ctx.lineTo(cx+2,gy-19);ctx.moveTo(cx-6,gy-12);ctx.lineTo(cx-1,gy-8);ctx.stroke();ctx.restore();
+  if(capped){ctx.save();ctx.globalAlpha=a*(.45+.2*Math.sin(clock*5));ctx.strokeStyle='#e8f6ff';ctx.lineWidth=1.4;ctx.beginPath();ctx.ellipse(cx,gy-14,13,17,0,0,6.283);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(cx-6,gy-26);ctx.lineTo(cx+3,gy-4);ctx.moveTo(cx+2,gy-28);ctx.lineTo(cx+8,gy-16);ctx.stroke();ctx.restore();}
   if(m.swT>0){const al=m.swT/.16,base=m.face>0?0:Math.PI;ctx.save();ctx.strokeStyle=`rgba(230,245,255,${al*.85})`;ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();ctx.arc(cx,m.y+p.h/2,26,base-1,base+1);ctx.stroke();ctx.restore();}
   drawMirrorPlus(m,cx,gy,a,1);
   lights.push({x:cx,y:gy-16,r:70,s:.5,c:'220,240,255',g:.12});
@@ -11275,7 +11342,7 @@ const IB_END=[
 function ibFloor(){return 14*TILE;}
 function spawnIB(){
   const pt=[];let a=-1;for(let i=0;i<=W;i++){const v=i<W&&grid[14]&&grid[14][i]===5;if(v&&a<0)a=i;if(!v&&a>=0){pt.push({x0:a*TILE,x1:i*TILE,cx:(a+i)/2*TILE,crack:0});a=-1;}}
-  ib={x:WORLD_W/2,tx:WORLD_W/2,hp:72,max:72,gate:0,g1:0,g2:0,surfDmg:0,breath:null,st:'prowl',t:0,atkT:2.4,face:-1,flash:0,active:false,dead:false,deathT:0,phase:1,hits:0,rise:0,wary:0,patches:pt,spikes:[],falls:[],hitDone:false,surfP:null,lockX:0,said2:false,said3:false};
+  ib={x:WORLD_W/2,tx:WORLD_W/2,hp:76,max:76,gate:0,g1:0,g2:0,surfDmg:0,breath:null,st:'prowl',t:0,atkT:2.4,face:-1,flash:0,active:false,dead:false,deathT:0,phase:1,hits:0,rise:0,wary:0,patches:pt,spikes:[],falls:[],hitDone:false,surfP:null,lockX:0,said2:false,said3:false};
 }
 function startIB(){
   if(!ib)spawnIB();ib.active=true;ib.st='prowl';ib.t=0;ib.atkT=2.4;bossSealed=true;
@@ -11290,7 +11357,7 @@ function ibSurface(pt){
 }
 function ibSlam(col){
   const g=ib;if(!g||!g.active||g.dead)return;
-  const pt=g.patches.find(q=>col*TILE>=q.x0-1&&col*TILE<q.x1);if(!pt)return;
+  const pt=g.patches.find(q=>col*TILE>=q.x0-1&&col*TILE<q.x1);if(!pt||g.combo)return;
   if(g.wary>0){if(!trig.ibWary){trig.ibWary=true;toast('牠剛被震過，躲在很深的地方；等影子變清楚再砸');}return;}
   if((g.st==='prowl'||g.st==='lured')&&Math.abs(g.x-pt.cx)<88){ibSurface(pt);return;}
   if(g.st==='prowl'||g.st==='lured'){g.st='lured';g.t=0;g.tx=pt.cx;sfx('rumble');
@@ -11308,21 +11375,31 @@ function hitIB(hb){
   const cap=[0,6,6,5][g.phase];let d=n>1?n+finB:1;
   // 每次被震出冰面，最多只能打掉一段血（技能一套帶不走）——打滿就馬上縮回冰下
   if(g.st==='surface'){d=Math.min(d,cap-g.surfDmg);if(d<=0)return;}
+  // 冰湖之嘯期間牠潛得比較深：整段最多只能打掉 2（不是無敵，但不能趁機一路打完）
+  if(g.combo){d=Math.min(d,2-(g.cDmg||0));if(d<=0){if(!trig.ibComboHint){trig.ibComboHint=true;toast('牠潛得太深了——先躲過冰湖之嘯');}return;}g.cDmg=(g.cDmg||0)+d;}
   const hp0=g.hp;g.hp-=d;if(n>1)g.hits++;
   // 待辦 AE1（2026-12-11.24）：每一階段有傷害上限——打到 2/3、1/3 時停在那裡，牠潛到深處（約 1.6 秒打不到），冰湖跟著變化
   for(const [k,f] of [['g1',2/3],['g2',1/3]]){const th=Math.round(g.max*f);if(!g[k]&&hp0>th&&g.hp<=th){g[k]=1;g.hp=th;ibDive();break;}}
   if(g.st==='surface'){g.surfDmg+=d;if(g.surfDmg>=cap&&g.t<(g.phase===3?2.2:2.8)-.15)g.t=(g.phase===3?2.2:2.8)-.15;}g.flash=.12;freeze=.05;shake=Math.max(shake,n>1?3:2);sfx(n>1?'bosshit':'crystal');burst(hx,hy,n>1?8:5,'#eaf6ff');for(let k=0;k<(n>1?6:3);k++)spawnFly(hx,hy,120);updateBossBar();
   if(n===1&&!trig.ibShadowHint){trig.ibShadowHint=true;toast('隔著冰也打得到牠！用「破冰」把牠震出來，打額頭的燈傷害加倍');}
-  if(g.hp<=0){g.hp=0;g.dead=true;g.active=false;g.deathT=0;slowT=.6;g.spikes=[];g.falls=[];sfx('bossdie');shake=10;rings.push({x:g.x,y:ibFloor()-70,t:0,c:'200,235,255'});return;}
+  if(g.hp<=0){g.hp=0;g.dead=true;g.active=false;g.deathT=0;slowT=.6;g.spikes=[];g.falls=[];g.combo=null;sfx('bossdie');shake=10;rings.push({x:g.x,y:ibFloor()-70,t:0,c:'200,235,255'});return;}
+  // 待辦 AJ1（2026-12-16.1）：第三階段打到 22%、10% 時，各放一次拚命招「冰湖之嘯」（不是無敵：影子和衝出來的頭照樣打得到）
+  if(g.g2&&!g.combo&&g.st!=='dive'){for(const [k,f] of [['c1',.22],['c2',.1]]){const th=Math.round(g.max*f);if(!g[k]&&hp0>th&&g.hp<=th){g[k]=1;ibCombo();return;}}}
   if(g.st==='surface'&&g.hits>=4&&g.t<(g.phase===3?2.2:2.8)-.5)g.t=(g.phase===3?2.2:2.8)-.5;
   // 隔著冰連續被打 3 下，牠會往遠處游開一下（不會一直待在腳下給你打）
-  if(n===1&&g.st!=='surface'&&g.st!=='breach'&&g.st!=='dive'&&(g.shN=(g.shN||0)+1)>=2){g.shN=0;const pcx=p.x+p.w/2,mn=2.5*TILE,mx=WORLD_W-2.5*TILE;
+  if(n===1&&!g.combo&&g.st!=='surface'&&g.st!=='breach'&&g.st!=='dive'&&(g.shN=(g.shN||0)+1)>=2){g.shN=0;const pcx=p.x+p.w/2,mn=2.5*TILE,mx=WORLD_W-2.5*TILE;
     g.st='lured';g.t=0;g.flee=1;g.tx=clamp(pcx+(pcx<WORLD_W/2?1:-1)*(9+Math.random()*4)*TILE,mn,mx);g.atkT=Math.min(g.atkT,.9);sfx('splash');}
 }
 function ibDive(){
   const g=ib;g.gate=1.6;g.st='dive';g.t=0;g.breath=null;if(g.surfP)g.surfP.crack=0;g.surfP=null;g.wary=0;g.spikes=[];
   sfx('splash');sfx('roar');shake=Math.max(shake,7);rings.push({x:g.x,y:ibFloor(),t:0,c:'200,235,255'});
   if(g.g2){toast('冰湖整片在響——冰錐會往兩邊一起刺出來');}else toast('牠潛到深處去了⋯⋯冰層上方開始掉冰柱');
+}
+function ibCombo(){
+  const g=ib;if(g.surfP)g.surfP.crack=0;g.surfP=null;g.breath=null;g.surfDmg=0;g.hits=0;
+  g.combo={n:3,wave:null};g.cDmg=0;g.st='cgo';g.t=0;g.wary=99;sfx('roar');sfx('rumble');shake=Math.max(shake,7);
+  rings.push({x:g.x,y:ibFloor(),t:0,c:'200,235,255'});
+  toast('冰湖之嘯！牠會連續衝出三次，最後整片冰面吹起寒潮——看到冰面發白就跳');
 }
 function ibSpikes(both){
   const g=ib,pcx=p.x+p.w/2,dir=pcx>g.x?1:-1;let x=clamp(g.x,2*TILE,WORLD_W-2*TILE);
@@ -11357,14 +11434,28 @@ function updateIB(dt){
   }else if(g.st==='warn'){
     g.x+=clamp(g.lockX-g.x,-260*dt,260*dt);
     if(Math.random()<dt*24)parts.push({x:g.lockX+(Math.random()-.5)*50,y:fl,vx:(Math.random()-.5)*40,vy:-40-Math.random()*70,life:.45,t:0,c:'#eaf6ff'});
-    if(g.t>(g.phase===3?.6:.72)){g.st='breach';g.t=0;g.x=g.lockX;g.hitDone=false;sfx('icebreak');shake=Math.max(shake,6);
+    if(g.t>(g.combo?.58:g.phase===3?.6:.72)){g.st='breach';g.t=0;g.x=g.lockX;g.hitDone=false;sfx('icebreak');shake=Math.max(shake,6);
       for(let k=0;k<14;k++)parts.push({x:g.x+(Math.random()-.5)*60,y:fl,vx:(Math.random()-.5)*240,vy:-200-Math.random()*220,life:.7,t:0,c:Math.random()<.5?'#eaf6ff':'#a9d4f2'});}
   }else if(g.st==='breach'){
     const T=.75;g.rise=g.t<.18?g.t/.18:g.t<.45?1:Math.max(0,1-(g.t-.45)/.3);
     if(g.t<.5&&!g.hitDone&&invuln<=0&&calmT<=0&&hit({x:p.x+3,y:p.y+3,w:p.w-6,h:p.h-6},ibHead())){g.hitDone=true;hurt(g.x);if(dying>0)return;}
-    if(g.t>T){g.st='prowl';g.t=0;g.rise=0;
+    if(g.t>T&&g.combo){g.t=0;g.rise=0;g.hitDone=false;
+      if(--g.combo.n>0){g.st='warn';g.lockX=clamp(pcx,mn,mx);sfx('rumble');}
+      else{g.st='cwave';g.combo.wave={t:0,warn:.7,on:.3};sfx('rumble');shake=Math.max(shake,4);}}
+    else if(g.t>T){g.st='prowl';g.t=0;g.rise=0;
       // 第三階段：一半的機會，馬上在你腳下再衝一次（預告照樣有）
       if(g.phase===3&&!g.again&&Math.random()<.5){g.again=1;g.st='warn';g.lockX=clamp(pcx,mn,mx);sfx('rumble');}else g.again=0;}
+  }else if(g.st==='cgo'){
+    // 冰湖之嘯：先吼一聲、沉下去游到湖中間（0.7 秒），再開始連續衝出
+    g.rise=Math.max(0,g.rise-dt*4);g.x+=clamp(WORLD_W/2-g.x,-320*dt,320*dt);
+    if(g.t>.7){g.st='warn';g.t=0;g.lockX=clamp(pcx,mn,mx);sfx('rumble');}
+  }else if(g.st==='cwave'){
+    // 最後一下：整片冰面發白 0.7 秒，接著貼地的寒潮吹過整個湖面 0.3 秒（跳起來躲）
+    const w=g.combo.wave;w.t+=dt;
+    if(w.t>w.warn&&w.t<w.warn+w.on){if(!w.snd){w.snd=1;sfx('icebreak');shake=Math.max(shake,5);}
+      if(Math.random()<dt*90)parts.push({x:Math.random()*WORLD_W,y:fl-4-Math.random()*16,vx:(Math.random()<.5?-1:1)*(220+Math.random()*160),vy:-10-Math.random()*30,life:.45,t:0,c:'#eef8ff'});
+      if(!w.hit&&invuln<=0&&calmT<=0&&hit({x:p.x+3,y:p.y+3,w:p.w-6,h:p.h-6},{x:0,y:fl-20,w:WORLD_W,h:20})){w.hit=true;hurt(p.x+p.w/2+(Math.random()<.5?-1:1));if(dying>0)return;}}
+    if(w.t>w.warn+w.on+.35){g.st='prowl';g.t=0;g.combo=null;g.wary=2;g.atkT=1.2;}
   }else if(g.st==='dive'){
     // 轉場：潛到深處（打不到），冰湖變化——第二階段掉三根冰柱、第三階段冰錐往兩邊刺
     g.rise=Math.max(0,g.rise-dt*6);
@@ -11442,6 +11533,15 @@ function drawIB(dt){
     else if(b.t<.95){const k=clamp((b.t-.5)/.12,0,1),fa=b.t>.8?(.95-b.t)/.15:1;ctx.globalAlpha=.55*fa;ctx.fillStyle='#eef8ff';ctx.beginPath();ctx.moveTo(x0,fl-18);
       ctx.quadraticCurveTo(x0+b.dir*95*k,fl-26,x0+b.dir*190*k,fl-14);ctx.lineTo(x0+b.dir*190*k,fl);ctx.lineTo(x0,fl);ctx.closePath();ctx.fill();}
     ctx.restore();}
+  // 冰湖之嘯的寒潮（預告：整片冰面發白、一排往上的箭頭；吹出時整片貼地白霧）
+  if(g.combo&&g.combo.wave){const w=g.combo.wave;ctx.save();
+    if(w.t<w.warn){const a=.25+.3*Math.sin(clock*24)*Math.sin(clock*24);ctx.fillStyle=`rgba(235,248,255,${a})`;ctx.fillRect(0,fl-3,WORLD_W,5);
+      ctx.strokeStyle=`rgba(255,255,255,${.45+a})`;ctx.lineWidth=2;ctx.beginPath();
+      for(let x=TILE;x<WORLD_W;x+=3*TILE){ctx.moveTo(x,fl-8);ctx.lineTo(x,fl-26);ctx.moveTo(x-6,fl-20);ctx.lineTo(x,fl-27);ctx.lineTo(x+6,fl-20);}ctx.stroke();}
+    else if(w.t<w.warn+w.on+.2){const fa=w.t>w.warn+w.on?(w.warn+w.on+.2-w.t)/.2:1;ctx.globalAlpha=.6*fa;ctx.fillStyle='#eef8ff';ctx.beginPath();ctx.moveTo(0,fl);
+      for(let x=0;x<=WORLD_W;x+=40)ctx.lineTo(x,fl-16-6*Math.sin(x*.05+clock*12));ctx.lineTo(WORLD_W,fl);ctx.closePath();ctx.fill();}
+    ctx.restore();}
+  if(g.st==='cgo'){glowAt(g.x,fl,60,.6,'200,235,255');}
   // 冰錐
   for(const s of g.spikes){
     if(s.t<0)continue;
