@@ -928,11 +928,23 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-18.0';
+const GAME_VERSION='2026-12-18.1';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-18.1','第五章多了可以打壞的東西（待辦 AJ3 第五部分）；第六章停擺的大鐘程式畫法增強建模（待辦 AJ2 第四隻）',[
+    '第五章「結冰的湖面」多了 5 種可以打壞的東西（待辦 AJ3 第五部分）：雪人（2 下，圍著紅圍巾、插著紅蘿蔔鼻子，打一下頭會歪掉）、冰封的魚（2 下，冰塊裡凍著一條橘色小魚，碎掉時小魚會彈出來，掉 1～3 顆光屑）、漁簍（1 下，蓋著一層雪、露出一截魚尾）、凍住的燈籠（1 下，冰殼裡的燈還亮著一點暖光，碎掉時飛出光點）、冰筍（1 下，三根冰尖）',
+    '第五章 I1～I9（含冰下迴廊 I5、冰下的倒影 I7U 這兩間水下房間）共放了 44 個；都不放在會被砸開的薄冰上；冰湖下的怪物的 Boss 房（IB）沒有放',
+    '「冰柱林」I6 右上方高台的天花板倒掛著一根冰柱（冰筍倒過來），站在高台上跳起來就打得到；高台上也放了雪人和凍住的燈籠',
+    '一樣是純裝飾：沒有碰撞、不會擋路；離開房間再回來就恢復；目前全遊戲共 184 個可以打壞的東西',
+    '停擺的大鐘（第六章 Boss）程式畫法增強建模（待辦 AJ2 第四隻；大小、受擊範圍、攻擊範圍都沒有變）：鐘頂多了一個尖尖的鐘樓小屋頂和一顆小鈴（要出招時小鈴會搖得很兇）',
+    '大鐘：屋簷兩邊垂著四張寫著時辰的紙籤，平常隨風飄，出招前被吹得往外翻',
+    '大鐘：鐘面下面多了一個會擺的鐘擺——平常慢慢擺；要「噹」一聲放衝擊波之前，鐘擺會大大地晃、發紅光（之前的提示說「看到鐘擺晃就跳」，現在真的看得到鐘擺了）；齒輪卡住時鐘擺停住',
+    '大鐘：鐘框一圈黃銅鉚釘、一對黃銅眉毛；眼睛改成圓圓發光的大眼（有亮點），平常會眨眼，出招前瞇成一條線＋皺眉，被打中閉成「＞＜」，鐘心打開時睜大、眉毛往上抬（嚇一跳）',
+    '大鐘第三階段：鐘面上裂開三道發光的裂縫、兩邊齒輪縫冒出白白的蒸氣',
+    '大鐘倒下時：眼睛變成「×」、兩根指針慢慢垂到六點、外圈四個大齒輪掉下去、小屋頂歪掉往下沉'
+  ]],
   ['2026-12-18.0','第三、四章多了可以打壞的東西（待辦 AJ3 第三、四部分）；第五章冰湖下的怪物程式畫法增強建模（待辦 AJ2 第三隻）',[
     '第三章「倒過來的小鎮」多了 5 種可以打壞的東西（待辦 AJ3 第三部分）：倒掛的店招（2 下）、晾著的衣服（1 下）、玻璃風鈴（1 下）——這三種掛在天花板上，要踩符文倒過來走才打得到；花盆（1 下，有的倒種在天花板上）、雨水桶（2 下，碎掉會潑出水花）',
     '第三章 T1～T4 共放了 31 個（T5 燈火長廊是 Boss 房，沒有放）；掛在天花板的東西碎掉後，碎片會黏在天花板上',
@@ -7300,7 +7312,13 @@ const BRK_KIND={
   coal:{n:1,w:22,h:20,coin:[0,1],snd:'poof',c:['#7a6a52','#3e342a','#2a2626']},
   brace:{n:2,w:22,h:42,coin:[0,0],snd:'crumble',c:['#8a6644','#54402c','#b89068']},
   ore:{n:2,w:24,h:22,coin:[2,3],snd:'icebreak',c:['#5e5866','#3a3440','#ffb870']},
-  minelamp:{n:1,w:14,h:30,coin:[0,1],snd:'shatter',c:['#6a5e52','#3a322c','#ffd690']}
+  minelamp:{n:1,w:14,h:30,coin:[0,1],snd:'shatter',c:['#6a5e52','#3a322c','#ffd690']},
+  // 第五章「結冰的湖面」（2026-12-18.1）：雪人、冰封的魚、漁簍、凍住的燈籠、冰筍（冰筍也可以倒掛在天花板＝冰柱）
+  snowman:{n:2,w:22,h:32,coin:[1,2],snd:'poof',c:['#f2f6fa','#a8bccc','#e8803c']},
+  fishice:{n:2,w:24,h:22,coin:[1,3],snd:'icebreak',c:['#cfe6f4','#7fa6c2','#f0a468']},
+  creel:{n:1,w:20,h:20,coin:[0,1],snd:'crumble',c:['#b08e5e','#6e5434','#f4f8fc']},
+  icelamp:{n:1,w:16,h:34,coin:[0,1],snd:'shatter',c:['#e8c890','#6e5a48','#d8eefa']},
+  icicle:{n:1,w:22,h:28,coin:[0,0],snd:'icebreak',c:['#d6ecfa','#86aac4','#ffffff']}
 };
 const BRK_ROOMS={
   R1:[[5,'mush'],[12,'jar'],[13,'jar'],[19,'crys'],[30,'mush']],
@@ -7331,7 +7349,18 @@ const BRK_ROOMS={
   M3:[[4,'cart'],[7,'coal'],[20,'brace'],[24,'ore',9],[33,'minelamp']],
   M4:[[3,'brace'],[10,'coal'],[19,'cart'],[24,'ore'],[33,'minelamp'],[36,'coal']],
   M5:[[3,'cart'],[8,'minelamp'],[22,'ore'],[30,'coal'],[37,'brace']],
-  M6:[[3,'coal'],[5,'brace'],[15,'cart']]
+  M6:[[3,'coal'],[5,'brace'],[15,'cart']],
+  // 第五章：不放在會被砸開的薄冰上、不放在 Boss 房（IB）
+  I1:[[8,'creel'],[14,'snowman'],[21,'icicle'],[27,'fishice'],[30,'icelamp']],
+  I2:[[3,'icelamp'],[10,'creel'],[22,'fishice'],[27,'snowman'],[38,'icicle'],[46,'creel']],
+  I3:[[8,'snowman'],[10,'creel'],[22,'fishice'],[33,'icelamp'],[36,'icicle']],
+  I5:[[6,'fishice'],[14,'creel'],[30,'fishice']],
+  I4:[[3,'creel'],[12,'icelamp'],[24,'snowman']],
+  I6:[[3,'icicle'],[8,'snowman'],[14,'creel'],[28,'fishice'],[30,'icelamp',6],[36,'snowman',6],[34,'icicle',null,1]],
+  I7:[[3,'creel'],[12,'snowman'],[24,'fishice'],[38,'icelamp'],[48,'snowman'],[27,'icicle']],
+  I7U:[[7,'fishice'],[20,'creel']],
+  I8:[[10,'creel'],[13,'snowman'],[18,'icelamp'],[29,'creel']],
+  I9:[[3,'icelamp'],[17,'snowman'],[20,'fishice']]
 };
 function addBrk(id){const L=BRK_ROOMS[id];if(!L)return;
   for(const [c,k,g0,cl] of L){let g=g0;
@@ -7352,8 +7381,11 @@ function hitBrk(hb){
     if(q.k==='chime'||q.k==='ore'||q.k==='minelamp'){const s=LOW?6:12;for(let i=0;i<s;i++)spawnFly(cx,cy,q.k==='ore'?120:90);}
     if(q.k==='laundry'||q.k==='coal'){const s=LOW?5:12,co=q.k==='coal';for(let i=0;i<s;i++)parts.push({x:cx+(Math.random()-.5)*18,y:cy,vx:(Math.random()-.5)*(co?120:70)+p.face*30,vy:co?-20-Math.random()*60:-10-Math.random()*40,life:co?.6+Math.random()*.4:1+Math.random()*.6,t:0,c:co?'rgba(40,36,36,.75)':K.c[i%3]});}
     if(q.k==='barrel'){const s=LOW?6:14;for(let i=0;i<s;i++)parts.push({x:cx+(Math.random()-.5)*14,y:cy,vx:(Math.random()-.5)*200,vy:-60-Math.random()*160,life:.4+Math.random()*.3,t:0,c:'#9cc4dc'});}
+    if(q.k==='snowman'||q.k==='icicle'||q.k==='fishice'){const s=LOW?6:14;for(let i=0;i<s;i++)parts.push({x:cx+(Math.random()-.5)*K.w*.7,y:cy+(Math.random()-.5)*K.h*.5,vx:(Math.random()-.5)*150+p.face*30,vy:-50-Math.random()*130,life:.6+Math.random()*.5,t:0,c:i%2?'#ffffff':'#d6ecfa'});}
+    if(q.k==='fishice'){parts.push({x:cx,y:cy,vx:p.face*90,vy:-220,life:.9,t:0,c:'#f0a468'});parts.push({x:cx+3,y:cy,vx:p.face*80,vy:-200,life:.9,t:0,c:'#f0a468'});}
+    if(q.k==='icelamp'){const s=LOW?6:12;for(let i=0;i<s;i++)spawnFly(cx,cy,100);}
     if(q.k==='reed'){const s=LOW?5:12;for(let i=0;i<s;i++)parts.push({x:cx+(Math.random()-.5)*14,y:cy-8,vx:(Math.random()-.5)*60+p.face*30,vy:-30-Math.random()*50,life:.9+Math.random()*.6,t:0,c:'#efe6d2'});}
-    rings.push({x:cx,y:cy,t:0,c:q.k==='ore'||q.k==='minelamp'?'255,200,140':q.k==='chime'||q.k==='barrel'?'210,235,250':q.k==='crys'?'200,190,255':q.k==='mush'?'150,240,220':q.k==='mframe'||q.k==='shell'?'220,240,255':q.k==='lotus'?'255,220,200':'230,210,170'});
+    rings.push({x:cx,y:cy,t:0,c:q.k==='snowman'||q.k==='icicle'||q.k==='fishice'?'220,240,255':q.k==='icelamp'?'255,226,170':q.k==='ore'||q.k==='minelamp'?'255,200,140':q.k==='chime'||q.k==='barrel'?'210,235,250':q.k==='crys'?'200,190,255':q.k==='mush'?'150,240,220':q.k==='mframe'||q.k==='shell'?'220,240,255':q.k==='lotus'?'255,220,200':'230,210,170'});
     const [a,b]=K.coin,nc=a+Math.floor(Math.random()*(b-a+1));if(nc>0)dropCoins(cx,cy-6,nc);}
 }
 function drawBrk(q,x,gy){
@@ -7484,6 +7516,53 @@ function drawBrk(q,x,gy){
     ctx.lineWidth=1.3;ctx.beginPath();rr(2,-h+5,8,11,2);fs(C[1]);ctx.fillStyle=`rgba(255,${200+fl*30|0},130,${fl})`;ctx.fillRect(3.5,-h+7,5,7);
     ctx.beginPath();ctx.moveTo(1,-h+5);ctx.lineTo(6,-h+3);ctx.lineTo(11,-h+5);ctx.closePath();fs(C[1]);
     if(q.hits>0){ctx.strokeStyle='#ffffff';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(5,-h+8);ctx.lineTo(7,-h+12);ctx.stroke();}}
+  else if(q.k==='snowman'){// 雪人：兩顆雪球、煤炭眼睛、紅蘿蔔鼻子、紅圍巾、兩根樹枝手（圍巾尾巴會飄）
+    const tilt=q.hits>0?-.18:0;
+    ctx.beginPath();ctx.arc(0,-10,10,0,6.283);fs(C[0]);ctx.strokeStyle=C[1];ctx.lineWidth=1;ctx.beginPath();ctx.arc(-2,-8,6,2.2,3.6);ctx.stroke();
+    ctx.strokeStyle='#5a4030';ctx.lineWidth=1.5;ctx.lineCap='round';for(const s2 of [-1,1]){ctx.beginPath();ctx.moveTo(s2*7,-16);ctx.lineTo(s2*14,-22);ctx.lineTo(s2*16,-26);ctx.moveTo(s2*12,-21);ctx.lineTo(s2*15,-19);ctx.stroke();}
+    ctx.save();ctx.translate(0,-20);ctx.rotate(tilt);ctx.strokeStyle=OUT;ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.arc(0,-6,7,0,6.283);fs(C[0]);
+    const fw=Math.sin(clock*2.2+q.seed)*2;ctx.beginPath();ctx.moveTo(-7,0);ctx.lineTo(7,0);ctx.lineTo(7,3);ctx.lineTo(-7,3);ctx.closePath();fs('#c84a48');
+    ctx.beginPath();ctx.moveTo(3,2);ctx.lineTo(5+fw,10);ctx.lineTo(9+fw,9);ctx.lineTo(6,2);ctx.closePath();fs('#c84a48');
+    ctx.fillStyle='#2a2626';for(const ex of [-2.6,2.6]){ctx.beginPath();ctx.arc(ex,-8,1.2,0,6.283);ctx.fill();}
+    ctx.beginPath();ctx.moveTo(0,-6);ctx.lineTo(6,-5);ctx.lineTo(0,-4.4);ctx.closePath();ctx.fillStyle=C[2];ctx.fill();ctx.lineWidth=.8;ctx.stroke();
+    ctx.fillStyle='#2a2626';for(const [bx,by] of [[-2,-3],[0,-2.4],[2,-3]]){ctx.beginPath();ctx.arc(bx,by,.6,0,6.283);ctx.fill();}
+    ctx.restore();
+    if(q.hits>0){ctx.strokeStyle=C[1];ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(4,-17);ctx.lineTo(1,-11);ctx.lineTo(4,-6);ctx.stroke();}}
+  else if(q.k==='fishice'){// 冰封的魚：一塊方方的冰，裡面凍著一條橘色的小魚
+    glowAt(0,-h*.5,18,.18,'220,240,255');
+    ctx.beginPath();rr(-w/2,-h,w,h,4);ctx.globalAlpha*=.92;fs(C[0]);ctx.globalAlpha/=.92;
+    ctx.save();ctx.beginPath();rr(-w/2+2,-h+2,w-4,h-4,3);ctx.clip();
+    const fy=-h*.5+Math.sin(clock*.8+q.seed)*.6;ctx.strokeStyle='rgba(80,60,50,.6)';ctx.lineWidth=1;ctx.fillStyle=C[2];
+    ctx.beginPath();ctx.ellipse(-1,fy,7,3.6,-.15,0,6.283);ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(5,fy-1);ctx.lineTo(10,fy-4.5);ctx.lineTo(10,fy+3);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle='#2a2626';ctx.beginPath();ctx.arc(-5,fy-.8,.9,0,6.283);ctx.fill();
+    ctx.fillStyle='rgba(210,235,250,.55)';ctx.fillRect(-w/2,-h,w,h);
+    ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(-w/2+4,-h+5);ctx.lineTo(-w/2+9,-h+3);ctx.moveTo(w/2-6,-5);ctx.lineTo(w/2-3,-8);ctx.stroke();ctx.restore();
+    ctx.strokeStyle=OUT;ctx.lineWidth=1.4;ctx.beginPath();rr(-w/2,-h,w,h,4);ctx.stroke();
+    ctx.fillStyle='#f4f8fc';ctx.beginPath();ctx.moveTo(-w/2,-h+3);ctx.quadraticCurveTo(-4,-h-4,w/2,-h+2);ctx.lineTo(w/2,-h+4);ctx.quadraticCurveTo(0,-h+1,-w/2,-h+5);ctx.closePath();ctx.fill();
+    if(q.hits>0){ctx.strokeStyle='#ffffff';ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(2,-h);ctx.lineTo(-1,-h+8);ctx.lineTo(3,-h+13);ctx.moveTo(-1,-h+8);ctx.lineTo(-7,-h+11);ctx.stroke();}}
+  else if(q.k==='creel'){// 漁簍：竹編的簍子、上面蓋著一層雪、掛著一角漁網，露出一截魚尾
+    ctx.beginPath();ctx.moveTo(-9,-h+4);ctx.lineTo(9,-h+4);ctx.lineTo(7,0);ctx.lineTo(-7,0);ctx.closePath();fs(C[0]);
+    ctx.strokeStyle=C[1];ctx.lineWidth=.9;for(let k=0;k<4;k++){ctx.beginPath();ctx.moveTo(-8.5+k*.4,-h+8+k*3.4);ctx.lineTo(8.5-k*.4,-h+8+k*3.4);ctx.stroke();}
+    for(const vx of [-5,0,5]){ctx.beginPath();ctx.moveTo(vx,-h+4);ctx.lineTo(vx*.8,-1);ctx.stroke();}
+    ctx.strokeStyle='rgba(90,80,70,.7)';ctx.lineWidth=.7;for(let k=0;k<4;k++){ctx.beginPath();ctx.moveTo(6+k*2,-h+4);ctx.quadraticCurveTo(10+k*1.5,-h*.5,8+k*2.2,-2);ctx.stroke();}
+    ctx.strokeStyle=OUT;ctx.lineWidth=1.1;const tw=Math.sin(clock*3+q.seed)*.15;ctx.save();ctx.translate(-4,-h+4);ctx.rotate(-.5+tw);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-3,-6);ctx.lineTo(3,-6);ctx.closePath();fs('#f0a468');ctx.restore();
+    ctx.beginPath();ctx.moveTo(-10,-h+5);ctx.quadraticCurveTo(-6,-h-1,0,-h+1);ctx.quadraticCurveTo(6,-h-1,10,-h+5);ctx.closePath();fs(C[2]);
+    if(q.hits>0){ctx.strokeStyle=OUT;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(2,-h+7);ctx.lineTo(-1,-h+12);ctx.lineTo(2,-h+16);ctx.stroke();}}
+  else if(q.k==='icelamp'){// 凍住的燈籠：插在冰上的竹竿、一盞紙燈籠被一層冰包著，底下垂著小冰柱，燈芯還有一點暖光
+    const fl=.55+.25*Math.sin(clock*2.4+q.seed);glowAt(3,-h+13,20,.25*fl+.1,'255,214,150');lights.push({x:cx+3,y:LY(h-13),r:56,c:'255,214,150',g:.08});
+    ctx.lineWidth=1.2;ctx.beginPath();ctx.rect(-4,-h,3,h);fs(C[1]);ctx.beginPath();ctx.moveTo(-1,-h+2);ctx.lineTo(4,-h+2);ctx.lineTo(4,-h+5);ctx.stroke();
+    ctx.beginPath();ctx.ellipse(4,-h+13,6,8,0,0,6.283);fs(C[0]);ctx.fillStyle=`rgba(255,226,170,${fl})`;ctx.beginPath();ctx.ellipse(4,-h+13,3,5,0,0,6.283);ctx.fill();
+    ctx.strokeStyle='rgba(110,90,70,.6)';ctx.lineWidth=.8;for(const yy of [-4,0,4]){ctx.beginPath();ctx.moveTo(-1.5,-h+13+yy);ctx.quadraticCurveTo(4,-h+14+yy,9.5,-h+13+yy);ctx.stroke();}
+    ctx.strokeStyle=OUT;ctx.lineWidth=1.2;ctx.beginPath();ctx.ellipse(4,-h+13,8,10,0,0,6.283);ctx.fillStyle='rgba(216,238,250,.45)';ctx.fill();ctx.stroke();
+    ctx.fillStyle=C[2];for(const [ix,il] of [[0,5],[4,7],[8,4]]){ctx.beginPath();ctx.moveTo(ix-1.6,-h+22);ctx.lineTo(ix+1.6,-h+22);ctx.lineTo(ix,-h+22+il);ctx.closePath();ctx.fill();ctx.lineWidth=.7;ctx.stroke();}
+    if(q.hits>0){ctx.strokeStyle='#ffffff';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(1,-h+7);ctx.lineTo(4,-h+12);ctx.lineTo(2,-h+16);ctx.stroke();}}
+  else if(q.k==='icicle'){// 冰筍：從冰面長出來的三根冰尖（倒掛在天花板時就是冰柱），根部一圈雪
+    glowAt(0,-h*.5,18,.15,'220,240,255');
+    for(const [bx,th,hw] of [[-6,h*.62,5],[2,h,6],[8,h*.5,4]]){ctx.beginPath();ctx.moveTo(bx-hw,0);ctx.lineTo(bx-1,-th+3);ctx.lineTo(bx,-th);ctx.lineTo(bx+1,-th+3);ctx.lineTo(bx+hw,0);ctx.closePath();fs(C[0]);
+      ctx.fillStyle=C[2];ctx.globalAlpha*=.6;ctx.beginPath();ctx.moveTo(bx-hw*.6,-1);ctx.lineTo(bx-.5,-th+4);ctx.lineTo(bx-hw*.1,-1);ctx.closePath();ctx.fill();ctx.globalAlpha/=.6;}
+    ctx.beginPath();ctx.ellipse(1,-1,12,3,0,0,6.283);fs('#f4f8fc');
+    if(q.hits>0){ctx.strokeStyle=C[1];ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(1,-h*.75);ctx.lineTo(4,-h*.6);ctx.lineTo(2,-h*.45);ctx.stroke();}}
   else if(q.k==='slant'){const lv=.55+.2*Math.sin(clock*3+q.seed);
     ctx.beginPath();rr(-10,-7,20,7,2);fs(C[1]);ctx.beginPath();ctx.rect(-4,-22,8,15);fs(C[0]);
     ctx.beginPath();rr(-9,-34,18,12,2);fs(C[0]);ctx.fillStyle=`rgba(255,${200+lv*30|0},130,${lv})`;ctx.fillRect(-4,-31,8,7);glowAt(0,-28,22,lv*.4);lights.push({x:cx,y:gy-28,r:60,c:'255,214,140',g:.08});
@@ -11887,9 +11966,57 @@ function drawTBSwitch(s){
       ctx.beginPath();ctx.arc(x,ly+4,17,-Math.PI/2,-Math.PI/2+u*6.283);ctx.stroke();}}
   ctx.restore();
 }
+// 待辦 AJ2 第四隻（2026-12-18.1）：停擺的大鐘「增強建模」（程式畫法）——大小、受擊與攻擊範圍都不變
+// layer 0（鐘面後面）：鐘樓小屋頂＋小鈴、兩邊會飄的紙籤、下面的鐘擺（「噹」之前會大大地晃）；
+// layer 1（鐘面前面）：鉚釘、眉毛、會眨的圓眼（出招前瞇眼皺眉、被打中「＞＜」、鐘心打開時睜大、倒下「×」）、第三階段發光的裂縫與蒸氣
+function tbPlus(g,cx,cy,R,layer){
+  const ph=g.phase||1,hurt=g.flash>0,prep=g.eye>0||g.st==='tollwind',dead=g.dead,open=g.st==='open'||g.st==='jam',dT=dead?g.deathT:0;
+  ctx.save();ctx.strokeStyle=OUT;ctx.lineJoin='round';ctx.lineCap='round';
+  if(layer===0){
+    // 鐘擺：平常慢慢擺；要「噹」之前（tollwind）大大地晃；卡住時停住；倒下時垂直不動
+    const amp=dead?0:g.st==='tollwind'?.55:open?.04:.16,sp=g.st==='tollwind'?9:2.2,pa=Math.sin(clock*sp)*amp,L=32;
+    ctx.save();ctx.translate(cx,cy+R-8);ctx.rotate(pa);ctx.lineWidth=1.6;ctx.beginPath();ctx.rect(-2.5,0,5,L-18);fs('#6a5232');
+    ctx.beginPath();ctx.arc(0,L-8,13,0,6.283);fs('#c9a45a');ctx.fillStyle='rgba(255,240,200,.55)';ctx.beginPath();ctx.arc(-4,L-12,4,0,6.283);ctx.fill();
+    ctx.strokeStyle='#6a5232';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(0,L-8,8,0,6.283);ctx.stroke();
+    if(g.st==='tollwind'){glowAt(0,L-8,26,.4+.3*Math.sin(clock*20),'255,150,110');}ctx.restore();
+    // 鐘樓小屋頂（尖頂＋一圈瓦片）＋頂上的小鈴
+    const ry=cy-R-4,rw=R*.92,rh=48,shk=hurt?Math.sin(clock*60)*1.5:0;
+    ctx.save();ctx.translate(shk,dead?dT*dT*60:0);ctx.rotate(dead?Math.min(.5,dT*.3):0);
+    ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(cx-rw,ry+6);ctx.quadraticCurveTo(cx-rw*.4,ry-rh*.5,cx,ry-rh);ctx.quadraticCurveTo(cx+rw*.4,ry-rh*.5,cx+rw,ry+6);ctx.closePath();fs('#5a3e2c');
+    ctx.strokeStyle='rgba(30,22,16,.55)';ctx.lineWidth=1;for(let k=1;k<4;k++){const yy=ry+6-k*rh*.24,ww=rw*(1-k*.24);ctx.beginPath();ctx.moveTo(cx-ww,yy);ctx.quadraticCurveTo(cx,yy+4,cx+ww,yy);ctx.stroke();}
+    ctx.strokeStyle=OUT;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(cx,ry-rh);ctx.lineTo(cx,ry-rh-10);ctx.stroke();
+    const bs=Math.sin(clock*(prep?14:2))*(prep?.35:.08);ctx.save();ctx.translate(cx,ry-rh-10);ctx.rotate(bs);ctx.beginPath();ctx.moveTo(-6,10);ctx.quadraticCurveTo(-6,0,0,0);ctx.quadraticCurveTo(6,0,6,10);ctx.closePath();fs('#e0b86a');ctx.beginPath();ctx.arc(0,11,1.8,0,6.283);fs('#8a6a3a');ctx.restore();
+    ctx.restore();
+    // 兩邊垂著的紙籤（寫著時辰的紙條），會隨風飄；出招前被吹得往外翻
+    for(const s2 of [-1,1])for(let k=0;k<2;k++){const bx=cx+s2*(rw-6-k*14),by=ry+4+k*3,fl=Math.sin(clock*2.4+k*1.3+s2)*.22+(prep?.35*s2:0)+(dead?.8*s2:0);
+      ctx.save();ctx.translate(bx,by);ctx.rotate(fl*.6+s2*.15);ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,6);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(-5,6);ctx.lineTo(5,6);ctx.quadraticCurveTo(6+fl*8,22,4+fl*12,36);ctx.lineTo(-5+fl*12,34);ctx.quadraticCurveTo(-4+fl*6,20,-5,6);ctx.closePath();fs(k?'#f0e2c2':'#e6c9a0');
+      ctx.strokeStyle='rgba(140,60,50,.75)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(fl*4,12);ctx.lineTo(fl*6,18);ctx.moveTo(fl*6-2,22);ctx.lineTo(fl*8+2,22);ctx.moveTo(fl*8,26);ctx.lineTo(fl*9,30);ctx.stroke();ctx.restore();}
+    ctx.restore();return;}
+  // layer 1：鐘框上一圈鉚釘
+  ctx.fillStyle='#c9a45a';for(let k=0;k<16;k++){const an=k/16*6.283+.2;ctx.beginPath();ctx.arc(cx+Math.cos(an)*R,cy+Math.sin(an)*R,2.4,0,6.283);ctx.fill();ctx.lineWidth=.8;ctx.stroke();}
+  // 第三階段：鐘面上發光的裂縫＋齒輪縫冒蒸氣
+  if(ph>=3||dead){const a=dead?.9:.5+.35*Math.sin(clock*5);ctx.strokeStyle=`rgba(255,180,110,${a})`;ctx.lineWidth=2;
+    for(const pts of [[[-R*.86,-R*.2],[-R*.6,-R*.12],[-R*.52,R*.1],[-R*.3,R*.16]],[[R*.8,R*.4],[R*.56,R*.3],[R*.5,R*.04]],[[R*.2,-R*.9],[R*.12,-R*.66],[R*.24,-R*.52]]]){ctx.beginPath();ctx.moveTo(cx+pts[0][0],cy+pts[0][1]);for(const q of pts.slice(1))ctx.lineTo(cx+q[0],cy+q[1]);ctx.stroke();}
+    if(!dead&&Math.random()<.25)parts.push({x:cx+(Math.random()<.5?-1:1)*(R+10),y:cy-50,vx:(Math.random()-.5)*30,vy:-50-Math.random()*40,life:.8,t:0,c:'rgba(235,230,225,.55)'});}
+  // 眼睛
+  const col=prep?'255,110,80':open?'255,226,170':'255,200,120',blink=!prep&&!open&&!hurt&&!dead&&(clock%3.7)<.12;
+  for(const s2 of [-1,1]){const ex=cx+s2*38,ey=cy-30;glowAt(ex,ey,16,.7,col);ctx.strokeStyle=`rgb(${col})`;ctx.fillStyle=`rgb(${col})`;ctx.lineWidth=2.6;
+    if(dead){ctx.beginPath();ctx.moveTo(ex-6,ey-6);ctx.lineTo(ex+6,ey+6);ctx.moveTo(ex+6,ey-6);ctx.lineTo(ex-6,ey+6);ctx.stroke();continue;}
+    if(hurt){ctx.beginPath();ctx.moveTo(ex+s2*6,ey-5);ctx.lineTo(ex-s2*5,ey);ctx.lineTo(ex+s2*6,ey+5);ctx.stroke();continue;}
+    if(blink){ctx.beginPath();ctx.moveTo(ex-7,ey);ctx.quadraticCurveTo(ex,ey+3,ex+7,ey);ctx.stroke();continue;}
+    const eh=prep?3:open?9:7.5;ctx.beginPath();ctx.ellipse(ex,ey,open?9:8,eh,0,0,6.283);ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,.9)';ctx.beginPath();ctx.arc(ex-2.4,ey-Math.min(2.4,eh*.4),Math.min(2.2,eh*.35),0,6.283);ctx.fill();}
+  // 眉毛（黃銅小片）：平常平平的、出招前往中間壓、鐘心打開時往上抬（嚇一跳）
+  if(!dead){ctx.lineWidth=4;ctx.strokeStyle='#3e3022';for(const s2 of [-1,1]){const ex=cx+s2*38,by=cy-46+(open?-5:0),inn=prep?7:open?-2:1;
+    ctx.beginPath();ctx.moveTo(ex-s2*12,by-(prep?2:0));ctx.lineTo(ex+s2*10,by+inn);ctx.stroke();}
+    ctx.lineWidth=1.6;ctx.strokeStyle='#c9a45a';for(const s2 of [-1,1]){const ex=cx+s2*38,by=cy-46+(open?-5:0),inn=prep?7:open?-2:1;ctx.beginPath();ctx.moveTo(ex-s2*11,by-(prep?2:0));ctx.lineTo(ex+s2*9,by+inn);ctx.stroke();}}
+  ctx.restore();
+}
 function drawTB(dt){
   const g=tb,cx=18*TILE,cy=TB_CY,R=96,fl=tbFloor(),al=g.dead?Math.max(.25,1-g.deathT/1.8):1;
   ctx.save();ctx.globalAlpha=al;
+  tbPlus(g,cx,cy,R,0);
   // 大鐘本體
   const gg=ctx.createRadialGradient(cx,cy,R*.2,cx,cy,R);gg.addColorStop(0,'rgba(255,226,170,.22)');gg.addColorStop(1,'rgba(255,214,140,.05)');
   ctx.fillStyle=gg;ctx.beginPath();ctx.arc(cx,cy,R,0,6.283);ctx.fill();if(g.flash>0&&g.open<.1){ctx.fillStyle='rgba(255,240,210,.35)';ctx.fill();}
@@ -11897,11 +12024,14 @@ function drawTB(dt){
   ctx.strokeStyle='rgba(240,225,195,.7)';ctx.lineWidth=2.4;for(let k=0;k<12;k++){const an=k/12*6.283;ctx.beginPath();ctx.moveTo(cx+Math.cos(an)*R*.74,cy+Math.sin(an)*R*.74);ctx.lineTo(cx+Math.cos(an)*R*.84,cy+Math.sin(an)*R*.84);ctx.stroke();}
   // 外圈齒輪（卡住時不轉）
   const spin=(g.st==='jam'||g.st==='open')?0:clock*.35*(g.phase);
-  for(const [ox,oy,r2,dirr] of [[-R-18,-40,36,1],[R+18,-40,36,-1],[-R+10,R-6,28,-1],[R-10,R-6,28,1]]){ctx.save();ctx.strokeStyle=OUT;ctx.lineWidth=1.4;gearPath(ctx,cx+ox,cy+oy,r2,10,spin*dirr+(g.st==='jam'?Math.sin(clock*40)*.04:0));ctx.fillStyle='#5e4a33';ctx.fill('evenodd');ctx.stroke();ctx.restore();}
+  for(const [ox,oy0,r2,dirr] of [[-R-18,-40,36,1],[R+18,-40,36,-1],[-R+10,R-6,28,-1],[R-10,R-6,28,1]]){const dT=g.dead?Math.max(0,g.deathT-.25):0,oy=oy0+300*dT*dT,ox2=ox+Math.sign(ox)*40*dT;
+    ctx.save();ctx.strokeStyle=OUT;ctx.lineWidth=1.4;gearPath(ctx,cx+ox2,cy+oy,r2,10,spin*dirr+(g.st==='jam'?Math.sin(clock*40)*.04:0)+dT*3*dirr);ctx.fillStyle='#5e4a33';ctx.fill('evenodd');ctx.stroke();ctx.restore();}
   // 眼睛（攻擊前發紅）
-  const red=g.eye>0||g.st==='tollwind';for(const o of [-38,38]){const col=red?'255,110,80':g.st==='open'?'255,226,170':'255,200,120';glowAt(cx+o,cy-30,14,.7,col);ctx.fillStyle=`rgb(${col})`;ctx.beginPath();ctx.ellipse(cx+o,cy-30,6,red?2.4:4.5,0,0,6.283);ctx.fill();}
+  tbPlus(g,cx,cy,R,1);
   // 指針：平常停在傍晚，攻擊時分針甩動
-  const jit=g.st==='jam'?Math.sin(clock*50)*.05:0,hA=(4.66/12*6.283)-1.5708+jit,mA=g.eye>0?clock*9:(40/60*6.283)-1.5708+jit*2;
+  const jit=g.st==='jam'?Math.sin(clock*50)*.05:0,dd=g.dead?Math.min(1,g.deathT/1.2):0,hA0=(4.66/12*6.283)-1.5708+jit,mA0=g.eye>0?clock*9:(40/60*6.283)-1.5708+jit*2;
+  // 倒下時兩根指針慢慢垂下來（停在六點）
+  const hA=hA0+(Math.PI/2-hA0)*dd*dd,mA=mA0+(Math.PI/2+.12-mA0)*dd*dd;
   ctx.strokeStyle='#2a2018';ctx.lineCap='round';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(hA)*R*.45,cy+Math.sin(hA)*R*.45);ctx.stroke();
   ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(mA)*R*.7,cy+Math.sin(mA)*R*.7);ctx.stroke();
   // 鐘心：關著時是一圈齒輪光圈，打開後燈沿著鍊子降下來
