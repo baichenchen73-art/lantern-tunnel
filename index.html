@@ -928,11 +928,23 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-18.1';
+const GAME_VERSION='2026-12-19.0';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-19.0','第一、二章各多了一間藏在牆後的密室（待辦 AJ4 第一部分）；第七章停不下來的祭鼓程式畫法增強建模（待辦 AJ2 第五隻）',[
+    '新的「密室」系統（待辦 AJ4）：有些石壁其實是空心的——上面有細細的裂縫、透出一點點光、牆腳有幾顆碎石，走近時偶爾掉下細砂；用普攻打 4 下就會塌掉，後面是一間小小的密室',
+    '打密室牆是悶悶的「碎裂聲」，不是打一般牆壁的「鏘」，也不會被彈開；第一次打的時候會出現「石壁裡傳來空空的回聲。」；塌掉時畫面一震、碎石四散，出現「石壁塌了。後面，有一點光。」',
+    '密室牆打開後永遠是開的（會存檔，重新讀檔、離開再回來都一樣）；打開之前，地圖上不會畫出那間密室，也不會在牆那邊畫「？」',
+    '第一章密室「苔下的小洞」：在「底層」（從深井的洞跳下來那一間）最左邊、地面上那一段石壁；裡面有一盞場景燈、牆上一高一矮兩道刻痕、平台上一個光屑寶箱（30 顆）',
+    '第二章密室「鐘塔後的水室」：在「沉鐘塔」最下面一層的右邊石壁（這面牆會滲水、裂縫透著淡藍的光）；裡面要跳過一塊石頭，有一盞卡在石縫裡的小船燈、一個光屑寶箱（40 顆）',
+    '新的「光屑寶箱」：用普攻打一下就打開，光屑直接加進錢包（不用撿）；打開過就一直是開著的（會存檔）',
+    '這兩道密室牆也算是可以打壞的「機關」（待辦 AJ3 還沒做的那一種）：打壞後地形真的改變，而且會存檔',
+    '第七章 Boss「停不下來的祭鼓」程式畫法增強建模（待辦 AJ2 第五隻）：背後多了一圈慢慢轉的小紙燈籠（第三階段起變紅、轉得更快）、鼓身上緣綁著紅白頭巾（右邊打結，兩條布尾會跟著飄）、鼓皮上淡淡的金色祭紋',
+    '祭鼓的眼睛改成圓圓發光的大眼：平常會眨眼；要跳位、鼓棒要砸下來、或空中音波牆要來之前會瞇眼皺眉；輪到你打的時候眼睛變紅；被打中變成「＞＜」；第三階段起鼓皮裂開、裂縫發出橘紅的光；空中被打倒時鼓會歪掉、眼睛變成「×」、頭巾往下滑',
+    '祭鼓的大小、被打中的範圍、招式判定都沒有變（只改畫法）；地上和空中（鼓樓上空）兩段都一起改了'
+  ]],
   ['2026-12-18.1','第五章多了可以打壞的東西（待辦 AJ3 第五部分）；第六章停擺的大鐘程式畫法增強建模（待辦 AJ2 第四隻）',[
     '第五章「結冰的湖面」多了 5 種可以打壞的東西（待辦 AJ3 第五部分）：雪人（2 下，圍著紅圍巾、插著紅蘿蔔鼻子，打一下頭會歪掉）、冰封的魚（2 下，冰塊裡凍著一條橘色小魚，碎掉時小魚會彈出來，掉 1～3 顆光屑）、漁簍（1 下，蓋著一層雪、露出一截魚尾）、凍住的燈籠（1 下，冰殼裡的燈還亮著一點暖光，碎掉時飛出光點）、冰筍（1 下，三根冰尖）',
     '第五章 I1～I9（含冰下迴廊 I5、冰下的倒影 I7U 這兩間水下房間）共放了 44 個；都不放在會被砸開的薄冰上；冰湖下的怪物的 Boss 房（IB）沒有放',
@@ -2516,11 +2528,18 @@ const ROOMS={
     spawns:[{t:'walker',c:8,r:8}],lant:[],props:[{t:'shard',c:13,g:8,id:'s2'}],events:[],
     exits:[{s:'L',a:5,b:7,to:'R4',c:27.6,g:12,f:-1}]},
   R5:{mpos:[118,34],name:'底層',W:36,H:14,theme:'deep',map:[5,3,3,1],
-    build(r,W,H){r(0,0,12,1);r(16,0,W-16,1);r(0,0,1,H);r(W-1,0,1,9);r(0,12,22,2);r(25,12,11,2);r(5,9,2,1);r(8,6,2,1);r(12,3,2,1);},
+    build(r,W,H){r(0,0,12,1);r(16,0,W-16,1);r(0,0,1,9);r(W-1,0,1,9);r(0,12,22,2);r(25,12,11,2);r(5,9,2,1);r(8,6,2,1);r(12,3,2,1);},
     spawns:[{t:'walker',c:20,r:12},{t:'walker',c:30,r:12},{t:'flyer',c:29,r:5},{t:'thief',c:27,r:12}],
     lant:[],props:[{t:'slamp',c:17,g:12},{t:'tool',c:8,g:6}],npcs:[{id:'guard',c:5,g:9}],
     events:[{id:'r5in',enter:true,steps:[{c:'wait',d:.5},{c:'say',t:'掉下來了⋯⋯那些石台，好像能爬回上面的洞。'}]}],
-    exits:[{s:'U',a:12,b:15,to:'R4',c:10,g:12,f:-1,vy:-220},{s:'R',a:9,b:11,to:'N1',c:1.2,g:12,f:1}]},
+    // 待辦 AJ4（2026-12-19.0）：左邊最下面那一段石壁有裂縫、透一點光——打 4 下會塌，後面是密室「苔下的小洞」（S3）
+    secrets:[{id:'r5',c:0,g:9,w:1,h:3,n:4}],
+    exits:[{s:'U',a:12,b:15,to:'R4',c:10,g:12,f:-1,vy:-220},{s:'R',a:9,b:11,to:'N1',c:1.2,g:12,f:1},{s:'L',a:9,b:11,to:'S3',c:13.6,g:10,f:-1,sec:'r5'}]},
+  S3:{mpos:[102,36],name:'苔下的小洞',W:16,H:12,theme:'deep',secret:1,
+    build(r,W,H){r(0,0,W,1);r(0,0,1,H);r(W-1,0,1,7);r(0,10,W,2);r(5,7,3,1);r(1,1,3,2);},
+    spawns:[],lant:[],props:[{t:'slamp',c:9,g:10},{t:'notch',c:1,g:10},{t:'schest',c:6,g:7,id:'S3',n:30}],
+    events:[{id:'s3in',enter:true,steps:[{c:'wait',d:.3},{c:'cap',t:'牆的後面，藏著一個小小的洞。'},{c:'cap',t:'石壁上刻著兩道線，一高，一矮。'},{c:'say',t:'⋯⋯有人在這裡，量過身高。'}]}],
+    exits:[{s:'R',a:7,b:9,to:'R5',c:1.2,g:12,f:1}]},
   N1:{mpos:[154,34],name:'孢子迴廊',W:32,H:14,
     build(r,W,H){r(0,0,W,1);r(0,0,1,9);r(W-1,0,1,9);r(0,12,10,2);r(13,12,8,2);r(24,12,8,2);r(5,9,3,1);r(15,8,3,1);r(26,9,3,1);r(10,1,6,2);},
     spawns:[{t:'spitter',c:8,r:12},{t:'spitter',c:16,r:8},{t:'spitter',c:29,r:12},{t:'flyer',c:21,r:5},{t:'walker',c:18,r:12},{t:'thief',c:4,r:12}],
@@ -2580,13 +2599,21 @@ const ROOMS={
     events:[{id:'c2in',enter:true,steps:[{c:'wait',d:.3},{c:'say',t:'只能踩著這些浮橋過去了⋯⋯掉進水裡應該很不妙。'}]}],
     exits:[{s:'L',a:9,b:11,to:'C1',c:34,g:12,f:-1},{s:'R',a:9,b:11,to:'C3',c:1.2,g:20,f:1}]},
   C3:{mpos:[350,26],name:'沉鐘塔',W:26,H:22,
-    build(r,W,H){r(0,0,W,1);r(0,0,1,17);r(W-1,0,1,3);r(W-1,6,1,H-6);r(0,20,W,2);
+    build(r,W,H){r(0,0,W,1);r(0,0,1,17);r(W-1,0,1,3);r(W-1,6,1,11);r(0,20,W,2);
       r(4,17,4,1);r(10,14,4,1);r(4,11,4,1);r(10,8,3,1);r(15,6,10,1);},
     spawns:[{t:'flyer',c:18,r:14},{t:'jelly',c:16,r:11},{t:'walker',c:18,r:20}],
     lant:[{c:2,g:20}],props:[{t:'bell',c:19.5,g:4.6},{t:'shard',c:17,g:6,id:'s7'}],
     npcs:[{id:'keeper',c:21,g:6}],
     events:[{id:'c3in',enter:true,steps:[{c:'cam',x:16*TILE,d:1.2},{c:'cap',t:'高處掛著一口生鏽的大鐘。塔頂好像有人在打鼾。'},{c:'cam',x:null,d:.6}]}],
-    exits:[{s:'L',a:17,b:19,to:'C2',c:38,g:12,f:-1},{s:'R',a:3,b:5,to:'C4',c:1.2,g:12,f:1}]},
+    // 待辦 AJ4（2026-12-19.0）：塔底右邊的石壁滲著水、有裂縫——打 4 下會塌，後面是密室「鐘塔後的水室」（CS）
+    secrets:[{id:'c3',c:25,g:17,w:1,h:3,n:4,wet:1}],
+    exits:[{s:'L',a:17,b:19,to:'C2',c:38,g:12,f:-1},{s:'R',a:3,b:5,to:'C4',c:1.2,g:12,f:1},{s:'R',a:17,b:19,to:'CS',c:1.2,g:10,f:1,sec:'c3'}]},
+  CS:{mpos:[376,36],name:'鐘塔後的水室',W:18,H:12,secret:1,
+    build(r,W,H){r(0,0,W,1);r(0,0,1,7);r(W-1,0,1,H);r(0,10,W,2);r(8,8,3,2);r(13,1,4,2);},
+    spawns:[],lant:[],props:[{t:'slamp',c:4,g:10},{t:'wlamp',c:15.5,g:10},{t:'schest',c:13,g:10,id:'CS',n:40}],
+    events:[{id:'csin',enter:true,steps:[{c:'wait',d:.3},{c:'cap',t:'鐘塔的後面，有一間淹過水的小室。'}]},
+      {id:'cslamp',x:12*TILE,steps:[{c:'face',f:1},{c:'cap',t:'石縫裡，卡著一盞小小的船燈。'},{c:'cap',t:'燈底刻著兩個字。被水磨得，看不清了。'}]}],
+    exits:[{s:'L',a:7,b:9,to:'C3',c:23.8,g:20,f:-1}]},
   C4:{mpos:[376,20],name:'霧沼',W:38,H:14,
     build(r,W,H){r(0,0,W,1);r(0,0,1,9);r(W-1,0,1,9);r(0,12,9,2);r(13,12,6,2);r(23,12,15,2);r(27,9,4,1);r(5,1,5,2);},
     water:[{a:9,b:13,g:12},{a:19,b:23,g:12}],
@@ -4354,7 +4381,7 @@ function loadRoom(id){
   level={id,...ROOMS[id]};W=level.W;H=level.H;WORLD_W=W*TILE;WORLD_H=H*TILE;
   grid=Array.from({length:H},()=>new Array(W).fill(0));
   level.build((x,y,w,h,v=1)=>{for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)if(i>=0&&i<W&&j>=0&&j<H)grid[j][i]=v;},W,H);
-  initMir();initMechs();initTraces();
+  initSecrets();initMir();initMechs();initTraces();
   lanterns=level.lant.filter(l=>(!l.needBoss||F.bossDone)&&(!l.needFlag||F[l.needFlag])).map(l=>({...l,lit:lit.has(id+':'+l.c),x:l.c*TILE+6,y:l.g*TILE-56,w:20,h:56}));
   props=level.props.map(q=>({...q}));addBrk(id);initThaw();
   npcs=(level.npcs||[]).filter(n=>story.npc[n.id]!=='seal'&&!(n.id==='fox'&&F.companion)).map(n=>({...n,x:n.c*TILE+2,y:n.g*TILE-34,w:28,h:34,a:1,fade:false,face:-1}));actors={};
@@ -5855,7 +5882,7 @@ const TRACKS={
   swamp:{root:47,sc:[0,3,5,6,7,10],bpm:50,pad:[[0,6,15],[-1,6,12]],mel:.14,oct:0,filt:600,sub:true,drip:true},
   heart:{root:55,sc:[0,2,4,7,9],bpm:56,pad:[[0,4,7,14],[-3,4,9,12],[5,9,12,16]],mel:.4,oct:1,filt:1300}
 };
-const ROOM_TRACK={E8:'ch10',E7:'ch10',E6:'ch10',E5:'ch10',E1:'ch10',E2:'ch10',E3:'ch10',E4:'ch10',E0:'ch10',ED:'ch10',EA:'ch10',EB:'ch10',EC:'ch10',H1:'ch10',H2:'ch10',H3:'ch10',H4:'ch10',H5:'ch10',H6:'ch10',H7:'ch10',H8:'ch10',H9:'ch10',H10:'ch10',H11:'ch10',H12:'ch10',H13:'ch10',H14:'ch10',H15:'ch10',H16:'ch10',Y1:'ch1',Y2:'ch1',Y3:'ch1',Y4:'ch1',X1:'ch1',X2:'ch1',X3:'ch1',X4:'ch1',WB:'ch9',W1:'ch9',W2:'ch9',W3:'ch9',W4:'ch9',W5:'ch9',W6:'ch9',W7:'ch9',W8:'ch9',W9:'ch9',W10:'ch9',W11:'ch9',W12:'ch9',W13:'ch9',W14:'ch9',W15:'ch9',W16:'ch9',W17:'ch9',L1:'ch8',L2:'ch8',L3:'ch8',L4:'ch8',L5:'ch8',L6:'ch8',L7:'ch8',L8:'ch8',L9:'ch8',L10:'ch8',L11:'ch8',L12:'ch8',L13:'ch8',LB:'hush',K1:'ch7',K2:'ch7',K3:'ch7',K4:'ch7',K5:'ch7',K6:'ch7',K7:'ch7',K8:'ch7',K9:'ch7',K10:'ch7',K11:'ch7',KB:'hush',KB2:'ch7',G1:'ch6',G2:'ch6',G3:'ch6',G4:'ch6',G5:'ch6',G6:'ch6',G7:'ch6',G8:'ch6',G9:'ch6',GB:'ch6',I1:'ch5',I2:'ch5',I3:'ch5',I4:'ch5',I5:'ch5',I6:'ch5',I7:'ch5',I8:'ch5',I9:'ch5',I7U:'hush',IB:'hush',M1:'ch4',M2:'ch4',M3:'ch4',M4:'ch4',M5:'ch4',M6:'ch4',T1:'ch3',T2:'ch3',T3:'ch3',T4:'ch3',D1:'ch2',D2:'ch2',D3:'ch2',old:'ch1',R1:'ch1',R2:'ch1',R3:'ch1',S1:'ch1',R4:'ch1',S2:'ch1',R5:'ch1',N1:'ch1',N2:'ch1',R6:'ch1',C1:'ch2',C2:'ch2',C3:'ch2',C4:'ch2',C5:'ch2'};
+const ROOM_TRACK={S3:'ch1',CS:'ch2',E8:'ch10',E7:'ch10',E6:'ch10',E5:'ch10',E1:'ch10',E2:'ch10',E3:'ch10',E4:'ch10',E0:'ch10',ED:'ch10',EA:'ch10',EB:'ch10',EC:'ch10',H1:'ch10',H2:'ch10',H3:'ch10',H4:'ch10',H5:'ch10',H6:'ch10',H7:'ch10',H8:'ch10',H9:'ch10',H10:'ch10',H11:'ch10',H12:'ch10',H13:'ch10',H14:'ch10',H15:'ch10',H16:'ch10',Y1:'ch1',Y2:'ch1',Y3:'ch1',Y4:'ch1',X1:'ch1',X2:'ch1',X3:'ch1',X4:'ch1',WB:'ch9',W1:'ch9',W2:'ch9',W3:'ch9',W4:'ch9',W5:'ch9',W6:'ch9',W7:'ch9',W8:'ch9',W9:'ch9',W10:'ch9',W11:'ch9',W12:'ch9',W13:'ch9',W14:'ch9',W15:'ch9',W16:'ch9',W17:'ch9',L1:'ch8',L2:'ch8',L3:'ch8',L4:'ch8',L5:'ch8',L6:'ch8',L7:'ch8',L8:'ch8',L9:'ch8',L10:'ch8',L11:'ch8',L12:'ch8',L13:'ch8',LB:'hush',K1:'ch7',K2:'ch7',K3:'ch7',K4:'ch7',K5:'ch7',K6:'ch7',K7:'ch7',K8:'ch7',K9:'ch7',K10:'ch7',K11:'ch7',KB:'hush',KB2:'ch7',G1:'ch6',G2:'ch6',G3:'ch6',G4:'ch6',G5:'ch6',G6:'ch6',G7:'ch6',G8:'ch6',G9:'ch6',GB:'ch6',I1:'ch5',I2:'ch5',I3:'ch5',I4:'ch5',I5:'ch5',I6:'ch5',I7:'ch5',I8:'ch5',I9:'ch5',I7U:'hush',IB:'hush',M1:'ch4',M2:'ch4',M3:'ch4',M4:'ch4',M5:'ch4',M6:'ch4',T1:'ch3',T2:'ch3',T3:'ch3',T4:'ch3',D1:'ch2',D2:'ch2',D3:'ch2',old:'ch1',R1:'ch1',R2:'ch1',R3:'ch1',S1:'ch1',R4:'ch1',S2:'ch1',R5:'ch1',N1:'ch1',N2:'ch1',R6:'ch1',C1:'ch2',C2:'ch2',C3:'ch2',C4:'ch2',C5:'ch2'};
 function roomTrack(id){if(id==='WB')return yb&&yb.active?'snowboss':'ch9';if(id==='LB')return sb&&sb.active?'swordboss':F.inkDone?'ch8':'hush';if(id==='KB2')return (kb&&kb.active)?'festboss':'ch7';if(id==='KB')return (kb&&kb.active)?'festboss':F.festDone?'ch7':'hush';if(id==='GB')return (tb&&!tb.dead&&!F.towerDone)?'clockboss':'ch6';if(id==='IB')return (ib&&!ib.dead&&!F.iceDone)?'boss2':'hush';if(id==='M7')return (dr&&!dr.dead&&!F.drillDone)?'boss':'ch4';if(id==='T5')return (gb&&!gb.dead&&!F.guideDone)?'boss':'ch3';if(id==='D4')return (mirror&&!mirror.dead&&!F.mirrorDone)?'boss':'ch2';if(id==='B1')return (!F.bossDone&&boss&&!boss.dead)?(boss.form===2?'boss2':'boss'):'ch1';return ROOM_TRACK[id]||'ch1';}
 function setMusic(key,force){
   pendingMusic=key;if(!AC)return;if(key===curKey&&!force)return;curKey=key;
@@ -6462,7 +6489,7 @@ function update(dt){
     if(mechs.length)hitSwitches(hb);
     if(tlamps.length)hitTLamps(hb);
     if(level.dual)hitDualProps(hb);
-    hitBrk(hb);
+    hitBrk(hb);hitSecrets(hb);hitChests(hb);
     if(level.id==='R1'&&!F.dummy&&!hitSet.has('gate')&&hit(hb,{x:GATE*TILE,y:TILE,w:TILE,h:11*TILE})&&!enemies.some(e=>e.t==='dummy'&&!e.dead&&hitSet.has(e))){hitSet.add('gate');gateClank(p.face>0?GATE*TILE:GATE*TILE+TILE,p.y+p.h/2);}
     if(quests.watches)hitWatches(hb);
     if(quests.masks)hitMasks(hb);
@@ -7573,9 +7600,101 @@ function drawBrk(q,x,gy){
   if(dt0<.09){ctx.globalCompositeOperation='lighter';ctx.globalAlpha*=.75*(1-dt0/.09);ctx.fillStyle='#fff';ctx.fillRect(-w/2-2,-h-3,w+4,h+3);}
   ctx.restore();
 }
+// 待辦 AJ4（2026-12-19.0）：密室——房間的 secrets:[{id,c,g,w,h,n}] 是一段「看起來是牆」的石壁，有裂縫、透一點光、底下有碎石；
+// 普攻打 n 下就塌（悶悶的碎裂聲，不是打牆的「鏘」），後面的出口（exits 裡 sec:id）才走得過去。打開後永久打開（trig['sec:'+id]，會存檔）；
+// 打開前地圖不畫那間密室、出口也不畫「？」
+let secs=[];
+const secOpen=id=>!!trig['sec:'+id];
+function secCells(s){const a=[];for(let j=s.g;j<s.g+s.h;j++)for(let i=s.c;i<s.c+s.w;i++)a.push([i,j]);return a;}
+function initSecrets(){secs=[];
+  for(const s of (level.secrets||[])){const open=secOpen(s.id);
+    if(!open)for(const [i,j] of secCells(s))if(j>=0&&j<H&&i>=0&&i<W)grid[j][i]=1;
+    secs.push({...s,hits:0,ht:-9,broke:open?1:0,bt:-9,seed:(s.c*31+s.g*17)%89});}}
+function secBox(s){return {x:s.c*TILE-6,y:s.g*TILE,w:s.w*TILE+12,h:s.h*TILE};}
+function hitSecrets(hb){
+  for(const s of secs){if(s.broke||hitSet.has(s)||!hit(hb,secBox(s)))continue;
+    hitSet.add(s);s.hits++;s.ht=clock;
+    const fx=p.face>0?s.c*TILE+2:(s.c+s.w)*TILE-2,cy=p.y+p.h/2;
+    hitGlow(fx,cy,false);freeze=Math.max(freeze,.045);shake=Math.max(shake,2.5);
+    const n=LOW?5:11;for(let k=0;k<n;k++)parts.push({x:fx,y:cy+(Math.random()-.5)*30,vx:-p.face*(40+Math.random()*150),vy:-40-Math.random()*140,life:.35+Math.random()*.35,t:0,c:k%3?'#8a8094':'#c9bfae'});
+    for(let k=0;k<(LOW?2:5);k++)parts.push({x:s.c*TILE+Math.random()*s.w*TILE,y:s.g*TILE+2,vx:(Math.random()-.5)*20,vy:20+Math.random()*40,life:.6+Math.random()*.4,t:0,c:'rgba(200,190,170,.7)'});
+    if(s.hits<s.n){sfx('crumble');if(s.hits===1&&!trig.secHint){trig.secHint=1;toast('石壁裡傳來空空的回聲。');}continue;}
+    s.broke=1;s.bt=clock;trig['sec:'+s.id]=1;
+    for(const [i,j] of secCells(s))if(j>=0&&j<H&&i>=0&&i<W)grid[j][i]=0;
+    buildTerrain();sfx('crumble');sfx('crumble');shake=Math.max(shake,6);freeze=Math.max(freeze,.08);
+    const m=LOW?12:30,x0=s.c*TILE,y0=s.g*TILE;
+    for(let k=0;k<m;k++)parts.push({x:x0+Math.random()*s.w*TILE,y:y0+Math.random()*s.h*TILE,vx:(Math.random()-.5)*260-p.face*40,vy:-80-Math.random()*220,life:.5+Math.random()*.5,t:0,c:['#7a7086','#5a5266','#b0a698','#c9bfae'][k%4]});
+    rings.push({x:x0+s.w*TILE/2,y:y0+s.h*TILE/2,t:0,c:'255,226,170'});
+    for(let k=0;k<(LOW?5:12);k++)spawnFly(x0+s.w*TILE/2,y0+s.h*TILE/2,80);
+    toast('石壁塌了。後面，有一點光。');refreshMini();saveGame();}
+}
+function drawSecrets(){
+  for(const s of secs){const x0=s.c*TILE,y0=s.g*TILE,w=s.w*TILE,h=s.h*TILE,gy=y0+h,r=k=>((s.seed*13+k*29)%23)/23;
+    ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+    if(s.broke){// 塌掉之後：地上一小堆碎石
+      for(let k=0;k<7;k++){const sx=x0+w/2+(r(k)-.5)*w*2.2,sw=3+r(k+3)*6,sh=2+r(k+7)*4;ctx.beginPath();ctx.moveTo(sx-sw,gy);ctx.lineTo(sx-sw*.2,gy-sh);ctx.lineTo(sx+sw,gy-sh*.3);ctx.lineTo(sx+sw*.7,gy);ctx.closePath();ctx.fillStyle=k%2?'#5e566a':'#7a7086';ctx.fill();ctx.strokeStyle=OUT;ctx.lineWidth=1;ctx.stroke();}
+      ctx.restore();continue;}
+    // 透出來的光（很淡、會慢慢呼吸）——不太明顯的提示
+    const near=Math.abs(p.x+p.w/2-(x0+w/2))<5*TILE,lv=.2+.1*Math.sin(clock*1.7+s.seed)+(near?.08:0)+Math.min(.25,s.hits*.06);
+    const lc=s.wet?'170,220,255':'255,214,150';
+    // 裂縫：一條主裂縫往下分岔，打越多下裂越多
+    const cx=x0+w*.5,paths=[[[.55,.05],[.4,.28],[.62,.5],[.45,.74],[.58,.98]],[[.4,.28],[.12,.4]],[[.62,.5],[.9,.6]],[[.45,.74],[.2,.86]],[[.3,.1],[.18,.22]],[[.75,.3],[.88,.18]]];
+    const nShow=2+Math.min(4,s.hits*2);
+    for(const [col,lw] of [['rgba(8,6,14,.7)',3],[`rgba(${lc},${lv*1.6})`,1.2]]){ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();
+      for(let k=0;k<Math.min(paths.length,nShow);k++){const P=paths[k];ctx.moveTo(x0+P[0][0]*w,y0+P[0][1]*h);for(let m=1;m<P.length;m++)ctx.lineTo(x0+P[m][0]*w+(r(k+m)-.5)*4,y0+P[m][1]*h);}
+      ctx.stroke();}
+    ctx.globalCompositeOperation='lighter';glowAt(cx,y0+h*.5,26+s.hits*4,lv*.55,lc);ctx.globalCompositeOperation='source-over';
+    lights.push({x:cx,y:y0+h*.5,r:46+s.hits*6,c:lc,g:.05});
+    // 牆腳的碎石＋偶爾掉下來的細砂
+    for(let k=0;k<3;k++){const sx=x0+(s.c===0?w+4+r(k)*14:-4-r(k)*14),sw=2+r(k+2)*3;ctx.beginPath();ctx.ellipse(sx,gy-sw*.5,sw,sw*.6,0,0,6.283);ctx.fillStyle='#6a6276';ctx.fill();ctx.strokeStyle=OUT;ctx.lineWidth=.8;ctx.stroke();}
+    if(s.wet){ctx.strokeStyle='rgba(170,215,250,.35)';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(x0+w*.3,y0+h*.2);ctx.quadraticCurveTo(x0+w*.26,y0+h*.6,x0+w*.32,gy);ctx.stroke();}
+    if(!LOW&&near&&Math.random()<.04)parts.push({x:x0+w*(.2+Math.random()*.6),y:y0+4,vx:(Math.random()-.5)*8,vy:30+Math.random()*30,life:.9,t:0,c:s.wet?'rgba(170,215,250,.7)':'rgba(200,190,170,.65)'});
+    const dt0=clock-s.ht;if(dt0<.09){ctx.globalCompositeOperation='lighter';ctx.globalAlpha*=.6*(1-dt0/.09);ctx.fillStyle='#fff';ctx.fillRect(x0,y0,w,h);}
+    ctx.restore();}
+}
+// 密室裡的「光屑寶箱」：打一下就打開，光屑直接加進錢包（不用撿）；開過就一直是開著的（trig['chest:'+id]，會存檔）
+const chestOpen=q=>!!trig['chest:'+q.id];
+function hitChests(hb){
+  for(const q of props){if(q.t!=='schest'||chestOpen(q)||hitSet.has(q))continue;const cx=q.c*TILE+16;
+    if(!hit(hb,{x:cx-16,y:q.g*TILE-24,w:32,h:24}))continue;
+    hitSet.add(q);trig['chest:'+q.id]=1;q.ot=clock;wallet+=q.n;updateCoin();sfx('treasure');
+    hitGlow(cx,q.g*TILE-12,false);rings.push({x:cx,y:q.g*TILE-14,t:0,c:'255,226,150'});
+    for(let k=0;k<(LOW?8:18);k++)spawnFly(cx,q.g*TILE-14,110);
+    toast(`光屑寶箱：光屑 +${q.n}`);saveGame();}
+}
+function drawSChest(q,x,gy){const cx=x+16,open=chestOpen(q),ot=q.ot!=null?clock-q.ot:9;
+  ctx.save();ctx.translate(cx,gy);ctx.strokeStyle=OUT;ctx.lineWidth=1.5;ctx.lineJoin='round';
+  // 箱身：舊木板＋黃銅箍，正面一個小小的燈形鎖
+  ctx.beginPath();rr(-14,-15,28,15,2);fs('#7a5a3e');
+  ctx.strokeStyle='rgba(40,26,18,.5)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-14,-8);ctx.lineTo(14,-8);ctx.stroke();ctx.strokeStyle=OUT;ctx.lineWidth=1.5;
+  ctx.fillStyle='#c9a24a';ctx.fillRect(-10,-15,3,15);ctx.fillRect(7,-15,3,15);
+  if(!open){const lv=.5+.2*Math.sin(clock*2.4+q.c);
+    ctx.beginPath();ctx.moveTo(-15,-15);ctx.quadraticCurveTo(0,-26,15,-15);ctx.closePath();fs('#8a6646');
+    ctx.fillStyle='#c9a24a';ctx.fillRect(-10,-21,3,6);ctx.fillRect(7,-21,3,6);
+    ctx.beginPath();ctx.ellipse(0,-14,3,4,0,0,6.283);fs('#e8c878');
+    ctx.globalCompositeOperation='lighter';ctx.fillStyle=`rgba(255,226,150,${lv*.7})`;ctx.fillRect(-12,-16,24,1.6);glowAt(0,-16,20,lv*.35,'255,214,140');ctx.globalCompositeOperation='source-over';
+    lights.push({x:cx,y:gy-16,r:50,c:'255,214,140',g:.06});}
+  else{// 打開的箱蓋往後掀
+    ctx.beginPath();ctx.moveTo(-15,-15);ctx.lineTo(-13,-30);ctx.quadraticCurveTo(0,-36,13,-30);ctx.lineTo(15,-15);ctx.closePath();fs('#5e4430');
+    ctx.fillStyle='#2a1e16';ctx.fillRect(-12,-15,24,3);
+    if(ot<2.5){ctx.globalCompositeOperation='lighter';glowAt(0,-18,34,.5*(1-ot/2.5),'255,226,160');ctx.globalCompositeOperation='source-over';}}
+  ctx.restore();}
+// S3 牆上的兩道刻痕（一高一矮）
+function drawNotch(q,x,gy){ctx.save();ctx.strokeStyle='rgba(230,214,190,.55)';ctx.lineWidth=1.6;ctx.lineCap='round';
+  for(const [hh,l] of [[34,10],[44,12]]){ctx.beginPath();ctx.moveTo(x+1,gy-hh);ctx.lineTo(x+l,gy-hh-1);ctx.stroke();}
+  ctx.lineWidth=.9;ctx.beginPath();ctx.moveTo(x+12,gy-36);ctx.lineTo(x+14,gy-33);ctx.moveTo(x+14,gy-46);ctx.lineTo(x+16,gy-43);ctx.stroke();ctx.restore();}
+// CS 石縫裡卡著的小船燈
+function drawWLamp(q,x,gy){const cx=x+16,lv=.45+.15*Math.sin(clock*1.9);ctx.save();ctx.translate(cx,gy-30);ctx.rotate(-.35);ctx.strokeStyle=OUT;ctx.lineWidth=1.3;
+  ctx.beginPath();rr(-6,-8,12,14,2);fs('#5e6a7a');ctx.fillStyle=`rgba(190,225,255,${lv})`;ctx.fillRect(-3.5,-5,7,8);
+  ctx.beginPath();ctx.moveTo(-8,-8);ctx.lineTo(0,-13);ctx.lineTo(8,-8);ctx.closePath();fs('#46505e');
+  ctx.beginPath();ctx.moveTo(-7,6);ctx.quadraticCurveTo(0,10,7,6);ctx.stroke();ctx.restore();
+  glowAt(cx,gy-30,22,lv*.4,'190,225,255');lights.push({x:cx,y:gy-30,r:44,c:'190,225,255',g:.05});}
 function drawProp(q){
   const x=q.c*TILE,gy=q.g*TILE;
   if(q.t==='brk'){drawBrk(q,x,gy);return;}
+  if(q.t==='schest'){drawSChest(q,x,gy);return;}
+  if(q.t==='notch'){drawNotch(q,x,gy);return;}
+  if(q.t==='wlamp'){drawWLamp(q,x,gy);return;}
   if(q.t==='slamp'){drawSceneLamp(q,x,gy);return;}
   if(q.t==='mlamp'){drawMLamp(q,x,gy);return;}
   if(q.t==='fprint'){drawFPrint(q,x,gy);return;}
@@ -8391,6 +8510,7 @@ function render(dt){
   }
   if(level.dual&&mirLay)drawDualWorld();
   for(const q of props){if((level.mir||level.dual)&&(q.w===0||q.w===1)&&q.w!==mirW)continue;drawProp(q);}
+  if(secs.length)drawSecrets();
   if(level.mir&&mirLay)drawMirLake(dt);
   if(realm)drawRealm();if(traceLamps.length)drawTraces();
   for(const m of mechs)drawMech(m);
@@ -8840,6 +8960,7 @@ const THEMES={
   I7U:ICE_T({bg:['#0e2038','#081628','#02060e'],lay:['rgba(40,80,130,.45)','rgba(16,36,64,.88)'],fog:'130,180,230',glow:'200,230,255',dark:.74,snow:false}),
   R6:{bg:['#3a3020','#231c18','#0c0a08'],glow:'255,210,140',lay:['rgba(120,100,66,.45)','rgba(66,54,38,.84)'],fog:'230,200,150',top:[98,84,66],deep:[30,24,20],rim:'240,205,145',moss:'165,150,95',mush:'255,220,140',bulb:'255,232,175',dark:.6,spore:'255,230,180',ruins:true}
 };
+THEMES.S3=THEMES.R5;THEMES.CS=THEMES.C3; // 待辦 AJ4：密室跟著外面那一間的顏色
 const RUINS=[],BANNERS=[];
 (function(){let sd=7;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;let x=40;
   while(x<3200){const t=r();RUINS.push({x,type:t<.45?'arch':t<.75?'tower':'bridge',w:80+r()*90,h:120+r()*130});x+=170+r()*190;}
@@ -8959,10 +9080,12 @@ function drawFestProp(q,x,gy){
       if(k%2)lights.push({x:px,y:py+13,r:40,c:'255,170,100',g:.1});}
     return true;}
   if(q.t==='drum'){if(level&&level.id==='KB'&&(F.festHalf||F.festDone)&&!(kb&&!kb.sky&&kb.gone>0&&kb.gone<2))return true;const s=q.s||1,cx=x+16+(level&&level.id==='KB'&&kb&&!kb.sky?kbCX()-KB_CX:0),lift=(level&&level.id==='KB'&&kb&&kb.gone>1)?kb.gone-1:0,by=gy-lift*lift*300+(level&&level.id==='KB'?kbHopY():0);if(lift>=1)return true;ctx.save();if(lift)ctx.globalAlpha=1-lift;ctx.translate(cx,by);ctx.scale(s,s);ctx.strokeStyle=OUT;ctx.lineWidth=1.4/s;ctx.lineJoin='round';
+    const kbB=level&&level.id==='KB'&&kb&&!kb.sky&&s>1?kb:null;if(kbB){ctx.save();ctx.translate(kbB.flash>0?Math.sin(clock*90)*1.2:0,-46);kbBack(kbB);ctx.restore();ctx.lineWidth=1.4/s;ctx.strokeStyle=OUT;}
     rr(-22,-14,6,14,1);fs('#4a3020');rr(16,-14,6,14,1);fs('#4a3020');rr(-26,-18,52,6,2);fs('#5a3a24');
     ctx.beginPath();ctx.ellipse(0,-46,26,30,0,0,6.283);fs('#8a3a2a');ctx.beginPath();ctx.ellipse(0,-46,20,26,0,0,6.283);fs('#efe2c4');
     ctx.fillStyle='rgba(200,80,50,.75)';ctx.beginPath();ctx.ellipse(0,-44,6,8,0,0,6.283);ctx.fill();
     ctx.fillStyle='#c9a45a';for(let k=0;k<8;k++){const a=k/8*6.283;ctx.beginPath();ctx.arc(Math.cos(a)*23,-46+Math.sin(a)*27,1.4,0,6.283);ctx.fill();}
+    if(kbB){ctx.save();ctx.translate(0,-46);kbFront(kbB);ctx.restore();}
     ctx.restore();glowAt(cx,by-46*s,40*s,.25,'255,180,110');lights.push({x:cx,y:by-46*s,r:110*s,c:'255,180,110',g:.12});return true;}
   return false;}
 function drawSmithFig(x,y,face,k){
@@ -9257,6 +9380,7 @@ function roomGridFor(id,w){
   // Z1 部分①（2026-12-08.1）：第十章的房間有兩張地圖——w=1 時畫「那一天」的地形
   ((r.dual&&w===1)?r.dual.alt:r.build)((x,y,w,h,v=1)=>{for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)if(i>=0&&i<r.W&&j>=0&&j<r.H)g[j][i]=v;},r.W,r.H);
   // 機關齒輪：打開的橋／倒下的指針畫成地面，還沒打開的閘門／豎著的指針畫成牆（和房間裡看到的一樣）
+  for(const sc of (r.secrets||[]))if(!secOpen(sc.id))for(const [i,j] of secCells(sc))if(i>=0&&i<r.W&&j>=0&&j<r.H)g[j][i]=1; // AJ4：還沒打開的密室牆
   for(const m of (r.mechs||[])){const open=!!trig['mech:'+id+':'+m.id];
     for(const [i,j] of mCells(open?m.on:m.off))if(i>=0&&i<r.W&&j>=0&&j<r.H)g[j][i]=1;
     if(open)for(const [i,j] of mCells(m.off))if(i>=0&&i<r.W&&j>=0&&j<r.H)g[j][i]=0;}
@@ -9364,7 +9488,7 @@ function drawPaperMap(){
       t.strokeStyle='#b0382f';t.lineWidth=1.8;t.beginPath();t.moveTo(x-4,y-4);t.lineTo(x+4,y+4);t.moveTo(x+4,y-4);t.lineTo(x-4,y+4);t.stroke();
       t.lineWidth=1;t.beginPath();t.arc(x,y,7.5,0,6.283);t.stroke();}
     t.font='bold 12px "Noto Serif TC",serif';t.fillStyle='#7a5a3c';
-    for(const e of (r.exits||[])){if(visited.has(e.to))continue;let x,y,dx=0,dy=0;const m=(e.a+e.b+1)/2;
+    for(const e of (r.exits||[])){if(visited.has(e.to)||(e.sec&&!secOpen(e.sec)))continue;let x,y,dx=0,dy=0;const m=(e.a+e.b+1)/2;
       if(e.s==='L'){x=X(ox);y=Y(oy+m);dx=-1;}else if(e.s==='R'){x=X(ox+r.W);y=Y(oy+m);dx=1;}else if(e.s==='D'){x=X(ox+m);y=Y(oy+r.H);dy=1;}else{x=X(ox+m);y=Y(oy);dy=-1;}
       t.strokeStyle='#7a5a3c';t.lineWidth=1.4;t.setLineDash([3,3]);t.beginPath();t.moveTo(x,y);t.lineTo(x+dx*12,y+dy*12);t.stroke();t.setLineDash([]);
       t.fillText('?',x+dx*17-3,y+dy*17+4);}
@@ -13345,6 +13469,52 @@ function updateKB(dt){
     if(d.t>d.warn+.3)g.slams.splice(i,1);}
   if(!trig.kbJumpHint&&g.beat===4){trig.kbJumpHint=true;flashHint('紅色的「咚」：震波貼著地面推過來，跳起來！',[],3);}
 }
+// 待辦 AJ2 第五隻（2026-12-19.0）：停不下來的祭鼓「增強建模」（程式畫法）——背後一圈慢慢轉的小紙燈籠（第三階段起變紅、轉快）、
+// 頭上綁著紅白頭巾（結在右邊、兩條布尾會飄）、鼓皮上的金色祭紋；第三階段鼓皮裂開發光；大小、受擊與攻擊範圍不變
+// 座標：鼓面中心＝(0,0)，已經 translate＋scale 過
+function kbBack(g){if(!g)return;const hot=g.phase>=3,sp=hot?.7:.35,dead=g.dead||g.gone>0,n=6;
+  for(let k=0;k<n;k++){const a=clock*sp+k/n*6.283,x=Math.cos(a)*46,y=Math.sin(a)*40-4,bob=Math.sin(clock*2+k)*1.5;
+    ctx.save();ctx.translate(x,y+bob);ctx.globalAlpha*=dead?.35:.85;ctx.lineWidth=1;ctx.strokeStyle=OUT;
+    ctx.beginPath();ctx.moveTo(0,-9);ctx.lineTo(0,-6);ctx.stroke();
+    ctx.beginPath();ctx.ellipse(0,0,4.6,6,0,0,6.283);fs(hot?'#e0583a':'#f2b25a');
+    ctx.fillStyle='rgba(255,240,200,.55)';ctx.fillRect(-1.2,-4,2.4,8);ctx.fillStyle='#3a2418';ctx.fillRect(-2.5,5.4,5,1.6);
+    ctx.restore();glowAt(x,y,12,hot?.32:.22,hot?'255,120,80':'255,200,120');}
+  // 頭巾的兩條布尾（在鼓的右後方飄）
+  const wv=clock*(hot?7:4.5);ctx.save();ctx.lineJoin='round';
+  for(const [o,L,c] of [[0,26,'#d8462e'],[5,20,'#f2ead8']]){ctx.beginPath();ctx.moveTo(22,-18+o);
+    ctx.bezierCurveTo(32,-22+o+Math.sin(wv)*4,40,-14+o+Math.sin(wv+1)*6,22+L,-16+o+Math.sin(wv+2)*8);
+    ctx.lineTo(22+L-2,-10+o+Math.sin(wv+2)*8);ctx.bezierCurveTo(38,-8+o+Math.sin(wv+1)*6,30,-14+o+Math.sin(wv)*4,22,-12+o);ctx.closePath();fs(c);}
+  ctx.restore();}
+function kbFront(g){if(!g)return;const hot=g.phase>=3;
+  // 鼓皮上的金色祭紋（三個小巴紋）＋第三階段的發光裂縫
+  ctx.save();ctx.strokeStyle='rgba(201,164,90,.55)';ctx.lineWidth=1.1;
+  for(let k=0;k<3;k++){const a=k/3*6.283-1.57;ctx.beginPath();ctx.arc(Math.cos(a)*13,Math.sin(a)*16+4,3,a,a+4);ctx.stroke();}
+  if(hot){const a=.55+.3*Math.sin(clock*9);ctx.lineCap='round';
+    for(const [col,lw] of [['rgba(60,16,8,.7)',2.4],[`rgba(255,150,90,${a})`,1.1]]){ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();
+      ctx.moveTo(-16,-4);ctx.lineTo(-9,2);ctx.lineTo(-12,9);ctx.moveTo(-9,2);ctx.lineTo(-3,4);ctx.moveTo(15,6);ctx.lineTo(9,12);ctx.lineTo(11,18);ctx.stroke();}
+    ctx.globalCompositeOperation='lighter';glowAt(-10,3,12,a*.3,'255,130,80');glowAt(11,12,10,a*.25,'255,130,80');ctx.globalCompositeOperation='source-over';}
+  // 紅白頭巾：沿著鼓身上緣綁一圈，右邊打結
+  const slip=g.dead?Math.min(1,g.deathT*1.5)*8:0;ctx.lineCap='butt';
+  ctx.strokeStyle=OUT;ctx.lineWidth=7;ctx.beginPath();ctx.ellipse(0,-2+slip,25,28,0,3.62,5.85);ctx.stroke();
+  ctx.strokeStyle='#f2ead8';ctx.lineWidth=5;ctx.beginPath();ctx.ellipse(0,-2+slip,25,28,0,3.62,5.85);ctx.stroke();
+  ctx.strokeStyle='#d8462e';ctx.lineWidth=5;ctx.setLineDash([4,4]);ctx.beginPath();ctx.ellipse(0,-2+slip,25,28,0,3.62,5.85);ctx.stroke();ctx.setLineDash([]);
+  ctx.strokeStyle=OUT;ctx.lineWidth=1.2;ctx.beginPath();ctx.ellipse(21,-17+slip,4.5,3.6,.4,0,6.283);ctx.fillStyle='#d8462e';ctx.fill();ctx.stroke();
+  ctx.restore();}
+// 眼睛：圓圓發光的大眼——平常會眨眼；出招前／輪到你打時瞇眼皺眉；被打中「＞＜」；倒下「×」
+function kbEyes(g,cx,fy,warn,red){const dead=g.dead||(g.gone>0&&!g.active),hitT=g.flash>0;
+  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+  for(const o of [-10,10]){const x=cx+o,y=fy-12;
+    if(dead){ctx.strokeStyle='#5a2418';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-3.5,y-3.5);ctx.lineTo(x+3.5,y+3.5);ctx.moveTo(x+3.5,y-3.5);ctx.lineTo(x-3.5,y+3.5);ctx.stroke();continue;}
+    if(hitT){ctx.strokeStyle='#5a2418';ctx.lineWidth=2;ctx.beginPath();const d=o<0?1:-1;ctx.moveTo(x-3.5*d,y-3.5);ctx.lineTo(x+3*d,y);ctx.lineTo(x-3.5*d,y+3.5);ctx.stroke();continue;}
+    const blink=((clock+(o>0?.05:0))%3.4)<.12,sq=warn||red;
+    const glow=red?'255,110,80':'255,214,150';ctx.globalCompositeOperation='lighter';glowAt(x,y,9,sq?.45:.3,glow);ctx.globalCompositeOperation='source-over';
+    if(blink){ctx.strokeStyle='#5a2418';ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(x-4,y);ctx.quadraticCurveTo(x,y+2,x+4,y);ctx.stroke();continue;}
+    ctx.strokeStyle='#5a2418';ctx.lineWidth=1.3;
+    ctx.beginPath();ctx.ellipse(x,y,4.6,sq?2.6:4.6,0,0,6.283);ctx.fillStyle=red?'#ffcfb8':'#fff1d2';ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.arc(x+(o<0?.8:-.8),y+(sq?0:.6),sq?1.6:2.3,0,6.283);ctx.fillStyle=red?'#c03a24':'#5a2418';ctx.fill();
+    ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(x-1.4,y-1.6,.9,0,6.283);ctx.fill();
+    if(sq){ctx.strokeStyle='#5a2418';ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(x-6*Math.sign(o)*-1,y-8);ctx.lineTo(x+2*Math.sign(o)*-1,y-5);ctx.stroke();}}
+  ctx.restore();}
 function drawKB(dt){
   if(kb.sky){drawKBSky(dt);return;}
   const g=kb,fl=kbFloor(),cx=kbCX(),fy=fl-46*1.3+kbHopY(),L=kbLen(),play=kbPlay();
@@ -13368,8 +13538,8 @@ function drawKB(dt){
   // 鼓面發光＋眼睛
   const pl=g.pulse,hl=g.flash>0;
   if(pl>0||hl){ctx.fillStyle=hl?'rgba(255,255,255,.75)':`rgba(255,226,160,${.55*pl})`;ctx.beginPath();ctx.ellipse(cx,fy,26,34,0,0,6.283);ctx.fill();}
-  if(g.wake||g.active){const red=play;for(const o of [-10,10]){const col=red?'230,70,50':'90,40,24';ctx.fillStyle=`rgb(${col})`;ctx.beginPath();ctx.ellipse(cx+o,fy-12,3.2,red?2.2:3.6,0,0,6.283);ctx.fill();}
-    ctx.strokeStyle='#5a2418';ctx.lineWidth=1.6;ctx.beginPath();if(play){ctx.moveTo(cx-15,fy-19);ctx.lineTo(cx-6,fy-16);ctx.moveTo(cx+15,fy-19);ctx.lineTo(cx+6,fy-16);}ctx.moveTo(cx-7,fy+8);ctx.quadraticCurveTo(cx,fy+(play?2:14),cx+7,fy+8);ctx.stroke();}
+  if(g.wake||g.active){const warn=!!(g.hop||(g.slams&&g.slams.some(d=>d.t<d.warn)));kbEyes(g,cx,fy,warn,play);
+    ctx.strokeStyle='#5a2418';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(cx-6,fy+8);ctx.quadraticCurveTo(cx,fy+(play||warn?4:12),cx+6,fy+8);ctx.stroke();}
   // 兩根浮著的鼓棒
   for(const [s,side] of [[g.stick[0],-1],[g.stick[1],1]]){const bx=cx+side*36,by=fy-40+s*10,ang=side*(-.9+s*.7);
     ctx.save();ctx.translate(bx,by);ctx.rotate(ang);ctx.strokeStyle=OUT;ctx.lineWidth=1.3;rr(-2,-18,4,28,2);fs(side<0?'#c9a45a':'#a8b8d8');ctx.beginPath();ctx.arc(0,-18,3.6,0,6.283);fs(side<0?'#e8603e':'#5a7ab8');ctx.restore();}
@@ -13445,13 +13615,15 @@ function updateKBSky(dt,frozen){
   if(!trig.kbWallHint&&g.waves.length){trig.kbWallHint=true;flashHint('音波牆：從牆中間的空隙飛過去！',[],3);}
 }
 function drawSkyDrum(cx,cy,s,shk){
-  ctx.save();ctx.translate(cx+shk,cy);ctx.scale(s,s);ctx.strokeStyle=OUT;ctx.lineWidth=1.4/s;ctx.lineJoin='round';
+  ctx.save();ctx.translate(cx+shk,cy);ctx.scale(s,s);if(kb&&kb.dead)ctx.rotate(Math.min(1,kb.deathT)*.35);ctx.strokeStyle=OUT;ctx.lineWidth=1.4/s;ctx.lineJoin='round';
+  if(kb){ctx.save();kbBack(kb);ctx.restore();ctx.strokeStyle=OUT;ctx.lineWidth=1.4/s;}
   // 吊著鼓的紅繩與流蘇（被風托著）
   ctx.save();ctx.strokeStyle='#c4482e';ctx.lineWidth=2/s;ctx.beginPath();ctx.moveTo(-18,24);ctx.quadraticCurveTo(-22,40,-16+Math.sin(clock*3)*3,52);ctx.moveTo(18,24);ctx.quadraticCurveTo(22,40,16+Math.sin(clock*3+1)*3,52);ctx.stroke();ctx.restore();
   ctx.fillStyle='#c9a45a';for(const o of [-16,16]){ctx.beginPath();ctx.ellipse(o+Math.sin(clock*3+(o>0?1:0))*3,55,3,5,0,0,6.283);ctx.fill();}
   ctx.beginPath();ctx.ellipse(0,0,26,30,0,0,6.283);fs('#8a3a2a');ctx.beginPath();ctx.ellipse(0,0,20,26,0,0,6.283);fs('#efe2c4');
   ctx.fillStyle='rgba(200,80,50,.75)';ctx.beginPath();ctx.ellipse(0,2,6,8,0,0,6.283);ctx.fill();
   ctx.fillStyle='#c9a45a';for(let k=0;k<8;k++){const a=k/8*6.283;ctx.beginPath();ctx.arc(Math.cos(a)*23,Math.sin(a)*27,1.4,0,6.283);ctx.fill();}
+  if(kb)kbFront(kb);
   ctx.restore();
 }
 function drawKBSky(dt){
@@ -13466,8 +13638,8 @@ function drawKBSky(dt){
     ctx.strokeStyle=on?'rgba(255,226,150,.95)':'rgba(255,200,140,.45)';ctx.lineWidth=on?2.4:1.4;ctx.beginPath();ctx.ellipse(cx,fy,r*.82,r,0,0,6.283);ctx.stroke();}
   const pl=g.pulse,hl=g.flash>0;
   if(pl>0||hl){ctx.fillStyle=hl?'rgba(255,255,255,.75)':`rgba(255,226,160,${.55*pl})`;ctx.beginPath();ctx.ellipse(cx,fy,26,34,0,0,6.283);ctx.fill();}
-  {const red=play&&!g.dead;for(const o of [-10,10]){const col=red?'230,70,50':'90,40,24';ctx.fillStyle=`rgb(${col})`;ctx.beginPath();ctx.ellipse(cx+o,fy-12,3.2,g.dead?.8:red?2.2:3.6,0,0,6.283);ctx.fill();}
-    ctx.strokeStyle='#5a2418';ctx.lineWidth=1.6;ctx.beginPath();if(red){ctx.moveTo(cx-15,fy-19);ctx.lineTo(cx-6,fy-16);ctx.moveTo(cx+15,fy-19);ctx.lineTo(cx+6,fy-16);}ctx.moveTo(cx-7,fy+8);ctx.quadraticCurveTo(cx,fy+(red?2:14),cx+7,fy+8);ctx.stroke();}
+  {const red=play&&!g.dead,warn=!!g.pend&&!g.dead;kbEyes(g,cx,fy,warn,red);
+    if(!g.dead){ctx.strokeStyle='#5a2418';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(cx-6,fy+8);ctx.quadraticCurveTo(cx,fy+(red||warn?4:12),cx+6,fy+8);ctx.stroke();}}
   for(const [s,side] of [[g.stick[0],-1],[g.stick[1],1]]){const bx=cx+side*36,by=fy-40+s*10,ang=side*(-.9+s*.7);
     ctx.save();ctx.translate(bx,by);ctx.rotate(ang);ctx.strokeStyle=OUT;ctx.lineWidth=1.3;rr(-2,-18,4,28,2);fs(side<0?'#c9a45a':'#a8b8d8');ctx.beginPath();ctx.arc(0,-18,3.6,0,6.283);fs(side<0?'#e8603e':'#5a7ab8');ctx.restore();}
   ctx.restore();
