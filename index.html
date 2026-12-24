@@ -928,11 +928,20 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-24.0';
+const GAME_VERSION='2026-12-24.1';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-24.1','第六章、第七章各一間密室（待辦 AJ4 第三部分）；第八章書靈劍仙增強建模（待辦 AJ2 第八隻）',[
+    '新增（待辦 AJ4 第三部分）：第六章「鐘樓底層」（G1）最左邊、「冰湖下」那道門再過去，牆上有一扇被小齒輪卡住的舊木門——門上有裂縫、門縫透一點光，打 4 下會垮（悶悶的碎裂聲），後面是密室「鐘樓牆後的舊倉庫」',
+    '新增：「鐘樓牆後的舊倉庫」——這裡的齒輪一個也沒有在轉；光屑寶箱放在左上的架子上，要先跳上中間的木箱再跳過去（打開 +55 光屑）；架子上並排放著兩個小小的錶盒，一個是空的',
+    '新增（待辦 AJ4 第三部分）：第七章「祭典廣場」（K8）舞台左邊的兩塊木板踩起來空空的、板縫透出暖光——站上去打 3 下會破，主角掉進舞台底下的密室「舞台底下的道具間」（第一次打會跳「腳下的木板，發出空空的聲音。」）',
+    '新增：「舞台底下的道具間」——掉下來會落在洞口正下方的架子上；光屑寶箱在右邊比較低的架子上（+60 光屑）；地上堆著去年的燈籠，有一盞一直沒有放出去，紙上寫著兩個暈開、看不清楚的名字；從洞口正下方的架子往上跳，就回到祭典廣場（舞台左邊的地上）',
+    '新增：密室入口多了兩種樣子——鐘樓的「舊木門」（直木板、圓拱、鉸鏈、卡在門縫的停住的小齒輪）和祭典的「木蓋板」（地上的兩塊木板，打越多下翹得越高、裂越多；破掉後洞口邊留著斷木刺）；兩間都是打開後永久打開（會存檔），打開前地圖上不畫',
+    '新增（待辦 AJ2 第八隻）：第八章 Boss「書靈劍仙」程式畫法增強建模（大小、判定、招式都不變）——背後一圈慢慢轉的「攤開的小書頁」光環（施法印、劍陣、萬劍歸宗、符咒剛開始和飛劍鎖定時變紅、轉快、往外張開；喘氣時暗下來、垂下去；第三階段書頁邊緣燒紅、缺角；倒下時一頁一頁散落）',
+    '新增：劍仙髮簪多了兩條會飄的書籤絲帶（喘氣、倒下時垂下來）；墨點眼睛改成圓圓發光的大眼——會眨眼、出招前瞇眼皺眉變紅、被打中「＞＜」、喘氣時半閉＋汗滴、倒下「×」；第三階段長袍和臉上出現發亮的墨裂（剩 16 血後裂得更多）',
+  ]],
   ['2026-12-24.0','第八、九章和最終章新房間多了可以打壞的場景（待辦 AJ3 第八～十部分，AJ3 全部章節完成）；第三章提燈的倒影增強建模（待辦 AJ2 第七隻）',[
     '新增（待辦 AJ3 第八部分）：第八章「被墨水淹沒的書庫」十個房間（L1～L5、L7～L10、L12）放了 26 個可以打壞的東西、5 種——疊起來的舊書（2 下，最上面那本的書頁會翻動，打碎時書頁滿天飛）、墨水瓶（1 下，瓶口飄著一縷墨煙，打破噴出一片墨點）、捲軸筒（1 下，有一卷垂下一截紙在晃）、攤開的書檯（2 下，書頁一頁一頁自己翻過去）、筆架（1 下，三支毛筆吊著晃、筆尖滴墨）',
     '說明：第八章的東西都放在地上（墨水河、渡船上、書架與燭台旁邊都不放）；三個存檔燈的房間（L6、L11、L13）和劍仙的 Boss 房（LB）沒有放；兩個往下的房間（L3、L8）放在最底下的地面',
@@ -2913,7 +2922,15 @@ const ROOMS={
       {c:'cap',t:'可是鐘面上的指針，一動也不動。'},
       {c:'say',t:'鐘停了⋯⋯齒輪卻還在轉？要往上爬才行。'},
       {c:'cam',x:null,d:.6}]}],
-    exits:[{s:'R',a:11,b:13,to:'G2',c:1.2,g:12,f:1}]},
+    // 待辦 AJ4 第三部分（2026-12-24.1）：最左邊那扇被齒輪卡住的舊木門——打 4 下會垮，後面是密室「鐘樓牆後的舊倉庫」（GS）
+    secrets:[{id:'g1',c:0,g:11,w:1,h:3,n:4,door:1}],
+    exits:[{s:'R',a:11,b:13,to:'G2',c:1.2,g:12,f:1},{s:'L',a:11,b:13,to:'GS',c:11.6,g:10,f:-1,sec:'g1'}]},
+  GS:{mpos:[1386,44],name:'鐘樓牆後的舊倉庫',W:14,H:12,secret:1,
+    build(r,W,H){r(0,0,W,1);r(0,0,1,H);r(W-1,0,1,7);r(0,10,W,2);r(1,6,4,1);r(6,8,2,2);},
+    spawns:[],lant:[],props:[{t:'slamp',c:11,g:10},{t:'wbox',c:9,g:10},{t:'cog',c:4,g:3,r:20,sp:0},{t:'schest',c:2,g:6,id:'GS',n:55}],
+    events:[{id:'gsin',enter:true,steps:[{c:'wait',d:.3},{c:'cap',t:'木門的後面，是一間小小的舊倉庫。這裡的齒輪，一個也沒有在轉。'}]},
+      {id:'gswb',x:9.8*TILE,steps:[{c:'face',f:-1},{c:'cap',t:'架子上，並排放著兩個小小的錶盒。'},{c:'cap',t:'一個是空的。'}]}],
+    exits:[{s:'R',a:7,b:9,to:'G1',c:1.2,g:14,f:1}]},
   G2:{mpos:[1434,42],name:'齒輪迴廊',W:40,H:14,
     build(r,W,H){r(0,0,W,1);r(0,0,1,9);r(W-1,0,1,9);r(0,12,14,2);r(26,12,14,2);r(12,9,2,3);r(26,9,2,3);},
     spawns:[{t:'flyer',c:20,r:4},{t:'cogbug',c:33,r:12}],
@@ -3061,7 +3078,15 @@ const ROOMS={
     spawns:[],lant:[{c:8,g:12}],npcs:[{id:'drummer',c:11,g:12}],
     props:[{t:'warmstall',c:25,g:12,w:2},{t:'sign',c:4,g:12,text:'廣場'},{t:'drum',c:17,g:10,s:.8},{t:'bunting',c:1,g:2,w:15},{t:'bunting',c:17,g:2,w:15},{t:'skylamp',c:11,g:6},{t:'skylamp',c:25,g:5}],
     events:[{id:'k8in',enter:true,steps:[{c:'cam',x:17*TILE,d:1},{c:'cap',t:'屋頂圍成的小廣場，中間搭著一座舞台，台上擺著一面鼓。'},{c:'cam',x:11*TILE,d:.8},{c:'cap',t:'舞台旁邊，一個綁著頭巾的鼓手緊緊握著鼓棒，嘴裡一直小聲地數著拍子，卻一下也不敢敲。'},{c:'cam',x:null,d:.6}]}],
-    exits:[{s:'R',a:9,b:11,to:'K9',c:1.2,g:8,f:1}]},
+    // 待辦 AJ4 第三部分（2026-12-24.1）：舞台左邊那兩塊木板踩起來空空的——站上去打 3 下會破，掉進舞台底下的道具間（KS）
+    secrets:[{id:'k8',c:14,g:10,w:2,h:4,n:3,hatch:1}],
+    exits:[{s:'R',a:9,b:11,to:'K9',c:1.2,g:8,f:1},{s:'D',a:14,b:15,to:'KS',c:6.4,y:-30,f:1,sec:'k8'}]},
+  KS:{mpos:[2160,-28],name:'舞台底下的道具間',W:16,H:11,secret:1,
+    build(r,W,H){r(0,0,6,1);r(8,0,8,1);r(0,0,1,H);r(W-1,0,1,H);r(0,9,W,2);r(5,3,4,1);r(10,6,3,1);},
+    spawns:[],lant:[],props:[{t:'slamp',c:2,g:9},{t:'unlit',c:3.4,g:9},{t:'bunting',c:9,g:1.4,w:5},{t:'schest',c:11,g:6,id:'KS',n:60}],
+    events:[{id:'ksin',enter:true,steps:[{c:'wait',d:.4},{c:'cap',t:'舞台的底下，堆著好多去年的燈籠。頭頂上那個洞，就是掉下來的地方。'}]},
+      {id:'ksul',x:5.2*TILE,steps:[{c:'face',f:-1},{c:'cap',t:'有一盞燈籠，一直沒有放出去。'},{c:'cap',t:'紙上寫著兩個名字。被雨水暈開了，看不清楚。'}]}],
+    exits:[{s:'U',a:6,b:7,to:'K8',c:12.4,g:12,f:1}]},
   K9:{mpos:[2186,-44],name:'屋脊迴廊',W:80,H:14,flight:{v:185},
     build(r,W,H){r(0,13,W,1);r(9,8,4,5);r(16,0,1,4,8);r(21,7,4,6);r(28,0,1,5,8);r(28,11,1,2,9);r(34,6,4,7);r(42,0,1,7,8);r(48,9,4,4);r(49,0,1,3,8);r(56,0,1,5,8);r(61,7,4,6);r(70,0,1,6,8);r(70,11,1,2,9);},
     spawns:[{t:'kite',c:18,r:5},{t:'kite',c:31,r:3,m:'dart'},{t:'kite',c:46,r:6,a:1.5},{t:'kite',c:67,r:4,m:'dart'}],lant:[],
@@ -5938,7 +5963,7 @@ const TRACKS={
   swamp:{root:47,sc:[0,3,5,6,7,10],bpm:50,pad:[[0,6,15],[-1,6,12]],mel:.14,oct:0,filt:600,sub:true,drip:true},
   heart:{root:55,sc:[0,2,4,7,9],bpm:56,pad:[[0,4,7,14],[-3,4,9,12],[5,9,12,16]],mel:.4,oct:1,filt:1300}
 };
-const ROOM_TRACK={S3:'ch1',CS:'ch2',TS:'ch3',MS:'ch4',IS:'ch5',E8:'ch10',E7:'ch10',E6:'ch10',E5:'ch10',E1:'ch10',E2:'ch10',E3:'ch10',E4:'ch10',E0:'ch10',ED:'ch10',EA:'ch10',EB:'ch10',EC:'ch10',H1:'ch10',H2:'ch10',H3:'ch10',H4:'ch10',H5:'ch10',H6:'ch10',H7:'ch10',H8:'ch10',H9:'ch10',H10:'ch10',H11:'ch10',H12:'ch10',H13:'ch10',H14:'ch10',H15:'ch10',H16:'ch10',Y1:'ch1',Y2:'ch1',Y3:'ch1',Y4:'ch1',X1:'ch1',X2:'ch1',X3:'ch1',X4:'ch1',WB:'ch9',W1:'ch9',W2:'ch9',W3:'ch9',W4:'ch9',W5:'ch9',W6:'ch9',W7:'ch9',W8:'ch9',W9:'ch9',W10:'ch9',W11:'ch9',W12:'ch9',W13:'ch9',W14:'ch9',W15:'ch9',W16:'ch9',W17:'ch9',L1:'ch8',L2:'ch8',L3:'ch8',L4:'ch8',L5:'ch8',L6:'ch8',L7:'ch8',L8:'ch8',L9:'ch8',L10:'ch8',L11:'ch8',L12:'ch8',L13:'ch8',LB:'hush',K1:'ch7',K2:'ch7',K3:'ch7',K4:'ch7',K5:'ch7',K6:'ch7',K7:'ch7',K8:'ch7',K9:'ch7',K10:'ch7',K11:'ch7',KB:'hush',KB2:'ch7',G1:'ch6',G2:'ch6',G3:'ch6',G4:'ch6',G5:'ch6',G6:'ch6',G7:'ch6',G8:'ch6',G9:'ch6',GB:'ch6',I1:'ch5',I2:'ch5',I3:'ch5',I4:'ch5',I5:'ch5',I6:'ch5',I7:'ch5',I8:'ch5',I9:'ch5',I7U:'hush',IB:'hush',M1:'ch4',M2:'ch4',M3:'ch4',M4:'ch4',M5:'ch4',M6:'ch4',T1:'ch3',T2:'ch3',T3:'ch3',T4:'ch3',D1:'ch2',D2:'ch2',D3:'ch2',old:'ch1',R1:'ch1',R2:'ch1',R3:'ch1',S1:'ch1',R4:'ch1',S2:'ch1',R5:'ch1',N1:'ch1',N2:'ch1',R6:'ch1',C1:'ch2',C2:'ch2',C3:'ch2',C4:'ch2',C5:'ch2'};
+const ROOM_TRACK={GS:'ch6',KS:'ch7',S3:'ch1',CS:'ch2',TS:'ch3',MS:'ch4',IS:'ch5',E8:'ch10',E7:'ch10',E6:'ch10',E5:'ch10',E1:'ch10',E2:'ch10',E3:'ch10',E4:'ch10',E0:'ch10',ED:'ch10',EA:'ch10',EB:'ch10',EC:'ch10',H1:'ch10',H2:'ch10',H3:'ch10',H4:'ch10',H5:'ch10',H6:'ch10',H7:'ch10',H8:'ch10',H9:'ch10',H10:'ch10',H11:'ch10',H12:'ch10',H13:'ch10',H14:'ch10',H15:'ch10',H16:'ch10',Y1:'ch1',Y2:'ch1',Y3:'ch1',Y4:'ch1',X1:'ch1',X2:'ch1',X3:'ch1',X4:'ch1',WB:'ch9',W1:'ch9',W2:'ch9',W3:'ch9',W4:'ch9',W5:'ch9',W6:'ch9',W7:'ch9',W8:'ch9',W9:'ch9',W10:'ch9',W11:'ch9',W12:'ch9',W13:'ch9',W14:'ch9',W15:'ch9',W16:'ch9',W17:'ch9',L1:'ch8',L2:'ch8',L3:'ch8',L4:'ch8',L5:'ch8',L6:'ch8',L7:'ch8',L8:'ch8',L9:'ch8',L10:'ch8',L11:'ch8',L12:'ch8',L13:'ch8',LB:'hush',K1:'ch7',K2:'ch7',K3:'ch7',K4:'ch7',K5:'ch7',K6:'ch7',K7:'ch7',K8:'ch7',K9:'ch7',K10:'ch7',K11:'ch7',KB:'hush',KB2:'ch7',G1:'ch6',G2:'ch6',G3:'ch6',G4:'ch6',G5:'ch6',G6:'ch6',G7:'ch6',G8:'ch6',G9:'ch6',GB:'ch6',I1:'ch5',I2:'ch5',I3:'ch5',I4:'ch5',I5:'ch5',I6:'ch5',I7:'ch5',I8:'ch5',I9:'ch5',I7U:'hush',IB:'hush',M1:'ch4',M2:'ch4',M3:'ch4',M4:'ch4',M5:'ch4',M6:'ch4',T1:'ch3',T2:'ch3',T3:'ch3',T4:'ch3',D1:'ch2',D2:'ch2',D3:'ch2',old:'ch1',R1:'ch1',R2:'ch1',R3:'ch1',S1:'ch1',R4:'ch1',S2:'ch1',R5:'ch1',N1:'ch1',N2:'ch1',R6:'ch1',C1:'ch2',C2:'ch2',C3:'ch2',C4:'ch2',C5:'ch2'};
 function roomTrack(id){if(id==='WB')return yb&&yb.active?'snowboss':'ch9';if(id==='LB')return sb&&sb.active?'swordboss':F.inkDone?'ch8':'hush';if(id==='KB2')return (kb&&kb.active)?'festboss':'ch7';if(id==='KB')return (kb&&kb.active)?'festboss':F.festDone?'ch7':'hush';if(id==='GB')return (tb&&!tb.dead&&!F.towerDone)?'clockboss':'ch6';if(id==='IB')return (ib&&!ib.dead&&!F.iceDone)?'boss2':'hush';if(id==='M7')return (dr&&!dr.dead&&!F.drillDone)?'boss':'ch4';if(id==='T5')return (gb&&!gb.dead&&!F.guideDone)?'boss':'ch3';if(id==='D4')return (mirror&&!mirror.dead&&!F.mirrorDone)?'boss':'ch2';if(id==='B1')return (!F.bossDone&&boss&&!boss.dead)?(boss.form===2?'boss2':'boss'):'ch1';return ROOM_TRACK[id]||'ch1';}
 function setMusic(key,force){
   pendingMusic=key;if(!AC)return;if(key===curKey&&!force)return;curKey=key;
@@ -7944,29 +7969,62 @@ function initSecrets(){secs=[];
   for(const s of (level.secrets||[])){const open=secOpen(s.id);
     if(!open)for(const [i,j] of secCells(s))if(j>=0&&j<H&&i>=0&&i<W)grid[j][i]=1;
     secs.push({...s,hits:0,ht:-9,broke:open?1:0,bt:-9,seed:(s.c*31+s.g*17)%89});}}
-function secBox(s){return {x:s.c*TILE-6,y:s.g*TILE,w:s.w*TILE+12,h:s.h*TILE};}
+function secBox(s){if(s.hatch)return {x:s.c*TILE-4,y:s.g*TILE-34,w:s.w*TILE+8,h:34+TILE};// 地上的木蓋板：站在上面（或旁邊）打就打得到
+  return {x:s.c*TILE-6,y:s.g*TILE,w:s.w*TILE+12,h:s.h*TILE};}
 function hitSecrets(hb){
   for(const s of secs){if(s.broke||hitSet.has(s)||(s.needFlag&&!F[s.needFlag])||!hit(hb,secBox(s)))continue;
     hitSet.add(s);s.hits++;s.ht=clock;
-    const fx=p.face>0?s.c*TILE+2:(s.c+s.w)*TILE-2,cy=p.y+p.h/2;
+    const fx=s.hatch?clamp(p.x+p.w/2+p.face*18,s.c*TILE+4,(s.c+s.w)*TILE-4):p.face>0?s.c*TILE+2:(s.c+s.w)*TILE-2,cy=s.hatch?s.g*TILE-2:p.y+p.h/2;
     hitGlow(fx,cy,false);freeze=Math.max(freeze,.045);shake=Math.max(shake,2.5);
     const n=LOW?5:11;for(let k=0;k<n;k++)parts.push({x:fx,y:cy+(Math.random()-.5)*30,vx:-p.face*(40+Math.random()*150),vy:-40-Math.random()*140,life:.35+Math.random()*.35,t:0,c:k%3?'#8a8094':'#c9bfae'});
     for(let k=0;k<(LOW?2:5);k++)parts.push({x:s.c*TILE+Math.random()*s.w*TILE,y:s.g*TILE+2,vx:(Math.random()-.5)*20,vy:20+Math.random()*40,life:.6+Math.random()*.4,t:0,c:'rgba(200,190,170,.7)'});
-    if(s.hits<s.n){sfx('crumble');if(s.ice)sfx('icebreak');if(s.hits===1&&!trig.secHint){trig.secHint=1;toast('石壁裡傳來空空的回聲。');}continue;}
+    if(s.hits<s.n){sfx('crumble');if(s.ice)sfx('icebreak');if(s.hits===1&&!trig.secHint){trig.secHint=1;toast(s.hatch?'腳下的木板，發出空空的聲音。':'石壁裡傳來空空的回聲。');}continue;}
     s.broke=1;s.bt=clock;trig['sec:'+s.id]=1;
     for(const [i,j] of secCells(s))if(j>=0&&j<H&&i>=0&&i<W)grid[j][i]=0;
     buildTerrain();sfx('crumble');sfx(s.ice?'icebreak':'crumble');shake=Math.max(shake,6);freeze=Math.max(freeze,.08);
-    const m=LOW?12:30,x0=s.c*TILE,y0=s.g*TILE,pal=s.ice?['#cfe6f6','#9cc4e0','#ffffff','#7aa6c8']:s.wood?['#7a5a3e','#5e4430','#a07a52','#c9bfae']:['#7a7086','#5a5266','#b0a698','#c9bfae'];
+    const m=LOW?12:30,x0=s.c*TILE,y0=s.g*TILE,pal=s.ice?['#cfe6f6','#9cc4e0','#ffffff','#7aa6c8']:(s.wood||s.door||s.hatch)?['#7a5a3e','#5e4430','#a07a52','#c9bfae']:['#7a7086','#5a5266','#b0a698','#c9bfae'];
     for(let k=0;k<m;k++)parts.push({x:x0+Math.random()*s.w*TILE,y:y0+Math.random()*s.h*TILE,vx:(Math.random()-.5)*260-p.face*40,vy:-80-Math.random()*220,life:.5+Math.random()*.5,t:0,c:pal[k%4]});
     rings.push({x:x0+s.w*TILE/2,y:y0+s.h*TILE/2,t:0,c:'255,226,170'});
     for(let k=0;k<(LOW?5:12);k++)spawnFly(x0+s.w*TILE/2,y0+s.h*TILE/2,80);
-    toast(s.ice?'冰牆碎了。後面，有一點光。':s.wood?'木板垮了。後面，有一點光。':'石壁塌了。後面，有一點光。');refreshMini();saveGame();}
+    toast(s.ice?'冰牆碎了。後面，有一點光。':s.hatch?'木板破了——底下，有一點光。':s.door?'舊木門垮了。後面，有一點光。':s.wood?'木板垮了。後面，有一點光。':'石壁塌了。後面，有一點光。');refreshMini();saveGame();}
 }
+// 第六章 G1：鐘樓牆上一扇被小齒輪卡住的舊木門（直木板、圓拱、生鏽的鉸鏈、門縫裡卡著一個停住的小齒輪）
+function drawSecDoor(s,x0,y0,w,h,r){const sh=Math.min(6,s.hits*1.5)*Math.sin(clock*60)*(clock-s.ht<.15?1:0);
+  ctx.save();ctx.translate(sh,0);ctx.beginPath();ctx.moveTo(x0+2,y0+h);ctx.lineTo(x0+2,y0+14);ctx.quadraticCurveTo(x0+w/2,y0+2,x0+w-2,y0+14);ctx.lineTo(x0+w-2,y0+h);ctx.closePath();
+  ctx.fillStyle='#6a4c34';ctx.fill();ctx.strokeStyle=OUT;ctx.lineWidth=1.4;ctx.stroke();
+  ctx.save();ctx.clip();for(let k=1;k<3;k++){ctx.strokeStyle='rgba(40,26,18,.55)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x0+k*w/3,y0+4);ctx.lineTo(x0+k*w/3+(r(k)-.5)*2,y0+h);ctx.stroke();}
+  ctx.fillStyle='#4a3a30';for(const fy of [.32,.78]){ctx.fillRect(x0,y0+h*fy-2,w*.55,4);ctx.fillStyle='#8a7a6a';ctx.beginPath();ctx.arc(x0+w*.5,y0+h*fy,1.5,0,6.283);ctx.fill();ctx.fillStyle='#4a3a30';}
+  ctx.restore();
+  // 門把＋卡在門縫的小齒輪（停住不轉）
+  ctx.beginPath();ctx.arc(x0+w-8,y0+h*.56,2.2,0,6.283);ctx.fillStyle='#b08a4a';ctx.fill();ctx.strokeStyle=OUT;ctx.lineWidth=.9;ctx.stroke();
+  const gx=x0+w-3,gy=y0+h*.66,R=5.5;ctx.beginPath();for(let k=0;k<16;k++){const a=k/16*6.283,rr0=k%2?R:R+1.8;ctx.lineTo(gx+Math.cos(a)*rr0,gy+Math.sin(a)*rr0);}ctx.closePath();ctx.fillStyle='#8a7a5a';ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.arc(gx,gy,1.6,0,6.283);ctx.fillStyle='#3a3028';ctx.fill();
+  ctx.restore();}
+// 第七章 K8：舞台上兩塊踩起來空空的木蓋板（板縫透出暖光；打越多下翹得越高、裂越多）；破掉後是一個洞，邊上剩斷掉的木刺
+function drawHatch(s,x0,y0,w,r){const near=Math.abs(p.x+p.w/2-(x0+w/2))<4*TILE,lv=.22+.1*Math.sin(clock*1.9+s.seed)+(near?.1:0)+Math.min(.25,s.hits*.08);
+  if(s.broke){ctx.fillStyle='#5e4430';ctx.strokeStyle=OUT;ctx.lineWidth=1;
+    for(const [ex,dir] of [[x0,1],[x0+w,-1]])for(let k=0;k<3;k++){const ty=y0+2+k*7;ctx.beginPath();ctx.moveTo(ex,ty);ctx.lineTo(ex+dir*(6+r(k)*7),ty+2);ctx.lineTo(ex,ty+4.5);ctx.closePath();ctx.fill();ctx.stroke();}
+    return;}
+  const lift=Math.min(3,s.hits*1.2),sh=(clock-s.ht<.15)?Math.sin(clock*70)*1.5:0;
+  ctx.globalCompositeOperation='lighter';glowAt(x0+w/2,y0,18+s.hits*4,lv*.6,'255,214,150');ctx.globalCompositeOperation='source-over';
+  lights.push({x:x0+w/2,y:y0-4,r:40+s.hits*6,c:'255,214,150',g:.05});
+  for(let k=0;k<2;k++){const bx=x0+k*w/2+1,bw=w/2-2;ctx.save();ctx.translate(bx+bw/2+sh,y0-1.5-(k?lift*.6:lift));ctx.rotate((k?-1:1)*lift*.02);
+    ctx.beginPath();rr(-bw/2,-2.5,bw,5,1.5);ctx.fillStyle=k?'#7a5a3e':'#6a4c34';ctx.fill();ctx.strokeStyle=OUT;ctx.lineWidth=1.1;ctx.stroke();
+    ctx.fillStyle='#8a7a6a';for(const nx of [-bw/2+3,bw/2-3]){ctx.beginPath();ctx.arc(nx,0,1.2,0,6.283);ctx.fill();}
+    if(s.hits>k){ctx.strokeStyle='rgba(20,12,8,.8)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-bw*.3,-2.5);ctx.lineTo(-bw*.05,0);ctx.lineTo(bw*.2,2.5);ctx.stroke();}
+    ctx.restore();}
+  // 板縫的光
+  ctx.strokeStyle=`rgba(255,214,150,${Math.min(.9,lv*1.8)})`;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x0+w/2,y0-3);ctx.lineTo(x0+w/2,y0+1);ctx.moveTo(x0+1,y0);ctx.lineTo(x0+w-1,y0);ctx.stroke();
+  // 鐵拉環
+  ctx.beginPath();ctx.arc(x0+w*.28,y0-2-lift,2.6,0,Math.PI);ctx.strokeStyle='#8a8070';ctx.lineWidth=1.3;ctx.stroke();
+  if(!LOW&&near&&Math.random()<.05)parts.push({x:x0+w*(.2+Math.random()*.6),y:y0-2,vx:(Math.random()-.5)*10,vy:-15-Math.random()*20,life:.8,t:0,c:'rgba(255,220,160,.6)'});
+  const dt0=clock-s.ht;if(dt0<.09){ctx.globalCompositeOperation='lighter';ctx.globalAlpha*=.6*(1-dt0/.09);ctx.fillStyle='#fff';ctx.fillRect(x0,y0-6,w,8);}}
 function drawSecrets(){
   for(const s of secs){if(s.needFlag&&!F[s.needFlag])continue;// 還不能打的（例如 Boss 還沒打倒）：看起來就是一般的牆
     const x0=s.c*TILE,y0=s.g*TILE,w=s.w*TILE,h=s.h*TILE,cl=s.ceil?-1:1,gy=s.ceil?y0:y0+h,r=k=>((s.seed*13+k*29)%23)/23;
-    const rub=s.ice?['#a8cce4','#d6ecfa']:s.wood?['#5e4430','#7a5a3e']:['#5e566a','#7a7086'];
+    const rub=s.ice?['#a8cce4','#d6ecfa']:(s.wood||s.door||s.hatch)?['#5e4430','#7a5a3e']:['#5e566a','#7a7086'];
     ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+    if(s.hatch){drawHatch(s,x0,y0,w,r);ctx.restore();continue;}
     if(s.broke){// 塌掉之後：地上（倒過來的牆是天花板上）一小堆碎石／碎冰／斷木板
       for(let k=0;k<7;k++){const sx=x0+w/2+(r(k)-.5)*w*2.2,sw=3+r(k+3)*6,sh=(2+r(k+7)*4)*cl;ctx.beginPath();ctx.moveTo(sx-sw,gy);ctx.lineTo(sx-sw*.2,gy-sh);ctx.lineTo(sx+sw,gy-sh*.3);ctx.lineTo(sx+sw*.7,gy);ctx.closePath();ctx.fillStyle=rub[k%2];ctx.fill();ctx.strokeStyle=OUT;ctx.lineWidth=1;ctx.stroke();}
       ctx.restore();continue;}
@@ -7974,6 +8032,7 @@ function drawSecrets(){
       for(let k=0;k<3;k++){const by=y0+k*h/3+2,bh=h/3-4,tilt=(r(k)-.5)*.06;ctx.save();ctx.translate(x0+w/2,by+bh/2);ctx.rotate(tilt);ctx.beginPath();rr(-w/2-3,-bh/2,w+6,bh,2);ctx.fillStyle=k%2?'#6a4c34':'#7a5a3e';ctx.fill();ctx.strokeStyle=OUT;ctx.lineWidth=1.2;ctx.stroke();
         ctx.strokeStyle='rgba(40,26,18,.45)';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(-w/2,-bh*.15);ctx.lineTo(w/2,-bh*.1);ctx.stroke();
         ctx.fillStyle='#8a7a6a';for(const nx of [-w/2+3,w/2-3]){ctx.beginPath();ctx.arc(nx,0,1.6,0,6.283);ctx.fill();}ctx.restore();}}
+    if(s.door)drawSecDoor(s,x0,y0,w,h,r);
     if(s.ice){// 薄冰牆：淡藍半透明、裡面有氣泡
       ctx.fillStyle='rgba(190,225,250,.28)';ctx.fillRect(x0,y0,w,h);ctx.strokeStyle='rgba(235,248,255,.6)';ctx.lineWidth=1;ctx.strokeRect(x0+1,y0+1,w-2,h-2);
       for(let k=0;k<5;k++){ctx.beginPath();ctx.arc(x0+w*(.2+r(k)*.6),y0+h*(.1+r(k+4)*.8),1.2+r(k+2)*1.8,0,6.283);ctx.strokeStyle='rgba(240,250,255,.55)';ctx.stroke();}}
@@ -8049,6 +8108,27 @@ function drawKPicks(q,x,gy){ctx.save();ctx.strokeStyle=OUT;ctx.lineWidth=1.2;ctx
     if(worn){ctx.globalCompositeOperation='lighter';glowAt(-5,4,6,.35,'230,240,255');ctx.globalCompositeOperation='source-over';ctx.fillStyle='rgba(120,90,60,.8)';ctx.fillRect(-2,16,4,6);}
     ctx.restore();}
   ctx.restore();}
+// GS 架子上並排的兩個小錶盒：左邊空著（只剩錶鍊的凹痕），右邊的錶停在傍晚
+function drawWBox(q,x,gy){ctx.save();ctx.strokeStyle=OUT;ctx.lineWidth=1.2;ctx.lineJoin='round';
+  ctx.fillStyle='#5e4430';ctx.fillRect(x-4,gy-22,42,4);ctx.strokeRect(x-4,gy-22,42,4);ctx.fillRect(x,gy-18,3,18);ctx.fillRect(x+31,gy-18,3,18);
+  for(const [dx,empty] of [[2,1],[20,0]]){const bx=x+dx;ctx.save();
+    ctx.beginPath();rr(bx,gy-32,14,10,2);ctx.fillStyle='#7a2e34';ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.moveTo(bx,gy-32);ctx.lineTo(bx+2,gy-40);ctx.lineTo(bx+16,gy-40);ctx.lineTo(bx+14,gy-32);ctx.closePath();ctx.fillStyle='#8a3a40';ctx.fill();ctx.stroke();
+    ctx.beginPath();rr(bx+2,gy-31,10,7,1.5);ctx.fillStyle='#e8dcc0';ctx.fill();
+    if(empty){ctx.strokeStyle='rgba(120,100,70,.6)';ctx.lineWidth=.8;ctx.beginPath();ctx.arc(bx+7,gy-27.5,2.6,0,6.283);ctx.stroke();}
+    else{ctx.beginPath();ctx.arc(bx+7,gy-27.5,3,0,6.283);ctx.fillStyle='#d8b060';ctx.fill();ctx.strokeStyle=OUT;ctx.lineWidth=.8;ctx.stroke();
+      ctx.beginPath();ctx.moveTo(bx+7,gy-27.5);ctx.lineTo(bx+7,gy-25.3);ctx.moveTo(bx+7,gy-27.5);ctx.lineTo(bx+8.8,gy-26.6);ctx.stroke();
+      ctx.globalCompositeOperation='lighter';glowAt(bx+7,gy-27.5,8,.25,'255,226,160');ctx.globalCompositeOperation='source-over';}
+    ctx.restore();}
+  ctx.restore();lights.push({x:x+20,y:gy-28,r:36,c:'255,226,160',g:.03});}
+// KS 一盞一直沒有放出去的紙燈籠（皺皺的、紙上有兩行暈開的字）
+function drawUnlit(q,x,gy){const cx=x+16;ctx.save();ctx.strokeStyle=OUT;ctx.lineWidth=1.2;ctx.lineJoin='round';
+  for(const [dx,s0,c] of [[-14,.7,'#b0504a'],[13,.8,'#c8a050']]){ctx.save();ctx.translate(cx+dx,gy);ctx.scale(s0,s0);ctx.beginPath();ctx.ellipse(0,-11,10,11,0,0,6.283);ctx.fillStyle=c;ctx.globalAlpha=.55;ctx.fill();ctx.globalAlpha=1;ctx.stroke();ctx.restore();}
+  ctx.save();ctx.translate(cx,gy-15);ctx.rotate(-.08);ctx.beginPath();ctx.moveTo(-11,-12);ctx.quadraticCurveTo(-14,0,-11,13);ctx.lineTo(11,13);ctx.quadraticCurveTo(14,0,11,-12);ctx.closePath();ctx.fillStyle='#efe4cc';ctx.fill();ctx.stroke();
+  ctx.fillStyle='#3a3028';ctx.fillRect(-9,-15,18,3);ctx.fillRect(-9,12.5,18,3);
+  ctx.strokeStyle='rgba(60,50,80,.35)';ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(-3,-7);ctx.quadraticCurveTo(-2,0,-4,7);ctx.moveTo(4,-6);ctx.quadraticCurveTo(5,1,3,8);ctx.stroke();
+  ctx.strokeStyle='rgba(120,100,80,.4)';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(-10,-3);ctx.lineTo(-6,-1);ctx.moveTo(7,4);ctx.lineTo(10,6);ctx.stroke();
+  ctx.restore();ctx.restore();}
 // IS 冰裡凍著的一隻小手套
 function drawMitten(q,x,gy){const cx=x+16,lv=.4+.12*Math.sin(clock*1.6);ctx.save();ctx.strokeStyle=OUT;ctx.lineWidth=1.2;ctx.lineJoin='round';
   ctx.beginPath();ctx.moveTo(cx-14,gy);ctx.lineTo(cx-12,gy-26);ctx.lineTo(cx+2,gy-32);ctx.lineTo(cx+14,gy-24);ctx.lineTo(cx+13,gy);ctx.closePath();ctx.fillStyle='rgba(190,225,250,.35)';ctx.fill();ctx.stroke();
@@ -8066,6 +8146,8 @@ function drawProp(q){
   if(q.t==='chalk'){drawChalk(q,x,gy);return;}
   if(q.t==='kpicks'){drawKPicks(q,x,gy);return;}
   if(q.t==='mitten'){drawMitten(q,x,gy);return;}
+  if(q.t==='wbox'){drawWBox(q,x,gy);return;}
+  if(q.t==='unlit'){drawUnlit(q,x,gy);return;}
   if(q.t==='slamp'){drawSceneLamp(q,x,gy);return;}
   if(q.t==='mlamp'){drawMLamp(q,x,gy);return;}
   if(q.t==='fprint'){drawFPrint(q,x,gy);return;}
@@ -9331,7 +9413,7 @@ const THEMES={
   I7U:ICE_T({bg:['#0e2038','#081628','#02060e'],lay:['rgba(40,80,130,.45)','rgba(16,36,64,.88)'],fog:'130,180,230',glow:'200,230,255',dark:.74,snow:false}),
   R6:{bg:['#3a3020','#231c18','#0c0a08'],glow:'255,210,140',lay:['rgba(120,100,66,.45)','rgba(66,54,38,.84)'],fog:'230,200,150',top:[98,84,66],deep:[30,24,20],rim:'240,205,145',moss:'165,150,95',mush:'255,220,140',bulb:'255,232,175',dark:.6,spore:'255,230,180',ruins:true}
 };
-THEMES.S3=THEMES.R5;THEMES.CS=THEMES.C3;THEMES.TS=THEMES.T1;THEMES.MS=THEMES.M7;THEMES.IS=THEMES.I4; // 待辦 AJ4：密室跟著外面那一間的顏色
+THEMES.S3=THEMES.R5;THEMES.CS=THEMES.C3;THEMES.TS=THEMES.T1;THEMES.MS=THEMES.M7;THEMES.IS=THEMES.I4;THEMES.GS=THEMES.G1;THEMES.KS=THEMES.K8; // 待辦 AJ4：密室跟著外面那一間的顏色
 const RUINS=[],BANNERS=[];
 (function(){let sd=7;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;let x=40;
   while(x<3200){const t=r();RUINS.push({x,type:t<.45?'arch':t<.75?'tower':'bridge',w:80+r()*90,h:120+r()*130});x+=170+r()*190;}
@@ -14319,6 +14401,63 @@ function drawJian(x,y,ang,s,a){ctx.save();ctx.globalAlpha*=a==null?1:a;ctx.trans
 function drawTalis(q){const a=q.dead?Math.max(0,1-(q.cut||0)/.3):1;ctx.save();ctx.globalAlpha=a;ctx.translate(q.x,q.y);ctx.rotate(Math.sin(q.rot)*.35);if(q.dead)ctx.scale(1+(q.cut||0)*2,1-(q.cut||0)*2);
   glowAt(0,0,20,.35,'240,210,120');ctx.strokeStyle=OUT;ctx.lineWidth=1.1;rr(-7,-11,14,22,1.5);fs('#f0d27a');
   ctx.strokeStyle='#b0382f';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(-3,-7);ctx.lineTo(3,-7);ctx.moveTo(0,-8);ctx.lineTo(0,6);ctx.moveTo(-3,-2);ctx.quadraticCurveTo(0,1,3,-2);ctx.moveTo(-3,3);ctx.lineTo(3,5);ctx.stroke();ctx.restore();}
+// ---------- 待辦 AJ2 第八隻（2026-12-24.1）：書靈劍仙的程式畫法增強建模（大小、判定不變）----------
+// 背後：一圈慢慢轉的「攤開的書頁」光環（出招前變紅、轉快、往外張開；喘氣時暗下來、垂下去；第三階段書頁邊緣燒紅、破角；倒下時一頁一頁散落）
+// 髮簪上兩條長長的書籤絲帶；第三階段長袍與臉上出現發亮的墨裂；圓圓發光的大眼（眨眼／出招前瞇眼皺眉變紅／被打中「＞＜」／喘氣半閉＋汗滴／倒下「×」）
+function sbBack(g,x,y,warn,rest){const n=7,ph3=g.phase===3,dead=g.dead,ed=dead?clamp(1-(g.endT||0)/1.3,0,1):0;
+  g.pgA=(g.pgA||0)+(warn?2.4:rest?.15:ph3?.9:.45)*Math.min(.05,g._dt||1/60);const R=(rest?44:warn?58:50)+(ph3?2:0),droop=rest?14:0;
+  ctx.save();ctx.translate(x,y-16);
+  for(let i=0;i<n;i++){const a=g.pgA+i/n*6.283,px=Math.cos(a)*R,py=Math.sin(a)*R*.62+droop*(.5+.5*Math.sin(a))+ed*ed*(60+i*14),front=Math.sin(a)>0;if(front)continue;
+    ctx.save();ctx.translate(px+(dead?(i-3)*ed*16:0),py);ctx.rotate(a+Math.PI/2+(dead?ed*(i%2?1.4:-1.2):0)+(warn?Math.sin(clock*18+i)*.06:0));ctx.globalAlpha*=(rest?.55:.9)*(1-ed*.7);
+    // 一張攤開的小書頁（兩頁、中間一條摺線）
+    ctx.beginPath();ctx.moveTo(0,-6);ctx.quadraticCurveTo(-5,-8,-10,-6);ctx.lineTo(-10,6);ctx.quadraticCurveTo(-5,4,0,6);ctx.quadraticCurveTo(5,4,10,6);ctx.lineTo(10,-6);ctx.quadraticCurveTo(5,-8,0,-6);ctx.closePath();
+    ctx.fillStyle=warn?'#f2d6cc':ph3?'#efd9b8':'#efe6d2';ctx.fill();ctx.strokeStyle=warn?'#a83a30':OUT;ctx.lineWidth=1;ctx.stroke();
+    ctx.beginPath();ctx.moveTo(0,-6);ctx.lineTo(0,6);ctx.stroke();
+    ctx.strokeStyle=warn?'rgba(168,58,48,.6)':'rgba(40,30,50,.45)';ctx.lineWidth=.8;for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(-8,-3+k*3);ctx.lineTo(-2,-3+k*3);ctx.moveTo(2,-3+k*3);ctx.lineTo(8,-3+k*3);ctx.stroke();}
+    if(ph3){ctx.strokeStyle='rgba(230,120,60,.85)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(10,-6);ctx.lineTo(6,-2);ctx.lineTo(10,1);ctx.stroke();}
+    if(warn){ctx.globalCompositeOperation='lighter';glowAt(0,0,10,.25,'255,120,90');ctx.globalCompositeOperation='source-over';}
+    ctx.restore();}
+  ctx.restore();
+  // 髮簪的兩條書籤絲帶（跟著風飄；倒下時垂下來）
+  const sw=Math.sin(clock*2.6),hx=x-g.face*7,hy=y-42;ctx.save();ctx.lineCap='round';
+  for(const [k,c] of [[0,'#b0505a'],[1,'#7a8cc0']]){const d=-g.face*(12+k*7),down=(rest||dead?24:12)+k*6;ctx.strokeStyle=OUT;ctx.lineWidth=3.2;
+    const path=()=>{ctx.beginPath();ctx.moveTo(hx,hy+k*2);ctx.bezierCurveTo(hx+d*.5,hy+2+sw*3,hx+d*.9,hy+down*.5-sw*4,hx+d*1.2,hy+down+sw*5*(k?-1:1));};
+    path();ctx.stroke();ctx.strokeStyle=c;ctx.lineWidth=1.8;path();ctx.stroke();}
+  ctx.restore();}
+// 前面那半圈書頁（畫在劍仙身體後面之後、本體之前——所以在 drawSB 的本體畫完後另外畫）
+function sbFront(g,x,y,warn,rest){const n=7,ph3=g.phase===3,dead=g.dead,ed=dead?clamp(1-(g.endT||0)/1.3,0,1):0,R=(rest?44:warn?58:50)+(ph3?2:0),droop=rest?14:0;
+  ctx.save();ctx.translate(x,y-16);
+  for(let i=0;i<n;i++){const a=(g.pgA||0)+i/n*6.283;if(Math.sin(a)<=0)continue;const px=Math.cos(a)*R,py=Math.sin(a)*R*.62+droop*(.5+.5*Math.sin(a))+ed*ed*(60+i*14);
+    ctx.save();ctx.translate(px+(dead?(i-3)*ed*16:0),py);ctx.rotate(a+Math.PI/2+(dead?ed*(i%2?1.4:-1.2):0));ctx.globalAlpha*=(rest?.45:.7)*(1-ed*.7);
+    ctx.beginPath();ctx.moveTo(0,-6);ctx.quadraticCurveTo(-5,-8,-10,-6);ctx.lineTo(-10,6);ctx.quadraticCurveTo(-5,4,0,6);ctx.quadraticCurveTo(5,4,10,6);ctx.lineTo(10,-6);ctx.quadraticCurveTo(5,-8,0,-6);ctx.closePath();
+    ctx.fillStyle=warn?'#f2d6cc':ph3?'#efd9b8':'#f4ecda';ctx.fill();ctx.strokeStyle=warn?'#a83a30':OUT;ctx.lineWidth=1;ctx.stroke();ctx.beginPath();ctx.moveTo(0,-6);ctx.lineTo(0,6);ctx.stroke();
+    ctx.restore();}
+  ctx.restore();}
+// 第三階段：長袍上發亮的墨裂（快散開的書頁）
+function sbRobeFx(g){if(g.phase!==3)return;const lv=.55+.3*Math.sin(clock*5);ctx.save();ctx.lineCap='round';
+  for(const [col,lw] of [['rgba(20,12,24,.8)',2.4],[`rgba(255,170,90,${lv})`,1]]){ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();
+    ctx.moveTo(-6,4);ctx.lineTo(-9,14);ctx.lineTo(-5,22);ctx.lineTo(-10,32);ctx.moveTo(-9,14);ctx.lineTo(-15,18);
+    ctx.moveTo(7,6);ctx.lineTo(10,16);ctx.lineTo(6,26);if(g.hard){ctx.moveTo(10,16);ctx.lineTo(16,20);ctx.moveTo(-3,-14);ctx.lineTo(-6,-8);}ctx.stroke();}
+  ctx.globalCompositeOperation='lighter';glowAt(-8,16,14,lv*.35,'255,160,90');ctx.globalCompositeOperation='source-over';ctx.restore();}
+// 圓圓發光的大眼（不畫嘴）
+function sbEyes(g,f,warn,rest){const ex0=f*2,ey=-29;ctx.save();ctx.lineCap='round';
+  if(g.dead){ctx.strokeStyle='#1a1420';ctx.lineWidth=1.6;for(const ex of [-4.5,4.5]){const cx=ex+ex0;ctx.beginPath();ctx.moveTo(cx-2.4,ey-2.4);ctx.lineTo(cx+2.4,ey+2.4);ctx.moveTo(cx+2.4,ey-2.4);ctx.lineTo(cx-2.4,ey+2.4);ctx.stroke();}ctx.restore();return;}
+  if(g.flash>0){ctx.strokeStyle='#1a1420';ctx.lineWidth=1.5;for(const [ex,d] of [[-4.5,1],[4.5,-1]]){const cx=ex+ex0;ctx.beginPath();ctx.moveTo(cx-2.4*d,ey-2.6);ctx.lineTo(cx+2*d,ey);ctx.lineTo(cx-2.4*d,ey+2.6);ctx.stroke();}ctx.restore();return;}
+  if(rest){ctx.fillStyle='#1a1420';for(const ex of [-4.5,4.5]){const cx=ex+ex0;ctx.beginPath();ctx.ellipse(cx,ey+.6,2.8,1.3,0,0,Math.PI);ctx.fill();ctx.strokeStyle='#1a1420';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(cx-3,ey+.4);ctx.lineTo(cx+3,ey+.4);ctx.stroke();}
+    const sy=((clock*1.2)%1);ctx.fillStyle='rgba(180,215,255,.85)';ctx.beginPath();ctx.moveTo(9+ex0,-37+sy*6);ctx.quadraticCurveTo(12+ex0,-33+sy*6,9.5+ex0,-31.5+sy*6);ctx.quadraticCurveTo(7+ex0,-33+sy*6,9+ex0,-37+sy*6);ctx.fill();ctx.restore();return;}
+  const blink=((clock+1.3)%3.7)<.12,col=warn?'255,110,90':'170,205,255';
+  for(const ex of [-4.5,4.5]){const cx=ex+ex0;
+    if(blink){ctx.strokeStyle='#1a1420';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(cx-2.8,ey);ctx.lineTo(cx+2.8,ey);ctx.stroke();continue;}
+    const ry=warn?1.9:3.1;ctx.beginPath();ctx.ellipse(cx,ey,2.9,ry,0,0,6.283);ctx.fillStyle='#1a1420';ctx.fill();
+    ctx.beginPath();ctx.ellipse(cx,ey+(warn?0:.3),2,ry*.68,0,0,6.283);ctx.fillStyle=`rgb(${col})`;ctx.fill();
+    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(cx-.8,ey-.9,.75,0,6.283);ctx.fill();
+    ctx.globalCompositeOperation='lighter';glowAt(cx,ey,6,.3,col);ctx.globalCompositeOperation='source-over';}
+  // 眉：平常淡淡的；出招前往中間皺、變紅
+  ctx.strokeStyle=warn?'#a83a30':'rgba(26,20,32,.7)';ctx.lineWidth=1.3;ctx.beginPath();
+  if(warn){ctx.moveTo(-8+ex0,-35);ctx.lineTo(-2.5+ex0,-33);ctx.moveTo(8+ex0,-35);ctx.lineTo(2.5+ex0,-33);}else{ctx.moveTo(-7.5+ex0,-34.5);ctx.lineTo(-2.5+ex0,-34.8);ctx.moveTo(7.5+ex0,-34.5);ctx.lineTo(2.5+ex0,-34.8);}ctx.stroke();
+  // 第三階段：臉上一道發亮的墨裂
+  if(g.phase===3){ctx.strokeStyle='rgba(255,170,90,.8)';ctx.lineWidth=.9;ctx.beginPath();ctx.moveTo(7,-38);ctx.lineTo(5,-34);ctx.lineTo(8,-31);ctx.stroke();}
+  ctx.restore();}
 function drawSB(dt){
   const g=sb;if(g.appear<1)g.appear=Math.min(1,g.appear+dt*.8);
   // 地上的法印
@@ -14352,7 +14491,10 @@ function drawSB(dt){
   for(const q of g.talis)drawTalis(q);
   // 劍仙本人
   const x=g.x,y=g.y,ap=g.appear,rest=g.st==='rest'||g.st==='stagger';
+  // 待辦 AJ2 第八隻（2026-12-24.1）：出招前（法印、劍陣、萬劍歸宗、符咒剛開始，或飛劍鎖定時）＝warn
+  const warn=!rest&&!g.dead&&((['seal','array','sweep','talis'].includes(g.st)&&g.t<.6)||g.swords.some(s=>s.st==='lock'));
   ctx.save();ctx.globalAlpha=ap;
+  g._dt=dt;sbBack(g,x,y,warn,rest);
   glowAt(x,y,90,rest?.45:.28,rest?'255,214,140':'200,215,255');lights.push({x,y,r:200,c:rest?'255,214,140':'205,220,255',g:.22});
   if(!rest){ctx.strokeStyle=`rgba(210,225,255,${.18+(g.guard>0?g.guard*2:0)})`;ctx.lineWidth=1.5+(g.guard>0?2:0);ctx.beginPath();ctx.ellipse(x,y-4,34,50,0,0,6.283);ctx.stroke();}
   // 背後的墨字光環
@@ -14370,6 +14512,7 @@ function drawSB(dt){
   ctx.strokeStyle=OUT;ctx.lineWidth=1.5;
   // 墨色腰帶、交領
   rr(-13,-2,26,5,2);fs('#2a2230');ctx.beginPath();ctx.moveTo(-9,-20);ctx.lineTo(3,-2);ctx.moveTo(9,-20);ctx.lineTo(-3,-2);ctx.stroke();
+  sbRobeFx(g);
   // 寬袖（施法時舉起）
   const arm=g.st==='fly'||g.st==='talis'||g.st==='array'||g.st==='seal'?-1:rest?.6:0;
   for(const sd of [-1,1]){ctx.save();ctx.translate(sd*11,-16);ctx.rotate(sd*(.5+arm*.6*(sd===f?1:.5)));ctx.beginPath();ctx.moveTo(-5,0);ctx.lineTo(5,0);ctx.lineTo(9,24);ctx.quadraticCurveTo(0,30,-9,24);ctx.closePath();fs('#e6dcc4');
@@ -14378,10 +14521,9 @@ function drawSB(dt){
   ctx.beginPath();ctx.arc(0,-30,11,0,6.283);fs('#f7f1e2');
   ctx.beginPath();ctx.arc(0,-43,6,0,6.283);fs('#2a2230');ctx.beginPath();ctx.moveTo(-10,-45);ctx.lineTo(11,-41);ctx.strokeStyle='#c9a45a';ctx.lineWidth=1.6;ctx.stroke();
   ctx.fillStyle='#1a1420';ctx.beginPath();ctx.moveTo(-11,-34);ctx.quadraticCurveTo(-12,-44,0,-42);ctx.quadraticCurveTo(12,-44,11,-34);ctx.quadraticCurveTo(6,-39,0,-38);ctx.quadraticCurveTo(-6,-39,-11,-34);ctx.fill();
-  if(rest){ctx.strokeStyle='#1a1420';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(-6+f*2,-29);ctx.lineTo(-2+f*2,-29);ctx.moveTo(2+f*2,-29);ctx.lineTo(6+f*2,-29);ctx.stroke();}
-  else{ctx.fillStyle='#1a1420';for(const ex of [-4,4]){ctx.beginPath();ctx.ellipse(ex+f*2,-29,1.6,2.4,0,0,6.283);ctx.fill();}
-    ctx.strokeStyle='#1a1420';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(-7+f*2,-34);ctx.lineTo(-2+f*2,-33);ctx.moveTo(7+f*2,-34);ctx.lineTo(2+f*2,-33);ctx.stroke();}
+  sbEyes(g,f,warn,rest);
   ctx.restore();
+  sbFront(g,x,y,warn,rest);
   if(rest&&!cs){ctx.fillStyle='rgba(255,226,150,.9)';ctx.font='9px "Noto Serif TC",serif';ctx.textAlign='center';ctx.fillText(g.st==='stagger'?'⋯⋯':'喘息中',x,y-58);ctx.textAlign='left';}
   ctx.restore();
 }
