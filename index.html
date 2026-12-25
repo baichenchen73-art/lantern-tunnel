@@ -928,11 +928,21 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-25.0';
+const GAME_VERSION='2026-12-25.1';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-25.1','第十章、衝刺密境、二段跳密境各一間密室（待辦 AJ4 第五部分，AJ4 全部完成）',[
+    '新增第十章密室「冰層下的空腔」：第十章 E2「裂開的冰面」左邊，碼頭盡頭的冰面上有一小塊透著暖光的薄冰（只有在「現實」那一邊看得到；切到「那一天」是完整的厚冰，打不到）——站上去普攻 3 下，冰會裂開、掉進下面的空腔',
+    '「冰層下的空腔」裡面：掉下來會落在洞口下的冰架上，走下去跳上右邊的冰架有光屑寶箱（+80）；冰壁裡凍著一根綁著繩子的長竹竿（線索文字）；從洞口正下方的冰架往上跳，就回到 E2',
+    '新增衝刺密境密室「刻滿線的小室」：密境第一間「燈匠的門後」最左邊的石壁有細細的裂縫、透一點光——普攻 4 下會塌；裡面牆上刻滿數日子的短線（線索文字），左邊小石台上有光屑寶箱（+40）',
+    '新增二段跳密境密室「井底的小凹室」：密境第一間「往上的井」井底最左邊的石壁有裂縫——普攻 4 下會塌；裡面釘著一張畫滿圈和叉的舊地圖（線索文字），左上的高台（要二段跳）有光屑寶箱（+40）',
+    '密室系統：第十章兩個世界的房間，密室入口可以指定只在其中一邊（現實／那一天）出現、只有那一邊打得到；打開後只有那一邊變成洞，另一邊的地面不受影響',
+    '地圖：打開過的密室入口，在地圖頁上畫成通的（以前 build 本身有畫牆的幾間，打開後地圖上還是畫成牆）',
+    '修正：還沒打開的密室出口，在少數位置掉下去或走出畫面時可能被當成出口（例如往下掉的洞剛好在旁邊）——現在沒打開的密室出口一律不算',
+    '修正：第十章 E2「裂開的冰面」一進房就跳出「這裡的風一陣一陣的⋯⋯」的提示，可是現實那一邊根本沒有風（風只在「那一天」）——現在只有在有風的那一邊才會提示'
+  ]],
   ['2026-12-25.0','第八章、第九章各一間密室（待辦 AJ4 第四部分）；第九章雪怪增強建模（待辦 AJ2 第九隻，AJ2 全部完成）；修正打開過的密室牆會「長回來」',[
     '修正（嚴重）：第三章 T3、第四章 M7、第五章 I4、第六章 G1、第七章 K8 的密室入口，打開以後只要離開房間再回來（或讀檔），牆／木門／木蓋板就會長回來，再也進不去密室（存檔裡記的是「打開了」，可是房間沒有照著清掉）——現在重新進房時會照存檔把入口清掉；第一、二章的兩間原本就正常',
     '新增（待辦 AJ4 第四部分）：第八章「書架懸崖」（L3）最底下、右邊的牆裡嵌著一座舊書架——書和書之間的縫透出暖光，打 4 下會倒（悶悶的碎裂聲，書會一本一本掉下來），後面是密室「書架後的小書房」',
@@ -2510,7 +2520,15 @@ const ROOMS={
       {c:'cam',x:24*TILE,d:1.2},{c:'cap',t:'牆上刻著一行字：「再快一步。」'},{c:'cam',x:null,d:.6}]},
       {id:'x1gap',x:10*TILE,steps:[{c:'cap',t:'太遠了，普通的跳躍過不去——跳起來，在空中再衝刺一次。'}]},
       {id:'x1gate',x:23*TILE,steps:[{c:'cap',t:'一道光做的門。走過去會被擋住，衝刺的瞬間卻穿得過去。'}]}],
-    exits:[{s:'R',a:9,b:11,to:'X2',c:1.2,g:12,f:1}]},
+    // 待辦 AJ4 第五部分（2026-12-25.1）：入口左邊的石壁（刻紋的光照不到的那一角）有裂縫——打 4 下塌，後面是「刻滿線的小室」（XS）
+    secrets:[{id:'x1',c:0,g:9,w:1,h:3,n:4}],
+    exits:[{s:'R',a:9,b:11,to:'X2',c:1.2,g:12,f:1},{s:'L',a:9,b:11,to:'XS',c:12.6,g:10,f:-1,sec:'x1'}]},
+  XS:{mpos:[26,-18],name:'刻滿線的小室',W:14,H:12,theme:'mist',realmKey:'dash',secret:1,
+    build(r,W,H){r(0,0,W,1);r(0,0,1,H);r(W-1,0,1,7);r(0,10,W,2);r(3,7,3,1);},
+    spawns:[],lant:[],props:[{t:'slamp',c:10,g:10},{t:'tally',c:7,g:10},{t:'schest',c:3.5,g:7,id:'XS',n:40}],
+    events:[{id:'xsin',enter:true,steps:[{c:'wait',d:.3},{c:'cap',t:'牆上刻滿了一道一道短短的線，像是有人在數日子。'}]},
+      {id:'xstl',x:8.4*TILE,steps:[{c:'face',f:-1},{c:'cap',t:'最後一道線的旁邊，刻著一行很小的字——'},{c:'cap',t:'「今天，也差一點。」'}]}],
+    exits:[{s:'R',a:7,b:9,to:'X1',c:1.2,g:12,f:1}]},
   X2:{mpos:[76,-20],name:'光門迴廊',W:48,H:14,theme:'mist',realmKey:'dash',
     build(r,W,H){r(0,0,W,1);r(0,0,1,9);r(W-1,0,1,9);r(0,12,10,2);r(6,1,1,11,12);r(16,12,10,2);r(17,1,7,8);r(21,9,1,3,12);r(32,12,16,2);r(36,1,1,11,12);r(40,1,1,11,12);},
     spawns:[{t:'flyer',c:12,r:5},{t:'walker',c:44,r:12}],lant:[],props:[],
@@ -2540,7 +2558,15 @@ const ROOMS={
       {c:'cap',t:'刻紋後面，是一口很深、一直往上延伸的井。'},
       {c:'cam',x:12*TILE,y:8*TILE,d:1.2},{c:'cap',t:'井壁上刻著一行字：「往上找。」'},{c:'cam',x:null,d:.6},
       {c:'cap',t:'一層比一層高——跳起來，在空中再跳一次。'}]}],
-    exits:[{s:'R',a:2,b:5,to:'Y2',c:1.2,g:32,f:1}]},
+    // 待辦 AJ4 第五部分（2026-12-25.1）：井底左邊的石壁有裂縫——打 4 下塌，後面是「井底的小凹室」（YS）
+    secrets:[{id:'y1',c:0,g:25,w:1,h:3,n:4}],
+    exits:[{s:'R',a:2,b:5,to:'Y2',c:1.2,g:32,f:1},{s:'L',a:25,b:27,to:'YS',c:12.6,g:10,f:-1,sec:'y1'}]},
+  YS:{mpos:[26,-48],name:'井底的小凹室',W:14,H:12,theme:'mist',realmKey:'djump',secret:1,
+    build(r,W,H){r(0,0,W,1);r(0,0,1,H);r(W-1,0,1,7);r(0,10,W,2);r(2,6,3,1);},
+    spawns:[],lant:[],props:[{t:'slamp',c:10,g:10},{t:'oldmap',c:6.5,g:10},{t:'schest',c:2.5,g:6,id:'YS',n:40}],
+    events:[{id:'ysin',enter:true,steps:[{c:'wait',d:.3},{c:'cap',t:'井壁凹進去一小塊。牆上釘著一張很舊的地圖。'}]},
+      {id:'ysmap',x:8*TILE,steps:[{c:'face',f:-1},{c:'cap',t:'地圖上畫了好多圈，又一個一個打了叉。'},{c:'cap',t:'只有最上面的那一個圈，還沒有打叉。'}]}],
+    exits:[{s:'R',a:7,b:9,to:'Y1',c:1.2,g:28,f:1}]},
   Y2:{mpos:[66,-72],name:'蹤跡燈',W:28,H:34,theme:'mist',realmKey:'djump',
     build(r,W,H){r(0,0,W,1);r(0,0,1,29);r(W-1,6,1,H-6);r(0,32,W,2);r(4,27,6,1);r(22,18,5,1);r(1,9,6,1);r(15,5,12,1);},
     traces:[{k:'a',c:6,g:27,cells:[[11,22,4,1],[17,18,4,1]]},{k:'b',c:24,g:18,cells:[[17,13,4,1],[10,9,4,1]]},{k:'c',c:3,g:9,cells:[[8,5,5,1]]}],
@@ -3585,7 +3611,15 @@ const ROOMS={
     events:[{id:'e2in',enter:true,steps:[{c:'wait',d:.3},{c:'cam',x:16*TILE,d:.9},{c:'cap',t:'前面的冰裂開了，底下是黑得看不見底的湖水。'},{c:'cam',x:null,d:.5}]},
       {id:'e2wind',x:11*TILE,steps:[{c:'cap',t:'那一天的冰是完整的。只是風，一直從湖心吹過來。'}]},
       {id:'e2lamp',x:29*TILE,steps:[{c:'cap',t:'兩邊的冰都斷了。可是燈一靠近，裂縫上就浮出一層薄薄的冰。'},{c:'say',t:'燈照到的地方⋯⋯才有路。'}]}],
-    exits:[{s:'L',a:7,b:9,to:'E1',c:42,g:10,f:-1},{s:'R',a:7,b:9,to:'E3',c:1.2,g:10,f:1}]},
+    // 待辦 AJ4 第五部分（2026-12-25.1）：現實那一邊，碼頭盡頭的冰面上有一塊透著暖光的薄冰——站上去打 3 下會裂開，掉進冰層下的空腔（ES）；那一天這裡是完整的厚冰，打不到
+    secrets:[{id:'e2',c:2,g:10,w:2,h:2,n:3,hatch:1,ice:1,wd:0}],
+    exits:[{s:'L',a:7,b:9,to:'E1',c:42,g:10,f:-1},{s:'R',a:7,b:9,to:'E3',c:1.2,g:10,f:1},{s:'D',a:2,b:3,to:'ES',c:6.4,y:-30,f:1,sec:'e2'}]},
+  ES:{mpos:[3780,-164],name:'冰層下的空腔',W:16,H:11,secret:1,
+    build(r,W,H){r(0,0,6,1);r(8,0,8,1);r(0,0,1,H);r(W-1,0,1,H);r(0,9,W,2);r(5,3,4,1);r(10,6,3,1);},
+    spawns:[],lant:[],props:[{t:'slamp',c:2,g:9},{t:'icepole',c:4.6,g:9},{t:'schest',c:11,g:6,id:'ES',n:80}],
+    events:[{id:'esin',enter:true,steps:[{c:'wait',d:.4},{c:'cap',t:'冰的底下，有一小塊沒有水的地方。頭頂的冰，透著湖面上的光。'}]},
+      {id:'espole',x:6.4*TILE,steps:[{c:'face',f:-1},{c:'cap',t:'冰壁裡凍著一根長長的竹竿。竿頭綁著一圈繩子，繩子打了好幾個結。'},{c:'cap',t:'有人曾經用它，想把什麼拉上來。'}]}],
+    exits:[{s:'U',a:6,b:7,to:'E2',c:5.4,g:10,f:1}]},
   E3:{mpos:[3832,-176],name:'霧裡的腳印',W:46,H:12,
     dual:{style:'mix',th:[{dark:.9,fogMul:3.2},{}],
       alt:(r)=>{r(0,10,8,2);r(8,10,14,1,15);r(22,10,5,2);r(27,9,2,3);r(29,8,2,4);r(31,7,7,5);r(38,0,2,12);r(40,10,6,2);},
@@ -5989,7 +6023,7 @@ const TRACKS={
   swamp:{root:47,sc:[0,3,5,6,7,10],bpm:50,pad:[[0,6,15],[-1,6,12]],mel:.14,oct:0,filt:600,sub:true,drip:true},
   heart:{root:55,sc:[0,2,4,7,9],bpm:56,pad:[[0,4,7,14],[-3,4,9,12],[5,9,12,16]],mel:.4,oct:1,filt:1300}
 };
-const ROOM_TRACK={LS:'ch8',WS:'ch9',GS:'ch6',KS:'ch7',S3:'ch1',CS:'ch2',TS:'ch3',MS:'ch4',IS:'ch5',E8:'ch10',E7:'ch10',E6:'ch10',E5:'ch10',E1:'ch10',E2:'ch10',E3:'ch10',E4:'ch10',E0:'ch10',ED:'ch10',EA:'ch10',EB:'ch10',EC:'ch10',H1:'ch10',H2:'ch10',H3:'ch10',H4:'ch10',H5:'ch10',H6:'ch10',H7:'ch10',H8:'ch10',H9:'ch10',H10:'ch10',H11:'ch10',H12:'ch10',H13:'ch10',H14:'ch10',H15:'ch10',H16:'ch10',Y1:'ch1',Y2:'ch1',Y3:'ch1',Y4:'ch1',X1:'ch1',X2:'ch1',X3:'ch1',X4:'ch1',WB:'ch9',W1:'ch9',W2:'ch9',W3:'ch9',W4:'ch9',W5:'ch9',W6:'ch9',W7:'ch9',W8:'ch9',W9:'ch9',W10:'ch9',W11:'ch9',W12:'ch9',W13:'ch9',W14:'ch9',W15:'ch9',W16:'ch9',W17:'ch9',L1:'ch8',L2:'ch8',L3:'ch8',L4:'ch8',L5:'ch8',L6:'ch8',L7:'ch8',L8:'ch8',L9:'ch8',L10:'ch8',L11:'ch8',L12:'ch8',L13:'ch8',LB:'hush',K1:'ch7',K2:'ch7',K3:'ch7',K4:'ch7',K5:'ch7',K6:'ch7',K7:'ch7',K8:'ch7',K9:'ch7',K10:'ch7',K11:'ch7',KB:'hush',KB2:'ch7',G1:'ch6',G2:'ch6',G3:'ch6',G4:'ch6',G5:'ch6',G6:'ch6',G7:'ch6',G8:'ch6',G9:'ch6',GB:'ch6',I1:'ch5',I2:'ch5',I3:'ch5',I4:'ch5',I5:'ch5',I6:'ch5',I7:'ch5',I8:'ch5',I9:'ch5',I7U:'hush',IB:'hush',M1:'ch4',M2:'ch4',M3:'ch4',M4:'ch4',M5:'ch4',M6:'ch4',T1:'ch3',T2:'ch3',T3:'ch3',T4:'ch3',D1:'ch2',D2:'ch2',D3:'ch2',old:'ch1',R1:'ch1',R2:'ch1',R3:'ch1',S1:'ch1',R4:'ch1',S2:'ch1',R5:'ch1',N1:'ch1',N2:'ch1',R6:'ch1',C1:'ch2',C2:'ch2',C3:'ch2',C4:'ch2',C5:'ch2'};
+const ROOM_TRACK={ES:'ch10',XS:'ch1',YS:'ch1',LS:'ch8',WS:'ch9',GS:'ch6',KS:'ch7',S3:'ch1',CS:'ch2',TS:'ch3',MS:'ch4',IS:'ch5',E8:'ch10',E7:'ch10',E6:'ch10',E5:'ch10',E1:'ch10',E2:'ch10',E3:'ch10',E4:'ch10',E0:'ch10',ED:'ch10',EA:'ch10',EB:'ch10',EC:'ch10',H1:'ch10',H2:'ch10',H3:'ch10',H4:'ch10',H5:'ch10',H6:'ch10',H7:'ch10',H8:'ch10',H9:'ch10',H10:'ch10',H11:'ch10',H12:'ch10',H13:'ch10',H14:'ch10',H15:'ch10',H16:'ch10',Y1:'ch1',Y2:'ch1',Y3:'ch1',Y4:'ch1',X1:'ch1',X2:'ch1',X3:'ch1',X4:'ch1',WB:'ch9',W1:'ch9',W2:'ch9',W3:'ch9',W4:'ch9',W5:'ch9',W6:'ch9',W7:'ch9',W8:'ch9',W9:'ch9',W10:'ch9',W11:'ch9',W12:'ch9',W13:'ch9',W14:'ch9',W15:'ch9',W16:'ch9',W17:'ch9',L1:'ch8',L2:'ch8',L3:'ch8',L4:'ch8',L5:'ch8',L6:'ch8',L7:'ch8',L8:'ch8',L9:'ch8',L10:'ch8',L11:'ch8',L12:'ch8',L13:'ch8',LB:'hush',K1:'ch7',K2:'ch7',K3:'ch7',K4:'ch7',K5:'ch7',K6:'ch7',K7:'ch7',K8:'ch7',K9:'ch7',K10:'ch7',K11:'ch7',KB:'hush',KB2:'ch7',G1:'ch6',G2:'ch6',G3:'ch6',G4:'ch6',G5:'ch6',G6:'ch6',G7:'ch6',G8:'ch6',G9:'ch6',GB:'ch6',I1:'ch5',I2:'ch5',I3:'ch5',I4:'ch5',I5:'ch5',I6:'ch5',I7:'ch5',I8:'ch5',I9:'ch5',I7U:'hush',IB:'hush',M1:'ch4',M2:'ch4',M3:'ch4',M4:'ch4',M5:'ch4',M6:'ch4',T1:'ch3',T2:'ch3',T3:'ch3',T4:'ch3',D1:'ch2',D2:'ch2',D3:'ch2',old:'ch1',R1:'ch1',R2:'ch1',R3:'ch1',S1:'ch1',R4:'ch1',S2:'ch1',R5:'ch1',N1:'ch1',N2:'ch1',R6:'ch1',C1:'ch2',C2:'ch2',C3:'ch2',C4:'ch2',C5:'ch2'};
 function roomTrack(id){if(id==='WB')return yb&&yb.active?'snowboss':'ch9';if(id==='LB')return sb&&sb.active?'swordboss':F.inkDone?'ch8':'hush';if(id==='KB2')return (kb&&kb.active)?'festboss':'ch7';if(id==='KB')return (kb&&kb.active)?'festboss':F.festDone?'ch7':'hush';if(id==='GB')return (tb&&!tb.dead&&!F.towerDone)?'clockboss':'ch6';if(id==='IB')return (ib&&!ib.dead&&!F.iceDone)?'boss2':'hush';if(id==='M7')return (dr&&!dr.dead&&!F.drillDone)?'boss':'ch4';if(id==='T5')return (gb&&!gb.dead&&!F.guideDone)?'boss':'ch3';if(id==='D4')return (mirror&&!mirror.dead&&!F.mirrorDone)?'boss':'ch2';if(id==='B1')return (!F.bossDone&&boss&&!boss.dead)?(boss.form===2?'boss2':'boss'):'ch1';return ROOM_TRACK[id]||'ch1';}
 function setMusic(key,force){
   pendingMusic=key;if(!AC)return;if(key===curKey&&!force)return;curKey=key;
@@ -6334,7 +6368,7 @@ function checkExits(){
   if(!side)return false;
   const pos=(side==='L'||side==='R')?Math.floor(cy/TILE):Math.floor(cx/TILE);
   let best=null,bd=1e9;
-  for(const e of level.exits){if(e.s!==side)continue;const d=pos<e.a?e.a-pos:pos>e.b?pos-e.b:0;if(d<bd){bd=d;best=e;}}
+  for(const e of level.exits){if(e.s!==side||(e.sec&&!secOpen(e.sec)))continue;const d=pos<e.a?e.a-pos:pos>e.b?pos-e.b:0;if(d<bd){bd=d;best=e;}}
   if(!best||bd>2)return false;
   trans={phase:'out',t:0,e:best};ptrs.clear();evalBtns();return true;
 }
@@ -7990,6 +8024,8 @@ function drawBrk(q,x,gy){
 // 打開前地圖不畫那間密室、出口也不畫「？」
 let secs=[];
 const secOpen=id=>!!trig['sec:'+id];
+// 12-25.1：第十章（兩個世界的房間）的密室牆只在 wd 那一邊（0＝現實、1＝那一天）看得到、打得到；另一邊是一般地面
+const secOff=s=>s.wd!=null&&!!level.dual&&mirW!==s.wd;
 function secCells(s){const a=[];for(let j=s.g;j<s.g+s.h;j++)for(let i=s.c;i<s.c+s.w;i++)a.push([i,j]);return a;}
 function initSecrets(){secs=[];
   for(const s of (level.secrets||[])){const open=secOpen(s.id);
@@ -7998,7 +8034,7 @@ function initSecrets(){secs=[];
 function secBox(s){if(s.hatch)return {x:s.c*TILE-4,y:s.g*TILE-34,w:s.w*TILE+8,h:34+TILE};// 地上的木蓋板：站在上面（或旁邊）打就打得到
   return {x:s.c*TILE-6,y:s.g*TILE,w:s.w*TILE+12,h:s.h*TILE};}
 function hitSecrets(hb){
-  for(const s of secs){if(s.broke||hitSet.has(s)||(s.needFlag&&!F[s.needFlag])||!hit(hb,secBox(s)))continue;
+  for(const s of secs){if(s.broke||hitSet.has(s)||(s.needFlag&&!F[s.needFlag])||secOff(s)||!hit(hb,secBox(s)))continue;
     hitSet.add(s);s.hits++;s.ht=clock;
     const fx=s.hatch?clamp(p.x+p.w/2+p.face*18,s.c*TILE+4,(s.c+s.w)*TILE-4):p.face>0?s.c*TILE+2:(s.c+s.w)*TILE-2,cy=s.hatch?s.g*TILE-2:p.y+p.h/2;
     hitGlow(fx,cy,false);freeze=Math.max(freeze,.045);shake=Math.max(shake,2.5);
@@ -8006,15 +8042,15 @@ function hitSecrets(hb){
     for(let k=0;k<(LOW?2:5);k++)parts.push({x:s.c*TILE+Math.random()*s.w*TILE,y:s.g*TILE+2,vx:(Math.random()-.5)*20,vy:20+Math.random()*40,life:.6+Math.random()*.4,t:0,c:'rgba(200,190,170,.7)'});
     if(s.shelf)for(let k=0;k<(LOW?1:2);k++)parts.push({x:fx-p.face*4,y:s.g*TILE+8+Math.random()*s.h*TILE*.7,vx:-p.face*(30+Math.random()*60),vy:-60-Math.random()*60,life:.6,t:0,c:['#7a3a3a','#3a5a6a','#6a5a2a','#4a3a5a'][k%4]});
     if(s.snow)for(let k=0;k<(LOW?3:7);k++)parts.push({x:s.c*TILE+Math.random()*s.w*TILE,y:s.g*TILE+Math.random()*10,vx:(Math.random()-.5)*40,vy:30+Math.random()*50,life:.7,t:0,c:'rgba(240,246,255,.85)'});
-    if(s.hits<s.n){sfx('crumble');if(s.ice)sfx('icebreak');if(s.hits===1&&!trig.secHint){trig.secHint=1;toast(s.hatch?'腳下的木板，發出空空的聲音。':s.shelf?'書架的後面，好像是空的。':s.snow?'雪堆的後面，傳來空空的回聲。':'石壁裡傳來空空的回聲。');}continue;}
+    if(s.hits<s.n){sfx('crumble');if(s.ice)sfx('icebreak');if(s.hits===1&&!trig.secHint){trig.secHint=1;toast(s.hatch&&s.ice?'腳下的冰，發出空空的聲音。':s.hatch?'腳下的木板，發出空空的聲音。':s.shelf?'書架的後面，好像是空的。':s.snow?'雪堆的後面，傳來空空的回聲。':'石壁裡傳來空空的回聲。');}continue;}
     s.broke=1;s.bt=clock;trig['sec:'+s.id]=1;
-    for(const [i,j] of secCells(s))if(j>=0&&j<H&&i>=0&&i<W)grid[j][i]=0;
+    for(const [i,j] of secCells(s))if(j>=0&&j<H&&i>=0&&i<W){grid[j][i]=0;if(mirLay&&mirLay[mirW][j])mirLay[mirW][j][i]=0;}
     buildTerrain();sfx('crumble');sfx(s.ice?'icebreak':'crumble');shake=Math.max(shake,6);freeze=Math.max(freeze,.08);
     const m=LOW?12:30,x0=s.c*TILE,y0=s.g*TILE,pal=s.ice?['#cfe6f6','#9cc4e0','#ffffff','#7aa6c8']:s.snow?['#ffffff','#e6eef8','#7a7086','#cfdcec']:s.shelf?['#7a3a3a','#3a5a6a','#6a5a2a','#5e4430']:(s.wood||s.door||s.hatch)?['#7a5a3e','#5e4430','#a07a52','#c9bfae']:['#7a7086','#5a5266','#b0a698','#c9bfae'];
     for(let k=0;k<m;k++)parts.push({x:x0+Math.random()*s.w*TILE,y:y0+Math.random()*s.h*TILE,vx:(Math.random()-.5)*260-p.face*40,vy:-80-Math.random()*220,life:.5+Math.random()*.5,t:0,c:pal[k%4]});
     rings.push({x:x0+s.w*TILE/2,y:y0+s.h*TILE/2,t:0,c:'255,226,170'});
     for(let k=0;k<(LOW?5:12);k++)spawnFly(x0+s.w*TILE/2,y0+s.h*TILE/2,80);
-    toast(s.ice?'冰牆碎了。後面，有一點光。':s.shelf?'書架倒了。後面，有一點光。':s.snow?'積雪塌了。岩縫裡，有一點光。':s.hatch?'木板破了——底下，有一點光。':s.door?'舊木門垮了。後面，有一點光。':s.wood?'木板垮了。後面，有一點光。':'石壁塌了。後面，有一點光。');refreshMini();saveGame();}
+    toast(s.hatch&&s.ice?'冰面裂開了——底下，有一點光。':s.ice?'冰牆碎了。後面，有一點光。':s.shelf?'書架倒了。後面，有一點光。':s.snow?'積雪塌了。岩縫裡，有一點光。':s.hatch?'木板破了——底下，有一點光。':s.door?'舊木門垮了。後面，有一點光。':s.wood?'木板垮了。後面，有一點光。':'石壁塌了。後面，有一點光。');refreshMini();saveGame();}
 }
 // 第六章 G1：鐘樓牆上一扇被小齒輪卡住的舊木門（直木板、圓拱、生鏽的鉸鏈、門縫裡卡著一個停住的小齒輪）
 function drawSecDoor(s,x0,y0,w,h,r){const sh=Math.min(6,s.hits*1.5)*Math.sin(clock*60)*(clock-s.ht<.15?1:0);
@@ -8047,6 +8083,22 @@ function drawHatch(s,x0,y0,w,r){const near=Math.abs(p.x+p.w/2-(x0+w/2))<4*TILE,l
   ctx.beginPath();ctx.arc(x0+w*.28,y0-2-lift,2.6,0,Math.PI);ctx.strokeStyle='#8a8070';ctx.lineWidth=1.3;ctx.stroke();
   if(!LOW&&near&&Math.random()<.05)parts.push({x:x0+w*(.2+Math.random()*.6),y:y0-2,vx:(Math.random()-.5)*10,vy:-15-Math.random()*20,life:.8,t:0,c:'rgba(255,220,160,.6)'});
   const dt0=clock-s.ht;if(dt0<.09){ctx.globalCompositeOperation='lighter';ctx.globalAlpha*=.6*(1-dt0/.09);ctx.fillStyle='#fff';ctx.fillRect(x0,y0-6,w,8);}}
+// 第十章 E2（12-25.1）：現實那一邊，冰面上一塊比較薄、底下透著暖光的冰（像一扇圓圓的冰窗）；打越多下裂越多；破掉後是一個冰洞，邊上翹著碎冰
+function drawIceHatch(s,x0,y0,w,r){const near=Math.abs(p.x+p.w/2-(x0+w/2))<4*TILE,lv=.24+.1*Math.sin(clock*1.6+s.seed)+(near?.1:0)+Math.min(.25,s.hits*.08),sh=(clock-s.ht<.15)?Math.sin(clock*70)*1.2:0;
+  if(s.broke){ctx.fillStyle='rgba(8,12,24,.85)';ctx.fillRect(x0,y0,w,s.h*TILE);
+    ctx.strokeStyle='rgba(235,248,255,.9)';ctx.lineWidth=1;
+    for(const [ex,dir] of [[x0,1],[x0+w,-1]])for(let k=0;k<2;k++){const ty=y0-1+k*6;ctx.beginPath();ctx.moveTo(ex,ty);ctx.lineTo(ex+dir*(5+r(k)*6),ty-2-k);ctx.lineTo(ex,ty+4);ctx.closePath();ctx.fillStyle='rgba(200,230,250,.85)';ctx.fill();ctx.stroke();}
+    ctx.globalCompositeOperation='lighter';glowAt(x0+w/2,y0+s.h*TILE,22,.25,'255,214,150');ctx.globalCompositeOperation='source-over';return;}
+  ctx.save();ctx.translate(sh,0);
+  // 冰面底下的暖光（從冰裡透上來）
+  ctx.globalCompositeOperation='lighter';glowAt(x0+w/2,y0+6,20+s.hits*4,lv*.7,'255,214,150');ctx.globalCompositeOperation='source-over';
+  lights.push({x:x0+w/2,y:y0,r:40+s.hits*6,c:'255,214,150',g:.05});
+  ctx.beginPath();ctx.ellipse(x0+w/2,y0+1.5,w/2-1,4,0,0,6.283);ctx.fillStyle=`rgba(205,232,250,${.55+Math.min(.3,lv*.4)})`;ctx.fill();ctx.strokeStyle='rgba(240,250,255,.9)';ctx.lineWidth=1;ctx.stroke();
+  ctx.strokeStyle=`rgba(255,220,160,${Math.min(.9,lv*1.6)})`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x0+w*.3,y0+1);ctx.lineTo(x0+w*.48,y0+2.5);ctx.lineTo(x0+w*.7,y0+.5);ctx.stroke();
+  if(s.hits){ctx.strokeStyle='rgba(60,80,110,.85)';ctx.lineWidth=1;ctx.beginPath();for(let k=0;k<Math.min(4,s.hits+1);k++){const a=x0+w*(.2+r(k)*.6);ctx.moveTo(a,y0);ctx.lineTo(a+(r(k+3)-.5)*14,y0+3.5);}ctx.stroke();}
+  if(!LOW&&near&&Math.random()<.04)parts.push({x:x0+w*(.2+Math.random()*.6),y:y0-1,vx:(Math.random()-.5)*8,vy:-12-Math.random()*16,life:.8,t:0,c:'rgba(255,226,170,.55)'});
+  const dt0=clock-s.ht;if(dt0<.09){ctx.globalCompositeOperation='lighter';ctx.globalAlpha*=.6*(1-dt0/.09);ctx.fillStyle='#fff';ctx.fillRect(x0,y0-4,w,8);}
+  ctx.restore();}
 // 第八章 L3：嵌在牆裡的一座舊書架（三層、書歪歪斜斜；書和書之間的縫透出光；打越多下書掉越多、縫越大）
 function drawSecShelf(s,x0,y0,w,h,r){const sh=(clock-s.ht<.15)?Math.sin(clock*60)*Math.min(3,s.hits):0,lv=.25+.1*Math.sin(clock*1.7+s.seed)+Math.min(.3,s.hits*.08);
   ctx.save();ctx.translate(sh,0);ctx.fillStyle='#2a1e18';ctx.fillRect(x0-6,y0,w+8,h);
@@ -8076,11 +8128,11 @@ function drawSecSnow(s,x0,y0,w,h,r){const sh=(clock-s.ht<.15)?Math.sin(clock*60)
   for(let k=0;k<3;k++){const ix=x0+w*(.15+k*.35),L=6+r(k+2)*7;ctx.beginPath();ctx.moveTo(ix-2.5,y0+2);ctx.lineTo(ix,y0+2+L);ctx.lineTo(ix+2.5,y0+2);ctx.closePath();ctx.fillStyle='rgba(175,220,248,.9)';ctx.fill();ctx.strokeStyle='rgba(235,248,255,.95)';ctx.lineWidth=.9;ctx.stroke();}
   ctx.restore();}
 function drawSecrets(){
-  for(const s of secs){if(s.needFlag&&!F[s.needFlag])continue;// 還不能打的（例如 Boss 還沒打倒）：看起來就是一般的牆
+  for(const s of secs){if((s.needFlag&&!F[s.needFlag])||secOff(s))continue;// 還不能打的（例如 Boss 還沒打倒）：看起來就是一般的牆
     const x0=s.c*TILE,y0=s.g*TILE,w=s.w*TILE,h=s.h*TILE,cl=s.ceil?-1:1,gy=s.ceil?y0:y0+h,r=k=>((s.seed*13+k*29)%23)/23;
     const rub=s.ice?['#a8cce4','#d6ecfa']:s.snow?['#f4f8fd','#dfe8f4']:s.shelf?['#7a3a3a','#5e4430']:(s.wood||s.door||s.hatch)?['#5e4430','#7a5a3e']:['#5e566a','#7a7086'];
     ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
-    if(s.hatch){drawHatch(s,x0,y0,w,r);ctx.restore();continue;}
+    if(s.hatch){(s.ice?drawIceHatch:drawHatch)(s,x0,y0,w,r);ctx.restore();continue;}
     if(s.broke){// 塌掉之後：地上（倒過來的牆是天花板上）一小堆碎石／碎冰／斷木板
       for(let k=0;k<7;k++){const sx=x0+w/2+(r(k)-.5)*w*2.2,sw=3+r(k+3)*6,sh=(2+r(k+7)*4)*cl;ctx.beginPath();ctx.moveTo(sx-sw,gy);ctx.lineTo(sx-sw*.2,gy-sh);ctx.lineTo(sx+sw,gy-sh*.3);ctx.lineTo(sx+sw*.7,gy);ctx.closePath();ctx.fillStyle=rub[k%2];ctx.fill();ctx.strokeStyle=OUT;ctx.lineWidth=1;ctx.stroke();}
       ctx.restore();continue;}
@@ -8201,6 +8253,24 @@ function drawKDraw(q,x,gy){const cx=x+16;ctx.save();ctx.strokeStyle=OUT;ctx.line
   ctx.globalCompositeOperation='lighter';glowAt(cx+3,gy-30,16,.22,'255,226,160');ctx.globalCompositeOperation='source-over';ctx.restore();
   lights.push({x:cx,y:gy-28,r:34,c:'255,226,160',g:.03});}
 // WS 岩壁上用炭寫的一行字（歪歪的、有點糊掉）＋靠在牆邊的舊背包
+// 12-25.1 密室裡的線索：冰壁裡凍著的竹竿（ES）、牆上刻滿的線（XS）、釘在井壁上的舊地圖（YS）
+function drawIcePole(q,x,gy){const cx=x+16;ctx.save();ctx.lineJoin='round';
+  ctx.beginPath();ctx.moveTo(cx-20,gy);ctx.lineTo(cx-16,gy-74);ctx.lineTo(cx+14,gy-80);ctx.lineTo(cx+20,gy);ctx.closePath();ctx.fillStyle='rgba(180,215,240,.28)';ctx.fill();ctx.strokeStyle='rgba(235,248,255,.55)';ctx.lineWidth=1;ctx.stroke();
+  ctx.save();ctx.translate(cx,gy-4);ctx.rotate(-.18);ctx.fillStyle='#8a9a5a';ctx.strokeStyle=OUT;ctx.lineWidth=1.1;ctx.fillRect(-2.5,-70,5,70);ctx.strokeRect(-2.5,-70,5,70);
+  ctx.strokeStyle='rgba(40,50,20,.6)';for(let k=1;k<5;k++){ctx.beginPath();ctx.moveTo(-2.5,-k*14);ctx.lineTo(2.5,-k*14);ctx.stroke();}
+  ctx.strokeStyle='#c9b48a';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(0,-66,5,0,6.283);ctx.stroke();ctx.beginPath();ctx.moveTo(0,-61);ctx.quadraticCurveTo(7,-50,3,-40);ctx.stroke();
+  ctx.fillStyle='#c9b48a';for(const ky of [-56,-48]){ctx.beginPath();ctx.arc(5,ky,1.8,0,6.283);ctx.fill();}ctx.restore();
+  ctx.strokeStyle='rgba(240,250,255,.5)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx-10,gy-60);ctx.lineTo(cx-4,gy-52);ctx.moveTo(cx+8,gy-30);ctx.lineTo(cx+12,gy-22);ctx.stroke();ctx.restore();}
+function drawTally(q,x,gy){const cx=x+16;ctx.save();ctx.strokeStyle='rgba(150,230,220,.5)';ctx.lineWidth=1.3;ctx.lineCap='round';ctx.beginPath();
+  for(let row=0;row<4;row++)for(let k=0;k<(row===3?3:9);k++){const lx=cx-34+k*7+(row%2)*2,ly=gy-70+row*13;if(k%5===4){ctx.moveTo(lx-26,ly+3);ctx.lineTo(lx+1,ly-7);}else{ctx.moveTo(lx,ly-6);ctx.lineTo(lx+1,ly+4);}}
+  ctx.stroke();ctx.restore();}
+function drawOldMap(q,x,gy){const cx=x+16,y0=gy-72;ctx.save();ctx.strokeStyle=OUT;ctx.lineWidth=1.2;ctx.lineJoin='round';
+  ctx.beginPath();ctx.moveTo(cx-22,y0);ctx.lineTo(cx+21,y0+2);ctx.lineTo(cx+22,y0+36);ctx.lineTo(cx-20,y0+38);ctx.closePath();ctx.fillStyle='#d8caa4';ctx.fill();ctx.stroke();
+  ctx.fillStyle='#8a7a6a';ctx.beginPath();ctx.arc(cx,y0+3,1.8,0,6.283);ctx.fill();
+  ctx.strokeStyle='rgba(90,70,50,.6)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx-16,y0+30);ctx.quadraticCurveTo(cx-4,y0+22,cx+2,y0+26);ctx.quadraticCurveTo(cx+10,y0+14,cx+14,y0+8);ctx.stroke();
+  const pts=[[-12,28],[-3,24],[5,22],[10,14]];ctx.strokeStyle='rgba(150,60,50,.8)';
+  for(const [dx,dy] of pts){ctx.beginPath();ctx.arc(cx+dx,y0+dy,3,0,6.283);ctx.stroke();ctx.beginPath();ctx.moveTo(cx+dx-3,y0+dy-3);ctx.lineTo(cx+dx+3,y0+dy+3);ctx.moveTo(cx+dx+3,y0+dy-3);ctx.lineTo(cx+dx-3,y0+dy+3);ctx.stroke();}
+  ctx.beginPath();ctx.arc(cx+15,y0+7,3.2,0,6.283);ctx.stroke();ctx.restore();}
 function drawCharW(q,x,gy){const cx=x+16;ctx.save();ctx.strokeStyle=OUT;ctx.lineWidth=1.2;ctx.lineJoin='round';
   ctx.strokeStyle='rgba(28,24,30,.75)';ctx.lineWidth=1.6;ctx.lineCap='round';ctx.beginPath();
   for(let k=0;k<6;k++){const lx=cx-20+k*7,ly=gy-56+Math.sin(k*1.7)*1.5;ctx.moveTo(lx,ly-3);ctx.lineTo(lx+3,ly+2);ctx.moveTo(lx+1,ly);ctx.lineTo(lx+4,ly-2);}
@@ -8230,6 +8300,9 @@ function drawProp(q){
   if(q.t==='unlit'){drawUnlit(q,x,gy);return;}
   if(q.t==='kdraw'){drawKDraw(q,x,gy);return;}
   if(q.t==='charw'){drawCharW(q,x,gy);return;}
+  if(q.t==='icepole'){drawIcePole(q,x,gy);return;}
+  if(q.t==='tally'){drawTally(q,x,gy);return;}
+  if(q.t==='oldmap'){drawOldMap(q,x,gy);return;}
   if(q.t==='slamp'){drawSceneLamp(q,x,gy);return;}
   if(q.t==='mlamp'){drawMLamp(q,x,gy);return;}
   if(q.t==='fprint'){drawFPrint(q,x,gy);return;}
@@ -9495,7 +9568,7 @@ const THEMES={
   I7U:ICE_T({bg:['#0e2038','#081628','#02060e'],lay:['rgba(40,80,130,.45)','rgba(16,36,64,.88)'],fog:'130,180,230',glow:'200,230,255',dark:.74,snow:false}),
   R6:{bg:['#3a3020','#231c18','#0c0a08'],glow:'255,210,140',lay:['rgba(120,100,66,.45)','rgba(66,54,38,.84)'],fog:'230,200,150',top:[98,84,66],deep:[30,24,20],rim:'240,205,145',moss:'165,150,95',mush:'255,220,140',bulb:'255,232,175',dark:.6,spore:'255,230,180',ruins:true}
 };
-THEMES.S3=THEMES.R5;THEMES.CS=THEMES.C3;THEMES.TS=THEMES.T1;THEMES.MS=THEMES.M7;THEMES.IS=THEMES.I4;THEMES.GS=THEMES.G1;THEMES.KS=THEMES.K8;THEMES.LS=THEMES.L3;THEMES.WS=THEMES.W14; // 待辦 AJ4：密室跟著外面那一間的顏色
+THEMES.S3=THEMES.R5;THEMES.XS=THEMES.X1;THEMES.YS=THEMES.Y1;THEMES.ES=LAKE_T({dark:.82});THEMES.CS=THEMES.C3;THEMES.TS=THEMES.T1;THEMES.MS=THEMES.M7;THEMES.IS=THEMES.I4;THEMES.GS=THEMES.G1;THEMES.KS=THEMES.K8;THEMES.LS=THEMES.L3;THEMES.WS=THEMES.W14; // 待辦 AJ4：密室跟著外面那一間的顏色
 const RUINS=[],BANNERS=[];
 (function(){let sd=7;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;let x=40;
   while(x<3200){const t=r();RUINS.push({x,type:t<.45?'arch':t<.75?'tower':'bridge',w:80+r()*90,h:120+r()*130});x+=170+r()*190;}
@@ -9915,7 +9988,7 @@ function roomGridFor(id,w){
   // Z1 部分①（2026-12-08.1）：第十章的房間有兩張地圖——w=1 時畫「那一天」的地形
   ((r.dual&&w===1)?r.dual.alt:r.build)((x,y,w,h,v=1)=>{for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)if(i>=0&&i<r.W&&j>=0&&j<r.H)g[j][i]=v;},r.W,r.H);
   // 機關齒輪：打開的橋／倒下的指針畫成地面，還沒打開的閘門／豎著的指針畫成牆（和房間裡看到的一樣）
-  for(const sc of (r.secrets||[]))if(!secOpen(sc.id))for(const [i,j] of secCells(sc))if(i>=0&&i<r.W&&j>=0&&j<r.H)g[j][i]=1; // AJ4：還沒打開的密室牆
+  for(const sc of (r.secrets||[])){if(r.dual&&sc.wd!=null&&(w||0)!==sc.wd)continue;const v=secOpen(sc.id)?0:1;for(const [i,j] of secCells(sc))if(i>=0&&i<r.W&&j>=0&&j<r.H)g[j][i]=v;} // AJ4：還沒打開的密室牆（打開了就清掉；第十章只算 wd 那一邊）
   for(const m of (r.mechs||[])){const open=!!trig['mech:'+id+':'+m.id];
     for(const [i,j] of mCells(open?m.on:m.off))if(i>=0&&i<r.W&&j>=0&&j<r.H)g[j][i]=1;
     if(open)for(const [i,j] of mCells(m.off))if(i>=0&&i<r.W&&j>=0&&j<r.H)g[j][i]=0;}
@@ -13567,7 +13640,7 @@ function windAt(x,y){const out=[];for(const z of (level.winds||[]))if(windHere(z
 function updateWind(dt){
   windT+=dt;
   const cx=p.x+p.w/2,cy=p.y+p.h/2,zs=windAt(cx,cy);
-  if(!trig.gustHint)for(const z of (level.winds||[]))if(z.gust&&cx>z.x0*TILE-96&&cx<z.x1*TILE+96&&cy>z.y0*TILE&&cy<z.y1*TILE){trig.gustHint=true;flashHint('這裡的風一陣一陣的：看風痕，順風時跳得遠，逆風時等風停再跳',[],6);break;}
+  if(!trig.gustHint)for(const z of (level.winds||[]))if(z.gust&&!(level.dual&&z.wd!=null&&z.wd!==mirW)&&cx>z.x0*TILE-96&&cx<z.x1*TILE+96&&cy>z.y0*TILE&&cy<z.y1*TILE){trig.gustHint=true;flashHint('這裡的風一陣一陣的：看風痕，順風時跳得遠，逆風時等風停再跳',[],6);break;}
   p.glide=!p.grounded&&!p.swim&&!hook&&grav>0&&dashT<=0&&!slam&&input.J&&(p.vy>0||(zs.some(z=>z.up)&&p.vy>-WIND_UP_MAX))&&stunP<=0;
   for(const z of zs){
     if(z.vx){const k=p.grounded?.45:(p.glide?1.25:1);moveX(p,z.vx*k*dt);if(Math.random()<dt*10)parts.push({x:cx-Math.sign(z.vx)*12,y:cy+(Math.random()-.5)*20,vx:z.vx*.6,vy:(Math.random()-.5)*10,life:.4,t:0,c:'rgba(230,225,255,.7)'});}
