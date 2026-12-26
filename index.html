@@ -928,11 +928,15 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-26.0';
+const GAME_VERSION='2026-12-26.1';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-26.1','星期六晚上輕量版：冒煙測試＋修地圖房名重疊',[
+    '修正（地圖頁）：房間名字原本一律寫在房間上緣外面；如果正上方緊貼著另一個房間（例如第七章「舞台底下的道具間」在祭典廣場正下方、第十章「冰層下的空腔」在裂開的冰面正下方、第一章「底層」、第四章、第五章幾間上下相連的房間），名字會疊在上面那個房間的牆線上看不清楚。現在上面有房間時，名字改寫在房間下緣外面；上下都有房間時才寫在房間裡面',
+    '測試：封面 16 個測試捷徑，電腦版和手機版各走一次（移動、跳、攻擊、衝刺、技能、切換），都沒有錯誤訊息、沒有座標壞掉；地圖頁電腦＋手機截圖確認房名不再重疊'
+  ]],
   ['2026-12-26.0','最終章新設計：島二第一房「冰裂開了」（第十章新設計 9 部分的第 5 部分・第一房）',[
     '新增第十章島二第一房 E9「冰裂開了」（湖心的記憶 hm4）：中庭第二道冰門（原本封著「門後的冰，一直在裂」）現在打開了，走進去就是這一房；目前只能從封面測試捷徑「最終章新設計」進入，正式流程不變',
     '現實那一邊：冰面好好的，但有兩個 10 格寬的大洞、地上有三隻回聲；那一天那一邊：一整片薄冰，沒有洞',
@@ -10151,7 +10155,13 @@ function drawPaperMap(){
     if(level&&level.id===id){
       t.strokeStyle='#b0382f';t.lineWidth=1.5;t.setLineDash([5,4]);t.strokeRect(X(ox)-2,Y(oy)-2,r.W*k+4,r.H*k+4);t.setLineDash([]);
     }
-    if(k>=3){t.font='italic 12px "Noto Serif TC","Songti TC",serif';t.fillStyle='#4a3a30';t.fillText(r.name,X(ox)+3,Y(oy)-4);}
+    if(k>=3){t.font='italic 12px "Noto Serif TC","Songti TC",serif';t.fillStyle='#4a3a30';
+      // 2026-12-26.1：房名原本一律寫在房間上緣外面；正上方緊貼著別的房間時（KS、ES 這類在房間正下方的密室），字會疊在上面那間的下緣 → 改寫在房間下緣外面；上下都有房間才寫在房間裡
+      const tw=t.measureText(r.name).width/k+.5,lh=16/k;
+      const busy=(y0,y1)=>{for(const o in ROOMS){if(o===id)continue;const q=ROOMS[o];if(!q.mpos||!visited.has(o))continue;const[qx,qy]=q.mpos;
+        if(qx<ox+tw&&qx+q.W>ox&&qy<y1&&qy+q.H>y0)return true;}return false;};
+      const ty=!busy(oy-lh,oy)?Y(oy)-4:!busy(oy+r.H,oy+r.H+lh)?Y(oy+r.H)+13:Y(oy)+13;
+      t.fillText(r.name,X(ox)+3,ty);}
     for(const l of r.lant){
       const x=X(ox+l.c+.5),y=Y(oy+l.g-1.3),on=lit.has(id+':'+l.c),sel=tpSel&&tpSel.room===id&&tpSel.c===l.c;
       // 待辦 AA1（2026-12-08.0）：地圖上的存檔燈也畫成封面燈的小樣子（彎鉤燈柱＋頂蓋＋十字骨架）
