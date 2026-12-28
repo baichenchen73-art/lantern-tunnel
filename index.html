@@ -735,7 +735,7 @@ body:not(.pc) #restartBtn{display:none}
           <button id="xRealmBtn" class="devOnly"><b>衝刺密境</b><span>測試：直接進入</span></button>
           <button id="yRealmBtn" class="devOnly"><b>二段跳密境</b><span>測試：直接進入</span></button>
           <button id="ch10TestBtn" class="devOnly"><b>最終章（製作中）</b><span>湖心</span></button>
-          <button id="ch10MirBtn" class="devOnly"><b>最終章新設計</b><span>岸邊 1～4 房＋中庭＋島一（3 房）＋島二（3 房）</span></button>
+          <button id="ch10MirBtn" class="devOnly"><b>最終章新設計</b><span>岸邊 1～4 房＋中庭＋島一（3 房）＋島二（3 房）＋島三（製作中）</span></button>
         </div>
         <div class="actions"><button class="primary" id="closeJump">返回</button></div>
       </div>
@@ -928,11 +928,22 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-27.1';
+const GAME_VERSION='2026-12-28.0';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-28.0','最終章新設計：島三第一房「天亮前」，中庭第三道冰門打開（第十章新設計 9 部分的第 6 部分・第一房）',[
+    '中庭「鏡面中庭」第三道冰門（最右邊那一道，門後有車輪壓過雪的聲音）打開了，走進去就是島三第一房；目前只能從封面測試捷徑「最終章新設計」進入，正式流程還停在第九章終點',
+    '新增第十章島三第一房 E12「天亮前」（湖心的記憶 hm7「天亮前」）：現實是天快亮的雪路，兩道空的車輪印走到湖邊就斷了；那一天，同一條路上停著一輛馬車在等，車窗裡的小燈朝著湖',
+    '新玩法「把那一天的東西帶回現在」：那一天車輪印旁邊掉了一條小紅圍巾，按「進入」撿起來；拿著它切換也不會掉（會繞在主角脖子上），可以把它帶回現實',
+    '新玩法「路標轉向」：現實裡有一根結了冰、歪歪指著湖的路標；拿著圍巾站在它旁邊按「進入」掛上去 → 冰霜裂開、路標轉過來指向右上，雪底下露出三塊踏腳石（只在現實）；兩邊的右邊都斷了 8 格，只有這排踏腳石接得過去；對岸切到那一天拿湖心的記憶',
+    '路標轉過來之後會存進存檔（離開房間、讀檔回來，踏腳石都還在）；還沒掛上去就離開房間，圍巾會回到那一天原來的地方',
+    '這一房的 ？？？：現實只說「我只是路過。」「這條路，天亮以後，就沒有人走了。」；那一天說「天亮前要走。」「⋯⋯有條圍巾掉了。算了，來不及撿了。」（沒有洩漏身分）；現實裡有一隻回聲',
+    '照「更多可以打壞的場景」放了 5 個可打壞物件（現實：結霜的蘆葦、記憶冰片；那一天：兩堆雪、一道木柵欄）',
+    '這一房左右兩邊的出口暫時都回中庭第三道門（島三第二房「空著的位子」做好之後，右邊出口改接過去）；島三三房都做完才會有「島三完成」的記號',
+    '封面測試捷徑「最終章新設計」的說明加上「島三（製作中）」',
+    '測試：機器人從中庭第三道門走進來，一路切換撿圍巾、帶回現實掛上路標、跳過踏腳石、拿到記憶、走出右邊回到中庭；存檔讀回來路標和踏腳石都在；封面 16 個測試捷徑電腦版、手機版都沒有錯誤訊息']],
   ['2026-12-27.1','最終章新設計：島二第三房「被抱上岸」，島二完成（第十章新設計 9 部分的第 5 部分・第三房，第 5 部分完成）',[
     '新增第十章島二第三房 E11「被抱上岸」（湖心的記憶 hm6）：「伸過來的手」的右邊出口改接這一房（原本暫時回中庭）；這一房的右邊出口回中庭；目前只能從封面測試捷徑「最終章新設計」進入，正式流程不變',
     '新玩法「撐浮冰」：現實裡湖邊的冰都碎了，只剩一塊浮冰；站在上面按「進入」撐一下，浮冰會帶著你往面對的方向漂 2 格；中間有一道冰稜擋住，浮冰過不去',
@@ -3799,6 +3810,26 @@ const ROOMS={
        ill:['？？？：「繩子！把繩子丟過來！」','？？？：「大家一起拉——別放手！」']}],
     events:[{id:'e11in',enter:true,steps:[{c:'wait',d:.3},{c:'cam',x:20*TILE,d:1},{c:'cap',t:'湖邊的冰都碎了。只剩一塊浮冰，輕輕靠在岸邊。'},{c:'cam',x:null,d:.5}]}],
     exits:[{s:'L',a:7,b:9,to:'E10',c:66,g:10,f:-1},{s:'R',a:7,b:9,to:'E5',c:51,g:10,f:-1}]},
+  // ── Z1 部分⑥ 第一房（2026-12-28.0）：島三「之後」——天亮前（hm7）──
+  // 現實：天快亮的雪路，兩道空的車轍一直延伸到湖邊就斷了；路標結了冰，歪歪地指著湖（c31）；c14～21 路塌了、c34 之後什麼都沒有
+  // 那一天：天亮前，一輛馬車停在路上等（車窗裡的燈朝著湖）；路是完整的，一直通到 c40；車輪印旁邊掉了一條小圍巾（c37）
+  // 把那一天的圍巾帶回現實（level.dual.carry：拿著它切換也不會掉），掛回結冰的路標 → 路標轉向、指出雪底下一排踏腳石（只在現實）
+  // 兩邊的右邊都斷了 8 格（c40～47），只有現實的踏腳石接得過去；對岸（那一天）拿 hm7
+  // 右出口暫時回中庭第三道門（E13 做好後改接 E13）；trig.isle3 等 E14 做好再設
+  E12:{mpos:[3976,-148],name:'天亮前',W:56,H:12,
+    dual:{style:'mix',th:[{dark:.72},{dark:.55}],
+      alt:(r)=>{r(0,10,40,2);r(48,10,8,2);},
+      carry:{c:37,g:10,post:31,flag:'e12post',path:[[36,8,3],[41,7,3],[46,9,2]]},hint:'那一天，這裡停著一輛馬車。'},
+    build:(r)=>{r(0,10,14,2);r(22,10,12,2);r(48,10,8,2);},
+    spawns:[{t:'echo',c:27,r:6,wd:0}],lant:[],
+    props:[{t:'slamp',c:3,g:10,w:0},{t:'slamp',c:9,g:10,w:1},{t:'ruts',c:22,g:10,n:12,w:0},{t:'ruts',c:0,g:10,n:26,w:1},{t:'coach',c:26,g:10,w:1},
+      {t:'lmem',c:51,g:10,id:'hm7',w:1},{t:'slamp',c:54,g:10,w:1},{t:'slamp',c:53,g:10,w:0},
+      {t:'dtalk',c:24,g:10,
+       real:['？？？：「我只是路過。」','？？？：「這條路，天亮以後，就沒有人走了。」'],
+       ill:['？？？：「天亮前要走。」','？？？：「⋯⋯有條圍巾掉了。算了，來不及撿了。」']}],
+    events:[{id:'e12in',enter:true,steps:[{c:'wait',d:.3},{c:'cam',x:24*TILE,d:1},{c:'cap',t:'天快亮了。雪地上兩道車輪印，一直走到湖邊，就斷了。'},{c:'cam',x:null,d:.5}]},
+      {id:'e12gap',x:10*TILE,steps:[{c:'cap',t:'路塌了。那一天，這條路還是好好的。'}]}],
+    exits:[{s:'L',a:7,b:9,to:'E5',c:58,g:10,f:1},{s:'R',a:7,b:9,to:'E5',c:58,g:10,f:-1}]},
 };
 // 燈鍊設計（2026-12-11）：測試版的「崩落礦道」改成守燈人的 Boss 房（30×12 的圓形大洞窟；公開版照舊是掘燈者的長礦道）
 const LK_ART_ON=false; // 2026-12-15 啊一：取消美術替換，一律用公開版的畫法
@@ -4801,7 +4832,7 @@ function initMir(){
   choreStep=0;choreBad=0;nearChore=null;for(const q of props)if(q.t==='chore')q.done=0;
   mirLay=[A,B];mirCompose();if(level.dual)TT=dualTheme(0);crackT=new Map();crackBroken=[];nearGate=null;courtRise=trig.isle4Up?1:0;
   beamCells=[];beamSegs=[];beamLinger=[];if(level.dual&&level.dual.beam)beamApply(true);
-  chaseX=null;chaseWarm=0;chaseCells=[];initHand();initFloe();
+  chaseX=null;chaseWarm=0;chaseCells=[];initHand();initFloe();initCarry();
 }
 function mirCompose(){const L=level.mir?level.mir.L:H,A=mirLay[mirW];for(let j=0;j<H;j++)for(let i=0;i<W;i++)grid[j][i]=j<L?A[j][i]:0;}
 function mirBlocked(w){
@@ -4833,7 +4864,7 @@ function updateMir(dt){
   if(mirFx){mirFx.t+=dt;if(mirFx.t>.6)mirFx=null;}
   if(dualFx){dualFx.t+=dt;if(dualFx.t>DUAL_FX_T)dualFx=null;}
   if(!(level.mir||level.dual)||!mirLay)return;
-  if(level.dual){updateDTalk();updateIsGate(dt);updateChore(dt);updateBeam(dt);updateCrack(dt);updateChase(dt);updateHand(dt);updateFloe(dt);updateLPost(dt);updateE8();}
+  if(level.dual){updateDTalk();updateIsGate(dt);updateChore(dt);updateBeam(dt);updateCrack(dt);updateChase(dt);updateHand(dt);updateFloe(dt);updateCarry(dt);updateLPost(dt);updateE8();}
   if(level.dual){const hk='dualHint:'+level.id;if(!trig[hk]&&!cs&&mode==='play'){trig[hk]=true;flashHint(level.dual.hint,['bI'],7);}}
   else if(!trig.mirHint&&!cs&&mode==='play'){trig.mirHint=true;flashHint('湖面下的你，正看著你。按「翻面」，換到那一側。',['bI'],7);}
   for(const q of props){
@@ -5042,6 +5073,7 @@ function drawDualMix(){
   drawChase();
   drawHand();
   drawFloe();
+  drawCarry();
 }
 // 兩邊說法不同的人（試作）：現實裡是冷冷的灰影，那一天裡提著燈、帶著暖光
 let nearDT=null;
@@ -5186,6 +5218,7 @@ function handAct(){
     if(!trig.handPutT){trig.handPutT=true;toast('燈放在冰上，穩穩地亮著。');}}
   else if(nearHand==='pick'){handLamp=null;sfx('ui');rings.push({x:px,y:p.y+6,t:0,c:'255,214,140'});}
   else if(nearHand==='paddle'||nearHand==='pull'||nearHand==='call'){floeAct(nearHand);}
+  else if(nearHand==='take'||nearHand==='hang'){carryAct(nearHand);}
   else if(nearHand==='grab'){f.st='lead';f.say=1.6;sfx('lantern');rings.push({x:f.x,y:f.y-16,t:0,c:'255,214,170'});
     if(!trig.handGrab){trig.handGrab=true;flashHint('牽著那隻手走。別放開，也別跑到它前面。',[],5);}}
 }
@@ -5322,6 +5355,84 @@ function drawFloe(){
   if(nearHand==='paddle'||nearHand==='pull'||nearHand==='call'){ctx.save();ctx.textAlign='center';ctx.font='11px "Noto Serif TC","Songti TC",serif';ctx.fillStyle='rgba(255,226,170,.9)';
     ctx.fillText(pcText(nearHand==='paddle'?'按「進入」撐一下':nearHand==='pull'?'按「進入」拉繩子':'按「進入」把浮冰拖回來'),p.x+p.w/2,10*TILE+(mirW===1?44:36));ctx.restore();}
 }
+// ── Z1 部分⑥ 第一房（2026-12-28.0）：E12「天亮前」（level.dual.carry）──
+// 那一天，車輪印旁邊掉了一條小圍巾（c,g）：按「進入」撿起來；拿著它切換也不會掉——把「那一天的東西」帶回現實
+// 現實裡，結冰的路標（post）歪歪地指著湖：拿著圍巾在它旁邊按「進入」掛上去 → trig[flag]，路標轉向，
+// 雪底下露出一排踏腳石（path，只加在現實那一邊，格子 1）；離開房間或倒下前沒掛上，圍巾就回到那一天原來的地方（不存檔）
+let dcarry=null;
+function carryD(){return level&&level.dual&&level.dual.carry;}
+function carryPath(){const D=carryD();for(const [c,g,n] of D.path)for(let i=c;i<c+n;i++)if(!mirLay[0][g][i])mirLay[0][g][i]=1;}
+function initCarry(){dcarry=null;const D=carryD();if(!D||!mirLay)return;dcarry={held:false,t:0,turn:trig[D.flag]?1:-1,near:null};if(trig[D.flag]){carryPath();mirCompose();}}
+function updateCarry(dt){
+  const D=carryD();if(!D||!dcarry)return;dcarry.t+=dt;if(dcarry.turn>=0&&dcarry.turn<1)dcarry.turn=Math.min(1,dcarry.turn+dt/1.1);
+  if(cs||trans)return;const px=p.x+p.w/2,pc=D.post*TILE+16;
+  if(mirW===0&&!trig[D.flag]&&Math.abs(px-pc)<60&&p.grounded&&!trig.e12postT){trig.e12postT=1;toast(dcarry.held?'路標結了冰。把圍巾，掛回它身上。':'路標結了冰，歪歪地指著湖。⋯⋯好像少了什麼。');}
+  if(mirW===1&&!dcarry.held&&!trig[D.flag]&&Math.abs(px-(D.c*TILE+16))<70&&!trig.e12scarfT){trig.e12scarfT=1;toast('車輪印旁邊，掉了一條小小的圍巾。');}
+}
+function carryNear(){
+  const D=carryD();if(!D||!dcarry||cs||!p.grounded||trig[D.flag])return;const px=p.x+p.w/2,py=p.y+p.h;
+  if(mirW===1&&!dcarry.held&&Math.abs(px-(D.c*TILE+16))<42&&Math.abs(py-D.g*TILE)<14){nearHand='take';return;}
+  if(mirW===0&&dcarry.held&&Math.abs(px-(D.post*TILE+16))<34&&Math.abs(py-10*TILE)<14){nearHand='hang';return;}
+}
+function carryAct(k){
+  const D=carryD();
+  if(k==='take'){dcarry.held=true;sfx('ui');rings.push({x:p.x+p.w/2,y:p.y+8,t:0,c:'255,214,170'});
+    if(!trig.e12take){trig.e12take=1;flashHint('圍巾還有一點溫度。拿著它，切回現在。',['bI'],6);}}
+  else if(k==='hang'){dcarry.held=false;trig[D.flag]=1;dcarry.turn=0;carryPath();mirCompose();buildTerrain();sfx('lantern');shake=Math.max(shake,2);
+    const cx=D.post*TILE+16;rings.push({x:cx,y:10*TILE-60,t:0,c:'255,226,170'});burst(cx,10*TILE-60,14,'#ffe6b0');
+    for(const [c,g,n] of D.path)for(let i=c;i<c+n;i++)if(!LOW)for(let m=0;m<4;m++)parts.push({x:i*TILE+Math.random()*TILE,y:g*TILE+2,vx:(Math.random()-.5)*60,vy:-30-Math.random()*60,life:.6,t:0,c:'#f4f8fc'});
+    playCS([{c:'cap',t:'你把圍巾，繞在結冰的路標上。'},{c:'cap',t:'冰霜「喀」地裂開。路標慢慢轉了過來，不再指著湖。'},
+      {c:'cam',x:42*TILE,d:1},{c:'cap',t:'它指著的地方，雪底下露出了一排踏腳的石頭。'},{c:'cam',x:null,d:.5}],()=>{calmT=.4;saveGame();});}
+}
+// 小圍巾（紅色、兩條流蘇）：放在地上、拿在主角脖子上、掛在路標上，都用這個畫
+function drawScarfAt(x,y,k,flow){
+  ctx.save();ctx.translate(x,y);ctx.scale(k,k);ctx.strokeStyle='rgba(40,14,12,.85)';ctx.lineWidth=1.1;ctx.lineJoin='round';
+  ctx.fillStyle='#c8463a';ctx.beginPath();ctx.moveTo(-9,-2);ctx.quadraticCurveTo(0,2,9,-2);ctx.lineTo(9,2);ctx.quadraticCurveTo(0,6,-9,2);ctx.closePath();ctx.fill();ctx.stroke();
+  const w=Math.sin(clock*4)*flow;ctx.beginPath();ctx.moveTo(5,1);ctx.quadraticCurveTo(8+w*3,8,6+w*6,14);ctx.lineTo(10+w*6,13);ctx.quadraticCurveTo(11+w*3,7,8,1);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.strokeStyle='rgba(255,230,210,.55)';ctx.beginPath();ctx.moveTo(-6,0);ctx.lineTo(6,0);ctx.stroke();ctx.restore();
+}
+function drawCarry(){
+  const D=carryD();if(!D||!dcarry)return;const done=!!trig[D.flag],gy=10*TILE;
+  // 結冰的路標（現實）：沒掛圍巾時歪著指向湖（左下），冰霜包著；掛上之後轉成指向右上、圍巾在風裡飄
+  {const cx=D.post*TILE+16,u=dcarry.turn<0?0:dcarry.turn,e=u*u*(3-2*u),ang=2.45+e*3.4;
+    ctx.save();ctx.globalAlpha*=mirW===0?1:.22;ctx.strokeStyle='rgba(8,12,26,.9)';ctx.lineWidth=1.5;ctx.lineJoin='round';
+    ctx.fillStyle='#4a3a30';ctx.fillRect(cx-3,gy-74,6,74);ctx.strokeRect(cx-3,gy-74,6,74);
+    ctx.fillStyle='rgba(220,236,250,.75)';ctx.beginPath();ctx.moveTo(cx-4,gy-30);ctx.lineTo(cx-6,gy-4);ctx.lineTo(cx+5,gy-12);ctx.closePath();ctx.fill();
+    ctx.save();ctx.translate(cx,gy-62);ctx.rotate(ang);
+    ctx.fillStyle='#7a6252';ctx.beginPath();ctx.moveTo(0,-7);ctx.lineTo(34,-7);ctx.lineTo(42,0);ctx.lineTo(34,7);ctx.lineTo(0,7);ctx.closePath();ctx.fill();ctx.stroke();
+    if(!done||u<1){ctx.fillStyle=`rgba(220,236,250,${.8*(1-e)})`;ctx.fillRect(2,-7,30,5);ctx.beginPath();for(let k=0;k<4;k++){ctx.moveTo(6+k*8,7);ctx.lineTo(8+k*8,13);ctx.lineTo(10+k*8,7);}ctx.fill();}
+    ctx.restore();
+    if(done)drawScarfAt(cx+2,gy-50,1,1);
+    ctx.restore();
+    if(nearHand==='hang'&&!cs){ctx.save();ctx.textAlign='center';ctx.font='11px "Noto Serif TC","Songti TC",serif';ctx.fillStyle='rgba(255,226,170,.9)';ctx.fillText(pcText('按「進入」把圍巾掛上去'),cx,gy+16);ctx.restore();}}
+  // 掉在雪地上的圍巾（那一天）：還沒撿、也還沒掛上去
+  if(!done&&!dcarry.held){const x=D.c*TILE+16;ctx.save();ctx.globalAlpha*=mirW===1?1:.22;if(mirW===1)glowAt(x,gy-4,16,.18+.08*Math.sin(clock*2),'255,200,170');
+    ctx.translate(x,gy-3);ctx.rotate(.15);drawScarfAt(0,0,1,.2);ctx.restore();
+    if(nearHand==='take'&&!cs){ctx.save();ctx.textAlign='center';ctx.font='11px "Noto Serif TC","Songti TC",serif';ctx.fillStyle='rgba(255,226,170,.9)';ctx.fillText(pcText('按「進入」撿起圍巾'),x,gy+16);ctx.restore();}}
+}
+// 車轍（ruts）：兩道淡淡的車輪印；coach：那一天停在路上的馬車，車窗裡的燈朝著湖（左邊）
+function drawRuts(q,x,gy){ctx.save();ctx.strokeStyle=mirW===1?'rgba(80,54,40,.45)':'rgba(30,44,70,.5)';ctx.lineWidth=2;ctx.setLineDash([10,5]);
+  for(const dy of [-2,-6]){ctx.beginPath();ctx.moveTo(x,gy+dy);ctx.lineTo(x+q.n*TILE,gy+dy+(dy<-3?0:.5));ctx.stroke();}ctx.restore();}
+function drawCoach(q,x,gy){
+  ctx.save();ctx.strokeStyle='rgba(34,20,14,.92)';ctx.lineWidth=1.6;ctx.lineJoin='round';const x0=x,x1=x+5*TILE,top=gy-74,base=gy-22;
+  // 車轅（右邊，擱在雪上）
+  ctx.strokeStyle='rgba(34,20,14,.85)';ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(x1-6,base+4);ctx.lineTo(x1+46,gy-4);ctx.moveTo(x1-6,base+10);ctx.lineTo(x1+44,gy-1);ctx.stroke();ctx.lineWidth=1.6;ctx.strokeStyle='rgba(34,20,14,.92)';
+  // 車身
+  ctx.fillStyle='#5c3e2c';ctx.beginPath();ctx.moveTo(x0+4,base);ctx.lineTo(x0,top+16);ctx.quadraticCurveTo(x0+2,top,x0+20,top-2);ctx.lineTo(x1-20,top-2);ctx.quadraticCurveTo(x1-2,top,x1,top+16);ctx.lineTo(x1-4,base);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.fillStyle='#f4efe6';ctx.beginPath();ctx.moveTo(x0+10,top);ctx.quadraticCurveTo((x0+x1)/2,top-12,x1-10,top);ctx.quadraticCurveTo((x0+x1)/2,top-4,x0+10,top);ctx.fill();
+  // 車窗（左邊，朝湖）＋窗裡的小燈
+  const wx=x0+14,wy=top+12;ctx.fillStyle='#ffd99a';rr(wx,wy,26,22,4);ctx.fill();ctx.stroke();ctx.strokeStyle='rgba(34,20,14,.7)';ctx.beginPath();ctx.moveTo(wx+13,wy);ctx.lineTo(wx+13,wy+22);ctx.stroke();
+  glowAt(wx+8,wy+12,46,.42+.06*Math.sin(clock*2.3),'255,206,140');lights.push({x:wx+8,y:wy+12,r:150,s:.8,c:'255,206,140',g:.15});
+  ctx.save();ctx.translate(wx+8,wy+15);ctx.scale(.32,.32);drawLampFig(0,0,Math.sin(clock*1.5)*.06,1.2);ctx.restore();
+  // 一道光，從窗口斜斜地照向湖
+  const g=ctx.createLinearGradient(wx,wy+10,wx-140,wy+50);g.addColorStop(0,'rgba(255,214,150,.22)');g.addColorStop(1,'rgba(255,214,150,0)');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(wx,wy+2);ctx.lineTo(wx-150,wy+20);ctx.lineTo(wx-150,wy+70);ctx.lineTo(wx,wy+22);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='rgba(34,20,14,.92)';ctx.fillStyle='#6e4c36';rr(x1-46,wy+2,20,30,3);ctx.fill();ctx.stroke();
+  // 車輪
+  for(const wxx of [x0+26,x1-26]){ctx.fillStyle='#3a2a20';ctx.beginPath();ctx.arc(wxx,gy-14,14,0,6.283);ctx.fill();ctx.stroke();
+    ctx.strokeStyle='rgba(200,170,130,.7)';ctx.lineWidth=1;ctx.beginPath();for(let a=0;a<6;a++){ctx.moveTo(wxx,gy-14);ctx.lineTo(wxx+Math.cos(a*1.047)*12,gy-14+Math.sin(a*1.047)*12);}ctx.stroke();ctx.strokeStyle='rgba(34,20,14,.92)';ctx.lineWidth=1.6;
+    ctx.fillStyle='#f4f8fc';ctx.beginPath();ctx.ellipse(wxx,gy-1,16,3,0,0,6.283);ctx.fill();}
+  ctx.restore();
+}
 // 腳印（只畫在「那一天」）：兩行小小的腳印，一前一後
 function drawFPrint(q,x,gy){
   ctx.save();ctx.fillStyle='rgba(70,46,34,.55)';
@@ -5364,7 +5475,7 @@ function drawLPost(q,x,gy){
 // ── Z1 部分③（2026-12-09.1）：中庭 E5——冰鏡、四道冰門、等人的人們 ─────────────────────
 // courtStage()＝完成了幾座島（0～3）；三座都完成，第四道門才從冰鏡中間浮起
 // ISLE_TO：冰門通往哪裡（島做好之後在這裡填 {to,c,g}；還沒填的門是封著的）
-const ISLE_TO={1:{to:'E6',c:1.2,g:10},2:{to:'E9',c:1.2,g:10}};// 島二（12-26.0 E9、12-27.0 E10、12-27.1 E11；在 E11 拿到 hm6 就設 trig.isle2）// 島一（12-10.0 E6、12-10.1 E7、E8）；在 E8 拿到 hm3 就設 trig.isle1
+const ISLE_TO={1:{to:'E6',c:1.2,g:10},2:{to:'E9',c:1.2,g:10},3:{to:'E12',c:1.2,g:10}};// 島三（12-28.0 E12；在 E14 拿到 hm9 才設 trig.isle3）// 島二（12-26.0 E9、12-27.0 E10、12-27.1 E11；在 E11 拿到 hm6 就設 trig.isle2）// 島一（12-10.0 E6、12-10.1 E7、E8）；在 E8 拿到 hm3 就設 trig.isle1
 const ISLE_SEALED={1:'冰門封著。門後，有人在叮嚀什麼。',2:'冰門封著。門後的冰，一直在裂。',3:'冰門封著。門後，有車輪壓過雪的聲音。',4:'冰門封著。門後，有人在喊一個名字。'};
 const ISLE_GX={};// 冰門的位置（畫燈路用）
 let nearGate=null,courtRise=0;
@@ -6355,7 +6466,7 @@ const TRACKS={
   swamp:{root:47,sc:[0,3,5,6,7,10],bpm:50,pad:[[0,6,15],[-1,6,12]],mel:.14,oct:0,filt:600,sub:true,drip:true},
   heart:{root:55,sc:[0,2,4,7,9],bpm:56,pad:[[0,4,7,14],[-3,4,9,12],[5,9,12,16]],mel:.4,oct:1,filt:1300}
 };
-const ROOM_TRACK={E11:'ch10',E10:'ch10',E9:'ch10',ES:'ch10',XS:'ch1',YS:'ch1',LS:'ch8',WS:'ch9',GS:'ch6',KS:'ch7',S3:'ch1',CS:'ch2',TS:'ch3',MS:'ch4',IS:'ch5',E8:'ch10',E7:'ch10',E6:'ch10',E5:'ch10',E1:'ch10',E2:'ch10',E3:'ch10',E4:'ch10',E0:'ch10',ED:'ch10',EA:'ch10',EB:'ch10',EC:'ch10',H1:'ch10',H2:'ch10',H3:'ch10',H4:'ch10',H5:'ch10',H6:'ch10',H7:'ch10',H8:'ch10',H9:'ch10',H10:'ch10',H11:'ch10',H12:'ch10',H13:'ch10',H14:'ch10',H15:'ch10',H16:'ch10',Y1:'ch1',Y2:'ch1',Y3:'ch1',Y4:'ch1',X1:'ch1',X2:'ch1',X3:'ch1',X4:'ch1',WB:'ch9',W1:'ch9',W2:'ch9',W3:'ch9',W4:'ch9',W5:'ch9',W6:'ch9',W7:'ch9',W8:'ch9',W9:'ch9',W10:'ch9',W11:'ch9',W12:'ch9',W13:'ch9',W14:'ch9',W15:'ch9',W16:'ch9',W17:'ch9',L1:'ch8',L2:'ch8',L3:'ch8',L4:'ch8',L5:'ch8',L6:'ch8',L7:'ch8',L8:'ch8',L9:'ch8',L10:'ch8',L11:'ch8',L12:'ch8',L13:'ch8',LB:'hush',K1:'ch7',K2:'ch7',K3:'ch7',K4:'ch7',K5:'ch7',K6:'ch7',K7:'ch7',K8:'ch7',K9:'ch7',K10:'ch7',K11:'ch7',KB:'hush',KB2:'ch7',G1:'ch6',G2:'ch6',G3:'ch6',G4:'ch6',G5:'ch6',G6:'ch6',G7:'ch6',G8:'ch6',G9:'ch6',GB:'ch6',I1:'ch5',I2:'ch5',I3:'ch5',I4:'ch5',I5:'ch5',I6:'ch5',I7:'ch5',I8:'ch5',I9:'ch5',I7U:'hush',IB:'hush',M1:'ch4',M2:'ch4',M3:'ch4',M4:'ch4',M5:'ch4',M6:'ch4',T1:'ch3',T2:'ch3',T3:'ch3',T4:'ch3',D1:'ch2',D2:'ch2',D3:'ch2',old:'ch1',R1:'ch1',R2:'ch1',R3:'ch1',S1:'ch1',R4:'ch1',S2:'ch1',R5:'ch1',N1:'ch1',N2:'ch1',R6:'ch1',C1:'ch2',C2:'ch2',C3:'ch2',C4:'ch2',C5:'ch2'};
+const ROOM_TRACK={E12:'ch10',E11:'ch10',E10:'ch10',E9:'ch10',ES:'ch10',XS:'ch1',YS:'ch1',LS:'ch8',WS:'ch9',GS:'ch6',KS:'ch7',S3:'ch1',CS:'ch2',TS:'ch3',MS:'ch4',IS:'ch5',E8:'ch10',E7:'ch10',E6:'ch10',E5:'ch10',E1:'ch10',E2:'ch10',E3:'ch10',E4:'ch10',E0:'ch10',ED:'ch10',EA:'ch10',EB:'ch10',EC:'ch10',H1:'ch10',H2:'ch10',H3:'ch10',H4:'ch10',H5:'ch10',H6:'ch10',H7:'ch10',H8:'ch10',H9:'ch10',H10:'ch10',H11:'ch10',H12:'ch10',H13:'ch10',H14:'ch10',H15:'ch10',H16:'ch10',Y1:'ch1',Y2:'ch1',Y3:'ch1',Y4:'ch1',X1:'ch1',X2:'ch1',X3:'ch1',X4:'ch1',WB:'ch9',W1:'ch9',W2:'ch9',W3:'ch9',W4:'ch9',W5:'ch9',W6:'ch9',W7:'ch9',W8:'ch9',W9:'ch9',W10:'ch9',W11:'ch9',W12:'ch9',W13:'ch9',W14:'ch9',W15:'ch9',W16:'ch9',W17:'ch9',L1:'ch8',L2:'ch8',L3:'ch8',L4:'ch8',L5:'ch8',L6:'ch8',L7:'ch8',L8:'ch8',L9:'ch8',L10:'ch8',L11:'ch8',L12:'ch8',L13:'ch8',LB:'hush',K1:'ch7',K2:'ch7',K3:'ch7',K4:'ch7',K5:'ch7',K6:'ch7',K7:'ch7',K8:'ch7',K9:'ch7',K10:'ch7',K11:'ch7',KB:'hush',KB2:'ch7',G1:'ch6',G2:'ch6',G3:'ch6',G4:'ch6',G5:'ch6',G6:'ch6',G7:'ch6',G8:'ch6',G9:'ch6',GB:'ch6',I1:'ch5',I2:'ch5',I3:'ch5',I4:'ch5',I5:'ch5',I6:'ch5',I7:'ch5',I8:'ch5',I9:'ch5',I7U:'hush',IB:'hush',M1:'ch4',M2:'ch4',M3:'ch4',M4:'ch4',M5:'ch4',M6:'ch4',T1:'ch3',T2:'ch3',T3:'ch3',T4:'ch3',D1:'ch2',D2:'ch2',D3:'ch2',old:'ch1',R1:'ch1',R2:'ch1',R3:'ch1',S1:'ch1',R4:'ch1',S2:'ch1',R5:'ch1',N1:'ch1',N2:'ch1',R6:'ch1',C1:'ch2',C2:'ch2',C3:'ch2',C4:'ch2',C5:'ch2'};
 function roomTrack(id){if(id==='WB')return yb&&yb.active?'snowboss':'ch9';if(id==='LB')return sb&&sb.active?'swordboss':F.inkDone?'ch8':'hush';if(id==='KB2')return (kb&&kb.active)?'festboss':'ch7';if(id==='KB')return (kb&&kb.active)?'festboss':F.festDone?'ch7':'hush';if(id==='GB')return (tb&&!tb.dead&&!F.towerDone)?'clockboss':'ch6';if(id==='IB')return (ib&&!ib.dead&&!F.iceDone)?'boss2':'hush';if(id==='M7')return (dr&&!dr.dead&&!F.drillDone)?'boss':'ch4';if(id==='T5')return (gb&&!gb.dead&&!F.guideDone)?'boss':'ch3';if(id==='D4')return (mirror&&!mirror.dead&&!F.mirrorDone)?'boss':'ch2';if(id==='B1')return (!F.bossDone&&boss&&!boss.dead)?(boss.form===2?'boss2':'boss'):'ch1';return ROOM_TRACK[id]||'ch1';}
 function setMusic(key,force){
   pendingMusic=key;if(!AC)return;if(key===curKey&&!force)return;curKey=key;
@@ -6916,7 +7027,7 @@ function update(dt){
   if(nearNpc||nearPortal)nearMark=null;
   nearCarry=null;
   if(!nearNpc&&!nearPortal&&!nearMark&&!nearBoat&&carryT<=0&&level.id!=='WB'&&coldOn()&&p.grounded)for(const q of tlamps){if(q.on>0&&!q.carried&&Math.abs(q.cx-(p.x+p.w/2))<40&&Math.abs(q.g*TILE-(p.y+p.h))<12){nearCarry=q;break;}}
-  nearHand=null;if(!nearNpc&&!nearDT&&!nearGate&&!nearChore&&!nearPortal&&!nearMark&&!nearBoat){handNear();if(!nearHand)floeNear();}
+  nearHand=null;if(!nearNpc&&!nearDT&&!nearGate&&!nearChore&&!nearPortal&&!nearMark&&!nearBoat){handNear();if(!nearHand)floeNear();if(!nearHand)carryNear();}
   if(input.ip&&nearHand&&ctrl){input.ip=false;handAct();}
   nearLant=null;
   if(!nearHand&&!nearNpc&&!nearDT&&!nearGate&&!nearChore&&!nearPortal&&!nearMark&&!nearBoat&&!boatCanLeave()&&p.grounded&&!(boss&&boss.active&&!boss.dead))for(const L of lanterns){if(Math.abs(L.x+L.w/2-(p.x+p.w/2))<34&&Math.abs(L.g*TILE-(p.y+p.h))<14){nearLant=L;break;}}
@@ -7959,6 +8070,7 @@ const BRK_ROOMS={
   E6:[[24,'memshard',10,0,0],[37,'tackle',10,0,1]],
   E8:[[21,'frostreed',10,0,0],[40,'memshard',10,0,0]],
   E10:[[5,'frostreed',10,0,0],[28,'memshard',10,0,0],[44,'frostreed',10,0,0],[2,'tackle',10,0,1],[66,'snowbank',10,0,1]],
+  E12:[[6,'frostreed',10,0,0],[51,'memshard',10,0,0],[12,'snowbank',10,0,1],[34,'fence',10,0,1],[52,'snowbank',10,0,1]],
   E11:[[7,'frostreed',10,0,0],[48,'memshard',10,0,0],[2,'tackle',10,0,1],[11,'mooring',10,0,1],[45,'snowbank',10,0,1]],
   E9:[[4,'frostreed',10,0,0],[29,'memshard',10,0,0],[52,'frostreed',10,0,0],[1,'tackle',10,0,1],[63,'snowbank',10,0,1]]
 };
@@ -8643,6 +8755,8 @@ function drawProp(q){
   if(q.t==='slamp'){drawSceneLamp(q,x,gy);return;}
   if(q.t==='mlamp'){drawMLamp(q,x,gy);return;}
   if(q.t==='fprint'){drawFPrint(q,x,gy);return;}
+  if(q.t==='ruts'){drawRuts(q,x,gy);return;}
+  if(q.t==='coach'){drawCoach(q,x,gy);return;}
   if(q.t==='lpost'){drawLPost(q,x,gy);return;}
   if(q.t==='court'){drawCourt(q,x,gy);return;}
   if(q.t==='crowd'){drawCrowd(q,x,gy);return;}
@@ -9506,6 +9620,7 @@ function render(dt){
     else if(grav<0){ctx.save();ctx.translate(0,2*(p.y+p.h/2));ctx.scale(1,-1);drawPlayer(dt);ctx.restore();}
     else drawPlayer(dt);
     if(carryT>0)drawCarryLamp();
+    if(dcarry&&dcarry.held){ctx.save();ctx.translate(p.x+p.w/2,p.y+13);ctx.scale(-(p.face||1),1);drawScarfAt(0,0,.95,1.4);ctx.restore();} // E12：拿著那一天的圍巾
   }
   drawLightFX(dt);
   for(const q of parts){ctx.globalAlpha=Math.max(0,1-q.t/q.life);ctx.fillStyle=q.c;ctx.fillRect(q.x-1.5,q.y-1.5,3,3);}
