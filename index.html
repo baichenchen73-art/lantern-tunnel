@@ -735,7 +735,7 @@ body:not(.pc) #restartBtn{display:none}
           <button id="xRealmBtn" class="devOnly"><b>衝刺密境</b><span>測試：直接進入</span></button>
           <button id="yRealmBtn" class="devOnly"><b>二段跳密境</b><span>測試：直接進入</span></button>
           <button id="ch10TestBtn" class="devOnly"><b>最終章（製作中）</b><span>湖心</span></button>
-          <button id="ch10MirBtn" class="devOnly"><b>最終章新設計</b><span>岸邊 1～4 房＋中庭＋島一（3 房）＋島二（3 房）＋島三（2 房，製作中）</span></button>
+          <button id="ch10MirBtn" class="devOnly"><b>最終章新設計</b><span>岸邊 1～4 房＋中庭＋島一（3 房）＋島二（3 房）＋島三（3 房）</span></button>
         </div>
         <div class="actions"><button class="primary" id="closeJump">返回</button></div>
       </div>
@@ -928,11 +928,22 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-28.1';
+const GAME_VERSION='2026-12-29.0';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-29.0','最終章新設計：島三第三房「沒有寄出的信」，島三完成（第十章新設計 9 部分的第 6 部分完成）',[
+    '新增第十章島三第三房 E14「沒有寄出的信」（湖心的記憶 hm9「沒有寄出的信」）：「空著的位子」的右邊出口改接這一房；目前只能從封面測試捷徑「最終章新設計」進入，正式流程還停在第九章終點',
+    '現實的冰上散著三張信紙，字都被冰霜蓋住了；那一天，同一個地方有人站在湖邊的小桌子旁寫信——信上的字很清楚，可是信封上沒有寫名字',
+    '新玩法「用燈烤掉冰霜、對照那一句」：在那一天走到小桌子旁按「進入」讀那封信；回到現實，走到信紙旁按「進入」用燈把冰霜烤掉（看得到上面寫的那一句），三張開頭都很像、只差幾個字；找到和那一天的信「一個字也不差」的那一張，再按「進入」',
+    '對了 → 信紙一頁一頁飄到湖上，凍成一條路（只在現實），提燈的倒影第一次在這裡停下來等你；倒影收信的劇情與台詞照舊（從舊的「沒有地址的信」搬過來：帶著郵差的信就交給他，沒帶就是原本的對話）；選錯 → 「⋯⋯不是這一句。」冰霜爬回三張信紙（沒有懲罰）；還沒讀過那一天的信就選，只會提醒你先去讀',
+    '這一房找路：現實的入口那邊斷了 8 格（要切到那一天走過去）、那一天的湖中間斷了 8 格（要切回現實走過去）、右邊兩邊都斷了 8 格（要解開信紙才有路）；寫信的 ？？？ 兩邊說法不同（沒有洩漏身分）；現實裡有一隻回聲',
+    '在那一天的對岸拿到湖心的記憶「沒有寄出的信」＝島三完成：跳出「島上的記憶，都回來了。回中庭看看吧。」並存檔；中庭的 ？？？ 會說第三段話、中庭的畫面變化也會出現',
+    '照「更多可以打壞的場景」放了 5 個可打壞物件（現實：結霜的蘆葦、記憶冰片；那一天：漁具木箱、雪堆、繫船木樁）',
+    '這一房右邊出口回中庭第三道門；解開信紙會存進存檔（離開房間、讀檔回來，信紙鋪成的路還在）',
+    '封面測試捷徑「最終章新設計」的說明改成「島三（3 房）」',
+  ]],
   ['2026-12-28.1','最終章新設計：島三第二房「空著的位子」（第十章新設計 9 部分的第 6 部分・第二房）',[
     '新增第十章島三第二房 E13「空著的位子」（湖心的記憶 hm8「空著的位子」）：「天亮前」的右邊出口改接這一房；目前只能從封面測試捷徑「最終章新設計」進入，正式流程還停在第九章終點',
     '現實是一頂結了霜、塌了一角的空帳篷，長桌後面四張空椅子；桌上散著一只碗、一條灰藍色的圍巾、一把燈鉗',
@@ -3845,7 +3856,7 @@ const ROOMS={
   // 現實：結霜、塌了一角的空帳篷（c20～41）；長桌後四張空椅子（c25、29、33、37）；桌上散著碗、圍巾、燈鉗（c27、31、35）；入口那邊 c12～19 斷了
   // 那一天：帳篷裡點著燈、坐滿了人：位子 0 端著涼掉的湯、位子 1 放下燈鉗、位子 2 空著、位子 3 手上拿著要替「他」圍上的圍巾；帳篷右邊 c42～49 是冰湖
   // 在現實把東西放回各自的位子（level.dual.seats）：碗→0、燈鉗→1、圍巾→2（空著的位子）；放對 → trig[flag]、那張椅子亮起來、那一天的椅子上浮出 hm8
-  // 右出口暫時回中庭第三道門（E14 做好後改接 E14）
+  // 右出口接 E14「沒有寄出的信」（2026-12-29.0）
   E13:{mpos:[4032,-148],name:'空著的位子',W:52,H:12,
     dual:{style:'mix',th:[{dark:.75},{dark:.5}],
       alt:(r)=>{r(0,10,42,2);r(50,10,2,2);},
@@ -3864,7 +3875,29 @@ const ROOMS={
        real:[''],ill:['？？？：「旁邊那個位子，別坐。」','？？？：「那是留給他的。等他回來，要替他把圍巾圍上。」']}],
     events:[{id:'e13in',enter:true,steps:[{c:'wait',d:.3},{c:'cam',x:30*TILE,d:1},{c:'cap',t:'湖邊有一頂空帳篷。桌上的東西，散了一桌。'},{c:'cam',x:null,d:.5}]},
       {id:'e13gap',x:9*TILE,steps:[{c:'cap',t:'冰在這裡斷了。那一天，大家都是從這裡走進帳篷的。'}]}],
-    exits:[{s:'L',a:7,b:9,to:'E12',c:54.5,g:10,f:-1},{s:'R',a:7,b:9,to:'E5',c:58,g:10,f:-1}]},
+    exits:[{s:'L',a:7,b:9,to:'E12',c:54.5,g:10,f:-1},{s:'R',a:7,b:9,to:'E14',c:1.2,g:10,f:1}]},
+  // ── Z1 部分⑥ 第三房（2026-12-29.0）：島三「之後」——沒有寄出的信（hm9）──
+  // 現實：冰上散著三張被冰霜蓋住的信紙（c25、30、35）；入口那邊 c14～21 斷了；右邊 c42～49 是水
+  // 那一天：湖邊一張小桌子（c36），有人在寫信——信上的字清楚，信封沒有名字；湖中間 c24～31 斷了、右邊 c42～49 也是水
+  // 在那一天讀信（level.dual.letter），回現實用燈烤掉信紙上的冰霜，找出和那封信一字不差的那一句 → trig[flag]、
+  // 信紙凍成一條路（path，只加在現實）、倒影現身收信（照舊 H12 的劇情與台詞：H12_LETTER／H12_NOLETTER）；對岸（那一天）拿 hm9 ＝ 島三完成（trig.isle3）
+  E14:{mpos:[4084,-148],name:'沒有寄出的信',W:54,H:12,
+    dual:{style:'mix',th:[{dark:.78},{dark:.55}],
+      alt:(r)=>{r(0,10,24,2);r(32,10,10,2);r(50,10,4,2);},
+      letter:{flag:'e14read',desk:36,ans:1,path:[42,10,8],
+        pages:[[25,'「孩子：有一句話，我一直想寫給你。」'],[30,'「孩子：有一句話，我一直想親手交給你。」'],[35,'「孩子：有一句話，我一直不敢告訴你。」']],
+        read:['信紙上的字，寫得很清楚：','「孩子：有一句話，我一直想親手交給你。」','「⋯⋯可是每一次走到湖邊，我又走了回去。」','信封翻過來，收件人那裡，什麼也沒有寫。']},
+      hint:'那一天，有人在湖邊寫信。'},
+    build:(r)=>{r(0,10,14,2);r(22,10,20,2);r(50,10,4,2);},
+    spawns:[{t:'echo',c:46,r:6,wd:0}],lant:[],
+    props:[{t:'slamp',c:3,g:10,w:0},{t:'slamp',c:9,g:10,w:1},{t:'slamp',c:40,g:10,w:1},{t:'slamp',c:52,g:10,w:0},
+      {t:'lmem',c:51,g:10,id:'hm9',w:1},
+      {t:'dtalk',c:39,g:10,
+       real:['？？？：「信？我這裡沒有信。」','？？？：「⋯⋯湖上的冰，什麼也留不住。」'],
+       ill:['？？？：「這封信，我寫了又擦，擦了又寫。」','？？？：「只有中間那一句，一個字也沒有改過。」']}],
+    events:[{id:'e14in',enter:true,steps:[{c:'wait',d:.3},{c:'cam',x:30*TILE,d:1},{c:'cap',t:'冰上散著幾張信紙。字，都被冰霜蓋住了。'},{c:'cam',x:null,d:.5}]},
+      {id:'e14gap',x:10*TILE,steps:[{c:'cap',t:'冰在這裡斷了。那一天，湖邊還是好好的。'}]}],
+    exits:[{s:'L',a:7,b:9,to:'E13',c:50.5,g:10,f:-1},{s:'R',a:7,b:9,to:'E5',c:58,g:10,f:-1}]},
 };
 // 燈鍊設計（2026-12-11）：測試版的「崩落礦道」改成守燈人的 Boss 房（30×12 的圓形大洞窟；公開版照舊是掘燈者的長礦道）
 const LK_ART_ON=false; // 2026-12-15 啊一：取消美術替換，一律用公開版的畫法
@@ -4867,7 +4900,7 @@ function initMir(){
   choreStep=0;choreBad=0;nearChore=null;for(const q of props)if(q.t==='chore')q.done=0;
   mirLay=[A,B];mirCompose();if(level.dual)TT=dualTheme(0);crackT=new Map();crackBroken=[];nearGate=null;courtRise=trig.isle4Up?1:0;
   beamCells=[];beamSegs=[];beamLinger=[];if(level.dual&&level.dual.beam)beamApply(true);
-  chaseX=null;chaseWarm=0;chaseCells=[];initHand();initFloe();initCarry();initSeats();
+  chaseX=null;chaseWarm=0;chaseCells=[];initHand();initFloe();initCarry();initSeats();initLetter();
 }
 function mirCompose(){const L=level.mir?level.mir.L:H,A=mirLay[mirW];for(let j=0;j<H;j++)for(let i=0;i<W;i++)grid[j][i]=j<L?A[j][i]:0;}
 function mirBlocked(w){
@@ -4899,7 +4932,7 @@ function updateMir(dt){
   if(mirFx){mirFx.t+=dt;if(mirFx.t>.6)mirFx=null;}
   if(dualFx){dualFx.t+=dt;if(dualFx.t>DUAL_FX_T)dualFx=null;}
   if(!(level.mir||level.dual)||!mirLay)return;
-  if(level.dual){updateDTalk();updateIsGate(dt);updateChore(dt);updateBeam(dt);updateCrack(dt);updateChase(dt);updateHand(dt);updateFloe(dt);updateCarry(dt);updateSeats(dt);updateLPost(dt);updateE8();}
+  if(level.dual){updateDTalk();updateIsGate(dt);updateChore(dt);updateBeam(dt);updateCrack(dt);updateChase(dt);updateHand(dt);updateFloe(dt);updateCarry(dt);updateSeats(dt);updateLetter(dt);updateLPost(dt);updateE8();}
   if(level.dual){const hk='dualHint:'+level.id;if(!trig[hk]&&!cs&&mode==='play'){trig[hk]=true;flashHint(level.dual.hint,['bI'],7);}}
   else if(!trig.mirHint&&!cs&&mode==='play'){trig.mirHint=true;flashHint('湖面下的你，正看著你。按「翻面」，換到那一側。',['bI'],7);}
   for(const q of props){
@@ -5111,6 +5144,7 @@ function drawDualMix(){
   drawFloe();
   drawCarry();
   drawSeats();
+  drawLetter();
 }
 // 兩邊說法不同的人（試作）：現實裡是冷冷的灰影，那一天裡提著燈、帶著暖光
 let nearDT=null;
@@ -5258,6 +5292,7 @@ function handAct(){
   else if(nearHand==='paddle'||nearHand==='pull'||nearHand==='call'){floeAct(nearHand);}
   else if(nearHand==='take'||nearHand==='hang'){carryAct(nearHand);}
   else if(nearHand==='spick'||nearHand==='sput'){seatAct(nearHand);}
+  else if(nearHand==='lread'||nearHand==='lthaw'||nearHand==='lpick'){letterAct(nearHand);}
   else if(nearHand==='grab'){f.st='lead';f.say=1.6;sfx('lantern');rings.push({x:f.x,y:f.y-16,t:0,c:'255,214,170'});
     if(!trig.handGrab){trig.handGrab=true;flashHint('牽著那隻手走。別放開，也別跑到它前面。',[],5);}}
 }
@@ -5614,7 +5649,7 @@ function drawLPost(q,x,gy){
 // ── Z1 部分③（2026-12-09.1）：中庭 E5——冰鏡、四道冰門、等人的人們 ─────────────────────
 // courtStage()＝完成了幾座島（0～3）；三座都完成，第四道門才從冰鏡中間浮起
 // ISLE_TO：冰門通往哪裡（島做好之後在這裡填 {to,c,g}；還沒填的門是封著的）
-const ISLE_TO={1:{to:'E6',c:1.2,g:10},2:{to:'E9',c:1.2,g:10},3:{to:'E12',c:1.2,g:10}};// 島三（12-28.0 E12、12-28.1 E13；在 E14 拿到 hm9 才設 trig.isle3）// 島二（12-26.0 E9、12-27.0 E10、12-27.1 E11；在 E11 拿到 hm6 就設 trig.isle2）// 島一（12-10.0 E6、12-10.1 E7、E8）；在 E8 拿到 hm3 就設 trig.isle1
+const ISLE_TO={1:{to:'E6',c:1.2,g:10},2:{to:'E9',c:1.2,g:10},3:{to:'E12',c:1.2,g:10}};// 島三（12-28.0 E12、12-28.1 E13、12-29.0 E14；在 E14 拿到 hm9 就設 trig.isle3）// 島二（12-26.0 E9、12-27.0 E10、12-27.1 E11；在 E11 拿到 hm6 就設 trig.isle2）// 島一（12-10.0 E6、12-10.1 E7、E8）；在 E8 拿到 hm3 就設 trig.isle1
 const ISLE_SEALED={1:'冰門封著。門後，有人在叮嚀什麼。',2:'冰門封著。門後的冰，一直在裂。',3:'冰門封著。門後，有車輪壓過雪的聲音。',4:'冰門封著。門後，有人在喊一個名字。'};
 const ISLE_GX={};// 冰門的位置（畫燈路用）
 let nearGate=null,courtRise=0;
@@ -5820,8 +5855,83 @@ function drawRipple(q){
     glowAt(x,y,14,.25*(1-f),'255,226,180');});
   ctx.restore();
 }
+// ── Z1 部分⑥ 第三房（2026-12-29.0）：E14「沒有寄出的信」（level.dual.letter）──
+// 那一天：小桌子（desk）上一封信，按「進入」讀（trig.e14readL）；現實：三張被冰霜蓋住的信紙（pages），按「進入」用燈烤掉冰霜（約 1 秒），
+// 再按「進入」選「和那一天一字不差」的那一張（ans）：對 → trig[flag]、path 加在現實（格子 1）、倒影收信（H12_LETTER／H12_NOLETTER 照舊）；錯 → 冰霜回來
+let letS=null;
+function letD(){return level&&level.dual&&level.dual.letter;}
+function letPath(){const D=letD();const [c,g,n]=D.path;for(let i=c;i<c+n;i++){if(!mirLay[0][g][i])mirLay[0][g][i]=1;if(!mirLay[0][g+1][i])mirLay[0][g+1][i]=1;}}
+function initLetter(){letS=null;const D=letD();if(!D||!mirLay)return;const done=!!trig[D.flag];
+  letS={th:D.pages.map(()=>done?1:0),go:D.pages.map(()=>0),t:0,bad:0,fly:done?1:-1,near:-1};if(done){letPath();mirCompose();}}
+function letPX(i){return letD().pages[i][0]*TILE+16;}
+function updateLetter(dt){
+  const D=letD();if(!D||!letS)return;letS.t+=dt;if(letS.bad>0)letS.bad-=dt;
+  for(let i=0;i<letS.th.length;i++)if(letS.go[i]&&letS.th[i]<1){letS.th[i]=Math.min(1,letS.th[i]+dt/1.0);if(letS.th[i]>=1){letS.go[i]=0;
+    if(!cs){playCS([{c:'cap',t:'冰霜化開了。信紙上寫著：'},{c:'cap',t:D.pages[i][1]}],()=>{calmT=.4;});}}}
+  if(cs||trans)return;const px=p.x+p.w/2;
+  if(mirW===0&&!trig[D.flag]&&px>23*TILE&&px<38*TILE&&p.grounded&&!trig.e14pgT){trig.e14pgT=1;toast('信紙上的冰霜很厚。燈靠近一點，也許烤得化。');}
+  if(mirW===1&&px>32*TILE&&px<42*TILE&&p.grounded&&!trig.e14illT){trig.e14illT=1;toast('那一天，有人在湖邊的小桌子上寫信。');}
+}
+function letterNear(){
+  const D=letD();if(!D||!letS||cs||!p.grounded||trig[D.flag])return;const px=p.x+p.w/2,py=p.y+p.h;if(Math.abs(py-10*TILE)>14)return;
+  if(mirW===1){if(Math.abs(px-(D.desk*TILE+16))<34)nearHand='lread';return;}
+  for(let i=0;i<D.pages.length;i++)if(Math.abs(px-letPX(i))<28){if(letS.go[i])return;letS.near=i;nearHand=letS.th[i]>=1?'lpick':'lthaw';return;}
+}
+function letterAct(kd){
+  const D=letD(),i=letS.near;
+  if(kd==='lread'){sfx('ui');playCS(D.read.map(t=>({c:'cap',t})),()=>{calmT=.4;if(!trig.e14readL){trig.e14readL=1;flashHint('記住中間那一句。回到現在，冰霜底下也寫著什麼。',[],5);}});return;}
+  if(kd==='lthaw'){letS.go[i]=1;sfx('lantern');rings.push({x:letPX(i),y:10*TILE-8,t:0,c:'255,206,140'});return;}
+  if(kd==='lpick'){
+    if(!trig.e14readL){playCS([{c:'cap',t:'三張的開頭都一樣。⋯⋯哪一句，才是那封信上寫的？'},{c:'cap',t:'那一天的信，還沒有讀過。'}],()=>{calmT=.4;});return;}
+    if(i===D.ans){trig[D.flag]=1;letS.fly=0;letS.fly0=performance.now();sfx('lantern');burst(letPX(i),10*TILE-10,16,'#ffe6b0');rings.push({x:letPX(i),y:10*TILE-10,t:0,c:'255,226,170'});
+      letPath();mirCompose();buildTerrain();
+      playCS([{c:'cap',t:'冰霜底下的那一句，和那一天的信，一個字也不差。'},
+        {c:'cap',t:'信紙一頁一頁飄到湖上，凍成了一條路。'},
+        {c:'face',f:1},{c:'cam',x:38*TILE,d:.9},
+        {c:'actor',id:'guide',x:43*TILE,by:10*TILE,f:1,a:0},{c:'actorFade',id:'guide',to:1,d:1},
+        {c:'cap',t:'冰面上，提燈的倒影背對著你，看著湖心那點光。'},
+        {c:'walk',x:39.4*TILE},{c:'face',f:1},{c:'actor',id:'guide',f:-1},
+        {c:'talk',who:'guide',t:'你走得比我想的還快。'},
+        {c:'fn',fn:()=>F.letter?H12_LETTER:H12_NOLETTER},
+        {c:'talk',who:'guide',t:'前面的冰更薄了。剩下的路，要用你自己的燈照。'},
+        {c:'actor',id:'guide',f:1},{c:'actorWalk',id:'guide',x:53*TILE,spd:70},{c:'actorFade',id:'guide',to:0,d:1.2},
+        {c:'cam',x:null,d:.6}],()=>{calmT=.4;saveGame();});}
+    else{letS.bad=.8;sfx('rim');playCS([{c:'cap',t:'⋯⋯不是這一句。'},{c:'cap',t:'冰霜，又慢慢爬回了信紙上。'}],()=>{calmT=.4;letS.th=letS.th.map(()=>0);});}}
+}
+function drawLetPage(x,gy,th,warm,tilt){
+  ctx.save();ctx.translate(x,gy-3);ctx.rotate(tilt);ctx.strokeStyle='rgba(30,22,18,.85)';ctx.lineWidth=1.1;
+  ctx.fillStyle=warm?'#efe4cc':'#dfe6ee';ctx.fillRect(-11,-8,22,14);ctx.strokeRect(-11,-8,22,14);
+  ctx.strokeStyle='rgba(50,40,60,.55)';ctx.lineWidth=.8;ctx.beginPath();for(let k=0;k<3;k++){const y=-5+k*4;ctx.moveTo(-8,y);for(let xx=-8;xx<8;xx+=2)ctx.lineTo(xx+2,y+Math.sin(xx*1.7+k)*.7);}ctx.stroke();
+  if(th<1){ctx.globalAlpha=1-th;ctx.fillStyle='rgba(238,246,252,.95)';ctx.fillRect(-12,-9,24,16);ctx.strokeStyle='rgba(160,190,215,.9)';ctx.beginPath();
+    for(let k=0;k<5;k++){const a=k*1.25;ctx.moveTo(Math.cos(a)*2-3+k*1.5,Math.sin(a)*2-1);ctx.lineTo(Math.cos(a)*7-3+k*1.5,Math.sin(a)*6-1);}ctx.stroke();}
+  ctx.restore();
+}
+function drawLetter(){
+  const D=letD();if(!D||!letS)return;const gy=10*TILE,warm=mirW===1;
+  // 那一天：小桌子、信、空白的信封、桌上的燈
+  {const dx=D.desk*TILE+16;ctx.save();ctx.globalAlpha=warm?1:.18;ctx.strokeStyle='rgba(20,16,14,.9)';ctx.lineWidth=1.3;ctx.fillStyle='#7a5a40';
+    ctx.fillRect(dx-20,gy-26,40,5);ctx.strokeRect(dx-20,gy-26,40,5);ctx.fillRect(dx-17,gy-21,3,21);ctx.fillRect(dx+14,gy-21,3,21);
+    ctx.fillStyle='#efe4cc';ctx.save();ctx.translate(dx-6,gy-28);ctx.rotate(-.08);ctx.fillRect(-9,-3,18,3);ctx.strokeRect(-9,-3,18,3);ctx.restore();
+    ctx.fillStyle='#e8dcc0';ctx.fillRect(dx+3,gy-31,12,5);ctx.strokeRect(dx+3,gy-31,12,5);
+    if(warm){ctx.save();ctx.translate(dx+15,gy-38);ctx.scale(.4,.4);drawLampFig(0,0,Math.sin(clock*1.6)*.06,1.2);ctx.restore();glowAt(dx+15,gy-40,30,.35,'255,206,140');}
+    ctx.restore();}
+  // 現實：三張信紙（被冰霜蓋住）；解開後飄到湖上
+  if(letS.fly>=0&&letS.fly<1)letS.fly=letS.fly0?Math.min(1,(performance.now()-letS.fly0)/1600):1; // 信紙飄到湖上（劇情播放時也要動，所以用真實時間）
+  if(!warm||letS.fly>=0){for(let i=0;i<D.pages.length;i++){let x=letPX(i),y=gy,a=warm?.2:1;
+      if(letS.fly>=0){const f=letS.fly,tx=(D.path[0]+1.5+i*2.5)*TILE,ty=gy+2;x+=(tx-x)*f;y=gy-Math.sin(f*Math.PI)*60*(1-f*.3)+(ty-gy)*f;}
+      ctx.save();ctx.globalAlpha=a;if(letS.bad>0)ctx.translate(Math.sin(letS.bad*50)*2,0);drawLetPage(x,y,letS.th[i],false,(i-1)*.15+(letS.fly>=0?Math.sin(clock*2+i)*.05:0));
+      if(letS.go[i])glowAt(x,y-10,24,.5,"255,190,120");
+      ctx.restore();}}
+  // 解開後，現實那條路上的信紙紋
+  if(trig[D.flag]&&!warm){ctx.save();ctx.fillStyle='rgba(239,228,204,.35)';for(let k=0;k<D.path[2];k++){const x=(D.path[0]+k)*TILE;ctx.fillRect(x+4,gy+3,TILE-8,3);}ctx.restore();}
+  if(!cs&&(nearHand==='lread'||nearHand==='lthaw'||nearHand==='lpick')){
+    const x=nearHand==='lread'?D.desk*TILE+16:letPX(letS.near),t=nearHand==='lread'?'按「進入」讀信':nearHand==='lthaw'?'按「進入」用燈烤一烤':'按「進入」就是這一句';
+    ctx.save();ctx.textAlign='center';ctx.font='11px "Noto Serif TC","Songti TC",serif';ctx.fillStyle='rgba(255,226,170,.9)';ctx.fillText(pcText(t),x,gy+16);
+    if(nearHand==='lpick'){ctx.font='12px "Noto Serif TC","Songti TC",serif';ctx.fillStyle='rgba(240,236,226,.95)';ctx.fillText(D.pages[letS.near][1],x,gy-40);}ctx.restore();}
+}
 function updateE8(){if(level.id==='E8'&&trig['lm:hm3']&&!trig.isle1&&!cs){trig.isle1=1;toast('島上的記憶，都回來了。回中庭看看吧。');saveGame();}
-  if(level.id==='E11'&&trig['lm:hm6']&&!trig.isle2&&!cs){trig.isle2=1;toast('島上的記憶，都回來了。回中庭看看吧。');saveGame();}}
+  if(level.id==='E11'&&trig['lm:hm6']&&!trig.isle2&&!cs){trig.isle2=1;toast('島上的記憶，都回來了。回中庭看看吧。');saveGame();}
+  if(level.id==='E14'&&trig['lm:hm9']&&!trig.isle3&&!cs){trig.isle3=1;toast('島上的記憶，都回來了。回中庭看看吧。');saveGame();}}
 // 冰鏡（現實）／踩平的雪地圓圈（那一天）＋遠處四座島的影子＋完成的島亮起的燈路
 function drawCourt(q,x,gy){
   const cx=x+16,real=mirW===0,st=courtStage(),RX=4.2*TILE;
@@ -6605,7 +6715,7 @@ const TRACKS={
   swamp:{root:47,sc:[0,3,5,6,7,10],bpm:50,pad:[[0,6,15],[-1,6,12]],mel:.14,oct:0,filt:600,sub:true,drip:true},
   heart:{root:55,sc:[0,2,4,7,9],bpm:56,pad:[[0,4,7,14],[-3,4,9,12],[5,9,12,16]],mel:.4,oct:1,filt:1300}
 };
-const ROOM_TRACK={E13:'ch10',E12:'ch10',E11:'ch10',E10:'ch10',E9:'ch10',ES:'ch10',XS:'ch1',YS:'ch1',LS:'ch8',WS:'ch9',GS:'ch6',KS:'ch7',S3:'ch1',CS:'ch2',TS:'ch3',MS:'ch4',IS:'ch5',E8:'ch10',E7:'ch10',E6:'ch10',E5:'ch10',E1:'ch10',E2:'ch10',E3:'ch10',E4:'ch10',E0:'ch10',ED:'ch10',EA:'ch10',EB:'ch10',EC:'ch10',H1:'ch10',H2:'ch10',H3:'ch10',H4:'ch10',H5:'ch10',H6:'ch10',H7:'ch10',H8:'ch10',H9:'ch10',H10:'ch10',H11:'ch10',H12:'ch10',H13:'ch10',H14:'ch10',H15:'ch10',H16:'ch10',Y1:'ch1',Y2:'ch1',Y3:'ch1',Y4:'ch1',X1:'ch1',X2:'ch1',X3:'ch1',X4:'ch1',WB:'ch9',W1:'ch9',W2:'ch9',W3:'ch9',W4:'ch9',W5:'ch9',W6:'ch9',W7:'ch9',W8:'ch9',W9:'ch9',W10:'ch9',W11:'ch9',W12:'ch9',W13:'ch9',W14:'ch9',W15:'ch9',W16:'ch9',W17:'ch9',L1:'ch8',L2:'ch8',L3:'ch8',L4:'ch8',L5:'ch8',L6:'ch8',L7:'ch8',L8:'ch8',L9:'ch8',L10:'ch8',L11:'ch8',L12:'ch8',L13:'ch8',LB:'hush',K1:'ch7',K2:'ch7',K3:'ch7',K4:'ch7',K5:'ch7',K6:'ch7',K7:'ch7',K8:'ch7',K9:'ch7',K10:'ch7',K11:'ch7',KB:'hush',KB2:'ch7',G1:'ch6',G2:'ch6',G3:'ch6',G4:'ch6',G5:'ch6',G6:'ch6',G7:'ch6',G8:'ch6',G9:'ch6',GB:'ch6',I1:'ch5',I2:'ch5',I3:'ch5',I4:'ch5',I5:'ch5',I6:'ch5',I7:'ch5',I8:'ch5',I9:'ch5',I7U:'hush',IB:'hush',M1:'ch4',M2:'ch4',M3:'ch4',M4:'ch4',M5:'ch4',M6:'ch4',T1:'ch3',T2:'ch3',T3:'ch3',T4:'ch3',D1:'ch2',D2:'ch2',D3:'ch2',old:'ch1',R1:'ch1',R2:'ch1',R3:'ch1',S1:'ch1',R4:'ch1',S2:'ch1',R5:'ch1',N1:'ch1',N2:'ch1',R6:'ch1',C1:'ch2',C2:'ch2',C3:'ch2',C4:'ch2',C5:'ch2'};
+const ROOM_TRACK={E14:'ch10',E13:'ch10',E12:'ch10',E11:'ch10',E10:'ch10',E9:'ch10',ES:'ch10',XS:'ch1',YS:'ch1',LS:'ch8',WS:'ch9',GS:'ch6',KS:'ch7',S3:'ch1',CS:'ch2',TS:'ch3',MS:'ch4',IS:'ch5',E8:'ch10',E7:'ch10',E6:'ch10',E5:'ch10',E1:'ch10',E2:'ch10',E3:'ch10',E4:'ch10',E0:'ch10',ED:'ch10',EA:'ch10',EB:'ch10',EC:'ch10',H1:'ch10',H2:'ch10',H3:'ch10',H4:'ch10',H5:'ch10',H6:'ch10',H7:'ch10',H8:'ch10',H9:'ch10',H10:'ch10',H11:'ch10',H12:'ch10',H13:'ch10',H14:'ch10',H15:'ch10',H16:'ch10',Y1:'ch1',Y2:'ch1',Y3:'ch1',Y4:'ch1',X1:'ch1',X2:'ch1',X3:'ch1',X4:'ch1',WB:'ch9',W1:'ch9',W2:'ch9',W3:'ch9',W4:'ch9',W5:'ch9',W6:'ch9',W7:'ch9',W8:'ch9',W9:'ch9',W10:'ch9',W11:'ch9',W12:'ch9',W13:'ch9',W14:'ch9',W15:'ch9',W16:'ch9',W17:'ch9',L1:'ch8',L2:'ch8',L3:'ch8',L4:'ch8',L5:'ch8',L6:'ch8',L7:'ch8',L8:'ch8',L9:'ch8',L10:'ch8',L11:'ch8',L12:'ch8',L13:'ch8',LB:'hush',K1:'ch7',K2:'ch7',K3:'ch7',K4:'ch7',K5:'ch7',K6:'ch7',K7:'ch7',K8:'ch7',K9:'ch7',K10:'ch7',K11:'ch7',KB:'hush',KB2:'ch7',G1:'ch6',G2:'ch6',G3:'ch6',G4:'ch6',G5:'ch6',G6:'ch6',G7:'ch6',G8:'ch6',G9:'ch6',GB:'ch6',I1:'ch5',I2:'ch5',I3:'ch5',I4:'ch5',I5:'ch5',I6:'ch5',I7:'ch5',I8:'ch5',I9:'ch5',I7U:'hush',IB:'hush',M1:'ch4',M2:'ch4',M3:'ch4',M4:'ch4',M5:'ch4',M6:'ch4',T1:'ch3',T2:'ch3',T3:'ch3',T4:'ch3',D1:'ch2',D2:'ch2',D3:'ch2',old:'ch1',R1:'ch1',R2:'ch1',R3:'ch1',S1:'ch1',R4:'ch1',S2:'ch1',R5:'ch1',N1:'ch1',N2:'ch1',R6:'ch1',C1:'ch2',C2:'ch2',C3:'ch2',C4:'ch2',C5:'ch2'};
 function roomTrack(id){if(id==='WB')return yb&&yb.active?'snowboss':'ch9';if(id==='LB')return sb&&sb.active?'swordboss':F.inkDone?'ch8':'hush';if(id==='KB2')return (kb&&kb.active)?'festboss':'ch7';if(id==='KB')return (kb&&kb.active)?'festboss':F.festDone?'ch7':'hush';if(id==='GB')return (tb&&!tb.dead&&!F.towerDone)?'clockboss':'ch6';if(id==='IB')return (ib&&!ib.dead&&!F.iceDone)?'boss2':'hush';if(id==='M7')return (dr&&!dr.dead&&!F.drillDone)?'boss':'ch4';if(id==='T5')return (gb&&!gb.dead&&!F.guideDone)?'boss':'ch3';if(id==='D4')return (mirror&&!mirror.dead&&!F.mirrorDone)?'boss':'ch2';if(id==='B1')return (!F.bossDone&&boss&&!boss.dead)?(boss.form===2?'boss2':'boss'):'ch1';return ROOM_TRACK[id]||'ch1';}
 function setMusic(key,force){
   pendingMusic=key;if(!AC)return;if(key===curKey&&!force)return;curKey=key;
@@ -7166,7 +7276,7 @@ function update(dt){
   if(nearNpc||nearPortal)nearMark=null;
   nearCarry=null;
   if(!nearNpc&&!nearPortal&&!nearMark&&!nearBoat&&carryT<=0&&level.id!=='WB'&&coldOn()&&p.grounded)for(const q of tlamps){if(q.on>0&&!q.carried&&Math.abs(q.cx-(p.x+p.w/2))<40&&Math.abs(q.g*TILE-(p.y+p.h))<12){nearCarry=q;break;}}
-  nearHand=null;if(!nearNpc&&!nearDT&&!nearGate&&!nearChore&&!nearPortal&&!nearMark&&!nearBoat){handNear();if(!nearHand)floeNear();if(!nearHand)carryNear();if(!nearHand)seatNear();}
+  nearHand=null;if(!nearNpc&&!nearDT&&!nearGate&&!nearChore&&!nearPortal&&!nearMark&&!nearBoat){handNear();if(!nearHand)floeNear();if(!nearHand)carryNear();if(!nearHand)seatNear();if(!nearHand)letterNear();}
   if(input.ip&&nearHand&&ctrl){input.ip=false;handAct();}
   nearLant=null;
   if(!nearHand&&!nearNpc&&!nearDT&&!nearGate&&!nearChore&&!nearPortal&&!nearMark&&!nearBoat&&!boatCanLeave()&&p.grounded&&!(boss&&boss.active&&!boss.dead))for(const L of lanterns){if(Math.abs(L.x+L.w/2-(p.x+p.w/2))<34&&Math.abs(L.g*TILE-(p.y+p.h))<14){nearLant=L;break;}}
@@ -8209,6 +8319,7 @@ const BRK_ROOMS={
   E6:[[24,'memshard',10,0,0],[37,'tackle',10,0,1]],
   E8:[[21,'frostreed',10,0,0],[40,'memshard',10,0,0]],
   E10:[[5,'frostreed',10,0,0],[28,'memshard',10,0,0],[44,'frostreed',10,0,0],[2,'tackle',10,0,1],[66,'snowbank',10,0,1]],
+  E14:[[6,'frostreed',10,0,0],[23,'memshard',10,0,0],[3,'tackle',10,0,1],[18,'snowbank',10,0,1],[33,'mooring',10,0,1]],
   E13:[[6,'frostreed',10,0,0],[44,'frostreed',10,0,0],[48,'memshard',10,0,0],[3,'tackle',10,0,1],[16,'snowbank',10,0,1]],
   E12:[[6,'frostreed',10,0,0],[51,'memshard',10,0,0],[12,'snowbank',10,0,1],[34,'fence',10,0,1],[52,'snowbank',10,0,1]],
   E11:[[7,'frostreed',10,0,0],[48,'memshard',10,0,0],[2,'tackle',10,0,1],[11,'mooring',10,0,1],[45,'snowbank',10,0,1]],
