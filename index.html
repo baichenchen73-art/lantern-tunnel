@@ -735,7 +735,7 @@ body:not(.pc) #restartBtn{display:none}
           <button id="xRealmBtn" class="devOnly"><b>衝刺密境</b><span>測試：直接進入</span></button>
           <button id="yRealmBtn" class="devOnly"><b>二段跳密境</b><span>測試：直接進入</span></button>
           <button id="ch10TestBtn" class="devOnly"><b>最終章（製作中）</b><span>湖心</span></button>
-          <button id="ch10MirBtn" class="devOnly"><b>最終章新設計</b><span>岸邊 1～4 房＋中庭＋島一（3 房）＋島二（3 房）＋島三（3 房）＋島四（2 房，製作中）</span></button>
+          <button id="ch10MirBtn" class="devOnly"><b>最終章新設計</b><span>岸邊 1～4 房＋中庭＋島一（3 房）＋島二（3 房）＋島三（3 房）＋島四（3 房，製作中）</span></button>
         </div>
         <div class="actions"><button class="primary" id="closeJump">返回</button></div>
       </div>
@@ -928,11 +928,21 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-30.0';
+const GAME_VERSION='2026-12-30.1';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-30.1','最終章新設計：島四第三房「兩盞燈」——倒影揭曉（第十章新設計 9 部分的第 7 部分・第三房）',[
+    '新增第十章島四第三房 E17「兩盞燈」：「最後一段薄冰」的右邊出口改接這一房；目前只能從封面測試捷徑「最終章新設計」進入，正式流程不變',
+    '現實：冰上只有你一盞燈，中間斷了 8 格；那一天：往湖心的路一直連著，提燈的倒影提著另一盞燈站在湖中間（在現實裡只看得到很淡的影子）',
+    '走到湖中間就是倒影揭曉：劇情與台詞和原本的「兩盞燈」完全一樣（有把郵差的信交給倒影時，信會在這裡打開）；在現實走到那裡，會先切到那一天再開始',
+    '兩盞燈碰在一起的那一刻，現實和那一天的地形同時畫成實心，說完話再慢慢退回去（只在這段劇情裡，不能操作）',
+    '揭曉之後倒影往右走、淡出；那一天的冰在前面斷了 8 格，要切回現實才走得到右邊出口（暫時回到中庭第四道冰門，湖心做好再接）',
+    '劇情事件可以設定「只在某一邊才觸發」（這一房的兩句提示用到）',
+    '放了 6 個可以打壞的東西（現實 3 個、那一天 3 個）',
+    '封面「最終章新設計」的說明改成「島四（3 房，製作中）」',
+  ]],
   ['2026-12-30.0','最終章新設計：島四第二房「最後一段薄冰」（第十章新設計 9 部分的第 7 部分・第二房）',[
     '新增第十章島四第二房 E16「最後一段薄冰」（湖心的記憶 hm11「燈罩上的名字」）：「又結冰的傍晚」的右邊出口改接這一房；目前只能從封面測試捷徑「最終章新設計」進入，正式流程還停在第九章終點',
     '這一房是第十章學過的切換用法的「總複習」，分成五段，每一段要用不同的方法過去',
@@ -3959,7 +3969,52 @@ const ROOMS={
     events:[{id:'e16in',enter:true,steps:[{c:'wait',d:.3},{c:'cam',x:24*TILE,d:1},{c:'cap',t:'冰薄得像一層紙。回聲擠在燈光外面，一句一句地喊。'},{c:'cam',x:null,d:.6},{c:'say',t:'⋯⋯快到了。'}]},
       {id:'e16hole',x:7*TILE,steps:[{c:'cap',t:'冰上有一個洞。那一天，這裡還有一層薄冰——和很大的風。'}]},
       {id:'e16last',x:55*TILE,steps:[{c:'cap',t:'最後一段薄冰。那一天，冰從這裡開始裂。'}]}],
-    exits:[{s:'L',a:7,b:9,to:'E15',c:60,g:10,f:-1},{s:'R',a:7,b:9,to:'E5',c:46,g:10,f:-1}]},
+    exits:[{s:'L',a:7,b:9,to:'E15',c:60,g:10,f:-1},{s:'R',a:7,b:9,to:'E17',c:1.2,g:10,f:1}]},
+  // ── Z1 部分⑦ 第三房（2026-12-30.1）：島四「兩盞燈」——倒影揭曉（劇情與台詞照舊 H15）──
+  // 現實＝只有你一盞燈（c14～21 斷 8 格）；那一天＝路一直通到湖中間，提燈的倒影提著另一盞燈站在 c30（c36～43 斷 8 格）
+  // 走到 c23 以後揭曉（在現實走到也會先切到那一天）；兩盞燈碰在一起的那一刻，兩邊的地形同時畫成實心（dualBoth，只在演出中）
+  E17:{mpos:[4094,-204],name:'兩盞燈',W:50,H:12,
+    dual:{style:'mix',th:[{dark:.82},{dark:.62}],
+      alt:(r)=>{r(0,10,36,2);r(44,10,6,2);},
+      hint:'湖的正中央，有人提著燈在等。'},
+    build:(r)=>{r(0,10,14,2);r(22,10,28,2);},
+    spawns:[],lant:[],
+    props:[{t:'slamp',c:3,g:10,w:0},{t:'slamp',c:2,g:10,w:1},{t:'slamp',c:46,g:10,w:0},{t:'slamp',c:47,g:10,w:1}],
+    events:[{id:'e17in',enter:true,steps:[{c:'wait',d:.3},{c:'cap',t:'冰上很安靜。只有你一盞燈的光。'},
+      {c:'cam',x:30*TILE,d:1},{c:'cap',t:'冰面的另一邊，亮著一點光——和你的燈，一模一樣。'},{c:'cam',x:null,d:.6}]},
+      {id:'e17hole',x:10*TILE,w:0,steps:[{c:'cap',t:'冰在這裡斷了。那一天，往湖心的路還連著。'}]},
+      {id:'e17reveal',x:23*TILE,steps:[
+        {c:'fn',fn:()=>{if(mirW!==1&&mirLay){dualFlip();mirCd=0;}return null;}},
+        {c:'face',f:1},{c:'cam',x:28*TILE,d:1},
+        {c:'actor',id:'guide',x:30*TILE,by:10*TILE,f:-1,a:1},
+        {c:'cap',t:'湖的正中央。倒影提著燈站在那裡，像是等了很久。'},
+        {c:'walk',x:27.9*TILE},{c:'face',f:1},
+        {c:'talk',who:'guide',t:'你來了。'},
+        {c:'talk',who:'me',t:'你到底是誰？為什麼你的燈，和我的一模一樣？'},
+        {c:'talk',who:'guide',t:'把燈舉起來。靠近一點。'},
+        {c:'fn',fn:()=>{F.revealed=true;story.choices.reveal=true;dualBothT=1;try{rings.push({x:29.4*TILE,y:10*TILE-30,t:0,c:'255,226,170'});burst(29.4*TILE,10*TILE-30,24,'#fff0c8');sfx('lantern');}catch(e){}return null;}},
+        {c:'cap',t:'兩盞燈碰在一起。光疊起來的那一刻，冰底下所有的記憶一起亮了。'},
+        {c:'cap',t:'倒影的臉，第一次被照清楚——是另一個學徒。還是那天傍晚的樣子。'},
+        {c:'talk',who:'me',t:'⋯⋯是你。那天，和我比賽的⋯⋯'},
+        {c:'talk',who:'guide',t:'我是你記得的他。停在那天傍晚，一直沒有長大的他。'},
+        {c:'talk',who:'me',t:'水裡推我上去的那隻手⋯⋯是你的。'},
+        {c:'talk',who:'me',t:'我一直以為，你是為了救我才⋯⋯'},
+        {c:'talk',who:'guide',t:'他沒有死。'},
+        {c:'cap',t:'湖面很安靜。安靜得聽得見燈芯在燒。'},
+        {c:'talk',who:'guide',t:'他也被撈上了岸。天亮前，坐著馬車離開了鎮上。'},
+        {c:'talk',who:'guide',t:'車窗裡那點朝著湖的燈光，就是他的燈。'},
+        {c:'talk',who:'me',t:'那為什麼⋯⋯從來沒有人告訴我？'},
+        {c:'fn',fn:()=>F.letterGiven?H15_LETTER:H15_NOLETTER},
+        {c:'talk',who:'guide',t:'地道裡的我，是你放不下的那句「都是我害的」。'},
+        {c:'talk',who:'guide',t:'是你自己，一直回來這裡找他。'},
+        {c:'talk',who:'guide',t:'你的燈和我的燈，本來就是一對。你每想起一段，燈就回應你一次。'},
+        {c:'talk',who:'guide',t:'湖心最深的地方，有人一直不肯說。去問他吧。'},
+        {c:'talk',who:'guide',t:'最後那段路，我在那裡等你。'},
+        {c:'fn',fn:()=>{dualBothT=0;return null;}},
+        {c:'actor',id:'guide',f:1},{c:'actorWalk',id:'guide',x:35*TILE,spd:70},{c:'actorFade',id:'guide',to:0,d:1.2},
+        {c:'cam',x:null,d:.6},{c:'fn',fn:()=>{saveGame();return null;}},{c:'say',t:'⋯⋯他還活著。'}]},
+      {id:'e17back',x:32*TILE,w:1,steps:[{c:'cap',t:'那一天的冰，在前面斷了。回到現在吧。'}]}],
+    exits:[{s:'L',a:7,b:9,to:'E16',c:70,g:10,f:-1},{s:'R',a:7,b:9,to:'E5',c:46,g:10,f:-1}]},
 };
 // 燈鍊設計（2026-12-11）：測試版的「崩落礦道」改成守燈人的 Boss 房（30×12 的圓形大洞窟；公開版照舊是掘燈者的長礦道）
 const LK_ART_ON=false; // 2026-12-15 啊一：取消美術替換，一律用公開版的畫法
@@ -4949,7 +5004,7 @@ function startMirTest(){
 // 第三章「倒過來的小鎮」是重力翻轉；這裡是「換一個世界」，兩者不同
 const MIR_CD=.6;let mirRefCv=null,mirW=0,mirLay=null,mirCd=0,mirFx=null,mirFailT=0;
 function initMir(){
-  handOn=false;handLamp=null;handFig=null;nearHand=null;floe=null;mirW=0;mirCd=0;mirFx=null;mirFailT=0;mirLay=null;dualFx=null;dualOtherCv=null;dualSketchCv=null;dualBleedCv=null;const M=level.mir||level.dual;if(!M)return;
+  dualBoth=0;dualBothT=0;handOn=false;handLamp=null;handFig=null;nearHand=null;floe=null;mirW=0;mirCd=0;mirFx=null;mirFailT=0;mirLay=null;dualFx=null;dualOtherCv=null;dualSketchCv=null;dualBleedCv=null;const M=level.mir||level.dual;if(!M)return;
   const L=level.mir?M.L:H;
   const A=grid.slice(0,L).map(r=>r.slice());
   const B=Array.from({length:L},()=>new Array(W).fill(0));
@@ -5014,7 +5069,7 @@ function updateMir(dt){
 //   lamp＝燈裡的那一邊：只有提燈照到的圓圈裡看得到另一邊；切換時，燈光圈漫開到整個畫面
 //   page＝紙的背面：另一邊像紙背透過來的淡墨；切換時，整個畫面像翻一頁紙
 // 規則和鏡湖翻面一樣：位置與重力不變、會卡在地形裡就不能切換、約 0.6 秒冷卻
-const DUAL_FX_T=.9;let dualFx=null,dualOtherCv=null,dualSketchCv=null,dualBleedCv=null,dualBusy=false,dualSnap=null,dualGrain=null;
+const DUAL_FX_T=.9;let dualBoth=0,dualBothT=0,dualFx=null,dualOtherCv=null,dualSketchCv=null,dualBleedCv=null,dualBusy=false,dualSnap=null,dualGrain=null;
 function buildDualTerrain(){
   dualBusy=true;const g0=grid,T0=TT;
   const mk=w=>{grid=mirLay[w].map(r=>r.slice());TT=DUAL_T(w);buildTerrain();return [terrainCv,glowBits];};
@@ -5208,7 +5263,11 @@ function drawDualMix(){
   drawSeats();
   drawLetter();
   drawDuo();
+  drawE17();
 }
+// 2026-12-30.1：E17 揭曉前，提燈的倒影提著燈站在那一天的 c30（現實裡只看得到很淡的影子）
+function drawE17(){if(!level||level.id!=='E17'||trig.e17reveal)return;const x=30*TILE,by=10*TILE,warm=mirW===1;
+  ctx.save();ctx.globalAlpha=warm?1:.22;if(warm){glowAt(x,by-30,40,.5,'255,214,160');lights.push({x,y:by-30,r:100,s:.75,c:'255,214,160',g:.16});}drawGuide(x,by,-1,warm);ctx.restore();}
 // 兩邊說法不同的人（試作）：現實裡是冷冷的灰影，那一天裡提著燈、帶著暖光
 let nearDT=null;
 function drawDTalk(q){
@@ -6860,7 +6919,7 @@ const TRACKS={
   swamp:{root:47,sc:[0,3,5,6,7,10],bpm:50,pad:[[0,6,15],[-1,6,12]],mel:.14,oct:0,filt:600,sub:true,drip:true},
   heart:{root:55,sc:[0,2,4,7,9],bpm:56,pad:[[0,4,7,14],[-3,4,9,12],[5,9,12,16]],mel:.4,oct:1,filt:1300}
 };
-const ROOM_TRACK={E16:'ch10',E15:'ch10',E14:'ch10',E13:'ch10',E12:'ch10',E11:'ch10',E10:'ch10',E9:'ch10',ES:'ch10',XS:'ch1',YS:'ch1',LS:'ch8',WS:'ch9',GS:'ch6',KS:'ch7',S3:'ch1',CS:'ch2',TS:'ch3',MS:'ch4',IS:'ch5',E8:'ch10',E7:'ch10',E6:'ch10',E5:'ch10',E1:'ch10',E2:'ch10',E3:'ch10',E4:'ch10',E0:'ch10',ED:'ch10',EA:'ch10',EB:'ch10',EC:'ch10',H1:'ch10',H2:'ch10',H3:'ch10',H4:'ch10',H5:'ch10',H6:'ch10',H7:'ch10',H8:'ch10',H9:'ch10',H10:'ch10',H11:'ch10',H12:'ch10',H13:'ch10',H14:'ch10',H15:'ch10',H16:'ch10',Y1:'ch1',Y2:'ch1',Y3:'ch1',Y4:'ch1',X1:'ch1',X2:'ch1',X3:'ch1',X4:'ch1',WB:'ch9',W1:'ch9',W2:'ch9',W3:'ch9',W4:'ch9',W5:'ch9',W6:'ch9',W7:'ch9',W8:'ch9',W9:'ch9',W10:'ch9',W11:'ch9',W12:'ch9',W13:'ch9',W14:'ch9',W15:'ch9',W16:'ch9',W17:'ch9',L1:'ch8',L2:'ch8',L3:'ch8',L4:'ch8',L5:'ch8',L6:'ch8',L7:'ch8',L8:'ch8',L9:'ch8',L10:'ch8',L11:'ch8',L12:'ch8',L13:'ch8',LB:'hush',K1:'ch7',K2:'ch7',K3:'ch7',K4:'ch7',K5:'ch7',K6:'ch7',K7:'ch7',K8:'ch7',K9:'ch7',K10:'ch7',K11:'ch7',KB:'hush',KB2:'ch7',G1:'ch6',G2:'ch6',G3:'ch6',G4:'ch6',G5:'ch6',G6:'ch6',G7:'ch6',G8:'ch6',G9:'ch6',GB:'ch6',I1:'ch5',I2:'ch5',I3:'ch5',I4:'ch5',I5:'ch5',I6:'ch5',I7:'ch5',I8:'ch5',I9:'ch5',I7U:'hush',IB:'hush',M1:'ch4',M2:'ch4',M3:'ch4',M4:'ch4',M5:'ch4',M6:'ch4',T1:'ch3',T2:'ch3',T3:'ch3',T4:'ch3',D1:'ch2',D2:'ch2',D3:'ch2',old:'ch1',R1:'ch1',R2:'ch1',R3:'ch1',S1:'ch1',R4:'ch1',S2:'ch1',R5:'ch1',N1:'ch1',N2:'ch1',R6:'ch1',C1:'ch2',C2:'ch2',C3:'ch2',C4:'ch2',C5:'ch2'};
+const ROOM_TRACK={E17:'ch10',E16:'ch10',E15:'ch10',E14:'ch10',E13:'ch10',E12:'ch10',E11:'ch10',E10:'ch10',E9:'ch10',ES:'ch10',XS:'ch1',YS:'ch1',LS:'ch8',WS:'ch9',GS:'ch6',KS:'ch7',S3:'ch1',CS:'ch2',TS:'ch3',MS:'ch4',IS:'ch5',E8:'ch10',E7:'ch10',E6:'ch10',E5:'ch10',E1:'ch10',E2:'ch10',E3:'ch10',E4:'ch10',E0:'ch10',ED:'ch10',EA:'ch10',EB:'ch10',EC:'ch10',H1:'ch10',H2:'ch10',H3:'ch10',H4:'ch10',H5:'ch10',H6:'ch10',H7:'ch10',H8:'ch10',H9:'ch10',H10:'ch10',H11:'ch10',H12:'ch10',H13:'ch10',H14:'ch10',H15:'ch10',H16:'ch10',Y1:'ch1',Y2:'ch1',Y3:'ch1',Y4:'ch1',X1:'ch1',X2:'ch1',X3:'ch1',X4:'ch1',WB:'ch9',W1:'ch9',W2:'ch9',W3:'ch9',W4:'ch9',W5:'ch9',W6:'ch9',W7:'ch9',W8:'ch9',W9:'ch9',W10:'ch9',W11:'ch9',W12:'ch9',W13:'ch9',W14:'ch9',W15:'ch9',W16:'ch9',W17:'ch9',L1:'ch8',L2:'ch8',L3:'ch8',L4:'ch8',L5:'ch8',L6:'ch8',L7:'ch8',L8:'ch8',L9:'ch8',L10:'ch8',L11:'ch8',L12:'ch8',L13:'ch8',LB:'hush',K1:'ch7',K2:'ch7',K3:'ch7',K4:'ch7',K5:'ch7',K6:'ch7',K7:'ch7',K8:'ch7',K9:'ch7',K10:'ch7',K11:'ch7',KB:'hush',KB2:'ch7',G1:'ch6',G2:'ch6',G3:'ch6',G4:'ch6',G5:'ch6',G6:'ch6',G7:'ch6',G8:'ch6',G9:'ch6',GB:'ch6',I1:'ch5',I2:'ch5',I3:'ch5',I4:'ch5',I5:'ch5',I6:'ch5',I7:'ch5',I8:'ch5',I9:'ch5',I7U:'hush',IB:'hush',M1:'ch4',M2:'ch4',M3:'ch4',M4:'ch4',M5:'ch4',M6:'ch4',T1:'ch3',T2:'ch3',T3:'ch3',T4:'ch3',D1:'ch2',D2:'ch2',D3:'ch2',old:'ch1',R1:'ch1',R2:'ch1',R3:'ch1',S1:'ch1',R4:'ch1',S2:'ch1',R5:'ch1',N1:'ch1',N2:'ch1',R6:'ch1',C1:'ch2',C2:'ch2',C3:'ch2',C4:'ch2',C5:'ch2'};
 function roomTrack(id){if(id==='WB')return yb&&yb.active?'snowboss':'ch9';if(id==='LB')return sb&&sb.active?'swordboss':F.inkDone?'ch8':'hush';if(id==='KB2')return (kb&&kb.active)?'festboss':'ch7';if(id==='KB')return (kb&&kb.active)?'festboss':F.festDone?'ch7':'hush';if(id==='GB')return (tb&&!tb.dead&&!F.towerDone)?'clockboss':'ch6';if(id==='IB')return (ib&&!ib.dead&&!F.iceDone)?'boss2':'hush';if(id==='M7')return (dr&&!dr.dead&&!F.drillDone)?'boss':'ch4';if(id==='T5')return (gb&&!gb.dead&&!F.guideDone)?'boss':'ch3';if(id==='D4')return (mirror&&!mirror.dead&&!F.mirrorDone)?'boss':'ch2';if(id==='B1')return (!F.bossDone&&boss&&!boss.dead)?(boss.form===2?'boss2':'boss'):'ch1';return ROOM_TRACK[id]||'ch1';}
 function setMusic(key,force){
   pendingMusic=key;if(!AC)return;if(key===curKey&&!force)return;curKey=key;
@@ -7857,7 +7916,7 @@ function update(dt){
   // 劇情事件
   for(const ev of level.events){
     if(ev.enter)continue;
-    if(!trig[ev.id]&&p.grounded&&p.x>ev.x){trig[ev.id]=true;playCS(ev.steps,()=>{calmT=.6;});return;}
+    if(!trig[ev.id]&&p.grounded&&p.x>ev.x&&(ev.w==null||!mirLay||ev.w===mirW)&&(ev.id!=='e17back'||trig.e17reveal)){trig[ev.id]=true;playCS(ev.steps,()=>{calmT=.6;});return;}
   }
   if(tut<TUT.length){tutT+=dt;if(TUT[tut].done()){tut++;tutT=0;showTut();}}
 }
@@ -8464,6 +8523,7 @@ const BRK_ROOMS={
   E6:[[24,'memshard',10,0,0],[37,'tackle',10,0,1]],
   E8:[[21,'frostreed',10,0,0],[40,'memshard',10,0,0]],
   E10:[[5,'frostreed',10,0,0],[28,'memshard',10,0,0],[44,'frostreed',10,0,0],[2,'tackle',10,0,1],[66,'snowbank',10,0,1]],
+  E17:[[6,'frostreed',10,0,0],[25,'memshard',10,0,0],[41,'memshard',10,0,0],[8,'tackle',10,0,1],[17,'snowbank',10,0,1],[46,'mooring',10,0,1]],
   E16:[[5,'frostreed',10,0,0],[37,'memshard',10,0,0],[67,'memshard',10,0,0],[2,'tackle',10,0,1],[19,'snowbank',10,0,1],[70,'mooring',10,0,1]],
   E15:[[5,'frostreed',10,0,0],[28,'memshard',10,0,0],[9,'tackle',10,0,1],[33,'snowbank',10,0,1],[60,'mooring',10,0,1]],
   E14:[[6,'frostreed',10,0,0],[23,'memshard',10,0,0],[3,'tackle',10,0,1],[18,'snowbank',10,0,1],[33,'mooring',10,0,1]],
@@ -9890,6 +9950,9 @@ function render(dt){
   if(tb&&tb.tilt){const tcx=sx+viewW/2,tcy=sy+viewH/2;ctx.translate(tcx,tcy);ctx.rotate(tb.tilt);ctx.translate(-tcx,-tcy);}
   if(level.id==='old')glowAt(28*TILE,11*TILE+10,90,.32+.1*Math.sin(clock*2),'140,235,220');
   if(level.dual&&mirLay&&level.dual.style==='mix')drawDualGhost();
+  // 2026-12-30.1：E17 倒影揭曉那一刻，另一邊的地形也畫成實心（只在演出中；dualBothT 由劇情設定）
+  dualBoth+=(dualBothT-dualBoth)*.06;if(dualBoth<.005)dualBoth=0;
+  if(level.dual&&mirLay&&dualOtherCv&&dualBoth>0){ctx.save();ctx.globalAlpha=Math.min(1,dualBoth);ctx.drawImage(dualOtherCv,0,0);ctx.restore();}
   if(ch4Room()&&!(terrainCv&&terrainCv.ch4))buildTerrain();
   if(ch1Room()&&!ch1Odd()&&ch1Ready()&&!(terrainCv&&terrainCv.ch1art))buildTerrain();
   if(ch3Room()&&!(terrainCv&&terrainCv.ch3))buildTerrain();
