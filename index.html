@@ -735,7 +735,7 @@ body:not(.pc) #restartBtn{display:none}
           <button id="xRealmBtn" class="devOnly"><b>衝刺密境</b><span>測試：直接進入</span></button>
           <button id="yRealmBtn" class="devOnly"><b>二段跳密境</b><span>測試：直接進入</span></button>
           <button id="ch10TestBtn" class="devOnly"><b>最終章（製作中）</b><span>湖心</span></button>
-          <button id="ch10MirBtn" class="devOnly"><b>最終章新設計</b><span>岸邊 1～4 房＋中庭＋島一（3 房）＋島二（3 房）＋島三（3 房）＋島四（製作中）</span></button>
+          <button id="ch10MirBtn" class="devOnly"><b>最終章新設計</b><span>岸邊 1～4 房＋中庭＋島一（3 房）＋島二（3 房）＋島三（3 房）＋島四（2 房，製作中）</span></button>
         </div>
         <div class="actions"><button class="primary" id="closeJump">返回</button></div>
       </div>
@@ -928,11 +928,22 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-29.1';
+const GAME_VERSION='2026-12-30.0';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-30.0','最終章新設計：島四第二房「最後一段薄冰」（第十章新設計 9 部分的第 7 部分・第二房）',[
+    '新增第十章島四第二房 E16「最後一段薄冰」（湖心的記憶 hm11「燈罩上的名字」）：「又結冰的傍晚」的右邊出口改接這一房；目前只能從封面測試捷徑「最終章新設計」進入，正式流程還停在第九章終點',
+    '這一房是第十章學過的切換用法的「總複習」，分成五段，每一段要用不同的方法過去',
+    '第一段：現實的冰上有一個 8 格的洞；那一天這裡是一層薄冰（站著不動會裂），還有一陣一陣從湖心吹來的逆風——切到那一天，頂著風走過去',
+    '第二段：兩邊都斷了 10 格；現實斷口邊斜靠著一根舊燈柱，打三下倒進裂縫 → 那一天的裂縫上多了一座橋（倒下的燈柱會存進存檔）',
+    '第三段：一位 ？？？ 在現實和那一天說的話不一樣——現實只說「冰太薄了」，那一天會告訴你「燈要舉著，路才會在」「風會把人往回推，別停下來」',
+    '第四段：12 格長的燈路（燈照到的地方才踩得住），兩邊都有；現實的燈路上有兩隻回聲，那一天的燈路上颳逆風——可以自己選一邊走，或走到一半切換',
+    '第五段：現實又是一個 8 格的洞；那一天是最後一段薄冰，一踏上去，冰就從身後一路追著裂過來——一口氣跑過去，在那一天的對岸拿到湖心的記憶',
+    '這一房是第十章回聲最多的一間（現實裡 5 隻，只在現實）；照「更多可以打壞的場景」放了 6 個可打壞物件（現實：結霜的蘆葦、記憶冰片；那一天：漁具木箱、雪堆、繫船木樁）',
+    '這一房右邊出口暫時回中庭第四道門（下一房「兩盞燈」做好再接過去）；封面測試捷徑「最終章新設計」的說明改成「島四（2 房，製作中）」',
+  ]],
   ['2026-12-29.1','最終章新設計：島四第一房「又結冰的傍晚」（第十章新設計 9 部分的第 7 部分・第一房）',[
     '中庭第四道冰門打開：三座島都完成、第四座島從冰鏡中間浮起之後，按「進入」就會走進島四；目前只能從封面測試捷徑「最終章新設計」進入，正式流程還停在第九章終點',
     '新增第十章島四第一房 E15「又結冰的傍晚」（湖心的記憶 hm10「又結冰的傍晚」）：進房時，提燈的倒影出現在「那一天」，說「我在那一天。你在現在。」「冰太薄了。這一段，我們一起走。」',
@@ -3925,7 +3936,30 @@ const ROOMS={
     events:[{id:'e15in',enter:true,steps:[{c:'wait',d:.3},{c:'cap',t:'湖又結冰了。和很多年前一樣的傍晚。'},
       {c:'cam',x:8*TILE,d:.8},{c:'cap',t:'冰面的另一邊——那一天裡，提燈的倒影也在走。'},
       {c:'talk',who:'guide',t:'我在那一天。你在現在。'},{c:'talk',who:'guide',t:'冰太薄了。這一段，我們一起走。'},{c:'cam',x:null,d:.5}]}],
-    exits:[{s:'L',a:7,b:9,to:'E5',c:42,g:10,f:-1},{s:'R',a:7,b:9,to:'E5',c:46,g:10,f:-1}]},
+    exits:[{s:'L',a:7,b:9,to:'E5',c:42,g:10,f:-1},{s:'R',a:7,b:9,to:'E16',c:1.2,g:10,f:1}]},
+  // ── Z1 部分⑦ 第二房（2026-12-30.0）：島四「最後一段薄冰」（hm11）——前面學過的切換用法全部一起用（總複習）──
+  // ① c10～17：現實是 8 格的洞；那一天是薄冰（站著不動會裂）＋一陣一陣從湖心吹來的逆風 → 切到那一天、頂著風走過去（a＋d）
+  // ② c26～35：兩邊都斷了 10 格；現實 c24 斜靠著一根舊燈柱，打三下倒進裂縫 → 那一天多一座橋（c）
+  // ③ c38：？？？ 兩邊說的話不同（b）：現實只說冰太薄，那一天告訴你燈要舉高、風會把人往回推
+  // ④ c42～53：兩邊都是長長的燈路（燈照到才踩得住）；現實燈路上有兩隻回聲、那一天燈路上颳逆風——自己選一邊走、或中途切換（d）
+  // ⑤ c58～65：現實是 8 格的洞；那一天是薄冰，一踏上去冰就從身後追著裂（dual.chase）→ 一口氣跑過去；hm11 在那一天 c68
+  E16:{mpos:[4022,-204],name:'最後一段薄冰',W:72,H:12,
+    dual:{style:'mix',th:[{dark:.8},{dark:.66}],
+      alt:(r)=>{r(0,10,10,2);r(10,10,8,1,15);r(18,10,8,2);r(36,10,6,2);r(42,10,12,1,14);r(54,10,4,2);r(58,10,8,1,15);r(66,10,6,2);},
+      bridge:{flag:'e16post',r:[26,10,10,1]},chase:{a:57,b:66,v:280,lead:4},
+      hint:'最後一段了。兩邊的路，要合起來走。'},
+    build:(r)=>{r(0,10,10,2);r(18,10,8,2);r(36,10,6,2);r(42,10,12,1,14);r(54,10,4,2);r(66,10,6,2);},
+    winds:[{x0:8,x1:19,y0:0,y1:12,vx:-260,gust:[1.4,1.2],wd:1},{x0:41,x1:55,y0:0,y1:12,vx:-260,gust:[1.3,1.3],ph:.7,wd:1}],
+    spawns:[{t:'echo',c:21,r:3,wd:0},{t:'echo',c:39,r:3,wd:0},{t:'echo',c:46,r:4,wd:0},{t:'echo',c:51,r:3,wd:0},{t:'echo',c:56,r:2,wd:0}],lant:[],
+    props:[{t:'slamp',c:3,g:10,w:0},{t:'slamp',c:4,g:10,w:1},{t:'lpost',c:24,g:10,id:'e16post',w:0},{t:'slamp',c:37,g:10,w:0},{t:'slamp',c:69,g:10,w:0},
+      {t:'lmem',c:68,g:10,id:'hm11',w:1},
+      {t:'dtalk',c:39,g:10,
+       real:['？？？：「冰太薄了。」','？？？：「⋯⋯誰也別再往前走了。」'],
+       ill:['？？？：「前面那一段，燈要舉著，路才會在。」','？？？：「風會把人往回推。⋯⋯別停下來。」']}],
+    events:[{id:'e16in',enter:true,steps:[{c:'wait',d:.3},{c:'cam',x:24*TILE,d:1},{c:'cap',t:'冰薄得像一層紙。回聲擠在燈光外面，一句一句地喊。'},{c:'cam',x:null,d:.6},{c:'say',t:'⋯⋯快到了。'}]},
+      {id:'e16hole',x:7*TILE,steps:[{c:'cap',t:'冰上有一個洞。那一天，這裡還有一層薄冰——和很大的風。'}]},
+      {id:'e16last',x:55*TILE,steps:[{c:'cap',t:'最後一段薄冰。那一天，冰從這裡開始裂。'}]}],
+    exits:[{s:'L',a:7,b:9,to:'E15',c:60,g:10,f:-1},{s:'R',a:7,b:9,to:'E5',c:46,g:10,f:-1}]},
 };
 // 燈鍊設計（2026-12-11）：測試版的「崩落礦道」改成守燈人的 Boss 房（30×12 的圓形大洞窟；公開版照舊是掘燈者的長礦道）
 const LK_ART_ON=false; // 2026-12-15 啊一：取消美術替換，一律用公開版的畫法
@@ -6826,7 +6860,7 @@ const TRACKS={
   swamp:{root:47,sc:[0,3,5,6,7,10],bpm:50,pad:[[0,6,15],[-1,6,12]],mel:.14,oct:0,filt:600,sub:true,drip:true},
   heart:{root:55,sc:[0,2,4,7,9],bpm:56,pad:[[0,4,7,14],[-3,4,9,12],[5,9,12,16]],mel:.4,oct:1,filt:1300}
 };
-const ROOM_TRACK={E15:'ch10',E14:'ch10',E13:'ch10',E12:'ch10',E11:'ch10',E10:'ch10',E9:'ch10',ES:'ch10',XS:'ch1',YS:'ch1',LS:'ch8',WS:'ch9',GS:'ch6',KS:'ch7',S3:'ch1',CS:'ch2',TS:'ch3',MS:'ch4',IS:'ch5',E8:'ch10',E7:'ch10',E6:'ch10',E5:'ch10',E1:'ch10',E2:'ch10',E3:'ch10',E4:'ch10',E0:'ch10',ED:'ch10',EA:'ch10',EB:'ch10',EC:'ch10',H1:'ch10',H2:'ch10',H3:'ch10',H4:'ch10',H5:'ch10',H6:'ch10',H7:'ch10',H8:'ch10',H9:'ch10',H10:'ch10',H11:'ch10',H12:'ch10',H13:'ch10',H14:'ch10',H15:'ch10',H16:'ch10',Y1:'ch1',Y2:'ch1',Y3:'ch1',Y4:'ch1',X1:'ch1',X2:'ch1',X3:'ch1',X4:'ch1',WB:'ch9',W1:'ch9',W2:'ch9',W3:'ch9',W4:'ch9',W5:'ch9',W6:'ch9',W7:'ch9',W8:'ch9',W9:'ch9',W10:'ch9',W11:'ch9',W12:'ch9',W13:'ch9',W14:'ch9',W15:'ch9',W16:'ch9',W17:'ch9',L1:'ch8',L2:'ch8',L3:'ch8',L4:'ch8',L5:'ch8',L6:'ch8',L7:'ch8',L8:'ch8',L9:'ch8',L10:'ch8',L11:'ch8',L12:'ch8',L13:'ch8',LB:'hush',K1:'ch7',K2:'ch7',K3:'ch7',K4:'ch7',K5:'ch7',K6:'ch7',K7:'ch7',K8:'ch7',K9:'ch7',K10:'ch7',K11:'ch7',KB:'hush',KB2:'ch7',G1:'ch6',G2:'ch6',G3:'ch6',G4:'ch6',G5:'ch6',G6:'ch6',G7:'ch6',G8:'ch6',G9:'ch6',GB:'ch6',I1:'ch5',I2:'ch5',I3:'ch5',I4:'ch5',I5:'ch5',I6:'ch5',I7:'ch5',I8:'ch5',I9:'ch5',I7U:'hush',IB:'hush',M1:'ch4',M2:'ch4',M3:'ch4',M4:'ch4',M5:'ch4',M6:'ch4',T1:'ch3',T2:'ch3',T3:'ch3',T4:'ch3',D1:'ch2',D2:'ch2',D3:'ch2',old:'ch1',R1:'ch1',R2:'ch1',R3:'ch1',S1:'ch1',R4:'ch1',S2:'ch1',R5:'ch1',N1:'ch1',N2:'ch1',R6:'ch1',C1:'ch2',C2:'ch2',C3:'ch2',C4:'ch2',C5:'ch2'};
+const ROOM_TRACK={E16:'ch10',E15:'ch10',E14:'ch10',E13:'ch10',E12:'ch10',E11:'ch10',E10:'ch10',E9:'ch10',ES:'ch10',XS:'ch1',YS:'ch1',LS:'ch8',WS:'ch9',GS:'ch6',KS:'ch7',S3:'ch1',CS:'ch2',TS:'ch3',MS:'ch4',IS:'ch5',E8:'ch10',E7:'ch10',E6:'ch10',E5:'ch10',E1:'ch10',E2:'ch10',E3:'ch10',E4:'ch10',E0:'ch10',ED:'ch10',EA:'ch10',EB:'ch10',EC:'ch10',H1:'ch10',H2:'ch10',H3:'ch10',H4:'ch10',H5:'ch10',H6:'ch10',H7:'ch10',H8:'ch10',H9:'ch10',H10:'ch10',H11:'ch10',H12:'ch10',H13:'ch10',H14:'ch10',H15:'ch10',H16:'ch10',Y1:'ch1',Y2:'ch1',Y3:'ch1',Y4:'ch1',X1:'ch1',X2:'ch1',X3:'ch1',X4:'ch1',WB:'ch9',W1:'ch9',W2:'ch9',W3:'ch9',W4:'ch9',W5:'ch9',W6:'ch9',W7:'ch9',W8:'ch9',W9:'ch9',W10:'ch9',W11:'ch9',W12:'ch9',W13:'ch9',W14:'ch9',W15:'ch9',W16:'ch9',W17:'ch9',L1:'ch8',L2:'ch8',L3:'ch8',L4:'ch8',L5:'ch8',L6:'ch8',L7:'ch8',L8:'ch8',L9:'ch8',L10:'ch8',L11:'ch8',L12:'ch8',L13:'ch8',LB:'hush',K1:'ch7',K2:'ch7',K3:'ch7',K4:'ch7',K5:'ch7',K6:'ch7',K7:'ch7',K8:'ch7',K9:'ch7',K10:'ch7',K11:'ch7',KB:'hush',KB2:'ch7',G1:'ch6',G2:'ch6',G3:'ch6',G4:'ch6',G5:'ch6',G6:'ch6',G7:'ch6',G8:'ch6',G9:'ch6',GB:'ch6',I1:'ch5',I2:'ch5',I3:'ch5',I4:'ch5',I5:'ch5',I6:'ch5',I7:'ch5',I8:'ch5',I9:'ch5',I7U:'hush',IB:'hush',M1:'ch4',M2:'ch4',M3:'ch4',M4:'ch4',M5:'ch4',M6:'ch4',T1:'ch3',T2:'ch3',T3:'ch3',T4:'ch3',D1:'ch2',D2:'ch2',D3:'ch2',old:'ch1',R1:'ch1',R2:'ch1',R3:'ch1',S1:'ch1',R4:'ch1',S2:'ch1',R5:'ch1',N1:'ch1',N2:'ch1',R6:'ch1',C1:'ch2',C2:'ch2',C3:'ch2',C4:'ch2',C5:'ch2'};
 function roomTrack(id){if(id==='WB')return yb&&yb.active?'snowboss':'ch9';if(id==='LB')return sb&&sb.active?'swordboss':F.inkDone?'ch8':'hush';if(id==='KB2')return (kb&&kb.active)?'festboss':'ch7';if(id==='KB')return (kb&&kb.active)?'festboss':F.festDone?'ch7':'hush';if(id==='GB')return (tb&&!tb.dead&&!F.towerDone)?'clockboss':'ch6';if(id==='IB')return (ib&&!ib.dead&&!F.iceDone)?'boss2':'hush';if(id==='M7')return (dr&&!dr.dead&&!F.drillDone)?'boss':'ch4';if(id==='T5')return (gb&&!gb.dead&&!F.guideDone)?'boss':'ch3';if(id==='D4')return (mirror&&!mirror.dead&&!F.mirrorDone)?'boss':'ch2';if(id==='B1')return (!F.bossDone&&boss&&!boss.dead)?(boss.form===2?'boss2':'boss'):'ch1';return ROOM_TRACK[id]||'ch1';}
 function setMusic(key,force){
   pendingMusic=key;if(!AC)return;if(key===curKey&&!force)return;curKey=key;
@@ -8430,6 +8464,7 @@ const BRK_ROOMS={
   E6:[[24,'memshard',10,0,0],[37,'tackle',10,0,1]],
   E8:[[21,'frostreed',10,0,0],[40,'memshard',10,0,0]],
   E10:[[5,'frostreed',10,0,0],[28,'memshard',10,0,0],[44,'frostreed',10,0,0],[2,'tackle',10,0,1],[66,'snowbank',10,0,1]],
+  E16:[[5,'frostreed',10,0,0],[37,'memshard',10,0,0],[67,'memshard',10,0,0],[2,'tackle',10,0,1],[19,'snowbank',10,0,1],[70,'mooring',10,0,1]],
   E15:[[5,'frostreed',10,0,0],[28,'memshard',10,0,0],[9,'tackle',10,0,1],[33,'snowbank',10,0,1],[60,'mooring',10,0,1]],
   E14:[[6,'frostreed',10,0,0],[23,'memshard',10,0,0],[3,'tackle',10,0,1],[18,'snowbank',10,0,1],[33,'mooring',10,0,1]],
   E13:[[6,'frostreed',10,0,0],[44,'frostreed',10,0,0],[48,'memshard',10,0,0],[3,'tackle',10,0,1],[16,'snowbank',10,0,1]],
