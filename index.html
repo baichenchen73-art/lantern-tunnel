@@ -735,7 +735,7 @@ body:not(.pc) #restartBtn{display:none}
           <button id="xRealmBtn" class="devOnly"><b>衝刺密境</b><span>測試：直接進入</span></button>
           <button id="yRealmBtn" class="devOnly"><b>二段跳密境</b><span>測試：直接進入</span></button>
           <button id="ch10TestBtn" class="devOnly"><b>最終章（製作中）</b><span>湖心</span></button>
-          <button id="ch10MirBtn" class="devOnly"><b>最終章新設計</b><span>岸邊 1～4 房＋中庭＋島一（3 房）＋島二（3 房）＋島三（3 房）＋島四（3 房，製作中）</span></button>
+          <button id="ch10MirBtn" class="devOnly"><b>最終章新設計</b><span>岸邊 1～4 房＋中庭＋島一（3 房）＋島二（3 房）＋島三（3 房）＋島四（3 房）＋湖心</span></button>
         </div>
         <div class="actions"><button class="primary" id="closeJump">返回</button></div>
       </div>
@@ -928,11 +928,22 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-30.1';
+const GAME_VERSION='2026-12-31.0';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2026-12-31.0','最終章新設計：島四第四房「湖心」——第三盞存檔燈、那句話（第十章新設計 9 部分的第 7 部分・第四房，第 7 部分完成）',[
+    '新增第十章島四第四房 E18「湖心」：「兩盞燈」的右邊出口改接這一房；目前只能從封面測試捷徑「最終章新設計」進入，正式流程不變',
+    '第十章的第三盞存檔燈放在這一房的左邊岸上（兩邊都看得到、都能點；照舊要按「點燈」）',
+    '現實：湖中間的冰最薄，左邊斷了 8 格、中間的小冰台上有一隻回聲；那一天：左邊是一段會裂的薄冰，要一直走才過得去',
+    '那一天的岸邊，有個孩子一直朝湖心喊，可是風太大聽不清楚；走到湖中間的冰台上，轉身面向他、站著不動聽一下，那句話才會一個字一個字聽清楚',
+    '聽清楚以後拿到湖心的記憶「那句話」（第 12 段，文字照舊）；接著冰底下亮出一條燈路，跨過右邊 10 格的斷口（兩邊都有，燈靠近才踩得住）',
+    '右邊岸上有「第三盞燈」：走過去會播原本湖心的那段話（「最深的地方，有一盞燈一直亮著。不是你的，也不是他的。」「⋯⋯第三盞燈。」）；再往右是「製作中」，右邊出口暫時回到中庭第四道冰門（師父戰是下一部分）',
+    '聽到的進度、拿到記憶、燈路都會存檔；讀檔或再進房，燈路還在',
+    '放了 5 個可以打壞的東西（現實 3 個、那一天 2 個）',
+    '封面「最終章新設計」的說明改成「島四（3 房）＋湖心」',
+  ]],
   ['2026-12-30.1','最終章新設計：島四第三房「兩盞燈」——倒影揭曉（第十章新設計 9 部分的第 7 部分・第三房）',[
     '新增第十章島四第三房 E17「兩盞燈」：「最後一段薄冰」的右邊出口改接這一房；目前只能從封面測試捷徑「最終章新設計」進入，正式流程不變',
     '現實：冰上只有你一盞燈，中間斷了 8 格；那一天：往湖心的路一直連著，提燈的倒影提著另一盞燈站在湖中間（在現實裡只看得到很淡的影子）',
@@ -4014,7 +4025,29 @@ const ROOMS={
         {c:'actor',id:'guide',f:1},{c:'actorWalk',id:'guide',x:35*TILE,spd:70},{c:'actorFade',id:'guide',to:0,d:1.2},
         {c:'cam',x:null,d:.6},{c:'fn',fn:()=>{saveGame();return null;}},{c:'say',t:'⋯⋯他還活著。'}]},
       {id:'e17back',x:32*TILE,w:1,steps:[{c:'cap',t:'那一天的冰，在前面斷了。回到現在吧。'}]}],
-    exits:[{s:'L',a:7,b:9,to:'E16',c:70,g:10,f:-1},{s:'R',a:7,b:9,to:'E5',c:46,g:10,f:-1}]},
+    exits:[{s:'L',a:7,b:9,to:'E16',c:70,g:10,f:-1},{s:'R',a:7,b:9,to:'E18',c:1.2,g:10,f:1}]},
+  // ── Z1 部分⑦ 第四房（2026-12-31.0）：湖心——第三盞存檔燈、hm12「那句話」、通往師父的燈路 ──
+  // 現實＝湖中間冰最薄：c14～21 水、中間小冰台 c22～31（回聲）、c32～41 斷 10 格、右岸 c42～59
+  // 那一天＝那天傍晚的湖心：c14～21 薄冰（會裂）、c32～41 一樣斷；左岸 c4 有個孩子一直朝湖心喊（dual.call）
+  // 在冰台上（c24～31）轉身面向他、站著不動 1.6 秒 → 聽清楚 → hm12 → c32～41 兩邊變燈路（14）
+  E18:{mpos:[4144,-204],name:'湖心',W:60,H:12,
+    dual:{style:'mix',th:[{dark:.86},{dark:.66}],
+      alt:(r)=>{r(0,10,14,2);r(14,10,8,1,15);r(22,10,10,2);r(42,10,18,2);},
+      call:{c:4,x0:24,x1:31,need:1.6,mem:'hm12',flag:'e18hear',path:[32,10,10],pflag:'e18path'},
+      hint:'那一天的湖心，有人一直在喊。'},
+    build:(r)=>{r(0,10,14,2);r(22,10,10,2);r(42,10,18,2);},
+    spawns:[{t:'echo',c:28,r:3,wd:0}],lant:[{c:7,g:10}],
+    props:[{t:'slamp',c:2,g:10,w:0},{t:'slamp',c:12,g:10,w:1},{t:'slamp',c:44,g:10,w:0},{t:'slamp',c:45,g:10,w:1},{t:'sign',c:57,g:10,text:'製作中'}],
+    events:[{id:'e18in',enter:true,steps:[{c:'wait',d:.3},{c:'cam',x:27*TILE,d:1},
+      {c:'cap',t:'湖的正中央。這裡的冰，最薄。'},{c:'cam',x:null,d:.6}]},
+      {id:'e18hole',x:11*TILE,w:0,steps:[{c:'cap',t:'冰在這裡斷了。那一天，這裡還有一層很薄的冰。'}]},
+      {id:'e18voice',x:23*TILE,w:1,steps:[{c:'cap',t:'身後，有人一直在喊。風太大，聽不清楚。'}]},
+      {id:'e18edge',x:30*TILE,w:1,steps:[{c:'cap',t:'前面沒有路了。⋯⋯那時候，你也是一直往前走。'}]},
+      {id:'e18third',x:47*TILE,steps:[{c:'cam',x:54*TILE,d:1},
+        {c:'cap',t:'湖的正中央，冰面上刻著一圈一圈的燈紋，像是有人在這裡守了很多年。'},
+        {c:'cap',t:'最深的地方，有一盞燈一直亮著。不是你的，也不是他的。'},
+        {c:'cam',x:null,d:.6},{c:'say',t:'⋯⋯第三盞燈。'},{c:'fn',fn:()=>{saveGame();return null;}}]}],
+    exits:[{s:'L',a:7,b:9,to:'E17',c:48,g:10,f:-1},{s:'R',a:7,b:9,to:'E5',c:46,g:10,f:-1}]},
 };
 // 燈鍊設計（2026-12-11）：測試版的「崩落礦道」改成守燈人的 Boss 房（30×12 的圓形大洞窟；公開版照舊是掘燈者的長礦道）
 const LK_ART_ON=false; // 2026-12-15 啊一：取消美術替換，一律用公開版的畫法
@@ -5017,7 +5050,7 @@ function initMir(){
   choreStep=0;choreBad=0;nearChore=null;for(const q of props)if(q.t==='chore')q.done=0;
   mirLay=[A,B];mirCompose();if(level.dual)TT=dualTheme(0);crackT=new Map();crackBroken=[];nearGate=null;courtRise=trig.isle4Up?1:0;
   beamCells=[];beamSegs=[];beamLinger=[];if(level.dual&&level.dual.beam)beamApply(true);
-  chaseX=null;chaseWarm=0;chaseCells=[];initHand();initFloe();initCarry();initSeats();initLetter();initDuo();
+  chaseX=null;chaseWarm=0;chaseCells=[];initHand();initFloe();initCarry();initSeats();initLetter();initDuo();initCall();
 }
 function mirCompose(){const L=level.mir?level.mir.L:H,A=mirLay[mirW];for(let j=0;j<H;j++)for(let i=0;i<W;i++)grid[j][i]=j<L?A[j][i]:0;}
 function mirBlocked(w){
@@ -5049,7 +5082,7 @@ function updateMir(dt){
   if(mirFx){mirFx.t+=dt;if(mirFx.t>.6)mirFx=null;}
   if(dualFx){dualFx.t+=dt;if(dualFx.t>DUAL_FX_T)dualFx=null;}
   if(!(level.mir||level.dual)||!mirLay)return;
-  if(level.dual){updateDTalk();updateIsGate(dt);updateChore(dt);updateBeam(dt);updateCrack(dt);updateChase(dt);updateHand(dt);updateFloe(dt);updateCarry(dt);updateSeats(dt);updateLetter(dt);updateDuo(dt);updateLPost(dt);updateE8();}
+  if(level.dual){updateDTalk();updateIsGate(dt);updateChore(dt);updateBeam(dt);updateCrack(dt);updateChase(dt);updateHand(dt);updateFloe(dt);updateCarry(dt);updateSeats(dt);updateLetter(dt);updateDuo(dt);updateCall(dt);updateLPost(dt);updateE8();}
   if(level.dual){const hk='dualHint:'+level.id;if(!trig[hk]&&!cs&&mode==='play'){trig[hk]=true;flashHint(level.dual.hint,['bI'],7);}}
   else if(!trig.mirHint&&!cs&&mode==='play'){trig.mirHint=true;flashHint('湖面下的你，正看著你。按「翻面」，換到那一側。',['bI'],7);}
   for(const q of props){
@@ -5264,10 +5297,64 @@ function drawDualMix(){
   drawLetter();
   drawDuo();
   drawE17();
+  drawCall();
 }
 // 2026-12-30.1：E17 揭曉前，提燈的倒影提著燈站在那一天的 c30（現實裡只看得到很淡的影子）
 function drawE17(){if(!level||level.id!=='E17'||trig.e17reveal)return;const x=30*TILE,by=10*TILE,warm=mirW===1;
   ctx.save();ctx.globalAlpha=warm?1:.22;if(warm){glowAt(x,by-30,40,.5,'255,214,160');lights.push({x,y:by-30,r:100,s:.75,c:'255,214,160',g:.16});}drawGuide(x,by,-1,warm);ctx.restore();}
+// 2026-12-31.0：E18 湖心——「那句話」（dual.call）：那一天岸邊的孩子一直在喊；在冰台上轉身面向他、站著聽 need 秒才聽清楚
+let callS=null;
+function callD(){return level&&level.dual&&level.dual.call;}
+function callPath(){const D=callD(),[c,g,n]=D.path;for(const L of mirLay)for(let i=c;i<c+n;i++)if(!L[g][i])L[g][i]=14;}
+function initCall(){callS=null;const D=callD();if(!D||!mirLay)return;callS={t:0,a:trig[D.pflag]?0:1,pt:0};if(trig[D.pflag]){callPath();mirCompose();}}
+function callSpot(){const D=callD(),px=p.x+p.w/2;return mirW===1&&px>D.x0*TILE&&px<(D.x1+1)*TILE;}
+function updateCall(dt){
+  const D=callD();if(!D||!callS)return;const S=callS;
+  if(trig[D.pflag]){S.a=Math.max(0,S.a-dt/1.2);return;}
+  if(cs||trans)return;
+  if(trig[D.flag]){
+    if(!trig['lm:'+D.mem]&&!props.some(q=>q.t==='lmem'&&q.id===D.mem))props.push({t:'lmem',c:Math.floor((p.x+p.w/2)/TILE)-.5,g:10,id:D.mem,w:1});
+    if(trig['lm:'+D.mem]){trig[D.pflag]=1;callPath();mirCompose();buildTerrain();sfx('lantern');
+      const [c,g,n]=D.path;rings.push({x:(c+n/2)*TILE,y:g*TILE,t:0,c:'255,226,170'});burst((c+n/2)*TILE,g*TILE,20,'#ffe6b0');
+      playCS([{c:'cap',t:'冰底下，那句話一個字一個字地亮了起來。'},{c:'cam',x:(c+n/2)*TILE,d:.9},
+        {c:'cap',t:'光從湖心最深的地方照過來，在斷口上鋪成一條路。'},{c:'cam',x:null,d:.6}],()=>{calmT=.4;saveGame();});}
+    return;}
+  const on=callSpot()&&p.grounded&&(p.face||1)<0&&Math.abs(p.vx||0)<12;
+  if(callSpot()&&!trig.e18hT&&p.grounded){trig.e18hT=1;flashHint('停下來，轉身面向身後，站著聽。',[],7);}
+  if(on){S.t+=dt;if(S.t>=D.need){trig[D.flag]=1;S.t=D.need;sfx('treasure');rings.push({x:p.x+p.w/2,y:p.y+p.h/2,t:0,c:'255,236,200'});
+      playCS([{c:'cap',t:'風停了一下。這一次，聽清楚了。'}],()=>{calmT=.3;});}}
+  else S.t=Math.max(0,S.t-dt*1.5);
+}
+function drawCall(){
+  const D=callD();if(!D||!callS)return;const S=callS,gy=10*TILE,warm=mirW===1;
+  drawThirdLamp(54*TILE+16,gy);
+  if(S.a<=0)return;
+  // 那一天：岸邊朝湖心喊的孩子（現實裡只剩很淡的影子）
+  const x=D.c*TILE+16;ctx.save();ctx.globalAlpha=S.a*(warm?1:.18);
+  if(warm){glowAt(x,gy-30,38,.45,'255,214,160');lights.push({x,y:gy-30,r:100,s:.75,c:'255,214,160',g:.16});}
+  drawGuide(x,gy,1,warm);ctx.restore();
+  if(!warm||trig[D.flag])return;
+  // 喊的聲音：從身後飄過來的字，聽越久越清楚
+  const k=S.t/D.need,txt=k<.34?'「⋯⋯⋯⋯——！」':k<.67?'「⋯⋯來⋯⋯！」':'「回⋯⋯來——！」';
+  const px=p.x+p.w/2,ox=Math.max(x+30,px-150),oy=gy-70+Math.sin(clock*2.2)*4;
+  ctx.save();ctx.globalAlpha=S.a*(.45+.35*Math.sin(clock*3)+.2*k);ctx.font='bold 13px "Noto Serif TC",serif';ctx.textAlign='center';
+  ctx.fillStyle='rgba(255,240,214,.95)';ctx.strokeStyle='rgba(20,16,24,.7)';ctx.lineWidth=3;ctx.strokeText(txt,ox,oy);ctx.fillText(txt,ox,oy);
+  if(Math.abs(ox-x)>40){ctx.globalAlpha=S.a*.5;ctx.fillText('‹',x+18,gy-56);}
+  ctx.restore();
+  if(S.t>0){ctx.save();ctx.strokeStyle='rgba(255,226,170,.85)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(px,p.y-12,9,-1.571,-1.571+6.283*k);ctx.stroke();ctx.restore();}
+}
+// E18 右岸：冰面上一圈一圈的燈紋，中間一根高高的燈柱，掛著「第三盞燈」（兩邊都看得到；不是存檔燈的樣子）
+function drawThirdLamp(x,gy){
+  ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
+  for(let k=0;k<4;k++){const rx=(1.6+k*1.25)*TILE,a=.32-.06*k+.05*Math.sin(clock*1.3-k*.8);
+    ctx.strokeStyle=`rgba(255,236,200,${a})`;ctx.lineWidth=1.2;ctx.setLineDash([7,5+k]);ctx.beginPath();ctx.ellipse(x,gy+3,rx,rx*.12,0,0,6.283);ctx.stroke();}
+  ctx.setLineDash([]);ctx.strokeStyle='rgba(20,16,14,.9)';ctx.lineWidth=1.5;ctx.fillStyle='#3e3832';
+  ctx.fillRect(x-3,gy-104,6,104);ctx.strokeRect(x-3,gy-104,6,104);
+  ctx.beginPath();ctx.moveTo(x,gy-103);ctx.quadraticCurveTo(x+16,gy-118,x+24,gy-102);ctx.stroke();
+  const fl=.88+.12*Math.sin(clock*3.1)*Math.sin(clock*1.7);
+  glowAt(x+24,gy-76,90,.55*fl,'255,244,220');lights.push({x:x+24,y:gy-76,r:220,s:.9,c:'255,244,220',g:.24});
+  ctx.save();ctx.translate(x+24,gy-90);ctx.scale(.95,.95);drawLampFig(0,0,Math.sin(clock*1.1)*.05,1.3,null,true);ctx.restore();
+  ctx.restore();}
 // 兩邊說法不同的人（試作）：現實裡是冷冷的灰影，那一天裡提著燈、帶著暖光
 let nearDT=null;
 function drawDTalk(q){
@@ -6919,7 +7006,7 @@ const TRACKS={
   swamp:{root:47,sc:[0,3,5,6,7,10],bpm:50,pad:[[0,6,15],[-1,6,12]],mel:.14,oct:0,filt:600,sub:true,drip:true},
   heart:{root:55,sc:[0,2,4,7,9],bpm:56,pad:[[0,4,7,14],[-3,4,9,12],[5,9,12,16]],mel:.4,oct:1,filt:1300}
 };
-const ROOM_TRACK={E17:'ch10',E16:'ch10',E15:'ch10',E14:'ch10',E13:'ch10',E12:'ch10',E11:'ch10',E10:'ch10',E9:'ch10',ES:'ch10',XS:'ch1',YS:'ch1',LS:'ch8',WS:'ch9',GS:'ch6',KS:'ch7',S3:'ch1',CS:'ch2',TS:'ch3',MS:'ch4',IS:'ch5',E8:'ch10',E7:'ch10',E6:'ch10',E5:'ch10',E1:'ch10',E2:'ch10',E3:'ch10',E4:'ch10',E0:'ch10',ED:'ch10',EA:'ch10',EB:'ch10',EC:'ch10',H1:'ch10',H2:'ch10',H3:'ch10',H4:'ch10',H5:'ch10',H6:'ch10',H7:'ch10',H8:'ch10',H9:'ch10',H10:'ch10',H11:'ch10',H12:'ch10',H13:'ch10',H14:'ch10',H15:'ch10',H16:'ch10',Y1:'ch1',Y2:'ch1',Y3:'ch1',Y4:'ch1',X1:'ch1',X2:'ch1',X3:'ch1',X4:'ch1',WB:'ch9',W1:'ch9',W2:'ch9',W3:'ch9',W4:'ch9',W5:'ch9',W6:'ch9',W7:'ch9',W8:'ch9',W9:'ch9',W10:'ch9',W11:'ch9',W12:'ch9',W13:'ch9',W14:'ch9',W15:'ch9',W16:'ch9',W17:'ch9',L1:'ch8',L2:'ch8',L3:'ch8',L4:'ch8',L5:'ch8',L6:'ch8',L7:'ch8',L8:'ch8',L9:'ch8',L10:'ch8',L11:'ch8',L12:'ch8',L13:'ch8',LB:'hush',K1:'ch7',K2:'ch7',K3:'ch7',K4:'ch7',K5:'ch7',K6:'ch7',K7:'ch7',K8:'ch7',K9:'ch7',K10:'ch7',K11:'ch7',KB:'hush',KB2:'ch7',G1:'ch6',G2:'ch6',G3:'ch6',G4:'ch6',G5:'ch6',G6:'ch6',G7:'ch6',G8:'ch6',G9:'ch6',GB:'ch6',I1:'ch5',I2:'ch5',I3:'ch5',I4:'ch5',I5:'ch5',I6:'ch5',I7:'ch5',I8:'ch5',I9:'ch5',I7U:'hush',IB:'hush',M1:'ch4',M2:'ch4',M3:'ch4',M4:'ch4',M5:'ch4',M6:'ch4',T1:'ch3',T2:'ch3',T3:'ch3',T4:'ch3',D1:'ch2',D2:'ch2',D3:'ch2',old:'ch1',R1:'ch1',R2:'ch1',R3:'ch1',S1:'ch1',R4:'ch1',S2:'ch1',R5:'ch1',N1:'ch1',N2:'ch1',R6:'ch1',C1:'ch2',C2:'ch2',C3:'ch2',C4:'ch2',C5:'ch2'};
+const ROOM_TRACK={E18:'ch10',E17:'ch10',E16:'ch10',E15:'ch10',E14:'ch10',E13:'ch10',E12:'ch10',E11:'ch10',E10:'ch10',E9:'ch10',ES:'ch10',XS:'ch1',YS:'ch1',LS:'ch8',WS:'ch9',GS:'ch6',KS:'ch7',S3:'ch1',CS:'ch2',TS:'ch3',MS:'ch4',IS:'ch5',E8:'ch10',E7:'ch10',E6:'ch10',E5:'ch10',E1:'ch10',E2:'ch10',E3:'ch10',E4:'ch10',E0:'ch10',ED:'ch10',EA:'ch10',EB:'ch10',EC:'ch10',H1:'ch10',H2:'ch10',H3:'ch10',H4:'ch10',H5:'ch10',H6:'ch10',H7:'ch10',H8:'ch10',H9:'ch10',H10:'ch10',H11:'ch10',H12:'ch10',H13:'ch10',H14:'ch10',H15:'ch10',H16:'ch10',Y1:'ch1',Y2:'ch1',Y3:'ch1',Y4:'ch1',X1:'ch1',X2:'ch1',X3:'ch1',X4:'ch1',WB:'ch9',W1:'ch9',W2:'ch9',W3:'ch9',W4:'ch9',W5:'ch9',W6:'ch9',W7:'ch9',W8:'ch9',W9:'ch9',W10:'ch9',W11:'ch9',W12:'ch9',W13:'ch9',W14:'ch9',W15:'ch9',W16:'ch9',W17:'ch9',L1:'ch8',L2:'ch8',L3:'ch8',L4:'ch8',L5:'ch8',L6:'ch8',L7:'ch8',L8:'ch8',L9:'ch8',L10:'ch8',L11:'ch8',L12:'ch8',L13:'ch8',LB:'hush',K1:'ch7',K2:'ch7',K3:'ch7',K4:'ch7',K5:'ch7',K6:'ch7',K7:'ch7',K8:'ch7',K9:'ch7',K10:'ch7',K11:'ch7',KB:'hush',KB2:'ch7',G1:'ch6',G2:'ch6',G3:'ch6',G4:'ch6',G5:'ch6',G6:'ch6',G7:'ch6',G8:'ch6',G9:'ch6',GB:'ch6',I1:'ch5',I2:'ch5',I3:'ch5',I4:'ch5',I5:'ch5',I6:'ch5',I7:'ch5',I8:'ch5',I9:'ch5',I7U:'hush',IB:'hush',M1:'ch4',M2:'ch4',M3:'ch4',M4:'ch4',M5:'ch4',M6:'ch4',T1:'ch3',T2:'ch3',T3:'ch3',T4:'ch3',D1:'ch2',D2:'ch2',D3:'ch2',old:'ch1',R1:'ch1',R2:'ch1',R3:'ch1',S1:'ch1',R4:'ch1',S2:'ch1',R5:'ch1',N1:'ch1',N2:'ch1',R6:'ch1',C1:'ch2',C2:'ch2',C3:'ch2',C4:'ch2',C5:'ch2'};
 function roomTrack(id){if(id==='WB')return yb&&yb.active?'snowboss':'ch9';if(id==='LB')return sb&&sb.active?'swordboss':F.inkDone?'ch8':'hush';if(id==='KB2')return (kb&&kb.active)?'festboss':'ch7';if(id==='KB')return (kb&&kb.active)?'festboss':F.festDone?'ch7':'hush';if(id==='GB')return (tb&&!tb.dead&&!F.towerDone)?'clockboss':'ch6';if(id==='IB')return (ib&&!ib.dead&&!F.iceDone)?'boss2':'hush';if(id==='M7')return (dr&&!dr.dead&&!F.drillDone)?'boss':'ch4';if(id==='T5')return (gb&&!gb.dead&&!F.guideDone)?'boss':'ch3';if(id==='D4')return (mirror&&!mirror.dead&&!F.mirrorDone)?'boss':'ch2';if(id==='B1')return (!F.bossDone&&boss&&!boss.dead)?(boss.form===2?'boss2':'boss'):'ch1';return ROOM_TRACK[id]||'ch1';}
 function setMusic(key,force){
   pendingMusic=key;if(!AC)return;if(key===curKey&&!force)return;curKey=key;
@@ -8523,6 +8610,7 @@ const BRK_ROOMS={
   E6:[[24,'memshard',10,0,0],[37,'tackle',10,0,1]],
   E8:[[21,'frostreed',10,0,0],[40,'memshard',10,0,0]],
   E10:[[5,'frostreed',10,0,0],[28,'memshard',10,0,0],[44,'frostreed',10,0,0],[2,'tackle',10,0,1],[66,'snowbank',10,0,1]],
+  E18:[[9,'frostreed',10,0,0],[26,'memshard',10,0,0],[50,'memshard',10,0,0],[11,'snowbank',10,0,1],[48,'mooring',10,0,1]],
   E17:[[6,'frostreed',10,0,0],[25,'memshard',10,0,0],[41,'memshard',10,0,0],[8,'tackle',10,0,1],[17,'snowbank',10,0,1],[46,'mooring',10,0,1]],
   E16:[[5,'frostreed',10,0,0],[37,'memshard',10,0,0],[67,'memshard',10,0,0],[2,'tackle',10,0,1],[19,'snowbank',10,0,1],[70,'mooring',10,0,1]],
   E15:[[5,'frostreed',10,0,0],[28,'memshard',10,0,0],[9,'tackle',10,0,1],[33,'snowbank',10,0,1],[60,'mooring',10,0,1]],
