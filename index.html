@@ -735,7 +735,7 @@ body:not(.pc) #restartBtn{display:none}
           <button id="xRealmBtn" class="devOnly"><b>衝刺密境</b><span>測試：直接進入</span></button>
           <button id="yRealmBtn" class="devOnly"><b>二段跳密境</b><span>測試：直接進入</span></button>
           <button id="ch10TestBtn" class="devOnly"><b>最終章（製作中）</b><span>湖心</span></button>
-          <button id="ch10MirBtn" class="devOnly"><b>最終章新設計</b><span>岸邊 1～4 房＋中庭＋島一（3 房）＋島二（3 房）＋島三（3 房）＋島四（3 房）＋湖心＋師父（第一階段，製作中）</span></button>
+          <button id="ch10MirBtn" class="devOnly"><b>最終章新設計</b><span>岸邊 1～4 房＋中庭＋島一（3 房）＋島二（3 房）＋島三（3 房）＋島四（3 房）＋湖心＋師父（第一、二階段，製作中）</span></button>
         </div>
         <div class="actions"><button class="primary" id="closeJump">返回</button></div>
       </div>
@@ -928,11 +928,23 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2026-12-31.1';
+const GAME_VERSION='2027-01-01.0';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2027-01-01.0','最終章新設計：師父戰第二階段「那天傍晚」＋「打回那一天、找回自己」（第十章新設計 9 部分的第 8 部分・第二次，共三次）',[
+    '師父戰打到 2/3 之後不再停下來：第一階段結束的劇情最後一句「第二階段製作中」拿掉，改成師父說「你忘了的東西，都還留在那一天。」「忘了，就回去撿。」，接著直接開始第二階段「那天傍晚」（血量 80 → 40）',
+    '第二階段畫面：湖心的工作台上開始飄雪（風雪時雪往同一個方向吹）',
+    '第二階段新招「冰裂」：師父把燈往冰上一頓，一道裂縫從他腳下爬到你站的地方，地上出現藍色虛線圈、冰面下寫著「走開！」；約 0.9 秒後那一圈冰塌下去（塌開後半秒內踩進去也算）——掉下去不扣血，但會被打回「那一天」',
+    '第二階段新招「風雪」：師父舉起燈，先出現三排箭頭和「風雪！」（0.6 秒），之後 2.2 秒的風雪把你往牆邊推，風裡從師父背後的牆邊貼著地面滾來三顆雪球（跳過去；打中扣 1）',
+    '第二階段招式順序：走位、冰裂、燈罩、風雪、刻刀、燈芯輪流出（第一階段的三招照舊會用）；每一次出手之間最多打掉 5、刻刀衝完喘氣時多 4（照 AE1）',
+    '新增「打回那一天」：被冰裂打中，畫面水彩暈開，換到「那一天」的湖邊（E19 的那一天＝左岸、兩段薄冰（c8～13、c20～26，站著不動會裂）、中間一塊石頭、右岸；c15～30 一陣一陣的逆風）；那一天沒有師父、沒有回聲；從冰上掉下去扣 1、回到上一個站得住的地方',
+    '在那一天要找到目標按「進入」：第一次是「你的燈罩」（右岸 c31，上面刻著你的名字），第二次是「你的圍巾」（右岸 c29），之後輪流；目標有暖光和「按「進入」撿起…」提示；撿起來後有兩句文字，接著切回現在、回到掉下去的地方（1.2 秒不會受傷）',
+    '你在那一天的時候，師父停在原地：不動、不出手、不回血；在那一天按切換只會出現「找到它，才回得去。」（平常在這一房還是不能自己切換）',
+    '第二階段打到 1/3（40）：轉場 1.6 秒後播第二階段結束的劇情（「⋯⋯都撿回來了啊。」「那麼，只剩最後一盞了。」），最後一句「第三階段「第三盞燈」製作中」；師父站在工作台旁不再出手、解封、音樂回到第十章（第三階段與打倒後的劇情在下一部分）',
+    '倒下、離開再進來照舊從第一階段、滿血開始（T1）；第一次進第二階段有一次提示「藍色的圈＝冰要塌了…；箭頭＝風雪…」，第一次被打回那一天有一次提示',
+  ]],
   ['2026-12-31.1','最終章新設計：師父戰第一階段「工坊」（第十章新設計 9 部分的第 8 部分・第一次，共三次）',[
     '新增第十章最終 Boss 房 E19「第三盞燈」（湖心的工作台）：「湖心」右邊的出口改接這一房（原本暫時回中庭）；「湖心」右岸的「製作中」告示拿掉；目前只能從封面測試捷徑「最終章新設計」進入，正式流程不變',
     '這一房只有「現在」：按切換只會出現「這裡只有現在。」，不會換到那一天（師父戰照設計只在現實打）',
@@ -4062,8 +4074,10 @@ const ROOMS={
     exits:[{s:'L',a:7,b:9,to:'E17',c:48,g:10,f:-1},{s:'R',a:7,b:9,to:'E19',c:1.2,g:10,f:1}]},
   // ── Z1 部分⑧-1（2026-12-31.1）：第三盞燈——湖心的工作台、師父戰（只在現實打；不能切換）──
   E19:{mpos:[4204,-204],name:'第三盞燈',W:40,H:12,
-    dual:{style:'mix',th:[{dark:.6},{dark:.6}],alt:(r)=>{r(0,10,40,2);},noFlip:'這裡只有現在。'},
+    dual:{style:'mix',th:[{dark:.6},{dark:.66,blizzard:true}],alt:(r)=>{r(0,10,8,2);r(8,10,6,1,15);r(14,10,6,2);r(20,10,7,1,15);r(27,10,13,2);},noFlip:'這裡只有現在。'},
     build:(r)=>{r(0,10,40,2);},
+    // Z1 部分⑧-2：只有被師父打回「那一天」時才會到那一邊（那天傍晚的湖邊：兩段薄冰＋一陣一陣的逆風）
+    winds:[{x0:15,x1:31,y0:0,y1:12,vx:-210,gust:[1.2,1.3],wd:1}],
     spawns:[],lant:[],
     props:[{t:'slamp',c:3,g:10},{t:'slamp',c:37,g:10}],
     events:[],
@@ -5082,7 +5096,7 @@ function mirBlocked(w){
 function setMirWorld(w,fx){if(!mirLay||w===mirW)return;mirW=w;mirCompose();if(level.dual)TT=dualTheme(w);buildTerrain();}
 function mirTryFlip(){
   if(!mirLay||mirCd>0||hook||p.boat)return;
-  if(level.dual&&level.dual.noFlip){mirCd=.6;mirFailT=.45;sfx('land');rings.push({x:p.x+p.w/2,y:p.y+p.h/2,t:0,c:'170,190,240'});toast(level.dual.noFlip);return;}
+  if(level.dual&&level.dual.noFlip){mirCd=.6;mirFailT=.45;sfx('land');rings.push({x:p.x+p.w/2,y:p.y+p.h/2,t:0,c:'170,190,240'});toast(mirW===1&&mst&&mst.away?'找到它，才回得去。':level.dual.noFlip);return;}
   // 第十章（12-26.0）：腳下的冰剛塌、人才往下沉一點點（18px 內）時切換——另一邊那裡有地，就把人放回地面上（不然救不回來）
   if(level.dual&&grav>0&&p.vy>=0&&mirBlocked(1-mirW)){const y0=p.y;let ok=false;for(let d=2;d<=18;d+=2){p.y=y0-d;if(!mirBlocked(1-mirW)){ok=true;break;}}if(ok)p.vy=0;else p.y=y0;}
   if(mirBlocked(1-mirW)){
@@ -5523,6 +5537,7 @@ function handAct(){
   else if(nearHand==='take'||nearHand==='hang'){carryAct(nearHand);}
   else if(nearHand==='spick'||nearHand==='sput'){seatAct(nearHand);}
   else if(nearHand==='lread'||nearHand==='lthaw'||nearHand==='lpick'){letterAct(nearHand);}
+  else if(nearHand==='mfind'){mstFound();}
   else if(nearHand==='grab'){f.st='lead';f.say=1.6;sfx('lantern');rings.push({x:f.x,y:f.y-16,t:0,c:'255,214,170'});
     if(!trig.handGrab){trig.handGrab=true;flashHint('牽著那隻手走。別放開，也別跑到它前面。',[],5);}}
 }
@@ -7593,7 +7608,7 @@ function update(dt){
   if(nearNpc||nearPortal)nearMark=null;
   nearCarry=null;
   if(!nearNpc&&!nearPortal&&!nearMark&&!nearBoat&&carryT<=0&&level.id!=='WB'&&coldOn()&&p.grounded)for(const q of tlamps){if(q.on>0&&!q.carried&&Math.abs(q.cx-(p.x+p.w/2))<40&&Math.abs(q.g*TILE-(p.y+p.h))<12){nearCarry=q;break;}}
-  nearHand=null;if(!nearNpc&&!nearDT&&!nearGate&&!nearChore&&!nearPortal&&!nearMark&&!nearBoat){handNear();if(!nearHand)floeNear();if(!nearHand)carryNear();if(!nearHand)seatNear();if(!nearHand)letterNear();}
+  nearHand=null;if(!nearNpc&&!nearDT&&!nearGate&&!nearChore&&!nearPortal&&!nearMark&&!nearBoat){handNear();if(!nearHand)floeNear();if(!nearHand)carryNear();if(!nearHand)seatNear();if(!nearHand)letterNear();if(!nearHand)mstNear();}
   if(input.ip&&nearHand&&ctrl){input.ip=false;handAct();}
   nearLant=null;
   if(!nearHand&&!nearNpc&&!nearDT&&!nearGate&&!nearChore&&!nearPortal&&!nearMark&&!nearBoat&&!boatCanLeave()&&p.grounded&&!(boss&&boss.active&&!boss.dead))for(const L of lanterns){if(Math.abs(L.x+L.w/2-(p.x+p.w/2))<34&&Math.abs(L.g*TILE-(p.y+p.h))<14){nearLant=L;break;}}
@@ -14974,28 +14989,49 @@ function drawRealMaster(cx,by,face,world){
 // 第二、三階段（那天傍晚、第三盞燈）在部分⑧-2、⑧-3。
 let mst=null;
 const MST_FL=10*TILE,MST_BENCH=31*TILE;
-const MST_CYCLE={1:['walk','shade','walk','carve','wick','walk','shade','carve','walk','wick','shade']};
-const MST_CAP={1:5};
+const MST_CYCLE={1:['walk','shade','walk','carve','wick','walk','shade','carve','walk','wick','shade'],
+  2:['walk','crack','shade','gale','walk','carve','crack','wick','gale','walk','shade','crack','carve']};
+const MST_CAP={1:5,2:5};
+// 第二階段「那天傍晚」（Z1 部分⑧-2，2027-01-01.0）：冰裂（crack）——地上一道裂縫從師父腳下爬到你站的地方，藍色的圈＝會塌的冰，
+// .9 秒後塌下去（之後 .5 秒內踩到一樣會掉）；掉下去不扣血，但會被打回「那一天」的湖邊（mstKnock）。風雪（gale）——.6 秒預告（箭頭＋「風雪！」）後
+// 2.2 秒的逆風把你往牆邊推，風裡滾過三顆雪球（貼著地面，跳過去）。在那一天要走過薄冰與逆風，找到目標（第一次＝燈罩、第二次＝圍巾）按「進入」
+// → 切回現在、回到掉下去的地方；你不在的時候師父不動、不回血（T1 照舊：離房再進來＝從頭滿血）。
+const MST_TG={shade:{c:31,name:'燈罩',go:'那天傍晚的湖邊。你的燈罩，掉在前面的雪裡。',got:[{c:'cap',t:'雪裡埋著一個燈罩。上面刻著一個名字——是你的。'},{c:'cap',t:'一盞一個。這樣，就不會拿錯了。'}]},
+  scarf:{c:29,name:'圍巾',go:'風好大。你的圍巾，被吹到了前面。',got:[{c:'cap',t:'雪地上，有一條圍巾。是你的。'},{c:'cap',t:'你把它繫好。風，好像沒有那麼冷了。'}]}};
+function mstTh(g){return !g.p1Done?g.g1:!g.p2Done?g.g2:0;}
+function mstTgX(g){return MST_TG[g.away.tg].c*TILE+16;}
+function mstKnock(x){const g=mst;mstClear();g.away={tg:g.knock%2?'scarf':'shade',t:0,rx:clamp(x,3*TILE,WORLD_W-4*TILE)};g.knock++;g.st='idle';g.t=0;
+  sfx('icebreak');shake=Math.max(shake,6);for(let k=0;k<(LOW?6:14);k++)parts.push({x:x+(Math.random()-.5)*60,y:MST_FL-4,vx:(Math.random()-.5)*220,vy:-60-Math.random()*160,life:.55,t:0,c:k%2?'#dfeaf6':'#9fb6d0'});
+  dualFlip();Object.assign(p,{x:3*TILE,y:MST_FL-p.h-1,vx:0,vy:0});p.grounded=false;dashT=0;slam=0;hook=null;p.safe={x:p.x,y:p.y,g:1,mw:1};invuln=Math.max(invuln,1);calmT=Math.max(calmT,.4);
+  toast(MST_TG[g.away.tg].go);if(!trig.mstAwayHint){trig.mstAwayHint=true;flashHint('被打回了那一天。走過去，找到它，按「進入」——就回得去。',['bE'],6);}}
+function mstNear(){if(level.id!=='E19'||!mst||!mst.away||mirW!==1||!p.grounded||cs)return;if(Math.abs(p.x+p.w/2-mstTgX(mst))<30&&Math.abs(p.y+p.h-MST_FL)<14)nearHand='mfind';}
+function mstFound(){const g=mst;if(!g||!g.away)return;const A=g.away,T=MST_TG[A.tg];g.found[A.tg]=1;sfx('lantern');rings.push({x:mstTgX(g),y:MST_FL-20,t:0,c:'255,226,170'});burst(mstTgX(g),MST_FL-20,12,'#ffe6b0');
+  playCS([...T.got,{c:'fn',fn:()=>{mstBack2();return null;}}],()=>{calmT=.8;},()=>{if(mst&&mst.away)mstBack2();calmT=.8;},false);}
+function mstBack2(){const g=mst;if(!g||!g.away)return;const rx=g.away.rx;g.away=null;if(mirW!==0)dualFlip();
+  Object.assign(p,{x:rx,y:MST_FL-p.h-1,vx:0,vy:0});p.safe={x:p.x,y:p.y,g:1,mw:0};invuln=Math.max(invuln,1.2);g.st='idle';g.t=-.6;toast('回到現在。');}
+function mstStartP2(){const g=mst;if(!g)return;g.phase=2;g.active=true;g.st='idle';g.t=-.5;g.ci=0;g.mDmg=0;g.cap=MST_CAP[2];bossSealed=true;document.body.classList.add('boss');setMusic('mstboss');calmT=.8;updateBossBar();
+  if(!trig.mstP2Hint){trig.mstP2Hint=true;flashHint('藍色的圈＝冰要塌了（走開，掉下去會回到那一天）；箭頭＝風雪（頂住，跳過雪球）',[],7);}}
 function spawnMST(){mst={hp:120,max:120,g1:80,phase:1,x:27*TILE,y:MST_FL,face:1,active:false,dead:false,st:'idle',t:0,ci:0,cast:0,
-  flash:0,guard:0,gate:0,mDmg:0,cap:MST_CAP[1],hitOnce:false,walkT:0,tx:0,shades:[],wicks:[],carve:null,ang:0,p1Done:false,bob:0};}
+  flash:0,guard:0,gate:0,mDmg:0,cap:MST_CAP[1],hitOnce:false,walkT:0,tx:0,shades:[],wicks:[],carve:null,ang:0,p1Done:false,bob:0,
+  g2:40,p2Done:false,cracks:[],gale:null,balls:[],away:null,knock:0,found:{}};}
 function mstBox(){const g=mst,c=g.st==='tired'?10:g.st==='carve'&&g.cast===0?8:0;return {x:g.x-19,y:g.y-66+c,w:38,h:64-c};}
 function startMST(){if(!mst)spawnMST();const g=mst;g.active=true;g.st='idle';g.t=-.4;bossSealed=true;
   $('bossName').textContent='師父';document.body.classList.add('boss');updateBossBar();setMusic('mstboss');calmT=.8;
   if(!trig.mstHint){trig.mstHint=true;flashHint('看地上的記號：圓圈＝燈罩落下來的地方、虛線＝燈芯的火會燒過來（跳）、紅線＝刻刀衝過來的路線',['bA'],7);}}
-function mstClear(){if(!mst)return;mst.shades=[];mst.wicks=[];mst.carve=null;}
+function mstClear(){if(!mst)return;mst.shades=[];mst.wicks=[];mst.carve=null;mst.cracks=[];mst.gale=null;mst.balls=[];}
 function mstDmg(n){const g=mst;
   const room=g.cap-g.mDmg;if(room<=0){g.guard=.3;sfx('rim');for(let k=0;k<6;k++)parts.push({x:g.x+g.face*14,y:g.y-40+(Math.random()-.5)*30,vx:(Math.random()-.5)*160,vy:-60-Math.random()*100,life:.35,t:0,c:'#fff1c8'});
     if(!trig.mstGuard){trig.mstGuard=true;toast('師父舉起燈罩擋住了——等他下一次出手，再打');}return false;}
   let dm=Math.min(n,room);g.mDmg+=dm;
-  for(let k=0;k<dm;k++){g.hp--;if(!g.p1Done&&g.hp<=g.g1)break;}
+  for(let k=0;k<dm;k++){g.hp--;if(g.hp<=mstTh(g))break;}
   return true;}
 function hitMST(box,n,melee){
-  const g=mst;if(!g||!g.active||g.dead||g.gate>0)return false;
+  const g=mst;if(!g||!g.active||g.dead||g.gate>0||g.away)return false;
   if(!hit(box,mstBox()))return false;
   if(melee){if(hitSet.has(g))return false;hitSet.add(g);}
   if(!mstDmg(Math.max(1,n||1)))return true;
   g.flash=.12;freeze=.05;shake=Math.max(shake,3);sfx('bosshit');burst(g.x,g.y-40,8,'#ffe6b8');for(let m=0;m<4;m++)spawnFly(g.x,g.y-40,110);updateBossBar();
-  if(!g.p1Done&&g.hp<=g.g1){g.hp=g.g1;g.p1Done=true;g.gate=1.6;g.st='gate';g.t=0;mstClear();slowT=.5;sfx('bossdie');shake=8;
+  const th=mstTh(g);if(th>0&&g.hp<=th){g.hp=th;if(!g.p1Done)g.p1Done=true;else g.p2Done=true;g.gate=1.6;g.st='gate';g.t=0;mstClear();slowT=.5;sfx('bossdie');shake=8;
     rings.push({x:g.x,y:g.y-40,t:0,c:'255,214,150'});updateBossBar();}
   return true;}
 function mstNext(){const g=mst,cyc=MST_CYCLE[g.phase]||MST_CYCLE[1],a=cyc[g.ci%cyc.length];g.ci++;g.st=a;g.t=0;g.cast=0;g.hitOnce=false;g.mDmg=0;g.cap=MST_CAP[g.phase]||5;
@@ -15003,8 +15039,22 @@ function mstNext(){const g=mst,cyc=MST_CYCLE[g.phase]||MST_CYCLE[1],a=cyc[g.ci%c
   if(a==='walk'){g.walkT=.9+Math.random()*.6;const d=pcx-g.x,want=Math.abs(d)<3*TILE?-Math.sign(d||1)*4*TILE:Math.sign(d)*2*TILE;g.tx=clamp(g.x+want,3*TILE,WORLD_W-3*TILE);}
 }
 function updateMST(dt){
-  const g=mst;if(g.flash>0)g.flash-=dt;if(g.guard>0)g.guard-=dt;g.bob+=dt;
+  const g=mst;if(g.flash>0)g.flash-=dt;if(g.guard>0)g.guard-=dt;
+  if(g.away){g.away.t+=dt;if(p.x<TILE*1.1){p.x=TILE*1.1;if(p.vx<0)p.vx=0;}return;}// 被打回那一天：師父停在原地（不動、不出手、不回血）
+  g.bob+=dt;
   const pcx=p.x+p.w/2,pb={x:p.x+3,y:p.y+3,w:p.w-6,h:p.h-6},canHurt=()=>invuln<=0&&calmT<=0;
+  // 第二階段：冰裂、風雪、雪球
+  for(let i=g.cracks.length-1;i>=0;i--){const q=g.cracks[i];q.t+=dt;
+    if(!q.br&&q.t>=q.warn){q.br=true;sfx('icebreak');shake=Math.max(shake,4);if(!LOW)for(let k=0;k<10;k++)parts.push({x:q.x+(Math.random()-.5)*q.w,y:MST_FL-4,vx:(Math.random()-.5)*160,vy:-50-Math.random()*120,life:.5,t:0,c:k%2?'#dfeaf6':'#9fb6d0'});}
+    if(q.br&&q.t<q.warn+.5&&canHurt()&&Math.abs(pcx-q.x)<q.w/2-4&&p.y+p.h>=MST_FL-6){mstKnock(q.x);return;}
+    if(q.t>q.warn+1.2)g.cracks.splice(i,1);}
+  if(g.gale){const G=g.gale;G.t+=dt;
+    if(G.t>G.warn&&G.t<G.warn+G.dur){moveX(p,G.dir*230*(p.grounded?.5:.9)*dt);if(!LOW&&Math.random()<dt*30)parts.push({x:(G.dir>0?0:WORLD_W)+Math.random()*60*G.dir,y:MST_FL-10-Math.random()*200,vx:G.dir*(420+Math.random()*200),vy:20+Math.random()*30,life:1.4,t:0,c:'rgba(235,242,255,.85)'});
+      while(G.nb<3&&G.t>G.warn+.2+G.nb*.9){G.nb++;g.balls.push({x:G.dir>0?-16:WORLD_W+16,y:MST_FL-11,vx:G.dir*280,r:10,rot:0});sfx('swing');}}
+    if(G.t>G.warn+G.dur)g.gale=null;}
+  for(let i=g.balls.length-1;i>=0;i--){const b=g.balls[i];b.x+=b.vx*dt;b.rot+=b.vx*dt/10;
+    if(canHurt()&&hit(pb,{x:b.x-b.r,y:b.y-b.r,w:b.r*2,h:b.r*2})){g.balls.splice(i,1);hurt(b.x);if(dying>0)return;continue;}
+    if(b.x<-30||b.x>WORLD_W+30)g.balls.splice(i,1);}
   // 燈罩、燈芯在轉場中也要收掉／跑完
   for(let i=g.shades.length-1;i>=0;i--){const q=g.shades[i];q.t+=dt;
     if(!q.land&&q.t>=q.T){q.land=true;sfx('shatter');shake=Math.max(shake,4);for(let k=0;k<10;k++)parts.push({x:q.x+(Math.random()-.5)*50,y:MST_FL-6,vx:(Math.random()-.5)*200,vy:-80-Math.random()*120,life:.5,t:0,c:Math.random()<.5?'#fff3d0':'#ffcf7a'});
@@ -15016,7 +15066,7 @@ function updateMST(dt){
       if(q.hx<-20||q.hx>WORLD_W+20)q.done=(q.done||0)+dt;}
     if(q.done>.4)g.wicks.splice(i,1);}
   if(g.gate>0){g.gate-=dt;g.st='gate';g.x=clamp(g.x+(g.x<MST_BENCH-TILE?1:-1)*dt*40,3*TILE,WORLD_W-3*TILE);
-    if(g.gate<=0){g.active=false;g.st='rest';playCS(MST_P1END,()=>{calmT=.8;mstP1Rest();},()=>{mstP1Rest();},false);}return;}
+    if(g.gate<=0){g.active=false;g.st='rest';if(!g.p2Done)playCS(MST_P1END,()=>{mstStartP2();},()=>{mstStartP2();},false);else playCS(MST_P2END,()=>{calmT=.8;mstP1Rest();},()=>{mstP1Rest();},false);}return;}
   if(!g.active)return;
   if(p.x<TILE*1.1){p.x=TILE*1.1;if(p.vx<0)p.vx=0;}
   g.t+=dt;
@@ -15041,6 +15091,14 @@ function updateMST(dt){
       if(canHurt()&&!g.hitOnce&&hit(pb,{x:g.x-26,y:g.y-56,w:52,h:54})){g.hitOnce=true;hurt(g.x);if(dying>0)return;}
       if(u>=1){g.st='tired';g.t=0;g.carve=null;g.cap+=4;}}}
   else if(g.st==='tired'){if(g.t>.95){g.st='idle';g.t=0;}}
+  else if(g.st==='crack'){
+    // 把燈往冰上一頓（.35 秒）→ 一道裂縫從腳下爬到你站的地方（藍圈 .9 秒後塌）
+    if(g.cast===0&&g.t>.35){g.cast=1;sfx('charge');g.cracks.push({x0:g.x,x:clamp(pcx,2*TILE,WORLD_W-2*TILE),w:3*TILE,t:0,warn:.9,br:false});}
+    if(g.t>1.05){g.st='idle';g.t=0;}}
+  else if(g.st==='gale'){
+    // 舉燈、風雪從師父背後吹向你（.6 秒預告 → 2.2 秒）
+    if(g.cast===0){g.cast=1;g.face=pcx<g.x?-1:1;g.gale={dir:g.face,t:0,warn:.6,dur:2.2,nb:0};sfx('charge');}
+    if(!g.gale&&g.t>.6){g.st='idle';g.t=0;}}
 }
 function mstP1Rest(){const g=mst;if(!g)return;g.active=false;g.st='rest';g.face=-1;mstClear();bossSealed=false;document.body.classList.remove('boss');setMusic('ch10');}
 const MST_INTRO=[
@@ -15062,7 +15120,16 @@ const MST_P1END=[
   {c:'talk',who:'realmaster',t:'⋯⋯手還是這麼穩。是我教的。'},
   {c:'cap',t:'冰面底下，傳來很遠很遠的風聲——像那一天的傍晚。'},
   {c:'talk',who:'realmaster',t:'那天傍晚，也是這樣的風。'},
-  {c:'cap',t:'（師父戰的第二階段「那天傍晚」還在製作中。）'},
+  {c:'cap',t:'雪，從冰縫裡吹了上來。'},
+  {c:'talk',who:'realmaster',t:'你忘了的東西，都還留在那一天。'},
+  {c:'talk',who:'realmaster',t:'忘了，就回去撿。'},
+  {c:'cam',x:null,d:.6}];
+const MST_P2END=[
+  {c:'wait',d:.3},{c:'fn',fn:()=>(mst?[{c:'cam',x:clamp(mst.x,10*TILE,WORLD_W-10*TILE),d:.8}]:null)},
+  {c:'talk',who:'realmaster',t:'⋯⋯都撿回來了啊。'},
+  {c:'cap',t:'風停了。湖心的燈，一盞一盞暗了下去。只剩他手上那一盞。'},
+  {c:'talk',who:'realmaster',t:'那麼，只剩最後一盞了。'},
+  {c:'cap',t:'（師父戰的第三階段「第三盞燈」還在製作中。）'},
   {c:'cam',x:null,d:.6}];
 // 湖心的工作台（E19 正中間偏右）：桌上擺著燈罩、一捲燈芯、刻刀；兩邊各一根掛燈的冰柱
 function drawMSTBench(){const x=MST_BENCH,y=MST_FL;ctx.save();ctx.lineJoin='round';ctx.strokeStyle=OUT;ctx.lineWidth=2;
@@ -15087,13 +15154,14 @@ function mstBack(g,warn,dt){const cx=g.x,cy=g.y-40,R=44,n=8,sp=warn?1.6:.45;g.an
     if(!droop)lights.push({x,y,r:16,s:.5,c:warn?'255,140,110':'255,210,140',g:.05});}
   ctx.restore();}
 function drawMST(dt){const g=mst;if(!g)return;
+  if(mirW===1){if(g.away)drawMSTTarget(g);return;}
   drawMSTBench();
-  const warn=(g.st==='shade'&&g.cast===0)||(g.st==='wick'&&g.t<.8)||(g.st==='carve'&&g.carve&&g.carve.t<.55);
+  const warn=(g.st==='shade'&&g.cast===0)||(g.st==='wick'&&g.t<.8)||(g.st==='carve'&&g.carve&&g.carve.t<.55)||(g.st==='crack'&&g.t<.5)||(g.gale&&g.gale.t<g.gale.warn);
   mstBack(g,warn&&g.active,dt);
   const crouch=g.st==='carve'&&g.carve&&g.carve.t<.55?.18:g.st==='wick'&&g.t<.8?.12:0;
   const eyes=g.flash>0?'hurt':warn?'warn':(g.st==='tired'||g.st==='gate'||g.st==='rest')?'tired':'open';
   ctx.save();if(g.flash>0)ctx.filter='brightness(1.8)';
-  drawTraveler({x:g.x,y:g.y+2,face:g.face,k:.58,col:COL_REAL,eyes,seed:5,lamp:true,lampAng:Math.sin(clock*1.5)*.1+(g.st==='shade'&&g.cast===0?-.6:0),light:true,flut:clock*(warn?3:1.4),
+  drawTraveler({x:g.x,y:g.y+2,face:g.face,k:.58,col:COL_REAL,eyes,seed:5,lamp:true,lampAng:Math.sin(clock*1.5)*.1+(g.st==='shade'&&g.cast===0?-.6:g.gale?-.9:g.st==='crack'&&g.t<.4?.5:0),light:true,flut:clock*(warn?3:1.4),
     moving:g.st==='walk'&&Math.abs(g.tx-g.x)>4,walk:g.bob*9,lean:g.st==='carve'&&g.cast===1?.35:crouch*.8,
     extraBody:(lw)=>{ctx.lineWidth=lw;ctx.strokeStyle=OUT;rr(-13,-44,28,40,4);fs('#9a7a52');ctx.save();ctx.strokeStyle='#6a5236';ctx.lineWidth=lw*.7;ctx.beginPath();ctx.moveTo(-8,-30);ctx.lineTo(10,-30);ctx.moveTo(-8,-20);ctx.lineTo(10,-20);ctx.stroke();ctx.restore();
       if(g.st==='carve'){ctx.beginPath();ctx.moveTo(18,-30);ctx.lineTo(48,-36);ctx.lineTo(52,-31);ctx.lineTo(20,-25);ctx.closePath();fs('#e6eef6');}},
@@ -15104,7 +15172,26 @@ function drawMST(dt){const g=mst;if(!g)return;
   if(g.st==='tired'&&g.active){const t=(clock*1.4)%1;ctx.save();ctx.fillStyle=`rgba(190,225,255,${1-t})`;ctx.beginPath();ctx.ellipse(g.x+g.face*16,g.y-60+t*12,2.2,3.2,0,0,6.283);ctx.fill();ctx.restore();}
 }
 // 預告與招式（畫在光線之上，暗處也看得清楚）
-function drawMSTWarn(){const g=mst;if(!g)return;ctx.save();ctx.lineCap='round';
+function drawMSTTarget(g){const x=mstTgX(g),y=MST_FL,tg=g.away.tg,pu=.5+.5*Math.sin(clock*4);
+  ctx.save();const gr=ctx.createRadialGradient(x,y-14,2,x,y-14,46);gr.addColorStop(0,`rgba(255,226,170,${.35+.2*pu})`);gr.addColorStop(1,'rgba(255,226,170,0)');ctx.fillStyle=gr;ctx.fillRect(x-46,y-60,92,92);
+  ctx.fillStyle='rgba(240,246,255,.85)';ctx.beginPath();ctx.ellipse(x,y-2,20,5,0,0,6.283);ctx.fill();
+  if(tg==='shade'){ctx.translate(x,y-20);ctx.rotate(-.35);ctx.scale(.42,.42);mstShade(0,0,58,0);}else{drawScarfAt(x,y-6,1.5,1);}
+  ctx.restore();lights.push({x,y:y-16,r:60,s:.6,c:'255,214,150',g:.08});
+  if(nearHand==='mfind'&&!cs){ctx.save();ctx.textAlign='center';ctx.font='11px "Noto Serif TC","Songti TC",serif';ctx.fillStyle='rgba(255,226,170,.95)';ctx.fillText(pcText('按「進入」撿起'+MST_TG[tg].name),x,y-50);ctx.restore();}}
+function drawMSTWarn(){const g=mst;if(!g||mirW===1)return;ctx.save();ctx.lineCap='round';
+  if(g.phase>=2&&!g.p2Done){ctx.fillStyle='rgba(235,242,255,.7)';for(let k=0;k<(LOW?14:30);k++){const sx=((k*97.3+clock*(30+k%5*12)*(g.gale?g.gale.dir*4:1))%WORLD_W+WORLD_W)%WORLD_W,sy=((k*53.1+clock*(40+k%7*8))%(MST_FL))+0;ctx.fillRect(sx,sy,2,2);}}
+  for(const q of g.cracks){const u=clamp(q.t/q.warn,0,1);
+    if(!q.br){const a=.5+.4*Math.sin(clock*16),xe=q.x0+(q.x-q.x0)*Math.min(1,u*1.6);
+      ctx.strokeStyle=`rgba(200,225,255,${.7})`;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(q.x0,MST_FL-1);const n=10;for(let m=1;m<=n;m++){const xx=q.x0+(xe-q.x0)*m/n;ctx.lineTo(xx,MST_FL-1-((m%2)?3:0));}ctx.stroke();
+      ctx.fillStyle=`rgba(120,170,255,${.15+.3*u})`;ctx.fillRect(q.x-q.w/2,MST_FL-6,q.w,8);
+      ctx.strokeStyle=`rgba(170,210,255,${a})`;ctx.lineWidth=3.5;ctx.setLineDash([7,5]);ctx.beginPath();ctx.ellipse(q.x,MST_FL-2,q.w/2,8,0,0,6.283);ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle='#cfe2ff';ctx.font='bold 13px sans-serif';ctx.textAlign='center';ctx.fillText('走開！',q.x,MST_FL+26);}
+    else{const k=clamp((q.t-q.warn)/1.2,0,1);ctx.fillStyle=`rgba(6,12,28,${.9*(1-k*.8)})`;ctx.beginPath();ctx.ellipse(q.x,MST_FL+2,q.w/2*(1-k*.5),9,0,0,6.283);ctx.fill();
+      ctx.strokeStyle=`rgba(210,230,255,${.8*(1-k)})`;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(q.x,MST_FL+1,q.w/2*(1-k*.5),9,0,0,6.283);ctx.stroke();}}
+  if(g.gale){const G=g.gale,x0=G.dir>0?g.x+30:g.x-30;
+    if(G.t<G.warn){const a=.5+.4*Math.sin(clock*16);ctx.strokeStyle=`rgba(220,235,255,${a})`;ctx.lineWidth=3;for(let m=0;m<3;m++){const yy=MST_FL-30-m*34,xs=x0+G.dir*(40+m*30);ctx.beginPath();ctx.moveTo(xs,yy);ctx.lineTo(xs+G.dir*60,yy);ctx.moveTo(xs+G.dir*48,yy-8);ctx.lineTo(xs+G.dir*60,yy);ctx.lineTo(xs+G.dir*48,yy+8);ctx.stroke();}
+      ctx.fillStyle='#e6f0ff';ctx.font='bold 13px sans-serif';ctx.textAlign='center';ctx.fillText('風雪！',x0+G.dir*90,MST_FL-130);}}
+  for(const b of g.balls){ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.rot);ctx.fillStyle='#f2f6fc';ctx.strokeStyle=OUT;ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(0,0,b.r,0,6.283);ctx.fill();ctx.stroke();ctx.strokeStyle='rgba(150,170,200,.8)';ctx.beginPath();ctx.moveTo(-4,-3);ctx.lineTo(3,2);ctx.stroke();ctx.restore();}
   for(const q of g.shades){
     if(!q.land){const u=clamp(q.t/q.T,0,1),a=.45+.4*Math.sin(clock*14);
       ctx.fillStyle=`rgba(255,170,90,${.18+.3*u})`;ctx.beginPath();ctx.ellipse(q.x,MST_FL-2,q.w/2,7,0,0,6.283);ctx.fill();
