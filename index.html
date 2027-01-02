@@ -928,11 +928,17 @@ body:not(.pc) #restartBtn{display:none}
 <script>
 (()=>{
 'use strict';
-const GAME_VERSION='2027-01-02.0';
+const GAME_VERSION='2027-01-02.1';
 // 公開網址判斷：只有在 github.io 上、而且網址沒有 ?dev 時，才藏起測試用的按鈕
 const PUBLIC_SITE=/github\.io$/i.test(location.hostname)&&!/[?&]dev\b/i.test(location.search);
 if(PUBLIC_SITE)document.documentElement.classList.add('pub');
 const CHANGELOG=[
+  ['2027-01-02.1','星期六晚上輕量版：冒煙測試＋修一個提示被蓋掉的小問題',[
+    '修正：最終章「第三盞燈」（師父戰）第一次被冰裂打回「那一天」時，畫面下方的「被打回了那一天。走過去，找到它，按「進入」——就回得去。」提示，會馬上被第七章共用的「這裡的風一陣一陣的⋯⋯」提示蓋掉，玩家看不到該怎麼回去——現在畫面上已經有別的提示時，「風一陣一陣」的提示會等前一個提示消失後才出現（其他有陣風的房間也一樣，不會再互相蓋掉）',
+    '修正：同一個情況下，那一天的薄冰（第一次踩到）跳出的「薄冰。別停下來。」也會蓋掉「被打回了那一天」的提示——現在也改成等前一個提示消失後才出現（第五章、第十章其他薄冰房間也一樣）',
+    '修正：那一天的逆風第一次吹到時跳出的「被風吹著走！在空中按住「跳躍」可以張開燈籠滑翔」（第七章共用的提示）也一樣會蓋掉它——現在也等前一個提示消失後才出現',
+    '測試：封面上 16 個捷徑（第一章～最終章新設計、兩個密境）和「新的旅程」在電腦版（1280×720）與手機版（844×390 觸控）都能進入，沒有任何錯誤訊息；這次沒有新增章節內容（星期六晚上只做輕量版）'
+  ]],
   ['2027-01-02.0','最終章新設計：最後的選擇——湖面（第十章新設計 9 部分的第 9 部分・第一次）',[
     '打倒師父後的劇情最後一句「（最後的選擇與尾聲，還在製作中。）」拿掉，改成「工作台後面的冰，一片一片亮了起來。有一條路，往湖面去。」；打倒後畫面上也會提示「工作台後面，冰上亮出了一條路。」，工作台右邊多一道往右的金色虛線光',
     '「第三盞燈」（師父的房間）右邊多了出口，通往新房間「湖面」；打倒師父之前右邊照舊走不出去（戰鬥中、被打回那一天時都一樣）',
@@ -5491,7 +5497,7 @@ function updateCrack(dt){
   if(!mirLay)return;let need=false;const touched=new Set();
   if(p.grounded&&!cs){const j=Math.floor((p.y+p.h+1)/TILE),i0=Math.floor((p.x+2)/TILE),i1=Math.floor((p.x+p.w-2)/TILE);
     if(j>=0&&j<H)for(let i=Math.max(0,i0);i<=Math.min(W-1,i1);i++)if(grid[j][i]===15){const k=j*W+i;touched.add(k);const v=(crackT.get(k)||0)+dt;crackT.set(k,v);
-      if(!trig.crackHint){trig.crackHint=true;flashHint('薄冰。別停下來。',[],4);}
+      if(!trig.crackHint&&!hint){trig.crackHint=true;flashHint('薄冰。別停下來。',[],4);}
       if(v>=(dualWeak(i,j)?.1:CRACK_T)){crackT.delete(k);mirLay[mirW][j][i]=0;grid[j][i]=0;crackBroken.push({i,j,w:mirW,t:CRACK_BACK});need=true;sfx('icebreak');
         if(!LOW)for(let m=0;m<8;m++)parts.push({x:i*TILE+Math.random()*TILE,y:j*TILE+4,vx:(Math.random()-.5)*120,vy:-40-Math.random()*90,life:.5,t:0,c:m%2?'#dfeaf6':'#9fb6d0'});}}}
   for(const [k,v] of crackT)if(!touched.has(k)){const nv=v-dt*.6;if(nv<=0)crackT.delete(k);else crackT.set(k,nv);}
@@ -14770,14 +14776,14 @@ function windAt(x,y){const out=[];for(const z of (level.winds||[]))if(windHere(z
 function updateWind(dt){
   windT+=dt;
   const cx=p.x+p.w/2,cy=p.y+p.h/2,zs=windAt(cx,cy);
-  if(!trig.gustHint)for(const z of (level.winds||[]))if(z.gust&&!(level.dual&&z.wd!=null&&z.wd!==mirW)&&cx>z.x0*TILE-96&&cx<z.x1*TILE+96&&cy>z.y0*TILE&&cy<z.y1*TILE){trig.gustHint=true;flashHint('這裡的風一陣一陣的：看風痕，順風時跳得遠，逆風時等風停再跳',[],6);break;}
+  if(!trig.gustHint&&!hint)for(const z of (level.winds||[]))if(z.gust&&!(level.dual&&z.wd!=null&&z.wd!==mirW)&&cx>z.x0*TILE-96&&cx<z.x1*TILE+96&&cy>z.y0*TILE&&cy<z.y1*TILE){trig.gustHint=true;flashHint('這裡的風一陣一陣的：看風痕，順風時跳得遠，逆風時等風停再跳',[],6);break;}
   p.glide=!p.grounded&&!p.swim&&!hook&&grav>0&&dashT<=0&&!slam&&input.J&&(p.vy>0||(zs.some(z=>z.up)&&p.vy>-WIND_UP_MAX))&&stunP<=0;
   for(const z of zs){
     if(z.vx){const k=p.grounded?.45:(p.glide?1.25:1);moveX(p,z.vx*k*dt);if(Math.random()<dt*10)parts.push({x:cx-Math.sign(z.vx)*12,y:cy+(Math.random()-.5)*20,vx:z.vx*.6,vy:(Math.random()-.5)*10,life:.4,t:0,c:'rgba(230,225,255,.7)'});}
     if(z.up&&!p.grounded){p.vy-=z.up*(p.glide?1.6:.4)*dt;if(p.vy<-WIND_UP_MAX)p.vy=-WIND_UP_MAX;}
     else if(z.up&&p.grounded&&p.glide===false&&input.jp===false&&Math.random()<dt*6)parts.push({x:cx+(Math.random()-.5)*20,y:p.y+p.h,vx:0,vy:-120,life:.5,t:0,c:'rgba(255,214,160,.6)'});
   }
-  if(zs.length&&!trig.windHint){trig.windHint=true;flashHint('被風吹著走！在空中按住「跳躍」可以張開燈籠滑翔',['bJ'],6);}
+  if(zs.length&&!trig.windHint&&!hint){trig.windHint=true;flashHint('被風吹著走！在空中按住「跳躍」可以張開燈籠滑翔',['bJ'],6);}
   if(p.glide&&!trig.glideHint){trig.glideHint=true;toast('燈籠張開了：慢慢往下飄。放開「跳躍」就會收起來');}
 }
 function drawWinds(){
